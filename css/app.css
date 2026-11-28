@@ -168,7 +168,7 @@ body.bare #zoom{display:none}
   background:radial-gradient(circle,#fff6c9 0 30%,var(--sun) 55%,rgba(255,201,77,0) 72%);color:var(--sun-ink);font:700 11px var(--body)}
 #tileCredit{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom,0px));font-size:10.5px;color:#dfe6ff;background:rgba(5,7,15,.6);padding:1px 8px;border-radius:6px;max-width:92vw;text-align:center;pointer-events:auto}
 #tileCredit a{color:inherit}
-#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;display:grid;place-items:center;font-size:84px}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
 #fail{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-family:var(--display);font-size:22px}
 /* mobil na výšku i na šířku: scéna má přednost, povídání je sbalené pod tlačítkem i */
 @media (max-width:700px),(max-height:560px){

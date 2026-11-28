@@ -65,7 +65,12 @@ const planets = [
   if (ringed) {
     const g = new THREE.RingGeometry(p.r*1.25, p.r*2.3, 96), pos = g.attributes.position, uv = g.attributes.uv, v = V();
     for (let j = 0; j < pos.count; j++) { v.fromBufferAttribute(pos, j); uv.setXY(j, (v.length() - p.r*1.25) / (p.r*1.05), .5); }
-    const rg = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex('saturn_ring_alpha.png'), transparent: true, side: THREE.DoubleSide }));
+    // prstenec se stínem planety: bod prstence je ve stínu, když paprsek od něj ke Slunci protne kouli planety
+    const rg = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { map: { value: tex('saturn_ring_alpha.png') }, c: { value: V() }, sun: { value: V() }, r: { value: p.r } },
+      vertexShader: 'varying vec2 u; varying vec3 w; void main(){ u = uv; w = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }',
+      fragmentShader: 'uniform sampler2D map; uniform vec3 c, sun; uniform float r; varying vec2 u; varying vec3 w; void main(){ vec4 t = texture2D(map, u); vec3 d = normalize(sun - w), oc = c - w; float b = dot(oc, d), h = dot(oc, oc) - b * b; float lit = b > 0. ? smoothstep(r * r * .92, r * r * 1.06, h) : 1.; gl_FragColor = vec4(t.rgb * (.18 + .82 * lit), t.a); }',
+      transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    rg.onBeforeRender = () => { holder.getWorldPosition(rg.material.uniforms.c.value); sunMesh.getWorldPosition(rg.material.uniforms.sun.value); rg.material.uniforms.r.value = p.r * holder.getWorldScale(V()).x; };
     rg.rotation.x = -Math.PI / 2; tg.add(rg);
   }
   const moons = p.moons.map(([mn, color], j) => {

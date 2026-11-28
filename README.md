@@ -4,6 +4,8 @@ Interaktivní 3D atlas Země a vesmíru. Začal jako model pro pětiletého kluk
 
 ## Co umí
 
+- **Úvod a prohlídka**: úvodní obrazovka a samočinná prohlídka s titulky, která proletí od Země přes Saturn a Mléčnou dráhu až ke kosmické pavučině galaxií a skončí pod noční oblohou. Adresa drží aktuální pohled (`#obloha`, `#mapa`, `#soustava`…), takže jde poslat odkaz na konkrétní místo.
+- **Vzhled vesmíru**: pozadí je skutečné panorama Mléčné dráhy natočené podle souřadnic, Slunce má živý povrch a korónu, Saturn vrhá stín na prstence, galaxie ve vesmíru tvoří vlákna a kupy.
 - **Země a Měsíc**: den a noc podle skutečného času, Měsíc s fázemi, zatmění Slunce a Měsíce, vesmírná stanice ve skutečné poloze. Roční období jsou vrstva přímo na Zemi: rovník, obratníky, polární kruhy a místo, kde je Slunce v nadhlavníku.
 - **Vrstvy**: tlačítko ☰ zapíná a vypíná, co je vidět. Na mapě jména států, města, regiony, řeky, hory a moře, na Zemi oblačnost a roční období, na obloze čáry a jména souhvězdí, v soustavě dráhy.
 - **Mapa světa**: zeměkoule s politickou a přírodní mapou (přírodní zblízka ze satelitních snímků Sentinel-2 se stínovaným reliéfem, přiblížení až na desítky metrů), 255 území z dat 1:10 milionů, hranice tisíců krajů a regionů, přes 25 000 měst, řeky, jezera, moře, zálivy, ostrovy, pohoří a vrcholy s výškou. Jmenovek je přes 30 000 a přibývají s přiblížením.
@@ -16,9 +18,10 @@ Interaktivní 3D atlas Země a vesmíru. Začal jako model pro pětiletého kluk
 - **Vesmír navíc**: Kuiperův pás, komety, které občas proletí kolem Slunce, padající hvězdy na noční obloze, sondy Voyager 1, Voyager 2 a New Horizons na cestě ze soustavy, časová osa dobývání vesmíru od Sputniku po Artemis II, exoplanety s údaji z archivu NASA.
 - **Živá Země**: zemětřesení za posledních 30 dní z USGS a hranice tektonických desek. Rekordy Země, od Mount Everestu po Marianský příkop.
 - **Vrstvy Země**: řez od jádra přes plášť a kůru po pět vrstev atmosféry, s hloubkami a výškami a kartou ke každé vrstvě.
+- **Obloha jako venku**: silueta krajiny na obzoru, denní obloha s červánky při východu a západu, Měsíc se skutečnou fází a pás Mléčné dráhy.
 - **Obloha**: hvězdná obloha nad Českem ve zvoleném čase, všech 88 souhvězdí s českými jmény, Slunce, Měsíc a planety. Přepínač Noc a Den, úkazy na vyžádání (Perseidy, Geminidy, Leonidy z radiantu, jasná kometa, polární záře, družice a vlaky Starlinku) a padající hvězdy.
 - **Mléčná dráha a vesmír**: střed galaxie, mlhoviny a hvězdokupy na skutečných místech, kroužek známých exoplanet, Místní skupina galaxií zhruba v měřítku, dějiny vesmíru od Velkého třesku.
-- **Sluneční soustava**: planety na skutečných místech, jejich měsíce, kometa, pás asteroidů, skutečné velikosti vedle sebe, rychlost světla, hra „Najdi planetu“.
+- **Sluneční soustava**: planety na skutečných místech, jejich měsíce, kometa, pás asteroidů, skutečné velikosti vedle sebe, hra „Najdi planetu“.
 - U každého tělesa je krátké povídání a panel s fakty, povídání umí přečíst nahlas.
 - Čas běží od skutečného času po „1 s = 1 rok“, datum a hodiny jsou pro Česko.
 

@@ -37,10 +37,10 @@ function tourStep(n) {
     tour.timer = setTimeout(() => tourStep(n + 1), TOUR_S * 1000);
   }, 200);
 }
-function startTour() { if (tour) return; tour = {}; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; tourStep(0); }
+function startTour() { if (tour) return; tour = {}; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(0); }
 function endTour() {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); tour = null;
-  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; closeAll();
+  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; resize(); closeAll();
 }
 $('#tourNext').onclick = () => tourStep(tour.n + 1); $('#tourEnd').onclick = endTour; $('#tourB').onclick = startTour;
 addEventListener('keydown', e => { if (tour && e.key === 'Escape') endTour(); });
