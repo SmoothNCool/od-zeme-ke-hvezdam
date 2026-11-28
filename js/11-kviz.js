@@ -44,7 +44,7 @@ const capOf = j => GEO.c[j][1].split(' / ')[0];
 function quizAnswer(j) {
   if (!quiz || quiz.wait || quiz.done || quiz.menu) return;
   const i = quiz.list[quiz.n], c = GEO.c[i], right = GEO.c[j][0] === c[0]; // některé státy jsou v datech dvakrát (odlehlá území), proto se porovnává jméno
-  quiz.wait = true; quiz.picked = j; if (right) quiz.ok++; sfx(right ? 'ok' : 'no');
+  quiz.wait = true; quiz.picked = j; if (right) quiz.ok++;
   mapSelect({ c: i, color: right ? 0x7be08a : 0xffc94d }); mapFly(c[8][1], c[8][0], countryDist(i) + .25);
   const wrong = quiz.mode === 'najdi' ? 'Tohle je ' + GEO.c[j][0] + '. ' : '';
   quizCard({ name: right ? 'Správně' : 'Vedle', txt: (right ? '' : wrong + 'Správná odpověď: ') + c[0] + ', hlavní město ' + capOf(i) + '.', note: 'Zatím ' + quiz.ok + ' z ' + (quiz.n + 1) + '.', flag: c[5] });

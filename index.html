@@ -21,9 +21,10 @@
   </details></div>
 <div id="tileCredit" hidden>Snímky: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, EOX IT Services GmbH (obsahuje upravená data Copernicus Sentinel 2024), CC BY-NC-SA 4.0 · Výšky: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a></div>
 <div id="fade" aria-hidden="true">🚀</div>
+<div id="intro"><div><h1>Od Země ke hvězdám</h1><p>Živý model Země, Sluneční soustavy a vesmíru. Planety, Měsíc i vesmírná stanice jsou tam, kde právě teď opravdu jsou.</p><ul><li>Mapa světa od států až po horské štíty</li><li>Noční obloha nad tvým městem</li><li>Cesta od Měsíce k nejvzdálenějším galaxiím</li></ul><button class="pill">Vyrazit</button></div></div>
 <div id="dock">
   <section id="card">
-    <div id="head"><span id="flag" hidden></span><h1 id="ttl" aria-live="polite"></h1><button id="read" aria-label="Přečíst nahlas">🔊</button><button id="more" aria-label="Sbalit nebo rozbalit povídání" aria-expanded="true">▾</button><button id="close" aria-label="Zrušit výběr" title="Zrušit výběr (Esc)" hidden>✕</button></div>
+    <div id="head"><span id="flag" hidden></span><h2 id="ttl" aria-live="polite"></h2><button id="read" aria-label="Přečíst nahlas">🔊</button><button id="more" aria-label="Sbalit nebo rozbalit povídání" aria-expanded="true">▾</button><button id="close" aria-label="Zrušit výběr" title="Zrušit výběr (Esc)" hidden>✕</button></div>
     <button id="back" class="pill" hidden>← Zpět</button>
     <div id="legend" hidden></div>
     <span id="dn" hidden></span>
@@ -42,7 +43,6 @@
     <button id="play" aria-label="Zastavit čas">⏸</button>
     <label id="speedL"><span class="cap">Čas</span> <input id="speed" type="range" min="0" max="8" step="1" value="3"> <span id="rate"></span></label>
     <button id="now" class="pill" title="Vrátit se do skutečného dneška">Teď</button>
-    <button id="snd" aria-label="Zvuky" aria-pressed="true">♪<span class="cap">Zvuk</span></button>
     <button id="center" aria-label="Celý pohled">⌖<span class="cap">Celý pohled</span></button>
     <button id="full" aria-label="Celá obrazovka" hidden>⤢<span class="cap">Celá obrazovka</span></button>
   </div>
@@ -75,3 +75,4 @@
 <script src="js/12-obloha.js"></script>
 <script src="js/12-hry.js"></script>
 <script src="js/13-smycka.js"></script>
+<script src="js/14-uvod.js"></script>

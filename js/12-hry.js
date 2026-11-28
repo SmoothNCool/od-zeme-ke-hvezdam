@@ -55,8 +55,8 @@ function showStop(i) {
 function answerStop(i, o, b) {
   const right = o === JOURNEY[i][2][1], r = jEl.querySelector('.jr');
   jEl.querySelectorAll('.jo .pill').forEach(x => { x.disabled = true; if (x.textContent === JOURNEY[i][2][1]) x.classList.add('right'); });
-  if (!right) { b.classList.add('wrong'); r.textContent = 'Vedle. Správně je: ' + JOURNEY[i][2][1] + '. Zkus jinou zastávku a pak se sem vrať.'; sfx('no'); setTimeout(() => { if (jSel === i) showStop(i); }, 2500); return; }
-  sfx('ok'); const before = jStars.size; jStars.add(i); saveStars();
+  if (!right) { b.classList.add('wrong'); r.textContent = 'Vedle. Správně je: ' + JOURNEY[i][2][1] + '. Zkus jinou zastávku a pak se sem vrať.'; setTimeout(() => { if (jSel === i) showStop(i); }, 2500); return; }
+  const before = jStars.size; jStars.add(i); saveStars();
   const b2 = BADGES.find(x => x[0] === jStars.size && x[0] > before);
   r.textContent = b2 ? 'Správně! Získáváš odznak ' + b2[1] + ' ' + b2[2] + '.' : 'Správně! Máš hvězdičku.';
   setTimeout(() => { if (jSel === i) { const nx = HISTORY.findIndex((e, k) => !jStars.has(k) && k > i); jSel = nx >= 0 ? nx : i; drawJourney(); } }, 1600);

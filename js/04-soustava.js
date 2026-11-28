@@ -4,8 +4,13 @@ const gS = new THREE.Group(); scene.add(gS);
 const gOrb = new THREE.Group(), gPath = new THREE.Group(); gS.add(gOrb); gOrb.add(gPath); // gPath = dráhy planet, jdou vypnout jako vrstva
 // // všechno, co v režimu skutečných velikostí mizí
 gS.add(new THREE.PointLight(0xffffff, 1.5, 0), new THREE.AmbientLight(0xffffff, .3));
-const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3, 48, 32), new THREE.MeshBasicMaterial({ map: sunT }));
-gS.add(sunMesh); gOrb.add(glow(0xffa530, 16));
+// povrch Slunce se převaluje (dvě posouvané vrstvy textury), u okraje tmavne jako doopravdy a kolem má korónu
+sunT.wrapS = sunT.wrapT = THREE.RepeatWrapping;
+const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3, 64, 40), new THREE.ShaderMaterial({ uniforms: { map: { value: sunT }, t: { value: 0 } },
+  vertexShader: 'varying vec2 u; varying vec3 n, v; void main(){ u = uv; n = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position, 1.); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }',
+  fragmentShader: 'uniform sampler2D map; uniform float t; varying vec2 u; varying vec3 n, v; void main(){ vec2 w = .012 * vec2(sin(u.y * 38. + t * .7), cos(u.x * 46. - t * .5)); vec3 a = texture2D(map, u + w + vec2(t * .004, 0.)).rgb, b = texture2D(map, u * vec2(2., 1.) - w + vec2(-t * .006, .31)).rgb; float mu = max(dot(normalize(n), normalize(v)), 0.); vec3 c = (a * .75 + b * .55) * (.5 + .7 * pow(mu, .6)); gl_FragColor = vec4(c * 1.05 + vec3(.25, .09, 0.) * pow(1. - mu, 3.), 1.); }' }));
+sunMesh.onBeforeRender = () => { sunMesh.material.uniforms.t.value = performance.now() / 1000; };
+gS.add(sunMesh); gOrb.add(glow(0xffa530, 16), glow(0xffd27a, 9, .8), glow(0xff7a20, 34, .35));
 const SUN = { name: 'Slunce', r: 3, holder: sunMesh, moons: [],
   txt: 'Slunce je hvězda, obrovská žhavá koule. Vešlo by se do něj víc než milion Zemí.', note: 'Svítí a hřeje na všechny planety.' };
 sunMesh.userData.p = SUN;
@@ -48,8 +53,8 @@ const planets = [
   { name: 'Venuše', t: 'venus_atmosphere.jpg', r: .6, R: 8.5, T: 225, tilt: 3, real: .95, lm: 6, dat: 'k Venuši', moons: [], txt: 'Nejteplejší planeta, je tam tepleji než v troubě. Celá je schovaná v hustých mracích.', note: 'Nemá žádný měsíc.' },
   { name: 'Země', t: 'earth_daymap.jpg', r: .65, R: 11.5, T: 365.25, tilt: 23.4, real: 1, lm: 8.3, dat: 'k Zemi', moons: [['Měsíc', 0xcfcfcf]], txt: 'Náš domov. Jediná planeta, o které víme, že na ní někdo žije.', note: 'Má jeden měsíc.' },
   { name: 'Mars', t: 'mars.jpg', r: .45, R: 14.5, T: 687, tilt: 25, real: .53, lm: 12.7, dat: 'k Marsu', moons: [['Phobos', 0x9a8f85], ['Deimos', 0xb0a698]], txt: 'Červená planeta. Je červená, protože je na ní rezavý prach. Jezdí po ní robotická autíčka.', note: 'Má dva malé měsíce.' },
-  { name: 'Jupiter', t: 'jupiter.jpg', r: 1.8, R: 20, T: 4333, tilt: 3, real: 11.2, lm: 43, dat: 'k Jupiteru', moons: [['Io', 0xe8d36a], ['Europa', 0xd9cbb0], ['Ganymed', 0xa39b8f], ['Callisto', 0x7a7168]], txt: 'Největší planeta. Je celá z plynu, nedá se na ní stát. Červená skvrna je obrovská bouřka, větší než celá Země.', note: 'Má skoro sto měsíců, tady vidíš čtyři největší.' },
-  { name: 'Saturn', t: 'saturn.jpg', r: 1.5, R: 27, T: 10759, tilt: 27, real: 9.45, lm: 80, dat: 'k Saturnu', moons: [['Titan', 0xd9a441]], txt: 'Planeta s prstenci. Prstence jsou z kousků ledu a kamení.', note: 'Má přes 270 měsíců, největší je Titan.' },
+  { name: 'Jupiter', t: 'jupiter.jpg', r: 1.8, R: 20, T: 4333, tilt: 3, real: 11.2, lm: 43, dat: 'k Jupiteru', moons: [['Io', 0xe8d36a], ['Europa', 0xd9cbb0], ['Ganymed', 0xa39b8f], ['Callisto', 0x7a7168]], txt: 'Největší planeta. Je celá z plynu, nedá se na ní stát. Červená skvrna je obrovská bouřka, větší než celá Země.', note: 'Má přes 110 měsíců, tady vidíš čtyři největší.' },
+  { name: 'Saturn', t: 'saturn.jpg', r: 1.5, R: 27, T: 10759, tilt: 27, real: 9.45, lm: 80, dat: 'k Saturnu', moons: [['Titan', 0xd9a441]], txt: 'Planeta s prstenci. Prstence jsou z kousků ledu a kamení.', note: 'Má skoro 300 měsíců, největší je Titan.' },
   { name: 'Uran', t: 'uranus.jpg', r: 1, R: 33, T: 30687, tilt: 98, real: 4, lm: 160, dat: 'k Uranu', moons: [['Titania', 0xb8b3ad]], txt: 'Ledová planeta, která se kutálí po boku jako míč.', note: 'Má skoro 30 měsíců, největší je Titania.' },
   { name: 'Neptun', t: 'neptune.jpg', r: .95, R: 38, T: 60190, tilt: 28, real: 3.88, lm: 250, dat: 'k Neptunu', moons: [['Triton', 0xd8c9c2]], txt: 'Nejvzdálenější planeta. Je tam hrozná zima a fouká tam nejsilnější vítr ze všech planet. Rok tam trvá 165 našich let.', note: 'Má 16 měsíců, největší je Triton.' },
   { name: 'Pluto', dwarf: true, color: 0xcdb69c, r: .25, R: 43, T: 90560, tilt: 120, real: .19, lm: 328, dat: 'k Plutu', moons: [['Charon', 0xa9a39c]], txt: 'Pluto není planeta, je to trpasličí planeta. Je menší než náš Měsíc a neobíhá v jedné rovině s planetami, jeho dráha je šišatá a nakloněná. Mezi planety se počítalo do roku 2006.', note: 'Má pět měsíců, největší je Charon. Světlé srdce na povrchu je kreslené podle fotek sondy New Horizons.' },

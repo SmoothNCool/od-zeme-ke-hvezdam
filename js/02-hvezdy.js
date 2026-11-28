@@ -1,10 +1,5 @@
 // Hvězdné pozadí a katalog souhvězdí. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 /* ---------- hvězdné pozadí ---------- */
-const stars = (() => {
-  const p = [];
-  for (let i = 0; i < 2500; i++) { const v = V(gauss(), gauss(), gauss()).normalize().multiplyScalar(2500); p.push(v.x, v.y, v.z); }
-  return points(p, new THREE.PointsMaterial({ color: 0xcfd8ff, size: 1.6, sizeAttenuation: false }));
-})();
 // obloha je v ekliptikální soustavě: rovina XZ, délka roste k −Z, takže sedí s polohami planet
 const eqToScene = (raH, dec) => {
   const a = raH / 24 * TAU, d = rad(dec), e = rad(23.44), x = Math.cos(d) * Math.cos(a), y = Math.cos(d) * Math.sin(a), z = Math.sin(d);
@@ -12,7 +7,17 @@ const eqToScene = (raH, dec) => {
 };
 console.assert(Math.abs(eqToScene(0, 90).y - Math.cos(rad(23.44))) < 1e-9 && eqToScene(0, 90).z < 0, 'eqToScene: pól');
 // katalog: SKY.stars = [rektascenze°, deklinace°, jasnost], SKY.cons = [zkratka, česky, latinsky, [poloha popisku], čáry], SKY.named = [jméno, ra°, dec°]
-const sky = new THREE.Group(); sky.add(stars); scene.add(sky);
+const sky = new THREE.Group(); scene.add(sky);
+// Mléčná dráha: panorama celé oblohy v galaktických souřadnicích, natočené podle skutečného pólu a středu Galaxie, takže sedí s katalogem hvězd
+const milky = (() => {
+  const gc = eqToScene(17.7611, -28.936), gp = eqToScene(12.8567, 27.128), t = tex('milky_way.jpg'); t.minFilter = THREE.LinearFilter;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(2450, 48, 24), new THREE.ShaderMaterial({
+    uniforms: { map: { value: t }, gc: { value: gc }, gp: { value: gp }, gy: { value: gp.clone().cross(gc) }, k: { value: 1 } },
+    vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'uniform sampler2D map; uniform vec3 gc, gp, gy; uniform float k; varying vec3 d; void main(){ vec3 n = normalize(d); vec3 c = texture2D(map, vec2(.5 - atan(dot(n, gy), dot(n, gc)) / 6.2831853, .5 - asin(clamp(dot(n, gp), -1., 1.)) / 3.1415927)).rgb; gl_FragColor = vec4(c * (1.6 + 2.2 * c) * k, 1.); }',
+    side: THREE.BackSide, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending }));
+  m.renderOrder = -10; m.frustumCulled = false; sky.add(m); return m;
+})();
 const starTex = canvasTex((g, s) => { // hvězda má plné jádro a krátkou záři, aby nebyla jen mlhavá skvrna
   const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
   r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.38, 'rgba(255,255,255,1)'); r.addColorStop(.6, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');

@@ -100,6 +100,6 @@ for (const id in panels) $('#' + id).onclick = () => { for (const k in panels) {
 try { const h = JSON.parse(localStorage.getItem('domov')); if (Array.isArray(h) && Number.isFinite(h[0]) && Number.isFinite(h[1])) setHome(h[0], h[1], String(h[2] || '').slice(0, 60), false); else setHome(HOME0[0], HOME0[1], '', false); } catch (e) { setHome(HOME0[0], HOME0[1], '', false); }
 INFO.Kura.facts.push(['Nejhlubší vrt', '12 km, Kolský poloostrov']);
 INFO.Troposfera.facts.push(['Nejvyšší hora', 'Mount Everest, 8,8 km']);
-INFO.Mezosfera.facts.push(['Meteory shoří', 'v 75 až 100 km']);
+INFO.Mezosfera.facts.push(['Meteory shoří', 'většinou v 50 až 85 km']);
 INFO.Termosfera.facts.push(['Polární záře', '100 až 300 km']);
 applyLay();

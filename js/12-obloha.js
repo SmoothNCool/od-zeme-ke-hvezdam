@@ -32,7 +32,7 @@ const SKY_FX = {
     txt: 'Listopadový roj z komety Tempel–Tuttle. Většinou je slabý, ale jednou za zhruba 33 let může nastat meteorický déšť s tisíci meteorů za hodinu, jako v letech 1833 a 1966. Meteory jsou nejrychlejší ze všech rojů.', note: SHOWER_NOTE,
     facts: [['Maximum', '17. až 18. listopadu, nad ránem'], ['Rychlost', '71 km/s'], ['Mateřská kometa', '55P/Tempel–Tuttle'], ['Radiant', 'souhvězdí Lva']], wiki: { t: 'Leonidy' } },
   kometa: { name: 'Jasná kometa', when: () => findTime(t => sunAltAt(t) < rad(-10)), look: true,
-    txt: 'Párkrát za desetiletí přiletí kometa, kterou je vidět pouhým okem. Večer po setmění stojí nízko nad západem a její ohon míří od Slunce, které je pod obzorem. Naposledy to tak vypadalo v říjnu 2024 s kometou Tsuchinshan–ATLAS.', note: 'Kometa v modelu je ukázka, ne skutečná kometa na nastavené datum. Jasné komety nejde dlouho dopředu předpovědět.',
+    txt: 'Párkrát za desetiletí přiletí kometa, kterou je vidět pouhým okem. Večer po setmění stojí nízko nad západem a její ohon míří od Slunce, které je pod obzorem. Tak to vypadalo třeba v říjnu 2024 s kometou Tsuchinshan–ATLAS.', note: 'Kometa v modelu je ukázka, ne skutečná kometa na nastavené datum. Jasné komety nejde dlouho dopředu předpovědět.',
     facts: [['Ohon míří', 'od Slunce'], ['Slavné komety', 'Hale–Bopp 1997, NEOWISE 2020, Tsuchinshan–ATLAS 2024']], wiki: { t: 'Kometa' } },
   polarni: { name: 'Polární záře', when: () => findTime(t => sunAltAt(t) < rad(-15)) || findTime(t => sunAltAt(t) < rad(-8)), look: true,
     txt: 'Když Slunce vyvrhne obří oblak nabitých částic a ten narazí do Země, rozzáří se vysoko v atmosféře kyslík a dusík. U pólů je polární záře častá, u nás jen při nejsilnějších magnetických bouřích, nízko nad severním obzorem.', note: 'Zelenou barvu dává kyslík ve výšce asi 100 až 250 km, červenou kyslík ještě výš. Z Česka byla výrazná polární záře vidět třeba v květnu a říjnu 2024.',
@@ -145,7 +145,7 @@ function stepSats(dt) {
 const MOON_COL = new THREE.Color(0xe9edf5), MOON_RED = new THREE.Color(0x9a3a22);
 function stepSkyFx(dt) {
   const ev = fxOn('zatmeni') && ECLIPSES.moon.find(e => Math.abs(e[0] - simMs) < 3 * 36e5), k = ev ? 1 - THREE.MathUtils.smoothstep(Math.abs(ev[0] - simMs) / 6e4, 30, 80) : 0;
-  moonSky.material.color.copy(MOON_COL).lerp(MOON_RED, k); moonSky.material.opacity = 1 - k * .35;
+  moonSky.material.color.copy(MOON_COL).lerp(MOON_RED, k); moonSky.material.opacity = .22 - k * .08; // jen slabá záře kolem, kotouč s fází je moonDisc
   $('#catch').hidden = !(info && SKY_FX[info.fx] && SKY_FX[info.fx].radiant && L.id === 'obloha');
   if (!$('#catch').hidden) $('#catch').textContent = 'Chyceno meteorů: ' + caught + (bestCatch ? ' · rekord ' + bestCatch : '') + ' · ťukni na padající hvězdu';
   const f = info && SKY_FX[info.fx];
@@ -171,7 +171,7 @@ renderer.domElement.addEventListener('pointerup', e => {
     const scr = v3 => { const p = v3.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; }, h = scr(u.head.position), a0 = scr(u.a);
     const dx = h[0] - a0[0], dy = h[1] - a0[1], l2 = dx * dx + dy * dy || 1, k = THREE.MathUtils.clamp(((e.clientX - a0[0]) * dx + (e.clientY - a0[1]) * dy) / l2, 0, 1);
     if (h[2] < 1 && Math.hypot(a0[0] + dx * k - e.clientX, a0[1] + dy * k - e.clientY) < 55) {
-      u.caught = true; caught++; sfx('ok');
+      u.caught = true; caught++;
       if (caught > bestCatch) { bestCatch = caught; try { localStorage.setItem('meteory', caught); } catch (er) { /* bez úložiště */ } }
       return;
     }

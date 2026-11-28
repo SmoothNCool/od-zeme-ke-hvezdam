@@ -35,8 +35,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #card::-webkit-scrollbar{width:6px}#card::-webkit-scrollbar-thumb{background:#3a4775;border-radius:3px}
 #head{position:sticky;top:-14px;z-index:1;background:linear-gradient(var(--panel) 80%,transparent);margin:-14px -18px 0;padding:14px 18px 4px}
 #head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#card h1{margin:0;font-family:var(--display);font-size:26px;line-height:1.1;text-wrap:balance}
-#card h1{flex:1}
+#card h2{margin:0;font-family:var(--display);font-size:26px;line-height:1.1;text-wrap:balance}
+#card h2{flex:1}
 #flag{flex:none;width:40px;height:40px;background:url(../tex/flags.png) no-repeat;background-size:640px auto}
 #card.min>:not(#head){display:none}
 #card.min #legend:not([hidden]){display:flex}
@@ -107,8 +107,7 @@ body.bare #top,body.bare #dock{display:none}
 #ctl{display:flex;align-items:center;gap:10px;padding:7px 12px;flex-wrap:wrap}
 #ctl .pill{min-height:34px;padding:0 12px;font-size:14.5px}
 #play{min-width:42px;min-height:42px;border-radius:50%;border:0;background:var(--sun);color:var(--sun-ink);font-size:17px}
-#snd[aria-pressed="false"]{opacity:.45}
-#full,#center,#snd{min-width:36px;height:36px;padding:0 12px;display:flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14.5px}
+#full,#center{min-width:36px;height:36px;padding:0 12px;display:flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14.5px}
 #ctl label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
 #speed{width:150px;accent-color:var(--sun)}
 #lays,#sets{position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 56px);top:50%;transform:translateY(-50%);z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:16px;
@@ -184,7 +183,7 @@ body.bare #zoom{display:none}
   #acts{min-width:0}
   .lbl{font-size:13px}
   button.lbl{padding:7px 10px}
-  #card h1{font-size:18px}
+  #card h2{font-size:18px}
   #card p{font-size:14px;line-height:1.35}
   #read,#more,#close{width:44px;height:44px;font-size:16px}
   #ctl .pill,#sub .pill{min-height:44px}
@@ -200,7 +199,7 @@ body.bare #zoom{display:none}
   #moonView canvas{width:40px!important;height:40px!important}
   #ctl{flex:1;gap:8px;padding:6px 10px;border-radius:14px;justify-content:space-between}
   #play{min-width:46px;min-height:46px;font-size:17px}
-  #full,#center,#snd{width:44px;min-width:44px;padding:0;justify-content:center;height:44px;font-size:16px}
+  #full,#center{width:44px;min-width:44px;padding:0;justify-content:center;height:44px;font-size:16px}
   #facts:not(.all)>div:nth-child(n+7){display:none}
   #speed{width:84px}
   #rate{min-width:0;font-size:12px;white-space:nowrap}
@@ -231,4 +230,16 @@ body.bare #zoom{display:none}
 body.jopen #top,body.jopen #dock,body.jopen #zoom,body.jopen #labels{visibility:hidden}
 @media (max-width:700px){.jw svg{height:240px;width:auto}.jd{grid-template-columns:1fr}.jt{flex-direction:column}.jt figure,.jt img{width:100%}#journey h2{font-size:21px}}
 /* úzký telefon: menu i ovládání se musí vejít do jednoho řádku */
-@media (max-width:480px){#levels .ico,#full,#snd{display:none}#speed{width:56px}}
+@media (max-width:480px){#levels .ico,#full{display:none}#speed{width:56px}}
+
+/* úvodní obrazovka: ovládání je schované, dokud návštěvník nevyrazí */
+#top,#dock,#zoom{transition:opacity .6s}
+body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro #sunHint{opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:30;display:flex;align-items:center;padding:0 max(24px,6vw);background:linear-gradient(90deg,rgba(5,7,15,.82),rgba(5,7,15,.35) 45%,transparent 70%);cursor:pointer}
+#intro>div{max-width:520px}
+#intro h1{margin:0;font-family:var(--display);font-size:clamp(34px,5.2vw,60px);line-height:1.05;text-wrap:balance}
+#intro p{margin:14px 0 0;font-size:18px;line-height:1.5;color:#dfe6ff}
+#intro ul{margin:14px 0 22px;padding:0;list-style:none;color:var(--muted);line-height:1.7}
+#intro li::before{content:"✦ ";color:var(--sun)}
+#intro .pill{font-size:18px;min-height:52px;padding:0 30px;background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+@media (max-width:700px){#intro{align-items:flex-end;padding-bottom:max(28px,env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(5,7,15,.9),rgba(5,7,15,.4) 55%,transparent 80%)}#intro p{font-size:16px}}

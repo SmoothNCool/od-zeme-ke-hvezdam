@@ -58,7 +58,7 @@ const section = name => console.log('\n' + name);
 
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: URL0 });
+await send('Page.navigate', { url: URL0 + '#zeme' }); // s odkazem na pohled se úvodní obrazovka přeskočí
 
 try {
   section('Start');

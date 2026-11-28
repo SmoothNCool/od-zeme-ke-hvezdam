@@ -35,6 +35,35 @@ const cutAlign = side => cutFlat ? [-50, side < 0 ? -100 : 0] : [side < 0 ? -100
 
 /* ---------- Obloha u nás: země pod nohama a světové strany; hvězdy jsou ve skupině sky ---------- */
 const gO = new THREE.Group(); scene.add(gO);
-gO.add(new THREE.Mesh(new THREE.SphereGeometry(2000, 48, 12, 0, TAU, Math.PI / 2, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x121c30, side: THREE.BackSide })), ring(1990, 0x6f8fd8));
+const groundMat = new THREE.MeshBasicMaterial({ color: 0x0b1220, side: THREE.BackSide });
+gO.add(new THREE.Mesh(new THREE.SphereGeometry(2000, 48, 12, 0, TAU, Math.PI / 2, Math.PI / 2), groundMat));
+// obzor: silueta kopců a lesa místo rovné čáry
+const hillMat = new THREE.MeshBasicMaterial({ color: 0x070b16, side: THREE.DoubleSide });
+{
+  const p = [], ix = [], N = 1440;
+  for (let i = 0; i <= N; i++) {
+    const a = i / N * TAU, top = 70 + 42 * Math.sin(a * 3 + 1) + 24 * Math.sin(a * 7 + 2) + 11 * Math.sin(a * 17) + (Math.sin(a * 5) > .2 ? 9 * Math.abs(Math.sin(a * 211)) + 5 * Math.abs(Math.sin(a * 97)) : 0); // vlny kopců a místy hřeben lesa
+    p.push(Math.cos(a) * 1985, -20, Math.sin(a) * 1985, Math.cos(a) * 1985, Math.max(top, 6), Math.sin(a) * 1985);
+    if (i < N) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); gO.add(new THREE.Mesh(g, hillMat));
+}
+// denní obloha: u obzoru světlejší, při východu a západu červánky na straně Slunce
+const dome = new THREE.Mesh(new THREE.SphereGeometry(2350, 48, 16, 0, TAU, 0, Math.PI / 2 + .1), new THREE.ShaderMaterial({ uniforms: { sun: { value: V(0, 1, 0) } },
+  vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: 'uniform vec3 sun; varying vec3 d; void main(){ vec3 n = normalize(d); float h = max(n.y, 0.), day = smoothstep(-.17, .06, sun.y); vec3 c = mix(vec3(.66, .83, .97), vec3(.12, .36, .78), pow(h, .45)) * (.2 + .8 * day); float toSun = pow(max(dot(normalize(vec3(n.x, 0., n.z)), normalize(vec3(sun.x, 0., sun.z))), 0.), 3.); float g = (1. - smoothstep(-.05, .32, sun.y)) * smoothstep(-.3, -.04, sun.y) * exp(-h * 5.) * (.3 + .7 * toSun); c = mix(c, mix(vec3(1., .42, .12), vec3(1., .78, .45), min(h * 4., 1.)), g * .9); gl_FragColor = vec4(c, max(day, g)); }',
+  side: THREE.BackSide, transparent: true, depthWrite: false }));
+dome.renderOrder = -5; gO.add(dome);
+dome.onBeforeRender = () => { // barvy podle výšky Slunce
+  const s = sunSky.getWorldPosition(dome.material.uniforms.sun.value).normalize(), k = THREE.MathUtils.smoothstep(s.y, -.17, .1);
+  groundMat.color.setHex(0x0b1220).lerp(new THREE.Color(0x35553a), k); hillMat.color.setHex(0x070b16).lerp(new THREE.Color(0x24402b), k);
+};
+// Měsíc na obloze je skutečná koule osvětlená ze směru Slunce, takže má správnou fázi i natočení srpku
+const moonDisc = new THREE.Mesh(new THREE.SphereGeometry(62, 32, 20), new THREE.ShaderMaterial({ uniforms: { map: { value: moonT }, sun: { value: V(1, 0, 0) }, tint: { value: moonSky.material.color } },
+  vertexShader: 'varying vec2 u; varying vec3 n; void main(){ u = uv; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: 'uniform sampler2D map; uniform vec3 sun, tint; varying vec2 u; varying vec3 n; void main(){ float l = smoothstep(-.04, .18, dot(normalize(n), sun)); gl_FragColor = vec4(texture2D(map, u).rgb * 1.25 * tint, l); }',
+  transparent: true, depthWrite: false }));
+moonDisc.renderOrder = 3; moonDisc.frustumCulled = false; skyBodies.add(moonDisc);
+moonDisc.onBeforeRender = () => { moonDisc.position.copy(moonSky.position); sunSky.getWorldPosition(moonDisc.material.uniforms.sun.value).normalize(); }; // Slunce je proti Měsíci nekonečně daleko, stačí jeho směr
 const compass = [['Sever', 0, -1], ['Východ', 1, 0], ['Jih', 0, 1], ['Západ', -1, 0]].map(([name, x, z]) => { const o = new THREE.Object3D(); o.position.set(x * 1900, 70, z * 1900); gO.add(o); return [name, o]; });
 const skyM = new THREE.Matrix4(); let sunAlt = 0;

@@ -1,4 +1,4 @@
-// Hlas, zvuky, zatmění, fáze Měsíce, skutečné velikosti, světlo, hra. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
+// Hlas, zatmění, fáze Měsíce, skutečné velikosti, světlo, hra. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 /* ---------- hlas ---------- */
 const synth = window.speechSynthesis; if (synth) synth.getVoices(); else $('#read').hidden = true;
 function say(text) { // false = zařízení má hlasy, ale žádný český
@@ -11,21 +11,6 @@ $('#read').onclick = () => {
   if (synth.speaking) return synth.cancel();
   if (say(readText) === false) $('#note').textContent = 'V tomhle zařízení chybí český hlas. Dá se doinstalovat v nastavení systému.';
 };
-
-/* ---------- zvuky (syntetické, žádné soubory) ---------- */
-let actx = null, sndOn = true;
-function tone(f, t, dur, type = 'sine', vol = .15) {
-  const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur);
-}
-function sfx(kind) {
-  if (!sndOn) return;
-  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { return; }
-  const t = actx.currentTime;
-  if (kind === 'ok') [660, 880, 1320].forEach((f, i) => tone(f, t + i * .11, .25));
-  else tone(180, t, .3, 'triangle', .2);
-}
-$('#snd').onclick = () => { sndOn = !sndOn; $('#snd').setAttribute('aria-pressed', sndOn); };
 
 /* ---------- zatmění ---------- */
 // skutečná zatmění podle NASA (F. Espenak, Eclipses 2021–2030), čas největší fáze v UTC
@@ -99,10 +84,10 @@ function ask() {
 function answer(p) {
   if (game.wait) return;
   if (p.name === game.q[0]) {
-    game.stars++; game.wait = true; sfx('ok'); const t = 'Správně! To je ' + p.name + '.';
+    game.stars++; game.wait = true; const t = 'Správně! To je ' + p.name + '.';
     card({ name: 'Správně!', txt: 'To je ' + p.name + '.', note: starsRow(), say: t }); say(t);
     const g = game; setTimeout(() => game === g && ask(), 2600);
-  } else { sfx('no'); const t = 'Tohle je ' + p.name + '. Zkus to znovu. ' + game.q[1]; card({ name: 'Zkus to znovu', txt: 'Tohle je ' + p.name + '. ' + game.q[1], note: starsRow(), say: t }); say(t); }
+  } else { const t = 'Tohle je ' + p.name + '. Zkus to znovu. ' + game.q[1]; card({ name: 'Zkus to znovu', txt: 'Tohle je ' + p.name + '. ' + game.q[1], note: starsRow(), say: t }); say(t); }
 }
 function toggleGame() {
   if (game) { game = null; if (synth) synth.cancel(); card(L); return acts(); }

@@ -3,7 +3,7 @@
 // směr: ekliptikální délka a šířka v roce 2026 (přepočteno z rektascenze a deklinace), vzdálenost zaokrouhlená; v modelu stojí kousek za drahou Pluta, ve skutečnosti jsou mnohem dál
 const PROBES = [
   ['Voyager 1', 255.9, 34.9, { name: 'Voyager 1', txt: 'Nejvzdálenější věc, kterou kdy lidé vyrobili. Odstartovala v roce 1977, proletěla kolem Jupiteru a Saturnu a v roce 2012 jako první opustila bublinu slunečního větru a vstoupila do mezihvězdného prostoru. Pořád posílá data.',
-    note: 'V modelu stojí hned za Kuiperovým pásem, ve skutečnosti je čtyřikrát dál než Pluto. Signál od ní letí k Zemi skoro celý den.', facts: [['Start', '5. září 1977'], ['Daleko od Slunce', 'přes 170 au, asi 25 miliard km'], ['Rychlost', 'asi 61 000 km/h'], ['Na palubě', 'Zlatá deska se zvuky a obrázky Země']], wiki: { t: 'Voyager 1' } }],
+    note: 'V modelu stojí hned za Kuiperovým pásem, ve skutečnosti je čtyřikrát dál než Pluto. Signál od ní letí k Zemi celý den.', facts: [['Start', '5. září 1977'], ['Daleko od Slunce', 'přes 170 au, skoro 26 miliard km'], ['Rychlost', 'asi 61 000 km/h'], ['Na palubě', 'Zlatá deska se zvuky a obrázky Země']], wiki: { t: 'Voyager 1' } }],
   ['Voyager 2', 290.5, -38.4, { name: 'Voyager 2', txt: 'Jediná sonda, která navštívila všechny čtyři obří planety: Jupiter, Saturn, Uran a Neptun. Uran a Neptun zblízka nikdo jiný nefotil. Od roku 2018 je taky v mezihvězdném prostoru.',
     note: 'V modelu stojí hned za Kuiperovým pásem, ve skutečnosti je víc než třikrát dál než Pluto.', facts: [['Start', '20. srpna 1977'], ['Daleko od Slunce', 'přes 140 au'], ['Navštívila', 'Jupiter, Saturn, Uran, Neptun']], wiki: { t: 'Voyager 2' } }],
   ['New Horizons', 294.5, .7, { name: 'New Horizons', txt: 'Sonda, která v roce 2015 jako první proletěla kolem Pluta a ukázala jeho povrch se srdcem z dusíkového ledu. Pak letěla dál do Kuiperova pásu.',
@@ -41,20 +41,20 @@ const HISTORY = [
   ['2019', 'Odvrácená strana Měsíce', 'Čínská sonda Čchang-e 4 jako první přistála na straně Měsíce, kterou ze Země nikdy nevidíme.', '3. ledna 2019', 'Čchang-e 4'],
   ['2021', 'Perseverance a Webbův dalekohled', 'Vozítko Perseverance přistálo na Marsu a s ním první vrtulník na jiné planetě. Na konci roku odstartoval Webbův dalekohled, největší ve vesmíru.', '18. února a 25. prosince 2021', 'Vesmírný dalekohled Jamese Webba'],
   ['2024', 'Parker nejblíž Slunci', 'Sonda Parker Solar Probe proletěla jen 6,1 milionu km nad Sluncem, nejblíž ze všech lidských výrobků, rychlostí přes 690 000 km/h.', '24. prosince 2024', 'Parker Solar Probe'],
-  ['2026', 'Artemis II', 'Čtyři astronauti obletěli Měsíc, první lidé u Měsíce po 54 letech. Doletěli dál od Země než kdokoli před nimi.', '1. až 10. dubna 2026', 'Artemis II'],
+  ['2026', 'Artemis II', 'Čtyři astronauti obletěli Měsíc, první lidé u Měsíce po více než 53 letech. Doletěli dál od Země než kdokoli před nimi.', '1. až 10. dubna 2026', 'Artemis II'],
 ];
 const histChips = () => HISTORY.map(e => [e[0] + ' · ' + e[1], () => showInfo({ name: e[1], txt: e[2], note: '', facts: [['Kdy', e[3]]], wiki: { t: e[4] }, chips: histChips(), chipsTitle: 'Časová osa' })]);
-const showHistory = () => showInfo({ name: 'Dobývání vesmíru', txt: 'Od první družice k lidem u Měsíce uběhlo jen dvanáct let. Vyber si událost a dozvíš se víc.', note: '', facts: [['První družice', '1957'], ['První člověk', '1961'], ['Lidé na Měsíci', '1969 až 1972']], wiki: { t: 'Kosmonautika' }, chips: histChips(), chipsTitle: 'Časová osa' });
+const showHistory = () => showInfo({ name: 'Dobývání vesmíru', txt: 'Od první družice k lidem na Měsíci uběhlo jen dvanáct let. Vyber si událost a dozvíš se víc.', note: '', facts: [['První družice', '1957'], ['První člověk', '1961'], ['Lidé na Měsíci', '1969 až 1972']], wiki: { t: 'Kosmonautika' }, chips: histChips(), chipsTitle: 'Časová osa' });
 
 /* ---------- exoplanety: planety u jiných hvězd; údaje z archivu NASA, stav 27. 11. 2026 ---------- */
 const EXO_COUNT = 6473, EXO_STARS = 4865, EXO_DATE = '27. 11. 2026';
 // [jméno, vzdálenost v parsecích, poloměr v Zemích, oběh ve dnech, rok objevu, metoda, rovnovážná teplota K, článek, popis]
 const EXO = [
-  ['51 Pegasi b', 15.46, 14.1, 4.23, 1995, 'radiální rychlosti', 1329, '51 Pegasi b', 'První exoplaneta objevená u hvězdy podobné Slunci. Je to plynný obr větší než Jupiter, který obíhá svou hvězdu za čtyři dny. Objevitelé za ni dostali Nobelovu cenu.'],
+  ['51 Pegasi b', 15.46, 14.1, 4.23, 1995, 'radiální rychlosti', 1329, '51 Pegasi b', 'První exoplaneta objevená u hvězdy podobné Slunci. Je to plynný obr, asi o polovinu lehčí než Jupiter, který obíhá svou hvězdu za čtyři dny. Objevitelé za ni dostali Nobelovu cenu.'],
   ['Proxima Centauri b', 1.3, 1.02, 11.18, 2016, 'radiální rychlosti', 218, 'Proxima Centauri b', 'Nejbližší známá exoplaneta. Obíhá nejbližší hvězdu po Slunci, je velká skoro jako Země a leží v pásmu, kde by mohla být tekutá voda.'],
   ['TRAPPIST-1 e', 12.43, .92, 6.1, 2017, 'tranzit', 250, 'TRAPPIST-1', 'Jedna ze sedmi planet velikosti Země u malé červené hvězdy TRAPPIST-1. Tři z nich leží v obyvatelné zóně.'],
   ['Kepler-452 b', 551.7, 1.63, 384.8, 2015, 'tranzit', 265, 'Kepler-452b', 'Planeta trochu větší než Země, která obíhá hvězdu podobnou Slunci za 385 dní. Novináři jí říkali sestřenice Země.'],
-  ['K2-18 b', 38, 2.37, 32.9, 2015, 'tranzit', 284, 'K2-18b', 'Planeta větší než Země, v jejíž atmosféře Webbův dalekohled našel vodní páru, metan a oxid uhličitý.'],
+  ['K2-18 b', 38, 2.37, 32.9, 2015, 'tranzit', 284, 'K2-18b', 'Planeta větší než Země, v jejíž atmosféře Webbův dalekohled našel metan a oxid uhličitý.'],
   ['HD 209458 b', 48.3, 15.58, 3.52, 1999, 'radiální rychlosti', 1459, 'HD 209458 b', 'První exoplaneta, u které astronomové pozorovali přechod přes hvězdu a změřili složení atmosféry. Plyn se z ní odpařuje jako ocas komety.'],
   ['Kepler-186 f', 177.6, 1.17, 129.9, 2014, 'tranzit', 177, 'Kepler-186f', 'První objevená planeta velikosti Země v obyvatelné zóně jiné hvězdy.'],
 ];
@@ -183,8 +183,8 @@ Object.assign(INFO.NaseSlunce, { txt: 'Slunce leží v menším rameni galaxie, 
 
 /* ---------- Vesmír: Místní skupina zhruba v měřítku (1 jednotka = 6 250 ly), ostatní galaxie daleko za ní ---------- */
 const LOCAL = [
-  ['Velké Magellanovo mračno', V(8, -16, 18), 3.2, { name: 'Velké Magellanovo mračno', txt: 'Trpasličí galaxie, která je průvodcem Mléčné dráhy. Z jižní polokoule je vidět pouhým okem jako odtržený kus Mléčné dráhy. V roce 1987 v ní vybuchla supernova, nejbližší za posledních 400 let.', facts: [['Daleko', 'asi 160 000 světelných let'], ['Kde je vidět', 'jen z jižní polokoule']], wiki: { t: 'Velké Magellanovo mračno' } }],
-  ['Malé Magellanovo mračno', V(14, -24, 13), 2.2, { name: 'Malé Magellanovo mračno', txt: 'Menší sestra Velkého Magellanova mračna. Obě mračna pojmenovali Evropané podle mořeplavce Magellana, jehož výprava je popsala při cestě kolem světa.', facts: [['Daleko', 'asi 200 000 světelných let'], ['Kde je vidět', 'jen z jižní polokoule']], wiki: { t: 'Malé Magellanovo mračno' } }],
+  ['Velké Magellanovo mračno', V(8, -16, 18), 3.2, { name: 'Velké Magellanovo mračno', txt: 'Trpasličí galaxie, která je průvodcem Mléčné dráhy. Z jižní polokoule je vidět pouhým okem jako odtržený kus Mléčné dráhy. V roce 1987 v ní vybuchla supernova, nejbližší za posledních 400 let.', facts: [['Daleko', 'asi 160 000 světelných let'], ['Kde je vidět', 'hlavně z jižní polokoule']], wiki: { t: 'Velké Magellanovo mračno' } }],
+  ['Malé Magellanovo mračno', V(14, -24, 13), 2.2, { name: 'Malé Magellanovo mračno', txt: 'Menší sestra Velkého Magellanova mračna. Obě mračna pojmenovali Evropané podle mořeplavce Magellana, jehož výprava je popsala při cestě kolem světa.', facts: [['Daleko', 'asi 200 000 světelných let'], ['Kde je vidět', 'hlavně z jižní polokoule']], wiki: { t: 'Malé Magellanovo mračno' } }],
   ['Galaxie v Andromedě', V(200, 60, -330), 32, { name: 'Galaxie v Andromedě', txt: 'Nejbližší velká galaxie, větší než Mléčná dráha. Je to jedna z nejvzdálenějších věcí, které jsou vidět pouhým okem, jako slabá mlhavá skvrnka na podzimní obloze. Blíží se k nám. Podle nových měření z dalekohledů Hubble a Gaia ale srážka není jistá: šance, že se galaxie během příštích 10 miliard let srazí a splynou, je asi poloviční.', facts: [['Daleko', 'asi 2,5 milionu světelných let'], ['Hvězd', 'asi bilion'], ['Kdy je vidět', 'u nás na podzim, v souhvězdí Andromeda']], wiki: { t: 'Galaxie v Andromedě' } }],
   ['Galaxie v Trojúhelníku', V(110, -50, -400), 11, { name: 'Galaxie v Trojúhelníku', txt: 'Třetí největší galaxie Místní skupiny. Je to spirální galaxie, menší než Mléčná dráha i Andromeda.', facts: [['Daleko', 'asi 2,7 milionu světelných let']], wiki: { t: 'Galaxie v Trojúhelníku' } }],
 ];
