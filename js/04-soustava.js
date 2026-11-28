@@ -96,13 +96,6 @@ planets.forEach((p, i) => {
 });
 console.assert(orbitPos(planets[0], 1.2).y !== 0 && Math.abs(orbitPos(planets[2], 1.2).y) < 1e-9, 'sklon: Merkur mimo rovinu, Země v ní');
 const SUN_BIG = 109 * .5 / 3, SUN_X = -(109 * .5) + .5;
-const lightTable = [[3, 0], ...planets.map(p => [p.R, p.lm])];
-function lightMin(r) { // model není v měřítku, takže minuty dopočítáme mezi drahami planet
-  for (let i = 1; i < lightTable.length; i++) { const [r0, m0] = lightTable[i - 1], [r1, m1] = lightTable[i]; if (r <= r1) return m0 + (m1 - m0) * Math.max(0, r - r0) / (r1 - r0); }
-  return lightTable[lightTable.length - 1][1];
-}
-console.assert(Math.abs(lightMin(11.5) - 8.3) < 1e-9 && lightMin(3) === 0, 'lightMin');
-const lightRing = ring(1, 0xfff0a0); lightRing.material.opacity = 1; lightRing.visible = false; gOrb.add(lightRing);
 // pás asteroidů mezi Marsem a Jupiterem
 const rockTex = canvasTex((g, s) => { // kulatý kamínek osvětlený z jedné strany
   const r = g.createRadialGradient(s * .36, s * .34, s * .04, s / 2, s / 2, s * .46);

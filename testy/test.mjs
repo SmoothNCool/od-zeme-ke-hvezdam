@@ -374,6 +374,18 @@ try {
   check('panel her je na telefonu celý vidět', await ev("(r => r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth)(document.querySelector('#games').getBoundingClientRect())"));
   await ev("document.querySelector('#gamesB').click()");
 
+  section('Úvod, prohlídka a adresa')
+  await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
+  check('bez odkazu na pohled se ukáže úvodní obrazovka', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Od Země ke hvězdám'"));
+  await shot('43-uvod');
+  await ev("document.querySelector('#introTour').click()");
+  check('prohlídka běží a má titulek', await ev("!document.querySelector('#intro') && document.body.classList.contains('tour') && !document.querySelector('#tour').hidden && document.querySelector('#tourT').textContent.length > 20"));
+  await ev("document.querySelector('#tourNext').click()"); check('další zastávka přeletí do soustavy', await until("__t.level === 'soustava'", 9000));
+  check('adresa drží aktuální pohled', await ev('location.hash') === '#soustava');
+  await sleep(1500); await shot('44-prohlidka');
+  await ev("document.querySelector('#tourEnd').click()"); check('po ukončení je ovládání zpět', await ev("!document.body.classList.contains('tour') && document.querySelector('#tour').hidden"));
+  await ev("location.hash = '#obloha'"); check('změna adresy přepne pohled', await until("__t.level === 'obloha'", 9000));
+
   section('Konzole');
   check('žádné chyby ani varování v konzoli', errors.length === 0, errors.slice(0, 5).join(' | '));
 } catch (e) { failed++; console.log('\n  CHYBA testu: ' + e.message + (errors.length ? '\n  konzole: ' + errors.slice(0, 5).join(' | ') : '')); }

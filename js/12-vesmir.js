@@ -44,7 +44,6 @@ const HISTORY = [
   ['2026', 'Artemis II', 'Čtyři astronauti obletěli Měsíc, první lidé u Měsíce po více než 53 letech. Doletěli dál od Země než kdokoli před nimi.', '1. až 10. dubna 2026', 'Artemis II'],
 ];
 const histChips = () => HISTORY.map(e => [e[0] + ' · ' + e[1], () => showInfo({ name: e[1], txt: e[2], note: '', facts: [['Kdy', e[3]]], wiki: { t: e[4] }, chips: histChips(), chipsTitle: 'Časová osa' })]);
-const showHistory = () => showInfo({ name: 'Dobývání vesmíru', txt: 'Od první družice k lidem na Měsíci uběhlo jen dvanáct let. Vyber si událost a dozvíš se víc.', note: '', facts: [['První družice', '1957'], ['První člověk', '1961'], ['Lidé na Měsíci', '1969 až 1972']], wiki: { t: 'Kosmonautika' }, chips: histChips(), chipsTitle: 'Časová osa' });
 
 /* ---------- exoplanety: planety u jiných hvězd; údaje z archivu NASA, stav 27. 11. 2026 ---------- */
 const EXO_COUNT = 6473, EXO_STARS = 4865, EXO_DATE = '27. 11. 2026';
@@ -72,7 +71,7 @@ console.assert(Math.abs(4800 / EXO_COUNT - .74) < .01 && Math.abs(1204 / EXO_COU
 
 /* ---------- podmenu pro soustavu a galaxii: témata, která by se jinak v kartě ztratila ---------- */
 const SUBS = {
-  soustava: [['Planety', () => { unfocus(); info = null; card(baseCard()); $('#back').hidden = true; }], ['Kuiperův pás', () => { quitModes(); showInfo(INFO.Kuiper); }], ['Dobývání vesmíru', showHistory]],
+  soustava: [['Planety', () => { unfocus(); info = null; card(baseCard()); $('#back').hidden = true; }], ['Kuiperův pás', () => { quitModes(); showInfo(INFO.Kuiper); }], ['Cesta do vesmíru', () => openJourney()]],
   galaxie: [['Mléčná dráha', () => { info = null; card(L); $('#back').hidden = true; }], ['Exoplanety', showExo]],
 };
 function subMenu() {
@@ -152,7 +151,7 @@ findList = () => {
   for (const [name, , , c] of PROBES) findFixed.push({ text: name, kind: 'sonda', run: () => goThen(lv('soustava'), () => { quitModes(); if (!lay.sondy) setLay('sondy', 1); showInfo(c); }) });
   for (const e of EXO) findFixed.push({ text: e[0], kind: 'exoplaneta', run: () => goThen(lv('galaxie'), () => showInfo(exoCard(e))) });
   for (const e of HISTORY) findFixed.push({ text: e[1], kind: 'dobývání vesmíru, ' + e[0], run: () => goThen(lv('soustava'), () => histChips().find(c => c[0].endsWith(e[1]))[1]()) });
-  findFixed.push({ text: 'Exoplanety', kind: 'heslo', run: () => goThen(lv('galaxie'), showExo) }, { text: 'Dobývání vesmíru', kind: 'časová osa', run: () => goThen(lv('soustava'), showHistory) });
+  findFixed.push({ text: 'Exoplanety', kind: 'heslo', run: () => goThen(lv('galaxie'), showExo) }, { text: 'Dobývání vesmíru', kind: 'časová osa', run: () => goThen(lv('soustava'), () => openJourney()) });
   findFixed.forEach(f => f.n = norm(f.text));
   return findFixed;
 };

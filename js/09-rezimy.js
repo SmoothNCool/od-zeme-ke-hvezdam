@@ -62,18 +62,10 @@ function drawPhase(phi) {
 
 /* ---------- skutečné velikosti, světlo, hra ---------- */
 function toggleSizes() {
-  sizes = !sizes; game = null; light = null; lightRing.visible = false; unfocus();
+  sizes = !sizes; game = null; unfocus();
   flyTo = overview(); card(baseCard());
   acts();
 }
-function startLight() {
-  if (light) { light = null; lightRing.visible = false; card(L); return acts(); }
-  if (sizes) toggleSizes(); game = null; unfocus(); flyTo = home0();
-  light = { r: 3 }; lightRing.visible = true;
-  card({ name: 'Jak rychle letí světlo', txt: 'Světlo je nejrychlejší věc na světě. A stejně mu cesta ze Slunce k nám trvá osm minut. K Neptunu letí přes čtyři hodiny.', note: 'Žlutý kruh ukazuje, kam už světlo doletělo.' });
-  acts();
-}
-const fmtMin = m => { m = Math.round(m); return m < 60 ? m + ' min' : (m / 60 | 0) + ' h ' + m % 60 + ' min'; };
 const QUIZ = [['Saturn', 'Najdi planetu s prstenci.'], ['Země', 'Najdi planetu, na které bydlíme.'], ['Mars', 'Najdi červenou planetu.'],
   ['Jupiter', 'Najdi největší planetu.'], ['Slunce', 'Najdi hvězdu, která nám svítí.'], ['Merkur', 'Najdi planetu, která je nejblíž u Slunce.']];
 const starsRow = () => game.stars ? '⭐'.repeat(game.stars) : 'Za každou správnou odpověď je hvězdička.';
@@ -91,6 +83,6 @@ function answer(p) {
 }
 function toggleGame() {
   if (game) { game = null; if (synth) synth.cancel(); card(L); return acts(); }
-  if (sizes) toggleSizes(); light = null; lightRing.visible = false; unfocus(); flyTo = home0();
+  if (sizes) toggleSizes(); unfocus(); flyTo = home0();
   game = { stars: 0 }; ask(); acts();
 }

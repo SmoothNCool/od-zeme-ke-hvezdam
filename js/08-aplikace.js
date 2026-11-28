@@ -88,7 +88,7 @@ const INFO = {
 planets.forEach(p => p.moons.forEach(m => Object.assign(m, INFO[m.name === 'Měsíc' ? 'Mesic' : m.name], { holder: m.mesh, moons: [], parent: p })));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let L = LV[0], focus = null, zoomTo = 0, flyTo = null, tr = null, playing = !reduced, simT = 0, simMs = Date.now(), days = 0; // model startuje ve skutečném dnešním okamžiku
-let ecl = null, sizes = false, sz = 0, game = null, light = null, readText = '', recenter = false, info = null;
+let ecl = null, sizes = false, sz = 0, game = null, readText = '', recenter = false, info = null;
 // rychlost času: kolik vteřin modelu uběhne za jednu skutečnou
 const RATES = [1, 60, 600, 3600, 21600, 86400, 604800, 2629800, 31557600];
 const RATE_NAMES = ['skutečný čas', '1 s = 1 minuta', '1 s = 10 minut', '1 s = 1 hodina', '1 s = 6 hodin', '1 s = 1 den', '1 s = 1 týden', '1 s = 1 měsíc', '1 s = 1 rok'];
@@ -121,7 +121,7 @@ function acts() {
 function endModes() {
   ecl = null; earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff);
   quiz = null; mapSelect(null); mapFlyTo = null;
-  sizes = false; game = null; light = null; lightRing.visible = false; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
+  sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
 }
 function setLevel(i, keepCam) {
   endModes(); L = LV[i];
