@@ -234,12 +234,21 @@ body.jopen #top,body.jopen #dock,body.jopen #zoom,body.jopen #labels{visibility:
 
 /* úvodní obrazovka: ovládání je schované, dokud návštěvník nevyrazí */
 #top,#dock,#zoom{transition:opacity .6s}
-body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro #sunHint{opacity:0;pointer-events:none}
+body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro #sunHint,body.tour #top,body.tour #dock,body.tour #zoom,body.tour #sunHint{opacity:0;pointer-events:none}
 #intro{position:fixed;inset:0;z-index:30;display:flex;align-items:center;padding:0 max(24px,6vw);background:linear-gradient(90deg,rgba(5,7,15,.82),rgba(5,7,15,.35) 45%,transparent 70%);cursor:pointer}
 #intro>div{max-width:520px}
 #intro h1{margin:0;font-family:var(--display);font-size:clamp(34px,5.2vw,60px);line-height:1.05;text-wrap:balance}
 #intro p{margin:14px 0 0;font-size:18px;line-height:1.5;color:#dfe6ff}
 #intro ul{margin:14px 0 22px;padding:0;list-style:none;color:var(--muted);line-height:1.7}
 #intro li::before{content:"✦ ";color:var(--sun)}
-#intro .pill{font-size:18px;min-height:52px;padding:0 30px;background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+#intro .pill{font-size:18px;min-height:52px;padding:0 26px;margin:0 8px 8px 0}
+#intro .pill:first-of-type{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
 @media (max-width:700px){#intro{align-items:flex-end;padding-bottom:max(28px,env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(5,7,15,.9),rgba(5,7,15,.4) 55%,transparent 80%)}#intro p{font-size:16px}}
+/* prohlídka: jen scéna a titulek dole */
+#tour{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;width:min(680px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 20px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
+#tour[hidden]{display:none}
+#tourT{margin:0;font-size:clamp(17px,2.2vw,21px);line-height:1.45;text-wrap:pretty}
+#tour div{display:flex;gap:8px;align-items:center}
+#tourN{flex:1;color:var(--muted);font-size:14px}
+#boot{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;color:var(--muted);font-size:14px;animation:boot 1.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes boot{from{opacity:.35}to{opacity:1}}

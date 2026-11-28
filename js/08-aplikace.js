@@ -26,8 +26,8 @@ const LV = [
     txt: 'Slunce je jedna ze stovek miliard hvězd Mléčné dráhy, spirální galaxie s příčkou. Ťukni na střed galaxie, mlhoviny a hvězdokupy a dozvíš se, co v nich je. Zelený kroužek kolem Slunce ukazuje, kde známe skoro všechny planety u jiných hvězd.',
     note: 'Zvenku ji nikdo nevyfotil, žijeme uvnitř. Model ukazuje, jak si ji astronomové složili z měření.' },
   { id: 'vesmir', ico: '✨', name: 'Vesmír', group: gU, cam: [0, 50, 330], min: 40, max: 700, def: 0, anchor: ourGalaxy,
-    txt: 'Mléčná dráha patří do Místní skupiny galaxií. Nejbližší velká galaxie je Andromeda, 2,5 milionu světelných let daleko. Každý obláček v pozadí je další galaxie s miliardami hvězd a v pozorovatelném vesmíru jich jsou stovky miliard.',
-    note: 'Místní skupina je v modelu zhruba ve správných vzdálenostech, galaxie v pozadí jsou ve skutečnosti mnohem dál.' },
+    txt: 'Mléčná dráha patří do Místní skupiny galaxií. Nejbližší velká galaxie je Andromeda, 2,5 milionu světelných let daleko. Každý obláček i tečka v pozadí je další galaxie s miliardami hvězd a v pozorovatelném vesmíru jich jsou stovky miliard. Galaxie se drží ve vláknech a kupách kolem obrovských prázdných bublin. Říká se tomu kosmická pavučina.',
+    note: 'Místní skupina je v modelu zhruba ve správných vzdálenostech, galaxie v pozadí jsou ve skutečnosti mnohem dál. Tvar pavučiny je ilustrační, skutečnou mapují přehlídky oblohy jako SDSS a DESI. Oddal pohled a uvidíš ji celou.' },
 ];
 // fakta do informačního panelu; „autem“ = nepřetržitě stovkou, k planetám v době, kdy jsou Zemi nejblíž; „sondou“ = jak dlouho letěla skutečná sonda
 const FACTS = {

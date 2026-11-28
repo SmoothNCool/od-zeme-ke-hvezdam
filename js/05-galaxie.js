@@ -58,8 +58,26 @@ function galaxy(size, spiral) {
     rotation: Math.random() * TAU, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   sp.scale.set(size, size * (.35 + Math.random() * .65), 1); return sp;
 }
+// Galaxie nejsou rozházené rovnoměrně: drží se ve vláknech a kupách, mezi nimi jsou prázdné bubliny (kosmická pavučina)
+const webPoint = (() => {
+  const nodes = [], edges = [];
+  for (let i = 0; i < 110; i++) nodes.push(V(gauss(), gauss(), gauss()).multiplyScalar(210));
+  nodes.forEach((n, i) => nodes.map((m, j) => [n.distanceTo(m), j]).sort((x, y) => x[0] - y[0]).slice(1, 4).forEach(([, j]) => edges.push([i, j])));
+  return () => {
+    if (Math.random() < .3) return nodes[Math.random() * nodes.length | 0].clone().add(V(gauss(), gauss(), gauss()).multiplyScalar(6)); // kupa v uzlu
+    const [i, j] = edges[Math.random() * edges.length | 0];
+    return nodes[i].clone().lerp(nodes[j], Math.random()).add(V(gauss(), gauss(), gauss()).multiplyScalar(2.2)); // vlákno
+  };
+})();
+{
+  const pos = [], col = [], c = new THREE.Color();
+  for (let i = 0; i < 60000; i++) { const p = webPoint(); pos.push(p.x, p.y, p.z); c.setHSL(Math.random() < .6 ? .6 : .08, .7, .55 + Math.random() * .3); col.push(c.r, c.g, c.b); }
+  const web = points(pos, new THREE.PointsMaterial({ size: 3.2, map: glowTex, vertexColors: true, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
+  web.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); gU.add(web);
+}
 for (let i = 0; i < 600; i++) {
-  const s = galaxy(5 + Math.random() * 13, i % 3 !== 0);
-  s.position.copy(V(gauss(), gauss(), gauss()).normalize().multiplyScalar(22 + Math.random() * 260)); gU.add(s);
+  const s = galaxy(5 + Math.random() * 13, i % 3 !== 0); let p = webPoint();
+  while (p.length() < 22) p = webPoint();
+  s.position.copy(p); gU.add(s);
 }
 const ourGalaxy = galaxy(16, true); ourGalaxy.material.color.set(0xffffff); ourGalaxy.scale.set(16, 12, 1); gU.add(ourGalaxy);

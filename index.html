@@ -1,12 +1,32 @@
 <!doctype html>
+<html lang="cs">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Od Země ke hvězdám</title>
+<title>Od Země ke hvězdám: 3D atlas Země, Sluneční soustavy a vesmíru</title>
+<meta name="description" content="Živý 3D atlas Země a vesmíru v češtině. Planety na skutečných místech, mapa světa s horami ve 3D, noční obloha nad tvým městem, Mléčná dráha i vzdálené galaxie. Zdarma a bez registrace.">
+<link rel="canonical" href="https://vesmir.pages.dev/">
+<meta name="theme-color" content="#05070f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://vesmir.pages.dev/">
+<meta property="og:title" content="Od Země ke hvězdám">
+<meta property="og:description" content="Živý 3D atlas Země a vesmíru v češtině. Planety na skutečných místech, mapa světa s horami ve 3D, noční obloha nad tvým městem, Mléčná dráha i vzdálené galaxie. Zdarma a bez registrace.">
+<meta property="og:image" content="https://vesmir.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Od Země ke hvězdám", "url": "https://vesmir.pages.dev/", "description": "Živý 3D atlas Země a vesmíru v češtině. Planety na skutečných místech, mapa světa s horami ve 3D, noční obloha nad tvým městem, Mléčná dráha i vzdálené galaxie. Zdarma a bez registrace.", "inLanguage": "cs", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Vyžaduje WebGL", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CZK"}, "image": "https://vesmir.pages.dev/og.jpg", "about": ["astronomie", "zeměpis", "Sluneční soustava", "Země", "hvězdná obloha"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2305070f'/%3E%3Cellipse cx='50' cy='52' rx='44' ry='11' fill='none' stroke='%23ffc94d' stroke-width='5' transform='rotate(-20 50 50)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23ffc94d'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="tex/earth_daymap.jpg" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <canvas id="c"></canvas>
+<div id="boot" role="status">Načítám vesmír…</div>
 <div id="labels"></div>
 <div id="top"><nav id="levels" aria-label="Zastávky"></nav><nav id="sub" aria-label="Pohledy na Zemi a Měsíc"></nav></div>
 <button id="sunHint" hidden title="Natočit pohled ke Slunci">Slunce</button>
@@ -15,13 +35,15 @@
 <div id="lays" hidden><strong>Co je vidět</strong><label id="namesL"><input id="names" type="checkbox" checked> Popisky</label><div id="laysB"></div></div>
 <div id="sets" hidden><strong>Nastavení</strong><label id="whenL" hidden>Datum a čas <input id="when" type="datetime-local"></label>
   <div id="homeBox"><span>Výchozí místo, pro které se počítá den a noc a obloha</span><small id="homeNow"></small><input id="homeQ" type="search" placeholder="Najdi své město…" autocomplete="off" aria-label="Najdi své město"><div id="homeHits"></div><button id="homeOff" class="pill" hidden>Zpět na střed Česka</button><small>Volba zůstává jen v tomhle prohlížeči. Hodiny ukazují český čas.</small></div>
+  <button id="tourB" class="pill">▶ Prohlídka od Země ke hvězdám</button>
   <button id="hideUi" class="pill">Schovat ovládání (klávesa H)</button>
   <details id="credits"><summary>Zdroje dat a obrázků</summary>
   <p id="credit">Textury planet: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, CC BY 4.0. Data zatmění: NASA. Hvězdy a souhvězdí: d3-celestial. Hranice států: Natural Earth. Údaje a české názvy: Wikidata a mledoze/countries (ODbL). Zemětřesení: USGS. Sopky: Smithsonian Institution, Global Volcanism Program. Poloha ISS: wheretheiss.at. Exoplanety: NASA Exoplanet Archive. Hranice desek: Peter Bird (2003), H. Ahlenius, ODC-BY. Články a obrázky: <a href="https://cs.wikipedia.org/" target="_blank" rel="noopener">Wikipedie</a>, CC BY-SA. Menší města: GeoNames, CC BY 4.0. Vlajky: Twemoji, CC BY 4.0. Články z Wikipedie a zemětřesení z USGS si prohlížeč stahuje přímo z jejich serverů.</p>
   </details></div>
 <div id="tileCredit" hidden>Snímky: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, EOX IT Services GmbH (obsahuje upravená data Copernicus Sentinel 2024), CC BY-NC-SA 4.0 · Výšky: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a></div>
 <div id="fade" aria-hidden="true">🚀</div>
-<div id="intro"><div><h1>Od Země ke hvězdám</h1><p>Živý model Země, Sluneční soustavy a vesmíru. Planety, Měsíc i vesmírná stanice jsou tam, kde právě teď opravdu jsou.</p><ul><li>Mapa světa od států až po horské štíty</li><li>Noční obloha nad tvým městem</li><li>Cesta od Měsíce k nejvzdálenějším galaxiím</li></ul><button class="pill">Vyrazit</button></div></div>
+<div id="intro"><div><h1>Od Země ke hvězdám</h1><p>Živý model Země, Sluneční soustavy a vesmíru. Planety, Měsíc i vesmírná stanice jsou tam, kde právě teď opravdu jsou.</p><ul><li>Mapa světa od států až po horské štíty</li><li>Noční obloha nad tvým městem</li><li>Cesta od Měsíce k nejvzdálenějším galaxiím</li></ul><button class="pill">Vyrazit</button> <button class="pill" id="introTour">▶ Pustit prohlídku</button></div></div>
+<div id="tour" hidden><p id="tourT" aria-live="polite"></p><div><span id="tourN"></span><button class="pill" id="tourNext">Dál</button><button class="pill" id="tourEnd">Ukončit</button></div></div>
 <div id="dock">
   <section id="card">
     <div id="head"><span id="flag" hidden></span><h2 id="ttl" aria-live="polite"></h2><button id="read" aria-label="Přečíst nahlas">🔊</button><button id="more" aria-label="Sbalit nebo rozbalit povídání" aria-expanded="true">▾</button><button id="close" aria-label="Zrušit výběr" title="Zrušit výběr (Esc)" hidden>✕</button></div>
@@ -48,6 +70,7 @@
   </div>
 </div>
 <button id="showUi" class="pill" hidden title="Ukázat ovládání (klávesa H)">Ovládání</button>
+<noscript><p style="padding:24px;max-width:640px">Od Země ke hvězdám je interaktivní 3D atlas: Země s dnem a nocí, Měsíc a jeho fáze, mapa světa s údaji o všech státech, řez Zemí a atmosférou, hvězdná obloha s 88 souhvězdími, Sluneční soustava s planetami na skutečných místech, Mléčná dráha a vzdálený vesmír. Ke spuštění je potřeba zapnutý JavaScript.</p></noscript>
 <div id="fail" hidden>Tenhle prohlížeč bohužel neumí 3D grafiku. Zkus to v Chromu nebo Safari.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>

@@ -1,0 +1,24 @@
+{
+ "name": "Od Země ke hvězdám",
+ "short_name": "Ke hvězdám",
+ "description": "Živý 3D atlas Země a vesmíru v češtině. Planety na skutečných místech, mapa světa s horami ve 3D, noční obloha nad tvým městem, Mléčná dráha i vzdálené galaxie. Zdarma a bez registrace.",
+ "lang": "cs",
+ "start_url": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05070f",
+ "theme_color": "#05070f",
+ "icons": [
+  {
+   "src": "ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
