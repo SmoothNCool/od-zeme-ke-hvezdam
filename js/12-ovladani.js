@@ -33,8 +33,9 @@ addEventListener('keydown', e => {
     camera.position.add(dv); controls.target.add(dv);
   }
 });
-function setMin(m) { $('#card').classList.toggle('min', m); $('#more').setAttribute('aria-expanded', !m); $('#more').textContent = m ? '▴' : '▾'; }
-setMin(matchMedia('(max-width:700px),(max-height:560px)').matches);
+// sbalená karta je bublina s názvem a krátkým textem, rozbalená je čtecí panel; scéna se kvůli ní neposouvá
+function setMin(m) { $('#card').classList.toggle('min', m); document.body.classList.toggle('reading', !m); $('#more').setAttribute('aria-expanded', !m); $('#more').textContent = m ? 'Víc' : 'Sbalit'; $('#card').scrollTop = 0; }
+setMin(true);
 $('#more').onclick = () => setMin(!$('#card').classList.contains('min'));
 $('#now').onclick = () => { simMs = Date.now(); $('#speed').value = L.def; $('#when').value = ''; };
 const localIso = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16); // tvar, který čeká pole datetime-local
@@ -54,7 +55,8 @@ function label(text, obj, r, show, onClick, cls) {
 }
 // kolečko a gesto touchpadu mají zoomovat, ať je kurzor nad čímkoli kromě menu a karty (ty se samy posouvají)
 addEventListener('wheel', e => {
-  if (e.target.closest && e.target.closest('#dock,#top')) return;
+  // nad panely kolečko posouvá jejich obsah, scénu nepřibližuje
+  if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro')) return;
   if (L.id === 'obloha') { // stojíme na místě, takže zoom = užší zorné pole
     e.preventDefault(); e.stopPropagation();
     if (!tr) { camera.fov = THREE.MathUtils.clamp(camera.fov * (e.deltaY < 0 ? .93 : 1 / .93), 12, 85); resize(); }
@@ -196,7 +198,8 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   renderer.setPixelRatio(Math.min(devicePixelRatio, L.id === 'mapa' ? 1.5 : 2)); // mapa má přes milion trojúhelníků, plné rozlišení by zbytečně dusilo grafiku
   renderer.setSize(W, H, false); camera.aspect = W / H;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
-  const side = W > 900 && !$('#card').classList.contains('min') && !document.body.matches('.bare,.tour') ? (document.body.matches('.tema') ? Math.min(560, W * .45) : $('#card').getBoundingClientRect().right) / 2 : 0;
+  // střed scény se nehýbe podle toho, co je zrovna otevřené: jen stálý postranní pruh menu a článek tématu ho posouvají
+  const side = document.body.matches('.bare,.tour,.intro') ? 0 : document.body.matches('.tema') && W > 900 ? Math.min(560, W * .45) / 2 : W >= 1100 ? 86 : 0;
   // při prohlídce je dole titulek, scéna jde na střed
   camera.setViewOffset(W, H, -side, document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();
