@@ -12,3 +12,6 @@ HANDOFF.md
 # stažené podklady pro sestavení mapy (kromě cache českých názvů)
 nastroje/geodata/*
 !nastroje/geodata/labels_cs.json
+
+# interní rozhodnutí o projektu
+rozhodnuti.md
