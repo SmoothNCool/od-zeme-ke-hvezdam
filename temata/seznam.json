@@ -1,5 +1,15 @@
 [
  {
+  "slug": "domov",
+  "ico": "🌍",
+  "group": "Domov",
+  "kap": 1,
+  "title": "Planeta Země: náš domov ve vesmíru",
+  "perex": "Země je třetí planeta od Slunce a jediné místo ve vesmíru, o kterém víme, že na něm je život. Kolem své osy se otočí zhruba jednou za 24 hodin a Slunce oběhne za rok. Většinu jejího povrchu pokrývá oceán.",
+  "img": "temata/nahledy/domov.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "rocni-obdobi",
   "ico": "🍂",
   "group": "Domov",
@@ -7,6 +17,26 @@
   "perex": "Roční období způsobuje sklon zemské osy, ne vzdálenost od Slunce. Polokoule přikloněná ke Slunci má léto, protože na ni světlo dopadá strměji a den je delší.",
   "img": "temata/nahledy/rocni-obdobi.jpg",
   "thumb": 0
+ },
+ {
+  "slug": "pod-povrchem",
+  "ico": "🌋",
+  "group": "Pod povrchem a nad hlavou",
+  "kap": 2,
+  "title": "Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru",
+  "perex": "Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.",
+  "img": "temata/nahledy/pod-povrchem.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "obloha",
+  "ico": "✨",
+  "group": "Obloha",
+  "kap": 3,
+  "title": "Noční obloha: souhvězdí, Polárka a planety viditelné okem",
+  "perex": "Obloha je pohled ze Země do vesmíru. Hvězdy na ní jsou ve dne i v noci, jen je ve dne přesvítí Slunce. Astronomové ji rozdělili na 88 souhvězdí a během noci se celá otáčí kolem Polárky.",
+  "img": "temata/nahledy/obloha.jpg",
+  "thumb": 1
  },
  {
   "slug": "meteoricke-roje",
@@ -36,6 +66,26 @@
   "thumb": 2
  },
  {
+  "slug": "obezna-draha",
+  "ico": "🛰️",
+  "group": "Oběžná dráha",
+  "kap": 4,
+  "title": "Mezinárodní vesmírná stanice: jak se žije na oběžné dráze",
+  "perex": "Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Letí rychlostí 28 000 km/h a Zemi obletí zhruba za 90 minut. Lidé na ní žijí bez přestávky od listopadu 2000.",
+  "img": "temata/nahledy/obezna-draha.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "mesic",
+  "ico": "🌙",
+  "group": "Měsíc",
+  "kap": 5,
+  "title": "Měsíc: nejbližší soused Země",
+  "perex": "Měsíc je jediná přirozená družice Země a jediné cizí těleso, na kterém stáli lidé. Je od nás průměrně 384 400 km daleko a k Zemi má obrácenou stále stejnou stranu.",
+  "img": "temata/nahledy/mesic.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "faze-mesice",
   "ico": "🌙",
   "group": "Měsíc",
@@ -45,6 +95,16 @@
   "thumb": 1
  },
  {
+  "slug": "slunce-a-planety",
+  "ico": "☀️",
+  "group": "Slunce a planety",
+  "kap": 6,
+  "title": "Sluneční soustava: Slunce a osm planet",
+  "perex": "Sluneční soustavu tvoří jedna hvězda, osm planet, trpasličí planety, stovky měsíců a nespočet menších těles. Čtyři vnitřní planety jsou kamenné, čtyři vnější jsou obři z plynu a ledu.",
+  "img": "temata/nahledy/slunce-a-planety.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "od-zeme-ke-hvezdam",
   "ico": "🚀",
   "group": "Slunce a planety",
@@ -52,5 +112,35 @@
   "perex": "Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí.",
   "img": "temata/nahledy/od-zeme-ke-hvezdam.jpg",
   "thumb": 7
+ },
+ {
+  "slug": "okraj-soustavy",
+  "ico": "🧊",
+  "group": "Okraj soustavy",
+  "kap": 7,
+  "title": "Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager",
+  "perex": "Za drahou Neptunu Sluneční soustava nekončí. Začíná tam Kuiperův pás, prstenec ledových těles, do kterého patří i Pluto. Ještě dál doletěly sondy Voyager, které už opustily bublinu slunečního větru.",
+  "img": "temata/nahledy/okraj-soustavy.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "galaxie",
+  "ico": "🌌",
+  "group": "Galaxie",
+  "kap": 8,
+  "title": "Mléčná dráha: naše galaxie a místo Slunce v ní",
+  "perex": "Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.",
+  "img": "temata/nahledy/galaxie.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "vesmir",
+  "ico": "🔭",
+  "group": "Vesmír",
+  "kap": 9,
+  "title": "Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru",
+  "perex": "Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.",
+  "img": "temata/nahledy/vesmir.jpg",
+  "thumb": 0
  }
 ]

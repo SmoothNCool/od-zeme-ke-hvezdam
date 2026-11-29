@@ -1,0 +1,30 @@
+// Příběh kapitoly 8, Galaxie. Krok = { view, text, run, keep }.
+export default {
+  slug: 'galaxie', ico: '🌌', group: 'Galaxie', kap: 8, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
+  perex: 'Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.',
+  sections: [
+    { h: 'Jak Mléčná dráha vypadá', p: [
+      'Mléčná dráha je spirální galaxie s příčkou. Její disk s hvězdami, plynem a prachem je široký asi 100 000 světelných let a obsahuje nejméně sto miliard hvězd.',
+      'Zvenku ji nikdo nevyfotil, žijeme uvnitř. Její podobu astronomové skládají z měření poloh a pohybů hvězd a plynu.' ] },
+    { h: 'Kde v galaxii je Slunce', p: [
+      'Slunce leží asi 26 000 světelných let od středu galaxie. Kolem středu obíhá a jeden oběh mu trvá zhruba 230 milionů let.' ] },
+    { h: 'Co je uprostřed', p: [
+      'Ve středu Mléčné dráhy je obří černá díra Sagittarius A*. Je asi čtyřmilionkrát hmotnější než Slunce.' ] },
+  ],
+  steps: [
+    { view: 'galaxie', text: 'Mléčná dráha je spirální galaxie s příčkou, široká asi 100 000 světelných let. Zvenku ji nikdo nevyfotil, model ukazuje, jak si ji astronomové složili z měření.' },
+    { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Slunce leží asi 26 000 světelných let od středu. Jeden oběh kolem něj mu trvá zhruba 230 milionů let.' },
+    { view: 'galaxie', run: a => a.tap('Střed Mléčné dráhy'), text: 'Uprostřed je obří černá díra Sagittarius A*, asi čtyřmilionkrát hmotnější než Slunce.' },
+    { view: 'galaxie', run: a => a.tap('Mlhovina v Orionu'), text: 'V mlhovinách, jako je ta v Orionu, se z plynu a prachu rodí nové hvězdy.' },
+  ],
+  facts: [['Typ', 'spirální galaxie s příčkou'], ['Průměr', 'asi 100 000 světelných let'], ['Hvězd', 'nejméně 100 miliard'], ['Slunce od středu', 'asi 26 000 světelných let'], ['Oběh Slunce kolem středu', 'zhruba 230 milionů let'], ['Černá díra ve středu', 'Sagittarius A*, asi 4 miliony hmotností Slunce']],
+  sources: [
+    ['The Milky Way Galaxy (NASA Goddard, Imagine the Universe)', 'https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html'],
+    ['Galaxies (NASA)', 'https://science.nasa.gov/universe/galaxies/'],
+    ['Telescopes Get Extraordinary View of Milky Way\'s Black Hole (NASA JPL)', 'https://www.jpl.nasa.gov/edu/resources/teachable-moment/telescopes-get-extraordinary-view-of-milky-ways-black-hole/'],
+    ['The Milky Way (NASA StarChild)', 'https://starchild.gsfc.nasa.gov/docs/StarChild/universe_level2/milky_way.html'],
+    ['Sun: Facts (NASA)', 'https://science.nasa.gov/sun/facts/'],
+    ['Beyond Our Solar System (NASA)', 'https://science.nasa.gov/resource/beyond-our-solar-system-poster-version-f/'],
+    ['Hubble\'s Sharpest View of the Orion Nebula (NASA)', 'https://science.nasa.gov/asset/hubble/hubbles-sharpest-view-of-the-orion-nebula/'],
+  ],
+};

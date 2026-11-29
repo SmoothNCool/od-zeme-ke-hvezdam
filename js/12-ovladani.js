@@ -6,10 +6,10 @@ const KAP = [
   { slug: 'domov', name: 'Domov', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
   { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', short: 'Pod povrchem', views: ['rez'] },
   { slug: 'obloha', name: 'Obloha', views: ['obloha'] },
-  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], enter: () => issNow && tourTap('Vesmírná stanice teď') },
+  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], enter: () => TEMA_API.iss() },
   { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
   { slug: 'slunce-a-planety', name: 'Slunce a planety', views: ['soustava'] },
-  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
+  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, home: 'Kuiper', enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
   { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
 ];

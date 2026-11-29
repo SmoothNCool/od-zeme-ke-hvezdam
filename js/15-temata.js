@@ -25,13 +25,14 @@ async function openCatalog(push = true) {
     a.href = topicUrl(t.slug); a.className = 'tc';
     if (t.img) { const im = document.createElement('img'); im.src = ROOT + t.img; im.alt = ''; im.loading = 'lazy'; a.append(im); }
     else { const i = document.createElement('span'); i.textContent = t.ico || '✦'; a.append(i); }
+    if (t.kap) { const k = document.createElement('em'); k.textContent = 'Příběh kapitoly ' + t.kap; a.append(k); }
     b.textContent = t.title; p.textContent = t.perex; a.append(b, p);
     a.onclick = e => { e.preventDefault(); openTopic(t.slug); }; g.append(a);
   }
   topicsEl.replaceChildren(h, x, g); topicsEl.hidden = false; topicsEl.scrollTop = 0;
   // místa jsou seřazená po kapitolách, začne se u té rozdělané
   const mine = [...g.querySelectorAll('h3')].find(e => e.textContent === KAP[kapI].name); if (mine && kapI) mine.scrollIntoView();
-  holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Témata · Od Země ke hvězdám';
+  holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Místa k objevení · Od Země ke hvězdám';
 }
 function closeCatalog(restore = true) { if (topicsEl.hidden) return; topicsEl.hidden = true; if (restore) leaveTopics(); }
 // odchod ze stránky místa nebo katalogu do aplikace (volá i přepnutí kapitoly)

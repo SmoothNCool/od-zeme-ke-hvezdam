@@ -390,3 +390,5 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 .lbl.misto{padding-left:25px;border-color:var(--sun);background:rgba(3,10,18,.85);color:var(--ink)}
 .lbl.misto::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(60,220,255,.22),0 0 10px var(--sun)}
 .lbl.misto:hover{background:var(--sun);color:var(--sun-ink)}
+#pribeh{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+.tc em{font:600 11.5px var(--data);letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}

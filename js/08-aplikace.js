@@ -113,6 +113,8 @@ function pill(text, on, pressed) { const b = document.createElement('button'); b
 function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
+  // příběh kapitoly: krátký průvodce, nabízí se v základním pohledu kapitoly
+  if ((!info || info === INFO[KAP[kapI].home]) && !quiz && !ecl && !game && L.id === KAP[kapI].views[0]) a.append(Object.assign(pill('▶ Příběh kapitoly', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true; // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if (L.id === 'zeme' || L.id === 'mesic') a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   if (L.id === 'obloha') skyActs(a);

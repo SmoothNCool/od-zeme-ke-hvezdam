@@ -377,13 +377,13 @@ try {
 
   section('Úvod, prohlídka a adresa')
   await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
-  check('bez odkazu na pohled se ukáže atlas výpravy s devíti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a').length === 9"));
+  check('bez odkazu na pohled se ukáže atlas výpravy s devíti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 9"));
   await shot('43-uvod');
   await ev("document.querySelectorAll('#intro nav a')[4].click()");
   check('karta v atlasu otevře kapitolu a adresa ji drží', await until("__t.level === 'mesic' && location.hash === '#mesic' && document.querySelector('#intro').hidden && document.querySelector('#levels [aria-current]').id === 'kap-mesic'", 9000));
   await sleep(1300); await ev("document.querySelector('#kap-okraj-soustavy').click()");
   check('krok v liště přepne kapitolu, Okraj soustavy otevře Kuiperův pás', await until("__t.level === 'soustava' && location.hash === '#okraj-soustavy' && document.querySelector('#ttl').textContent === 'Kuiperův pás'", 9000)); await sleep(1300); await shot('43b-kapitola');
-  check('Okraj soustavy nemá podmenu planet', await ev("document.querySelector('#sub').hidden"));
+  check('Okraj soustavy nemá podmenu planet a nabízí svůj příběh', await ev("document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
   await ev("document.querySelector('#kap-okraj-soustavy').click()");
   check('aktuální krok otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Okraj soustavy' && document.querySelector('#intro nav a.now b').textContent === 'Okraj soustavy'"));
   await ev("document.querySelector('#introTour').click()");
@@ -412,6 +412,8 @@ try {
 
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(300);
   await go('mesic'); await sleep(1500);
+  await ev("document.querySelector('#pribeh').click()"); check('příběh kapitoly je průvodce s vlastní stránkou', await until("location.pathname === '/temata/mesic/' && document.body.classList.contains('tour') && document.querySelector('#tourT').textContent.includes('384 400')", 6000));
+  await ev("document.querySelector('#tourEnd').click()"); await ev("document.querySelector('#clanekX').click()"); await sleep(400);
   check('místo je bod ve scéně a otevře svou stránku', await ev("(() => { const e = [...document.querySelectorAll('.lbl.misto')].find(e => e.textContent === 'Fáze Měsíce'); if (e) e.click(); return !!e; })()") && await until("location.pathname === '/temata/faze-mesice/' && !!document.querySelector('#clanek h1')", 6000));
   await ev("document.querySelector('#kap-galaxie').click()"); check('krok v liště zavře stránku místa a přeletí do kapitoly', await until("__t.level === 'galaxie' && location.pathname === '/' && location.hash === '#galaxie' && document.querySelector('#clanek').hidden", 9000)); await sleep(1300);
   check('na širokém displeji je hlavní navigace se jménem, Tématy a Hrami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && getComputedStyle(document.querySelector('#navTopics')).display !== 'none' && getComputedStyle(document.querySelector('#topicsB')).display === 'none'"));
