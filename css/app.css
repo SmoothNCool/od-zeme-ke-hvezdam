@@ -1,10 +1,11 @@
 /* Rozvržení: 3D plátno přes celou obrazovku, nahoře přepínač zastávek, dole karta s povídáním a ovládání času. */
 :root{
   color-scheme:dark;
-  --space:#05070f; --panel:rgba(13,19,38,.95); --chip:#1c2748; --line:#2b3760;
-  --ink:#eef1fb; --muted:#9ba7cb; --sun:#ffc94d; --sun-ink:#231900; --home:#ff5a4f;
-  --display:'Baloo 2','Trebuchet MS',system-ui,sans-serif;
-  --body:'Nunito',system-ui,'Segoe UI',sans-serif;
+  --space:#02060c; --panel:rgba(4,14,24,.88); --chip:rgba(60,220,255,.08); --line:rgba(60,220,255,.28);
+  --ink:#e9f7ff; --muted:#86a9ba; --sun:#3cdcff; --sun-ink:#00171f; --home:#ff5a4f;
+  --display:'Sora',system-ui,'Segoe UI',sans-serif;
+  --body:'Manrope',system-ui,'Segoe UI',sans-serif;
+  --data:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
 html,body{height:100%}
 [hidden]{display:none!important}
@@ -285,3 +286,17 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 @media (max-width:700px){#clanek{top:auto;max-height:62vh;width:100vw;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;background:rgba(7,10,22,.96);padding:16px 18px 30px}}
 #topicsStatic{position:fixed;inset:0;z-index:22;overflow:auto;padding:24px max(18px,5vw);background:var(--space);line-height:1.6}
 #topicsStatic a{color:var(--sun)}
+/* vzhled od 29. 11.: tyrkysová na tmavé, střídmější tvary, čísla strojovým písmem */
+#card,#ctl,#tour{border-radius:14px}
+.pill,#levels button,#sub button{font-family:var(--body);font-weight:700;font-size:14.5px;border-radius:10px}
+#zoom button{border-radius:12px}
+#levels .ico{display:none}
+#card h2{font-size:24px;letter-spacing:-.02em}
+#clanek h1,#intro h1{letter-spacing:-.03em;font-weight:700}
+#intro h1{line-height:1}
+#clock,#rate,#tourN{font-family:var(--data);font-weight:600}
+#facts dt,#clanek dt{font-size:11.5px}
+#dock>*,#tour,#clanek{backdrop-filter:blur(18px) saturate(1.3)}
+#card,#tour,#ctl{box-shadow:0 0 28px rgba(60,220,255,.07)}
+#head{background:none}
+#intro .pill{border-radius:12px}
