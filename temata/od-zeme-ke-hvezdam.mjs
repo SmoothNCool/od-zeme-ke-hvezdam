@@ -1,6 +1,6 @@
 // Téma: prohlídka od Země přes Sluneční soustavu až do vesmíru. Krok = { view: pohled, text: titulek, run: co udělat po příletu }.
 export default {
-  slug: 'od-zeme-ke-hvezdam', ico: '🚀', title: 'Od Země ke hvězdám: prohlídka Sluneční soustavy a vesmíru',
+  slug: 'od-zeme-ke-hvezdam', ico: '🚀', group: 'Sluneční soustava', thumb: 7, title: 'Od Země ke hvězdám: prohlídka Sluneční soustavy a vesmíru',
   perex: 'Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí.',
   stepsTitle: 'Zastávky prohlídky',
   steps: [

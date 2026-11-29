@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Od Země ke hvězdám", "url": "https://vesmir.pages.dev/", "description": "Živý 3D atlas Země a vesmíru v češtině. Planety na skutečných místech, mapa světa s horami ve 3D, noční obloha nad tvým městem, Mléčná dráha i vzdálené galaxie. Zdarma a bez registrace.", "inLanguage": "cs", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Vyžaduje WebGL", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CZK"}, "image": "https://vesmir.pages.dev/og.jpg", "about": ["astronomie", "zeměpis", "Sluneční soustava", "Země", "hvězdná obloha"]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2305070f'/%3E%3Cellipse cx='50' cy='52' rx='44' ry='11' fill='none' stroke='%23ffc94d' stroke-width='5' transform='rotate(-20 50 50)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23ffc94d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2305070f'/%3E%3Cellipse cx='50' cy='52' rx='44' ry='11' fill='none' stroke='%233cdcff' stroke-width='5' transform='rotate(-20 50 50)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%233cdcff'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -28,7 +28,7 @@
 <canvas id="c"></canvas>
 <div id="boot" role="status">Načítám vesmír…</div>
 <div id="labels"></div>
-<div id="top"><nav id="levels" aria-label="Zastávky"></nav><nav id="sub" aria-label="Pohledy na Zemi a Měsíc"></nav></div>
+<div id="top"><a id="brand" href="./" title="Na začátek">Od Země ke hvězdám</a><nav id="nav2" aria-label="Sekce"><button class="pill" id="navTopics">Témata</button><button class="pill" id="navGames">Hry</button></nav><nav id="levels" aria-label="Zastávky"></nav><nav id="sub" aria-label="Pohledy na Zemi a Měsíc"></nav></div>
 <button id="sunHint" hidden title="Natočit pohled ke Slunci">Slunce</button>
 <div id="zoom"><button id="topicsB" aria-label="Témata" title="Témata: průvodci po jednotlivých jevech">📖</button><button id="findB" aria-label="Hledat" title="Hledat (klávesa /)">🔍</button><button id="layB" aria-label="Vrstvy" title="Vrstvy: co je vidět" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="3" width="13" height="13" rx="2.5" fill="#1c2748" stroke="currentColor" stroke-width="2"/></svg></button><button id="setB" aria-label="Nastavení" title="Nastavení: datum, čas a výchozí místo" aria-expanded="false">⚙</button><button id="zin" aria-label="Přiblížit">+</button><button id="zout" aria-label="Oddálit">−</button></div>
 <div id="find" hidden><input id="q" type="search" placeholder="Hledat stát, město, horu, planetu…" autocomplete="off" aria-label="Hledat"><p id="findNote"></p><div id="hits"></div></div>

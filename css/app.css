@@ -217,9 +217,9 @@ body.bare #zoom{display:none}
 .jw{overflow-x:auto;overflow-y:hidden;flex:none;border-radius:16px;background:linear-gradient(#0b1230,#122046 70%,#1b3a2a);scrollbar-width:thin}
 .jw svg{display:block}
 .jg{fill:#24502f}.jl{stroke:#ffffff14;stroke-dasharray:4 6}.jz{fill:#9ba7cb;font:600 12px var(--body)}
-.jp{fill:none;stroke:#ffc94d;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
-.jn{cursor:pointer}.jn circle{fill:#1c2748;stroke:#6f7fb0;stroke-width:2}.jn.done circle{stroke:#ffc94d;fill:#2b2a1a}.jn.sel circle{stroke:#fff;stroke-width:4}
-.jn:focus-visible circle{stroke:#ffc94d;stroke-width:4}.jn:hover circle{stroke:#fff}
+.jp{fill:none;stroke:var(--sun);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.jn{cursor:pointer}.jn circle{fill:#1c2748;stroke:#6f7fb0;stroke-width:2}.jn.done circle{stroke:var(--sun);fill:rgba(60,220,255,.14)}.jn.sel circle{stroke:#fff;stroke-width:4}
+.jn:focus-visible circle{stroke:var(--sun);stroke-width:4}.jn:hover circle{stroke:#fff}
 .ji{text-anchor:middle;font-size:24px}.jy{text-anchor:middle;fill:#dfe6ff;font:700 13px var(--body)}.js{font-size:15px}
 .jd{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-content:start}
 .jh{color:var(--muted);grid-column:1/-1}
@@ -261,9 +261,12 @@ body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro 
 #topics h2{margin:0 0 16px;font-family:var(--display);font-size:30px}
 #topics .jx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,4vw)}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.tc{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:4px;align-content:start;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
+.tc{display:flex;flex-direction:column;gap:6px;padding:12px 12px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
 .tc:hover,.tc:focus-visible{border-color:var(--sun)}
-.tc span{grid-row:span 2;font-size:32px}
+.tc span{font-size:32px}
+.tc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#000}
+.tg h3{grid-column:1/-1;margin:14px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.tg h3:first-child{margin-top:0}
 .tc b{font-family:var(--display);font-size:18px;line-height:1.2}
 .tc small{color:var(--muted);font-size:14px;line-height:1.4}
 #clanek{position:fixed;left:0;top:0;bottom:0;z-index:21;width:min(560px,100vw);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 26px 40px;background:linear-gradient(90deg,rgba(7,10,22,.96) 80%,rgba(7,10,22,.82));border-right:1px solid var(--line);line-height:1.55}
@@ -300,3 +303,10 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #card,#tour,#ctl{box-shadow:0 0 28px rgba(60,220,255,.07)}
 #head{background:none}
 #intro .pill{border-radius:12px}
+/* hlavní navigace: jméno vlevo, sekce vpravo; na úzkém displeji je zastoupí ikony v pravém sloupci */
+#brand,#nav2{position:absolute;top:7px;display:none;align-items:center;gap:8px;min-height:40px}
+#brand{left:max(18px,env(safe-area-inset-left,0px));font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+#brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+#nav2{right:max(16px,env(safe-area-inset-right,0px))}
+#nav2 .pill{min-height:40px;background:var(--panel)}
+@media (min-width:1100px){#brand,#nav2{display:flex}#topicsB,#gamesB{display:none}}

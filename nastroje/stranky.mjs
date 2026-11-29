@@ -51,8 +51,12 @@ for (const f of files) {
     ld: { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.perex, inLanguage: 'cs', url, image: ORIGIN + '/og.jpg',
       isAccessibleForFree: true, publisher: { '@type': 'Organization', name: SITE, url: ORIGIN + '/' }, citation: (t.sources || []).map(s => s[1]) },
   }));
-  topics.push({ slug: t.slug, ico: t.ico, title: t.title, perex: t.perex });
+  const img = fs.existsSync(path.join(ROOT, 'temata', 'nahledy', t.slug + '.jpg')) ? `temata/nahledy/${t.slug}.jpg` : undefined;
+  topics.push({ slug: t.slug, ico: t.ico, group: t.group, title: t.title, perex: t.perex, img, thumb: t.thumb });
 }
+// pořadí skupin v katalogu; téma bez známé skupiny jde na konec
+const GROUPS = ['Země', 'Obloha', 'Sluneční soustava', 'Vesmír', 'Cesta do vesmíru'];
+topics.sort((a, b) => (GROUPS.indexOf(a.group) + 99) % 99 - (GROUPS.indexOf(b.group) + 99) % 99);
 write('temata/seznam.json', JSON.stringify(topics, null, 1));
 write('temata/index.html', page({
   url: ORIGIN + '/temata/', title: `Témata · ${SITE}`, desc: 'Průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',

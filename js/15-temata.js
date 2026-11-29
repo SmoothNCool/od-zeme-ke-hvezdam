@@ -18,9 +18,14 @@ async function openCatalog(push = true) {
   h.textContent = 'Témata'; x.className = 'jx'; x.textContent = '✕'; x.setAttribute('aria-label', 'Zavřít témata'); x.onclick = () => closeCatalog();
   g.className = 'tg';
   if (!topicList.length) g.textContent = 'Seznam témat se nepodařilo načíst. Zkus to prosím znovu.';
+  let group;
   for (const t of topicList) {
-    const a = document.createElement('a'), i = document.createElement('span'), b = document.createElement('b'), p = document.createElement('small');
-    a.href = topicUrl(t.slug); a.className = 'tc'; i.textContent = t.ico || '✦'; b.textContent = t.title; p.textContent = t.perex; a.append(i, b, p);
+    if (t.group !== group) { group = t.group; const gh = document.createElement('h3'); gh.textContent = group || 'Další'; g.append(gh); }
+    const a = document.createElement('a'), b = document.createElement('b'), p = document.createElement('small');
+    a.href = topicUrl(t.slug); a.className = 'tc';
+    if (t.img) { const im = document.createElement('img'); im.src = ROOT + t.img; im.alt = ''; im.loading = 'lazy'; a.append(im); }
+    else { const i = document.createElement('span'); i.textContent = t.ico || '✦'; a.append(i); }
+    b.textContent = t.title; p.textContent = t.perex; a.append(b, p);
     a.onclick = e => { e.preventDefault(); openTopic(t.slug); }; g.append(a);
   }
   topicsEl.replaceChildren(h, x, g); topicsEl.hidden = false; holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Témata · Od Země ke hvězdám';
@@ -69,5 +74,7 @@ function routeTopics(push) {
 }
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
+$('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };
+$('#brand').onclick = e => { e.preventDefault(); closeAll(); go(0); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !tour) { if (!topicsEl.hidden) closeCatalog(); else if (topic) closeTopic(); } });
 routeTopics(false);

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meteorické roje: odkud se berou padající hvězdy · Od Země ke hvězdám</title>
+<meta name="description" content="Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.">
+<link rel="canonical" href="https://vesmir.pages.dev/temata/meteoricke-roje/">
+<meta name="theme-color" content="#02060c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://vesmir.pages.dev/temata/meteoricke-roje/">
+<meta property="og:title" content="Meteorické roje: odkud se berou padající hvězdy · Od Země ke hvězdám">
+<meta property="og:description" content="Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.">
+<meta property="og:image" content="https://vesmir.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Meteorické roje: odkud se berou padající hvězdy","description":"Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.","inLanguage":"cs","url":"https://vesmir.pages.dev/temata/meteoricke-roje/","image":"https://vesmir.pages.dev/og.jpg","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Od Země ke hvězdám","url":"https://vesmir.pages.dev/"},"citation":["https://science.nasa.gov/solar-system/meteors-meteorites/facts/","https://science.nasa.gov/solar-system/meteors-meteorites/perseids/","https://science.nasa.gov/solar-system/meteors-meteorites/geminids/","https://science.nasa.gov/solar-system/meteors-meteorites/leonids/","https://www.imo.net/calendar/","https://www.imo.net/resources/glossary/"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2305070f'/%3E%3Cellipse cx='50' cy='52' rx='44' ry='11' fill='none' stroke='%233cdcff' stroke-width='5' transform='rotate(-20 50 50)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%233cdcff'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="tex/earth_daymap.jpg" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@500;700&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<canvas id="c"></canvas>
+<div id="boot" role="status">Načítám vesmír…</div>
+<div id="labels"></div>
+<div id="top"><a id="brand" href="./" title="Na začátek">Od Země ke hvězdám</a><nav id="nav2" aria-label="Sekce"><button class="pill" id="navTopics">Témata</button><button class="pill" id="navGames">Hry</button></nav><nav id="levels" aria-label="Zastávky"></nav><nav id="sub" aria-label="Pohledy na Zemi a Měsíc"></nav></div>
+<button id="sunHint" hidden title="Natočit pohled ke Slunci">Slunce</button>
+<div id="zoom"><button id="topicsB" aria-label="Témata" title="Témata: průvodci po jednotlivých jevech">📖</button><button id="findB" aria-label="Hledat" title="Hledat (klávesa /)">🔍</button><button id="layB" aria-label="Vrstvy" title="Vrstvy: co je vidět" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="3" width="13" height="13" rx="2.5" fill="#1c2748" stroke="currentColor" stroke-width="2"/></svg></button><button id="setB" aria-label="Nastavení" title="Nastavení: datum, čas a výchozí místo" aria-expanded="false">⚙</button><button id="zin" aria-label="Přiblížit">+</button><button id="zout" aria-label="Oddálit">−</button></div>
+<div id="find" hidden><input id="q" type="search" placeholder="Hledat stát, město, horu, planetu…" autocomplete="off" aria-label="Hledat"><p id="findNote"></p><div id="hits"></div></div>
+<div id="lays" hidden><strong>Co je vidět</strong><label id="namesL"><input id="names" type="checkbox" checked> Popisky</label><div id="laysB"></div></div>
+<div id="sets" hidden><strong>Nastavení</strong><label id="whenL" hidden>Datum a čas <input id="when" type="datetime-local"></label>
+  <div id="homeBox"><span>Výchozí místo, pro které se počítá den a noc a obloha</span><small id="homeNow"></small><input id="homeQ" type="search" placeholder="Najdi své město…" autocomplete="off" aria-label="Najdi své město"><div id="homeHits"></div><button id="homeOff" class="pill" hidden>Zpět na střed Česka</button><small>Volba zůstává jen v tomhle prohlížeči. Hodiny ukazují český čas.</small></div>
+  <button id="tourB" class="pill">▶ Prohlídka od Země ke hvězdám</button>
+  <button id="hideUi" class="pill">Schovat ovládání (klávesa H)</button>
+  <details id="credits"><summary>Zdroje dat a obrázků</summary>
+  <p id="credit">Textury planet a panorama Mléčné dráhy: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, CC BY 4.0. Data zatmění: NASA. Hvězdy a souhvězdí: d3-celestial. Hranice států: Natural Earth. Údaje a české názvy: Wikidata a mledoze/countries (ODbL). Zemětřesení: USGS. Sopky: Smithsonian Institution, Global Volcanism Program. Poloha ISS: wheretheiss.at. Exoplanety: NASA Exoplanet Archive. Hranice desek: Peter Bird (2003), H. Ahlenius, ODC-BY. Články a obrázky: <a href="https://cs.wikipedia.org/" target="_blank" rel="noopener">Wikipedie</a>, CC BY-SA. Menší města: GeoNames, CC BY 4.0. Vlajky: Twemoji, CC BY 4.0. Články z Wikipedie a zemětřesení z USGS si prohlížeč stahuje přímo z jejich serverů.</p>
+  </details></div>
+<div id="tileCredit" hidden>Snímky: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, EOX IT Services GmbH (obsahuje upravená data Copernicus Sentinel 2024), CC BY-NC-SA 4.0 · Výšky: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a></div>
+<div id="fade" aria-hidden="true"></div>
+<div id="tour" hidden><p id="tourT" aria-live="polite"></p><div><span id="tourN"></span><button id="tourPrev" aria-label="Předchozí zastávka" title="Předchozí">⏮</button><button id="tourPlay" aria-label="Pozastavit prohlídku">⏸</button><button id="tourNext" aria-label="Další zastávka" title="Další">⏭</button><button class="pill" id="tourEnd">Ukončit</button></div></div>
+<div id="dock">
+  <section id="card">
+    <div id="head"><span id="flag" hidden></span><h2 id="ttl" aria-live="polite"></h2><button id="read" aria-label="Přečíst nahlas">🔊</button><button id="more" aria-label="Sbalit nebo rozbalit povídání" aria-expanded="true">▾</button><button id="close" aria-label="Zrušit výběr" title="Zrušit výběr (Esc)" hidden>✕</button></div>
+    <button id="back" class="pill" hidden>← Zpět</button>
+    <div id="legend" hidden></div>
+    <span id="dn" hidden></span>
+    <span id="clock"></span>
+    <p id="txt"></p>
+    <p id="note"></p>
+    <dl id="facts"></dl>
+    <button id="factsMore" class="pill" hidden>Všechny údaje</button>
+    <div id="chips" hidden><small id="chipsT"></small><div id="chipsB"></div></div>
+    <figure id="pic" hidden><img id="picI" alt=""></figure>
+    <p id="wiki" hidden><span id="wikiT"></span> <a id="wikiA" target="_blank" rel="noopener">Celý článek na Wikipedii</a></p>
+    <div id="moonView" hidden><canvas id="phase" width="128" height="128" style="width:64px;height:64px"></canvas><span><small>Takhle ho vidíme z okna</small><span id="phaseName"></span></span></div>
+    <div id="acts"></div>
+  </section>
+  <div id="ctl">
+    <button id="play" aria-label="Zastavit čas">⏸</button>
+    <label id="speedL"><span class="cap">Čas</span> <input id="speed" type="range" min="0" max="8" step="1" value="3"> <span id="rate"></span></label>
+    <button id="now" class="pill" title="Vrátit se do skutečného dneška">Teď</button>
+    <button id="center" aria-label="Celý pohled">⌖<span class="cap">Celý pohled</span></button>
+    <button id="full" aria-label="Celá obrazovka" hidden>⤢<span class="cap">Celá obrazovka</span></button>
+  </div>
+</div>
+<button id="showUi" class="pill" hidden title="Ukázat ovládání (klávesa H)">Ovládání</button>
+<article id="clanek" data-slug="meteoricke-roje"><button id="clanekX" aria-label="Zavřít téma" title="Zavřít téma">✕</button><p class="kicker"><a href="temata/">Témata</a></p><h1>Meteorické roje: odkud se berou padající hvězdy</h1><p class="perex">Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.</p><p><button class="pill" id="clanekGo">▶ Spustit průvodce</button></p><h2>Co je meteor</h2><p>Meteor je světelná stopa, kterou zanechá úlomek horniny nebo zrnko prachu, když vletí do atmosféry a žárem se vypaří. Tělísku, dokud letí vesmírem, se říká meteoroid. Kus, který průlet přežije a dopadne na zem, je meteorit.</p><h2>Proč padají v rojích</h2><p>Komety za sebou podél své dráhy nechávají proud prachu. Když Země při oběhu kolem Slunce takový proud křižuje, vletí do atmosféry mnoho zrnek během několika nocí. Protože Země prolétá stejným místem každý rok, vrací se roj každý rok přibližně ve stejném datu.</p><p>Všechny meteory jednoho roje letí téměř rovnoběžně. Ze Země to vypadá, že se rozbíhají z jednoho bodu na obloze, kterému se říká radiant. Podle souhvězdí, ve kterém radiant leží, má roj obvykle jméno.</p><h2>Tři nejznámější roje</h2><p>Perseidy vrcholí kolem 12. až 13. srpna. Za ideálních podmínek jich je vidět až kolem 100 za hodinu a do atmosféry vlétají rychlostí 59 km za sekundu. Jejich mateřským tělesem je kometa 109P/Swift–Tuttle.</p><p>Geminidy vrcholí kolem 13. až 14. prosince a s až 150 meteory za hodinu patří k nejsilnějším rojům roku. Nepocházejí z komety, ale z planetky 3200 Phaethon.</p><p>Leonidy vrcholí kolem 17. až 18. listopadu. Bývají slabé, ale s rychlostí 71 km za sekundu patří k nejrychlejším. Jejich mateřským tělesem je kometa 55P/Tempel–Tuttle.</p><h2>Co uvidíš v průvodci</h2><ol><li>Komety za sebou podél své dráhy nechávají proud prachu.</li><li>Země takovým proudem prolétá každý rok přibližně ve stejném datu. Proto se roje pravidelně vracejí.</li><li>Zrnka vletí do atmosféry rychlostí desítek kilometrů za sekundu a shoří. Zdánlivě vylétají z jednoho místa, z radiantu.</li><li>Tohle jsou Perseidy, které vrcholí kolem 12. až 13. srpna. V modelu padají mnohem častěji než doopravdy. Zkus si nějaký chytit ťuknutím.</li></ol><h2>Fakta</h2><dl><div><dt>Perseidy</dt><dd>kolem 12. až 13. srpna, až kolem 100 za hodinu</dd></div><div><dt>Geminidy</dt><dd>kolem 13. až 14. prosince, až kolem 150 za hodinu</dd></div><div><dt>Leonidy</dt><dd>kolem 17. až 18. listopadu, 71 km/s</dd></div><div><dt>Mateřská tělesa</dt><dd>komety, u Geminid planetka</dd></div></dl><h2>Zdroje</h2><ul class="src"><li><a href="https://science.nasa.gov/solar-system/meteors-meteorites/facts/" target="_blank" rel="noopener">Meteors and Meteorites: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" target="_blank" rel="noopener">Perseids (NASA)</a></li><li><a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/" target="_blank" rel="noopener">Geminids (NASA)</a></li><li><a href="https://science.nasa.gov/solar-system/meteors-meteorites/leonids/" target="_blank" rel="noopener">Leonids (NASA)</a></li><li><a href="https://www.imo.net/calendar/" target="_blank" rel="noopener">Meteor Shower Calendar (International Meteor Organization)</a></li><li><a href="https://www.imo.net/resources/glossary/" target="_blank" rel="noopener">Glossary (International Meteor Organization)</a></li></ul></article>
+<noscript><p style="padding:24px;max-width:640px">Od Země ke hvězdám je interaktivní 3D atlas: Země s dnem a nocí, Měsíc a jeho fáze, mapa světa s údaji o všech státech, řez Zemí a atmosférou, hvězdná obloha s 88 souhvězdími, Sluneční soustava s planetami na skutečných místech, Mléčná dráha a vzdálený vesmír. Ke spuštění je potřeba zapnutý JavaScript.</p></noscript>
+<div id="fail" hidden>Tenhle prohlížeč bohužel neumí 3D grafiku. Zkus to v Chromu nebo Safari.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegmentsGeometry.js" integrity="sha384-K16bQ6/nRHsU0eKd3hdm7CCI7l/Wc4UK45tdqGZ2AHDp1J9J+rdIColaZ4H6gue+" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineMaterial.js" integrity="sha384-KUlsSdq9I0VYm+p1QmmjxRuyYzwsUg4mG/X1AjjChqhEgxf3QG1fZeGihaCJr8z9" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegments2.js" integrity="sha384-SdmZCNq3efiCrMjlE29B4nkMMBrkOJgoNunzIT8FfiNaynKJ/ZNeIr88NLHyt/Me" crossorigin="anonymous"></script>
+<script src="data/sky.js"></script>
+<script src="js/01-zaklad.js"></script>
+<script src="js/02-hvezdy.js"></script>
+<script src="js/03-zeme.js"></script>
+<script src="js/04-soustava.js"></script>
+<script src="js/05-galaxie.js"></script>
+<script src="js/06-mapa.js"></script>
+<script src="js/06-dlazdice.js"></script>
+<script src="js/07-rez-obloha.js"></script>
+<script src="js/08-aplikace.js"></script>
+<script src="js/09-rezimy.js"></script>
+<script src="js/10-encyklopedie.js"></script>
+<script src="js/11-kviz.js"></script>
+<script src="js/12-ovladani.js"></script>
+<script src="js/12-vrstvy.js"></script>
+<script src="js/12-mapa-vrstvy.js"></script>
+<script src="js/12-vesmir.js"></script>
+<script src="js/12-obloha.js"></script>
+<script src="js/12-hry.js"></script>
+<script src="js/13-smycka.js"></script>
+<script src="js/14-uvod.js"></script>
+<script src="js/15-temata.js"></script>

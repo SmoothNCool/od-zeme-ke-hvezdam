@@ -397,10 +397,14 @@ try {
   await ev("document.querySelector('#clanekGo').click()"); check('průvodce tématu začíná u Slunce', await until("__t.level === 'soustava' && !document.querySelector('#tour').hidden", 9000));
   await ev('tourStep(2)'); check('třetí krok rozsvítí polární záři na obloze', await until("__t.level === 'obloha' && document.querySelector('#ttl').textContent === 'Polární záře'", 12000));
   await ev("document.querySelector('#tourEnd').click()"); await ev("document.querySelector('#clanek .kicker a').click()");
-  check('katalog témat má obě témata a vlastní adresu', await until("document.querySelectorAll('#topics .tc').length >= 2 && location.pathname === '/temata/'", 6000)); await shot('46-katalog');
-  await ev("document.querySelector('#topics .tc').click()"); check('ťuknutí v katalogu otevře téma', await until("location.pathname === '/temata/od-zeme-ke-hvezdam/' && !document.querySelector('#clanek').hidden", 6000));
+  check('katalog témat má témata s náhledy, skupiny a vlastní adresu', await until("document.querySelectorAll('#topics .tc img').length >= 4 && document.querySelectorAll('#topics h3').length >= 2 && location.pathname === '/temata/'", 6000)); await shot('46-katalog');
+  await ev("document.querySelector('#topics .tc').click()"); check('ťuknutí v katalogu otevře téma', await until("location.pathname.startsWith('/temata/') && location.pathname.split('/').length === 4 && !document.querySelector('#clanek').hidden && !!document.querySelector('#clanek h1')", 6000));
   await ev('history.back()'); check('tlačítko zpět vrátí katalog', await until("location.pathname === '/temata/' && !document.querySelector('#topics').hidden", 6000));
   await ev("document.querySelector('#topics .jx').click()"); check('zavření katalogu vrátí aplikaci', await ev("document.querySelector('#topics').hidden && !location.pathname.includes('temata')"));
+
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(300);
+  check('na širokém displeji je hlavní navigace se jménem, Tématy a Hrami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && getComputedStyle(document.querySelector('#navTopics')).display !== 'none' && getComputedStyle(document.querySelector('#topicsB')).display === 'none'"));
+  await ev("document.querySelector('#navGames').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
 
   section('Konzole');
   check('žádné chyby ani varování v konzoli', errors.length === 0, errors.slice(0, 5).join(' | '));

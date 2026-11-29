@@ -1,14 +1,38 @@
 [
  {
-  "slug": "od-zeme-ke-hvezdam",
-  "ico": "🚀",
-  "title": "Od Země ke hvězdám: prohlídka Sluneční soustavy a vesmíru",
-  "perex": "Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí."
+  "slug": "meteoricke-roje",
+  "ico": "🌠",
+  "group": "Obloha",
+  "title": "Meteorické roje: odkud se berou padající hvězdy",
+  "perex": "Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.",
+  "img": "temata/nahledy/meteoricke-roje.jpg",
+  "thumb": 2
  },
  {
   "slug": "polarni-zare",
   "ico": "🌌",
+  "group": "Obloha",
   "title": "Polární záře: jak vzniká a proč je zelená",
-  "perex": "Polární záři rozsvěcí sluneční vítr. Elektrony urychlené v magnetickém poli Země narazí vysoko v atmosféře do kyslíku a dusíku. Zelenou a červenou barvu dává kyslík, modrou a fialovou dusík."
+  "perex": "Polární záři rozsvěcí sluneční vítr. Elektrony urychlené v magnetickém poli Země narazí vysoko v atmosféře do kyslíku a dusíku. Zelenou a červenou barvu dává kyslík, modrou a fialovou dusík.",
+  "img": "temata/nahledy/polarni-zare.jpg",
+  "thumb": 2
+ },
+ {
+  "slug": "zatmeni-mesice",
+  "ico": "🌘",
+  "group": "Obloha",
+  "title": "Zatmění Měsíce: proč Měsíc zčervená",
+  "perex": "Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.",
+  "img": "temata/nahledy/zatmeni-mesice.jpg",
+  "thumb": 2
+ },
+ {
+  "slug": "od-zeme-ke-hvezdam",
+  "ico": "🚀",
+  "group": "Sluneční soustava",
+  "title": "Od Země ke hvězdám: prohlídka Sluneční soustavy a vesmíru",
+  "perex": "Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí.",
+  "img": "temata/nahledy/od-zeme-ke-hvezdam.jpg",
+  "thumb": 7
  }
 ]
