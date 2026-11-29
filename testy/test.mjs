@@ -147,7 +147,7 @@ try {
   check('Noc přepne na tmu', await ev('__t.sunAlt') < -0.1, (await ev('__t.sunAlt')).toFixed(2));
   await ev('__t.goDay()'); await sleep(600); check('Den přepne na poledne', await ev('__t.sunAlt') > 0.2, (await ev('__t.sunAlt')).toFixed(2));
   await ev("__t.startFx('perseidy')"); await sleep(4000);
-  check('Perseidy: karta, srpen a padající meteory', await title() === 'Perseidy' && /srpna/.test(await ev("document.querySelector('#clock').textContent")) && await ev('__t.meteorsN') > 0, await ev("document.querySelector('#clock').textContent")); await shot('34-perseidy');
+  check('Perseidy: karta, srpen a padající meteory', await title() === 'Perseidy' && /srpna/.test(await ev("document.querySelector('#clock').textContent")) && await until('__t.meteorsN > 0', 4000), await ev("document.querySelector('#clock').textContent")); await shot('34-perseidy'); // meteor žije jen vteřinu, mezi dvěma může být chvíli prázdno
   await ev("__t.startFx('polarni')"); await sleep(1500); check('polární záře', await title() === 'Polární záře' && await ev('__t.auroraOn')); await shot('35-polarni-zare');
   await ev("__t.startFx('kometa')"); await sleep(1500); check('kometa na obloze', await ev('__t.cometOn')); await shot('36-kometa-obloha');
   await ev("__t.startFx('perseidy')"); const head = await until('!!__t.meteorHead()', 20000) && await ev('__t.meteorHead()');

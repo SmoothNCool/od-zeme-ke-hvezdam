@@ -251,3 +251,6 @@ body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro 
 #tourN{flex:1;color:var(--muted);font-size:14px}
 #boot{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;color:var(--muted);font-size:14px;animation:boot 1.2s ease-in-out infinite alternate;pointer-events:none}
 @keyframes boot{from{opacity:.35}to{opacity:1}}
+#tour div button:not(.pill){width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:17px}
+#tourPlay{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--sun-ink)}
+#tour button:disabled{opacity:.35}

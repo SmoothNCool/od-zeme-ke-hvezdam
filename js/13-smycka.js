@@ -81,7 +81,7 @@ function frame(now) {
   renderer.setClearColor(dayK ? new THREE.Color(0x05070f).lerp(new THREE.Color(0x6fa8e6), dayK) : 0x000000);
   const inSky = L.id === 'obloha'; // na obloze jsou hvězdy i čáry výraznější než jako pozadí jinde
   milky.material.uniforms.k.value = 1 - dayK; milky.visible = !!milky.material.uniforms.map.value.image && L.id !== 'galaxie'; // až po načtení obrázku; na Galaxii se díváme zvenku, její pás za ní nepatří
-  starMats.forEach(mt => { mt.opacity = 1 - dayK; mt.size = mt.userData.base * (inSky ? 1.5 : .8); }); lineMat.opacity = .75 * (1 - dayK); lineMat.visible = inSky && !!lay.souhvezdi; // čáry souhvězdí jen na obloze
+  starMats.forEach(mt => { mt.opacity = 1 - dayK; mt.size = mt.userData.base * (inSky ? 1.5 : .8); }); lineMat.opacity = (info && info.fx ? .3 : .75) * (1 - dayK); lineMat.visible = inSky && !!lay.souhvezdi; // čáry souhvězdí jen na obloze
   // při čase po dnech a rychlejším ukazuje Země vždy poledne, oblačnost proto stojí taky, jinak by se točila sama
   if (!(playing && !ecl && rate >= 86400)) cloudShift.value = (days * .03 % 1 + 1) % 1;
 

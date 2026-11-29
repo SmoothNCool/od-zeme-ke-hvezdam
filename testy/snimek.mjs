@@ -20,7 +20,7 @@ const URL0 = process.env.ADRESA || 'http://127.0.0.1:' + server.address().port +
 
 // ---------- Chrome a spojení přes DevTools protokol ----------
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'vesmir-test-'));
-const chrome = spawn(CHROME, ['--headless=new', '--enable-unsafe-swiftshader', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--window-size=1280,800', '--js-flags=--expose-gc', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const chrome = spawn(CHROME, ['--headless=new', ...(process.env.GPU ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-unsafe-swiftshader']), '--remote-debugging-port=0', '--user-data-dir=' + profile, '--window-size=1280,800', '--js-flags=--expose-gc', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const port = await new Promise((res, rej) => {
   let buf = ''; chrome.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on ws:\/\/[^:]+:(\d+)\//); if (m) res(m[1]); });
   chrome.on('exit', () => rej(new Error('Chrome se nespustil: ' + CHROME))); setTimeout(() => rej(new Error('Chrome neodpověděl')), 20000);
@@ -52,7 +52,7 @@ const tapLabel = text => ev(`(() => { const e = [...document.querySelectorAll('.
 const title = () => ev("document.querySelector('#ttl').textContent");
 
 
-// Snímky na zkoušku: node testy/snimek.mjs kroky.json, kde kroky = [{ "ev": "výraz", "go": "pohled", "wait": ms, "shot": "jméno", "w": 1280, "h": 800 }]
+// Snímky na zkoušku: [GPU=1] node testy/snimek.mjs kroky.json (GPU=1 kreslí skutečnou grafickou kartou), kde kroky = [{ "ev": "výraz", "go": "pohled", "wait": ms, "shot": "jméno", "w": 1280, "h": 800 }]
 const steps = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });

@@ -71,17 +71,20 @@ label('Radiant', radMark, 0, () => !!(info && SKY_FX[info.fx] && SKY_FX[info.fx]
 let showerWait = 0;
 // meteor: svítící hlava letí z a do b a táhne za sebou slábnoucí stopu; pak zhasne
 const MET_FLY = .55, MET_FADE = .5;
+const pos0 = (g, a) => { for (let i = 0; i < 3; i++) g.attributes.position.setXYZ(i, a.x, a.y, a.z); };
 function spawnMeteor(a, b, color) {
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0], 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute([0, 0, 0, 1, 1, 1], 3));
-  const trail = new THREE.Line(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })), head = glow(color, 46, 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Array(9).fill(0), 3)); // trojúhelník: špička vzadu, základna v hlavě
+  g.setAttribute('color', new THREE.Float32BufferAttribute([0, 0, 0, 1, 1, 1, 1, 1, 1], 3));
+  const trail = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })), head = glow(color, 46, 1); trail.frustumCulled = false;
+  head.position.copy(a); pos0(g, a); // hned na místo: v počátku souřadnic stojí kamera a záře by na jeden snímek zakryla celou oblohu
   const m = new THREE.Group(); m.add(trail, head); m.userData = { a, b, t: 0, trail, head }; meteors.add(m); return m;
 }
 function stepMeteorAnim(dt) {
   for (const m of [...meteors.children]) {
     const u = m.userData; u.t += dt; const k = Math.min(1, u.t / MET_FLY), fade = Math.max(0, 1 - Math.max(0, u.t - MET_FLY) / MET_FADE);
-    const hp = u.a.clone().lerp(u.b, k), tp = u.a.clone().lerp(u.b, Math.max(0, k - .45));
-    const pos = u.trail.geometry.attributes.position; pos.setXYZ(0, tp.x, tp.y, tp.z); pos.setXYZ(1, hp.x, hp.y, hp.z); pos.needsUpdate = true;
+    const hp = u.a.clone().lerp(u.b, k), tp = u.a.clone().lerp(u.b, Math.max(0, k - .6));
+    const pos = u.trail.geometry.attributes.position; const w = hp.clone().cross(u.b.clone().sub(u.a)).normalize().multiplyScalar(4.5); // šířka stopy kolmo na směr letu i na směr pohledu
+    pos.setXYZ(0, tp.x, tp.y, tp.z); pos.setXYZ(1, hp.x + w.x, hp.y + w.y, hp.z + w.z); pos.setXYZ(2, hp.x - w.x, hp.y - w.y, hp.z - w.z); pos.needsUpdate = true;
     u.trail.material.opacity = fade; u.head.position.copy(hp); u.head.material.opacity = k < 1 ? 1 : fade * .6;
     if (u.t > MET_FLY + MET_FADE || u.caught) { meteors.remove(m); u.trail.geometry.dispose(); u.trail.material.dispose(); u.head.material.dispose(); }
   }
@@ -98,28 +101,39 @@ function stepShower(dt, f) {
 }
 // kometa: hlava a ohon od Slunce
 const cometSky = new THREE.Group(); cometSky.visible = false; gO.add(cometSky);
-const cometHead = glow(0xe8fbff, 70); cometSky.add(cometHead);
-const cometTail = Array.from({ length: 18 }, (_, i) => { const s = glow(0x8fd4ff, 70 * (1 - i / 22), .5 * (1 - i / 19)); cometSky.add(s); return s; }); // iontový ohon: rovný a modrý
-const dustTail = Array.from({ length: 14 }, (_, i) => { const s = glow(0xfff0c8, 120 * (1 - i / 18), .5 * (1 - i / 15)); cometSky.add(s); return s; }); // prachový ohon: širší, nažloutlý, zahnutý
+const cometHead = glow(0xe8fbff, 90); cometSky.add(cometHead, glow(0xffffff, 26));
+// ohon je průsvitná plocha s kresleným přechodem: jas slábne s délkou, šířka roste, prachový ohon se stáčí do strany
+const tailTex = (bend, w0, w1) => canvasTex((g, s) => {
+  for (let x = 0; x < s; x++) {
+    const t = x / s, y0 = s / 2 + bend * t * t * s, w = w0 + (w1 - w0) * t, a = Math.pow(1 - t, 1.6), gr = g.createLinearGradient(0, y0 - w, 0, y0 + w);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,' + a + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(x, y0 - w, 1, w * 2);
+  }
+}, 256);
+const tailMesh = (tex, color, len, wid, opacity) => { // plocha začíná v hlavě (levý okraj) a míří podél osy X
+  const g = new THREE.PlaneGeometry(len, wid); g.translate(len / 2, 0, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, color, opacity, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); cometSky.add(m); return m;
+};
+const ionTail = tailMesh(tailTex(0, 3, 16), 0x7fc8ff, 620, 300, .85), dustTail = tailMesh(tailTex(.34, 5, 60), 0xffe9bd, 470, 470, .8);
 label('Kometa', cometHead, 0, () => fxOn('kometa'), null, 'star');
 function stepCometSky() {
   const head = azAlt(285, 15), sun = eclDir(sunLamAt(simMs)).applyQuaternion(sky.quaternion);
   const away = head.clone().sub(sun).addScaledVector(head, -head.clone().sub(sun).dot(head)).normalize(); // tečný směr od Slunce
-  cometHead.position.copy(head).multiplyScalar(1850);
-  cometTail.forEach((s, i) => s.position.copy(head).addScaledVector(away, (i + 1) * .02).normalize().multiplyScalar(1850));
-  const side = away.clone().cross(head).normalize();
-  dustTail.forEach((s, i) => { const t = (i + 1) * .016; s.position.copy(head).addScaledVector(away, t).addScaledVector(side, t * t * 2.2).normalize().multiplyScalar(1850); });
+  const side = away.clone().cross(head).normalize(), M = new THREE.Matrix4().makeBasis(away, side, head.clone().negate());
+  cometSky.children.forEach(o => { o.position.copy(head).multiplyScalar(1850); if (o.isMesh) o.quaternion.setFromRotationMatrix(M); });
 }
 // polární záře: záclona nad severním obzorem, paprsky se pomalu vlní
 const auroraU = { time: { value: 0 } };
 const aurora = new THREE.Mesh(new THREE.CylinderGeometry(1840, 1840, 1100, 96, 1, true, Math.PI - 1.15, 2.3), new THREE.ShaderMaterial({
   uniforms: auroraU, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader: 'uniform float time;varying vec2 vUv;void main(){float x=vUv.x*40.0;float rays=0.55+0.45*sin(x*1.7+time*0.6+sin(x*0.37+time*0.23)*3.0);' +
-    'float curtain=smoothstep(0.0,0.12,vUv.y)*(1.0-smoothstep(0.35,1.0,vUv.y))*(0.6+0.4*sin(vUv.x*9.0+time*0.15));float edge=smoothstep(0.0,0.15,vUv.x)*(1.0-smoothstep(0.85,1.0,vUv.x));' +
-    'vec3 col=mix(vec3(0.2,1.0,0.45),vec3(0.95,0.25,0.4),smoothstep(0.35,0.9,vUv.y));gl_FragColor=vec4(col*rays*curtain*edge*0.75,1.0);}',
+  // závěs má ostrý zvlněný spodní okraj, nahoru slábne, jemné paprsky se přelévají; dole zelená, výš červená
+  fragmentShader: 'uniform float time; varying vec2 vUv; void main(){ float x = vUv.x * 40.; float y = vUv.y - .05 - .05 * sin(vUv.x * 13. + time * .1) - .022 * sin(vUv.x * 41. - time * .17);' +
+    'float fine = .5 + .5 * sin(x * 8. + time * .8 + sin(x * 1.3 + time * .2) * 4.), rays = (.45 + .55 * sin(x * 1.7 + time * .5 + sin(x * .37 + time * .2) * 3.)) * (.6 + .4 * fine);' +
+    'float curtain = smoothstep(0., .025, y) * exp(-max(y, 0.) * 4.2) * (.55 + .45 * sin(vUv.x * 9. + time * .13)), edge = smoothstep(0., .15, vUv.x) * (1. - smoothstep(.85, 1., vUv.x));' +
+    'vec3 col = mix(vec3(.25, 1., .5), vec3(.9, .2, .45), smoothstep(.16, .55, y)) + vec3(.5, .1, .5) * (1. - smoothstep(0., .04, y)); gl_FragColor = vec4(col * rays * curtain * edge * 1.5, 1.); }',
 }));
-aurora.position.y = 520; aurora.visible = false; gO.add(aurora);
+aurora.position.y = 690; aurora.visible = false; gO.add(aurora);
 // družice: tečky po velkých kružnicích od obzoru k obzoru, občas vlak Starlinku
 const sats = []; let satWait = 2;
 const satMat = new THREE.PointsMaterial({ size: 4, sizeAttenuation: false, color: 0xf4f7ff, transparent: true });
