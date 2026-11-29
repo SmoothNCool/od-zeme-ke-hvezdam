@@ -196,7 +196,7 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   renderer.setPixelRatio(Math.min(devicePixelRatio, L.id === 'mapa' ? 1.5 : 2)); // mapa má přes milion trojúhelníků, plné rozlišení by zbytečně dusilo grafiku
   renderer.setSize(W, H, false); camera.aspect = W / H;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
-  const side = W > 900 && !$('#card').classList.contains('min') && !document.body.matches('.bare,.tour') ? $('#card').getBoundingClientRect().right / 2 : 0;
+  const side = W > 900 && !$('#card').classList.contains('min') && !document.body.matches('.bare,.tour') ? (document.body.matches('.tema') ? Math.min(560, W * .45) : $('#card').getBoundingClientRect().right) / 2 : 0;
   // při prohlídce je dole titulek, scéna jde na střed
   camera.setViewOffset(W, H, -side, document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();

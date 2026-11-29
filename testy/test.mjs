@@ -1,7 +1,7 @@
 // Automatický test celé aplikace v headless Chromu. Spuštění: node testy/test.mjs [--snimky]
 // Nepotřebuje žádné balíčky, jen Node 22+ a Chrome (cesta jde změnit proměnnou CHROME). Skončí kódem 1, když něco selže.
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import { spawn, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -10,9 +10,9 @@ if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- místní server nad složkou projektu ----------
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const server = http.createServer((q, r) => {
-  const rel = decodeURIComponent(q.url.split('?')[0]), file = path.join(ROOT, rel === '/' ? 'index.html' : rel);
+  const rel = decodeURIComponent(q.url.split('?')[0]), file = path.join(ROOT, rel.endsWith('/') ? rel + 'index.html' : rel);
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(r);
 });
@@ -62,6 +62,7 @@ await send('Page.navigate', { url: URL0 + '#zeme' }); // s odkazem na pohled se 
 
 try {
   section('Start');
+  if (!process.env.ADRESA) check('vygenerované stránky témat jsou aktuální (jinak: node nastroje/stranky.mjs)', spawnSync(process.execPath, [path.join(ROOT, 'nastroje', 'stranky.mjs'), '--kontrola']).status === 0);
   check('aplikace naběhla', await until("typeof __t === 'object'", 15000));
   check('začíná pohledem Země a Měsíc', await ev('__t.level') === 'zeme');
   check('data mapy se při startu nestahují', await ev('!window.GEO'));
@@ -379,12 +380,27 @@ try {
   check('bez odkazu na pohled se ukáže úvodní obrazovka', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Od Země ke hvězdám'"));
   await shot('43-uvod');
   await ev("document.querySelector('#introTour').click()");
-  check('prohlídka běží a má titulek', await ev("!document.querySelector('#intro') && document.body.classList.contains('tour') && !document.querySelector('#tour').hidden && document.querySelector('#tourT').textContent.length > 20"));
+  check('prohlídka běží a má titulek', await until("!document.querySelector('#intro') && document.body.classList.contains('tour') && !document.querySelector('#tour').hidden && document.querySelector('#tourT').textContent.length > 20", 6000));
+  check('prohlídka je téma s vlastní adresou', await ev('location.pathname') === '/temata/od-zeme-ke-hvezdam/');
   await ev("document.querySelector('#tourNext').click()"); check('další zastávka přeletí do soustavy', await until("__t.level === 'soustava'", 9000));
-  check('adresa drží aktuální pohled', await ev('location.hash') === '#soustava');
+  check('během tématu zůstává adresa tématu', await ev('location.pathname') === '/temata/od-zeme-ke-hvezdam/');
   await sleep(1500); await shot('44-prohlidka');
-  await ev("document.querySelector('#tourEnd').click()"); check('po ukončení je ovládání zpět', await ev("!document.body.classList.contains('tour') && document.querySelector('#tour').hidden"));
+  await ev("document.querySelector('#tourEnd').click()"); check('po ukončení průvodce se vrátí článek tématu', await ev("!document.body.classList.contains('tour') && document.querySelector('#tour').hidden && !document.querySelector('#clanek').hidden"));
+  await ev("document.querySelector('#clanekX').click()"); check('zavření tématu vrátí adresu pohledu', await ev('location.pathname + location.hash') === '/#soustava');
   await ev("location.hash = '#obloha'"); check('změna adresy přepne pohled', await until("__t.level === 'obloha'", 9000));
+
+  section('Témata')
+  await send('Page.navigate', { url: URL0 + 'temata/polarni-zare/' }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
+  check('stránka tématu má článek už v HTML a bez úvodní obrazovky', await until("!document.querySelector('#clanek').hidden && document.querySelector('#clanek h1').textContent.startsWith('Polární záře') && !document.querySelector('#intro')", 6000));
+  check('téma má zdroje', await ev("document.querySelectorAll('#clanek .src a').length") >= 3, await ev("document.querySelectorAll('#clanek .src a').length"));
+  await shot('45-tema');
+  await ev("document.querySelector('#clanekGo').click()"); check('průvodce tématu začíná u Slunce', await until("__t.level === 'soustava' && !document.querySelector('#tour').hidden", 9000));
+  await ev('tourStep(2)'); check('třetí krok rozsvítí polární záři na obloze', await until("__t.level === 'obloha' && document.querySelector('#ttl').textContent === 'Polární záře'", 12000));
+  await ev("document.querySelector('#tourEnd').click()"); await ev("document.querySelector('#clanek .kicker a').click()");
+  check('katalog témat má obě témata a vlastní adresu', await until("document.querySelectorAll('#topics .tc').length >= 2 && location.pathname === '/temata/'", 6000)); await shot('46-katalog');
+  await ev("document.querySelector('#topics .tc').click()"); check('ťuknutí v katalogu otevře téma', await until("location.pathname === '/temata/od-zeme-ke-hvezdam/' && !document.querySelector('#clanek').hidden", 6000));
+  await ev('history.back()'); check('tlačítko zpět vrátí katalog', await until("location.pathname === '/temata/' && !document.querySelector('#topics').hidden", 6000));
+  await ev("document.querySelector('#topics .jx').click()"); check('zavření katalogu vrátí aplikaci', await ev("document.querySelector('#topics').hidden && !location.pathname.includes('temata')"));
 
   section('Konzole');
   check('žádné chyby ani varování v konzoli', errors.length === 0, errors.slice(0, 5).join(' | '));

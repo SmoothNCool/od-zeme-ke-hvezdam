@@ -125,7 +125,7 @@ function endModes() {
 }
 function setLevel(i, keepCam) {
   endModes(); L = LV[i];
-  if (location.hash ? location.hash !== '#' + L.id : i) history.replaceState(null, '', '#' + L.id);
+  if (!document.body.dataset.tema && (location.hash ? location.hash !== '#' + L.id : i)) history.replaceState(null, '', '#' + L.id);
   [gE, gY, gC, gM, gO, gS, gG, gU].forEach(g => g.visible = g === L.group);
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
   sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';

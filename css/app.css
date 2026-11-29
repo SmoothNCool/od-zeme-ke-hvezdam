@@ -254,3 +254,34 @@ body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro 
 #tour div button:not(.pill){width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:17px}
 #tourPlay{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--sun-ink)}
 #tour button:disabled{opacity:.35}
+/* témata: katalog přes celou obrazovku a článek tématu vlevo nad scénou */
+#topics{position:fixed;inset:0;z-index:22;background:rgba(5,7,15,.92);backdrop-filter:blur(6px);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,5vw) 40px}
+#topics[hidden],#clanek[hidden]{display:none}
+#topics h2{margin:0 0 16px;font-family:var(--display);font-size:30px}
+#topics .jx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,4vw)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tc{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:4px;align-content:start;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
+.tc:hover,.tc:focus-visible{border-color:var(--sun)}
+.tc span{grid-row:span 2;font-size:32px}
+.tc b{font-family:var(--display);font-size:18px;line-height:1.2}
+.tc small{color:var(--muted);font-size:14px;line-height:1.4}
+#clanek{position:fixed;left:0;top:0;bottom:0;z-index:21;width:min(560px,100vw);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 26px 40px;background:linear-gradient(90deg,rgba(7,10,22,.96) 80%,rgba(7,10,22,.82));border-right:1px solid var(--line);line-height:1.55}
+#clanek h1{margin:4px 0 10px;font-family:var(--display);font-size:clamp(26px,3.4vw,36px);line-height:1.1;text-wrap:balance}
+#clanek h2{margin:22px 0 6px;font-family:var(--display);font-size:20px}
+#clanek p{margin:0 0 10px}
+#clanek .perex{font-size:18px;color:#dfe6ff}
+#clanek .kicker{margin:0;font-size:14px}
+#clanek a{color:var(--sun)}
+#clanek ol,#clanek ul{margin:0;padding-left:20px}
+#clanek li{margin-bottom:6px}
+#clanek dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0}
+#clanek dt{color:var(--muted);font-size:12px}
+#clanek dd{margin:0;font-weight:700;font-size:14px}
+#clanek .src{font-size:14px}
+#clanekGo{font-size:17px;min-height:48px;padding:0 24px;background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+#clanekX{position:sticky;top:0;float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:18px}
+body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
+#intro a.pill{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+@media (max-width:700px){#clanek{top:auto;max-height:62vh;width:100vw;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;background:rgba(7,10,22,.96);padding:16px 18px 30px}}
+#topicsStatic{position:fixed;inset:0;z-index:22;overflow:auto;padding:24px max(18px,5vw);background:var(--space);line-height:1.6}
+#topicsStatic a{color:var(--sun)}

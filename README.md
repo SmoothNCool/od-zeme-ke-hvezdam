@@ -4,6 +4,7 @@ Interaktivní 3D atlas Země a vesmíru. Začal jako model pro pětiletého kluk
 
 ## Co umí
 
+- **Témata**: katalog průvodců po jednotlivých jevech (ikona knihy vpravo, adresa `/temata/`). Téma má vlastní stránku s článkem, fakty a zdroji a průvodce, který krok za krokem provede 3D modelem napříč měřítky. První témata: prohlídka Sluneční soustavy a polární záře.
 - **Úvod a prohlídka**: úvodní obrazovka a samočinná prohlídka s titulky, která proletí od Země přes Saturn a Mléčnou dráhu až ke kosmické pavučině galaxií a skončí pod noční oblohou. Adresa drží aktuální pohled (`#obloha`, `#mapa`, `#soustava`…), takže jde poslat odkaz na konkrétní místo.
 - **Vzhled vesmíru**: pozadí je skutečné panorama Mléčné dráhy natočené podle souřadnic, Slunce má živý povrch a korónu, Saturn vrhá stín na prstence, galaxie ve vesmíru tvoří vlákna a kupy.
 - **Země a Měsíc**: den a noc podle skutečného času, Měsíc s fázemi, zatmění Slunce a Měsíce, vesmírná stanice ve skutečné poloze. Roční období jsou vrstva přímo na Zemi: rovník, obratníky, polární kruhy a místo, kde je Slunce v nadhlavníku.
@@ -26,6 +27,16 @@ Interaktivní 3D atlas Země a vesmíru. Začal jako model pro pětiletého kluk
 - Čas běží od skutečného času po „1 s = 1 rok“, datum a hodiny jsou pro Česko.
 
 Živě běží na **https://vesmir.pages.dev**.
+
+## Témata
+
+Téma je modul `temata/<slug>.mjs` (titulek, perex, text, fakta, zdroje a kroky průvodce). Aplikace ho stáhne, až když ho někdo otevře. Stránky pro vyhledávače se z modulů generují:
+
+```
+node nastroje/stranky.mjs
+```
+
+Skript zapíše `temata/<slug>/index.html`, `temata/index.html`, `temata/seznam.json` a `sitemap.xml`. Spouští se po každé změně tématu nebo `index.html`, výstup se commituje. Test hlídá, že je aktuální. Každé téma musí mít zdroje a před vydáním projít nezávislým ověřením faktů.
 
 ## Nasazení
 
