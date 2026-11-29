@@ -15,7 +15,7 @@ async function openCatalog(push = true) {
   if ($('#topicsStatic')) $('#topicsStatic').remove();
   if (!topicList) try { topicList = await (await fetch(ROOT + 'temata/seznam.json')).json(); } catch (e) { topicList = []; }
   const h = document.createElement('h2'), x = document.createElement('button'), g = document.createElement('div');
-  h.textContent = 'Témata'; x.className = 'jx'; x.textContent = '✕'; x.setAttribute('aria-label', 'Zavřít témata'); x.onclick = () => closeCatalog();
+  h.textContent = 'Místa k objevení'; x.className = 'jx'; x.textContent = '✕'; x.setAttribute('aria-label', 'Zavřít místa'); x.onclick = () => closeCatalog();
   g.className = 'tg';
   if (!topicList.length) g.textContent = 'Seznam témat se nepodařilo načíst. Zkus to prosím znovu.';
   let group;
@@ -28,10 +28,15 @@ async function openCatalog(push = true) {
     b.textContent = t.title; p.textContent = t.perex; a.append(b, p);
     a.onclick = e => { e.preventDefault(); openTopic(t.slug); }; g.append(a);
   }
-  topicsEl.replaceChildren(h, x, g); topicsEl.hidden = false; holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Témata · Od Země ke hvězdám';
+  topicsEl.replaceChildren(h, x, g); topicsEl.hidden = false; topicsEl.scrollTop = 0;
+  // místa jsou seřazená po kapitolách, začne se u té rozdělané
+  const mine = [...g.querySelectorAll('h3')].find(e => e.textContent === KAP[kapI].name); if (mine && kapI) mine.scrollIntoView();
+  holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Témata · Od Země ke hvězdám';
 }
 function closeCatalog(restore = true) { if (topicsEl.hidden) return; topicsEl.hidden = true; if (restore) leaveTopics(); }
-function leaveTopics() { holdUrl(false); setTopicUrl(ROOT + '#' + L.id, true); document.title = 'Od Země ke hvězdám'; }
+// odchod ze stránky místa nebo katalogu do aplikace (volá i přepnutí kapitoly)
+function leaveTopicPage() { if (!document.body.dataset.tema) return; closeCatalog(false); closeTopic(false); holdUrl(false); setTopicUrl(ROOT, true); document.title = 'Od Země ke hvězdám'; }
+function leaveTopics() { holdUrl(false); setTopicUrl(ROOT + kapHash(), true); document.title = 'Od Země ke hvězdám'; }
 
 // načtení modulu tématu; kliknutí na „Spustit průvodce“ na něj počká (na stránce pro vyhledávače je tlačítko v HTML dřív, než modul dorazí)
 let topicP = Promise.resolve();
@@ -72,9 +77,18 @@ function routeTopics(push) {
   if (!m) { closeCatalog(false); closeTopic(false); holdUrl(false); return; }
   if (m[1]) openTopic(m[1], false, push); else openCatalog(push);
 }
+// místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
+const misto = (text, slug, obj, r, show) => label(text, obj, r, show, () => openTopic(slug), 'misto');
+const mistoSky = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); gO.add(o); return o; };
+misto('Fáze Měsíce', 'faze-mesice', moon, .27, () => L.id === 'mesic');
+misto('Roční období', 'rocni-obdobi', yEarth, 2.5, () => L.id === 'rok');
+misto('Polární záře', 'polarni-zare', mistoSky(0, 560, -1900), 0, () => L.id === 'obloha');
+misto('Meteorické roje', 'meteoricke-roje', mistoSky(1500, 1100, -500), 0, () => L.id === 'obloha');
+misto('Zatmění Měsíce', 'zatmeni-mesice', mistoSky(-600, 1000, 1500), 0, () => L.id === 'obloha');
+misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && kapI === 5);
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };
-$('#brand').onclick = e => { e.preventDefault(); closeAll(); go(0); };
+$('#brand').onclick = e => { e.preventDefault(); closeCatalog(false); closeTopic(); openIntro(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !tour) { if (!topicsEl.hidden) closeCatalog(); else if (topic) closeTopic(); } });
 routeTopics(false);

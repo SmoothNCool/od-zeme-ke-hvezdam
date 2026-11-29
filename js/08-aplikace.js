@@ -124,8 +124,8 @@ function endModes() {
   sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
 }
 function setLevel(i, keepCam) {
-  endModes(); L = LV[i];
-  if (!document.body.dataset.tema && (location.hash ? location.hash !== '#' + L.id : i)) history.replaceState(null, '', '#' + L.id);
+  endModes(); L = LV[i]; syncKap();
+  if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
   [gE, gY, gC, gM, gO, gS, gG, gU].forEach(g => g.visible = g === L.group);
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
   sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';
@@ -133,7 +133,6 @@ function setLevel(i, keepCam) {
   camera.fov = L.id === 'obloha' ? 65 : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = L.id === 'obloha' ? -.3 : 1; controls.enablePan = L.id !== 'obloha' && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
-  document.querySelectorAll('#levels button').forEach((b, j) => b.setAttribute('aria-pressed', inMain(MAIN[j], i)));
   subMenu(); document.querySelectorAll('#sub button').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id));
   $('#back').hidden = true; $('#moonView').hidden = L.group !== gE;
   $('#speed').value = lay.rok && L.group === gE ? 6 : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou

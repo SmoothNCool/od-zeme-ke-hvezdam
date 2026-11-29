@@ -1,6 +1,6 @@
 // Téma: roční období. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'rocni-obdobi', ico: '🍂', group: 'Země', thumb: 0, title: 'Roční období: proč je v létě teplo a v zimě zima',
+  slug: 'rocni-obdobi', ico: '🍂', group: 'Domov', thumb: 0, title: 'Roční období: proč je v létě teplo a v zimě zima',
   perex: 'Roční období způsobuje sklon zemské osy, ne vzdálenost od Slunce. Polokoule přikloněná ke Slunci má léto, protože na ni světlo dopadá strměji a den je delší.',
   sections: [
     { h: 'Proč se střídají roční období', p: [

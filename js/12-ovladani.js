@@ -1,14 +1,42 @@
 // Ovládání, jmenovky, ťuknutí do scény. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 /* ---------- ovládání ---------- */
-// hlavní menu = čtyři světy; Země a Měsíc má tři pohledy ve druhém řádku
+// hlavní menu = kapitoly výpravy od domova na okraj vesmíru; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
-const MAIN = [0, NS, NS + 1, NS + 2], inMain = (m, i) => m === i || (m === 0 && i < NS);
-MAIN.forEach(m => {
-  const b = document.createElement('button'), l = LV[m]; b.id = 'lv-' + l.id;
-  b.innerHTML = '<span class="ico" aria-hidden="true">' + l.ico + '</span><span class="long">' + (m ? l.name : 'Země a Měsíc') + '</span><span class="short">' + { zeme: 'Země', soustava: 'Soustava', galaxie: 'Galaxie', vesmir: 'Vesmír' }[l.id] + '</span>';
-  b.onclick = () => inMain(m, LV.indexOf(L)) || go(m); $('#levels').append(b);
+const KAP = [
+  { slug: 'domov', name: 'Domov', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
+  { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', short: 'Pod povrchem', views: ['rez'] },
+  { slug: 'obloha', name: 'Obloha', views: ['obloha'] },
+  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], enter: () => issNow && tourTap('Vesmírná stanice teď') },
+  { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
+  { slug: 'slunce-a-planety', name: 'Slunce a planety', views: ['soustava'] },
+  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
+  { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
+  { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
+];
+let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
+try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
+// adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
+const kapHash = () => '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
+KAP.forEach((k, i) => {
+  const b = document.createElement('button'); b.id = 'kap-' + k.slug; b.title = 'Kapitola ' + (i + 1) + ': ' + k.name;
+  b.innerHTML = '<i>' + (i + 1) + '</i><span>' + (i + 1) + ' ' + (k.short || k.name) + '</span>';
+  b.onclick = () => i === kapI ? openIntro() : goKap(i); $('#levels').append(b);
 });
-LV.slice(0, NS).forEach((l, i) => l.hidden || $('#sub').append(Object.assign(pill(l.tab || l.name, () => go(i)), { id: 'sub-' + l.id })));
+KAP[0].views.forEach((v, j) => $('#sub').append(Object.assign(pill(KAP[0].tabs[j], () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })));
+function goKap(i) {
+  if (tr) return;
+  leaveTopicPage(); closeIntro(); closeAll(); kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  if (LV[v] === L) { setLevel(v, true); flyTo = home0(); } else go(v);
+  clearInterval(kapWait);
+  if (k.enter) kapWait = setInterval(() => { if (tr) return; clearInterval(kapWait); if (kapI === i && L.id === k.views[0]) k.enter(); }, 200);
+}
+// volá setLevel: kapitola podle pohledu, zvýraznění kroků a zapamatování pro „Pokračovat“
+function syncKap() {
+  if (!KAP[kapI].views.includes(L.id)) kapI = KAP.findIndex(k => k.views.includes(L.id));
+  document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', j < kapI); });
+  if (!kapReady) return;
+  kapLast = KAP[kapI].slug; try { localStorage.setItem('kap', kapLast); } catch (e) { /* nevadí */ }
+}
 function syncPlay() { $('#play').textContent = playing ? '⏸' : '▶'; $('#play').setAttribute('aria-label', playing ? 'Zastavit čas' : 'Pustit čas'); }
 $('#play').onclick = () => { playing = !playing; syncPlay(); };
 syncPlay();

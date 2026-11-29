@@ -75,13 +75,13 @@ const SUBS = {
   galaxie: [['Mléčná dráha', () => { info = null; card(L); $('#back').hidden = true; }], ['Exoplanety', showExo]],
 };
 function subMenu() {
-  const sub = $('#sub'), earth = LV.indexOf(L) < NS, list = SUBS[L.id];
+  const sub = $('#sub'), k = KAP[kapI], many = k.views.length > 1, list = k.subs !== false && SUBS[L.id];
   sub.querySelectorAll('.dyn').forEach(b => b.remove());
-  sub.querySelectorAll('button').forEach(b => b.hidden = !earth);
-  if (!earth && list) list.forEach(([t, fn], k) => {
+  sub.querySelectorAll('button').forEach(b => b.hidden = !many);
+  if (list) list.forEach(([t, fn], k) => {
     const b = pill(t, () => { fn(); sub.querySelectorAll('.dyn').forEach(x => x.setAttribute('aria-pressed', x === b)); }, k === 0); b.classList.add('dyn'); sub.append(b);
   });
-  sub.hidden = !earth && !list;
+  sub.hidden = !many && !list;
 }
 
 /* ---------- Kuiperův pás: ledová tělesa za Neptunem; v modelu mezi 40 a 54, Pluto v něm leží ---------- */

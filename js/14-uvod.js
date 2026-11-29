@@ -1,18 +1,31 @@
-// Úvodní obrazovka. Ukáže se jen při příchodu bez odkazu na konkrétní pohled a jednou za návštěvu.
-(() => {
-  let seen; try { seen = sessionStorage.getItem('uvod'); } catch (e) { /* bez úložiště se úvod ukáže pokaždé */ }
-  if (location.hash || seen || location.pathname.includes('/temata/')) return $('#intro') && $('#intro').remove();
-  document.body.classList.add('intro'); controls.autoRotate = true; controls.autoRotateSpeed = .5;
-  const end = () => {
-    document.body.classList.remove('intro'); controls.autoRotate = false; $('#intro').remove(); removeEventListener('keydown', end);
-    try { sessionStorage.setItem('uvod', 1); } catch (e) { /* nevadí */ }
-  };
-  $('#intro').onclick = end; addEventListener('keydown', end);
-  $('#introTour').onclick = e => { e.stopPropagation(); end(); openTopic('od-zeme-ke-hvezdam', true); };
-  $('#introTopics').onclick = e => { e.preventDefault(); e.stopPropagation(); end(); openCatalog(); };
-})();
-// adresa drží aktuální pohled, takže jde poslat odkaz třeba rovnou na oblohu
-addEventListener('hashchange', () => { const i = LV.findIndex(l => '#' + l.id === location.hash); if (i >= 0 && LV[i] !== L) go(i); });
+// Titulní atlas výpravy: devět kapitol. Ukáže se při příchodu bez odkazu na konkrétní pohled a kdykoli z menu (ikona, aktuální krok).
+let introTo = -1; // kam vede hlavní tlačítko atlasu; -1 = jen zavřít a vrátit se do rozdělané kapitoly
+function openIntro(back = true) {
+  closeAll(); const last = KAP.findIndex(k => k.slug === kapLast), now = back ? kapI : last;
+  introTo = back ? -1 : Math.max(0, last);
+  $('#introGo').textContent = back ? 'Zpět: ' + KAP[kapI].name : last > 0 ? 'Pokračovat: ' + KAP[last].name : 'Vyrazit';
+  document.querySelectorAll('#intro nav a').forEach((a, j) => { a.classList.toggle('now', j === now); a.dataset.now = back ? 'Jsi tady' : 'Naposledy'; });
+  document.body.classList.add('intro'); $('#intro').hidden = false; $('#intro').scrollTop = 0; controls.autoRotate = true; controls.autoRotateSpeed = .5; resize();
+}
+function closeIntro() {
+  if (!document.body.classList.contains('intro')) return;
+  document.body.classList.remove('intro'); $('#intro').hidden = true; controls.autoRotate = false; resize();
+}
+$('#introGo').onclick = () => introTo < 0 ? closeIntro() : goKap(introTo);
+document.querySelectorAll('#intro nav a').forEach((a, i) => a.onclick = e => { e.preventDefault(); if (i === kapI && introTo < 0) closeIntro(); else goKap(i); });
+$('#introTour').onclick = () => { closeIntro(); openTopic('od-zeme-ke-hvezdam', true); };
+$('#introTopics').onclick = e => { e.preventDefault(); closeIntro(); openCatalog(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && introTo < 0) closeIntro(); });
+if (location.hash || location.pathname.includes('/temata/')) $('#intro').hidden = true; else openIntro(false);
+document.documentElement.classList.remove('deep');
+kapReady = true; if ($('#intro').hidden) syncKap();
+// odkaz rovnou na kapitolu s krokem po příletu (stanice, Kuiperův pás)
+if (KAP[kapI].enter && location.hash === '#' + KAP[kapI].slug) setTimeout(KAP[kapI].enter, 800);
+// adresa drží kapitolu nebo pohled, takže jde poslat odkaz třeba rovnou na oblohu
+addEventListener('hashchange', () => {
+  const h = location.hash.slice(1), k = KAP.findIndex(k => k.slug === h), i = LV.findIndex(l => l.id === h);
+  if (k >= 0) { if (k !== kapI || L.id !== KAP[k].views[0]) goKap(k); } else if (i >= 0 && LV[i] !== L) go(i);
+});
 
 /* ---------- průvodce: prochází kroky tématu s titulky; krok = { view: pohled, text: titulek, run: co udělat po příletu, keep: nezavírat předchozí } ---------- */
 const TOUR_S = 11; // sekund na jednu zastávku

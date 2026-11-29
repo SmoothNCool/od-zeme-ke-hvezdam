@@ -27,7 +27,8 @@ function page({ url, title, desc, body, ld }) {
   h = swap(h, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
   h = swap(h, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
   h = swap(h, /<script type="application\/ld\+json">.*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
-  h = swap(h, /<div id="intro">.*<\/div>\n/, ''); // úvodní obrazovka patří jen na titulní stránku
+  // atlas kapitol je na stránkách míst schovaný a bez hlavního nadpisu, ten patří článku
+  h = swap(h, /<div id="intro">/, '<div id="intro" hidden>'); h = swap(h, /<h1>Výprava od domova na okraj vesmíru<\/h1>/, '<p class="h">Výprava od domova na okraj vesmíru</p>');
   return swap(h, /<noscript>/, body + '\n<noscript>');
 }
 const CHECK = process.argv.includes('--kontrola'); let stale = 0;
@@ -55,7 +56,7 @@ for (const f of files) {
   topics.push({ slug: t.slug, ico: t.ico, group: t.group, title: t.title, perex: t.perex, img, thumb: t.thumb });
 }
 // pořadí skupin v katalogu; téma bez známé skupiny jde na konec
-const GROUPS = ['Země', 'Obloha', 'Sluneční soustava', 'Vesmír', 'Cesta do vesmíru'];
+const GROUPS = ['Domov', 'Pod povrchem a nad hlavou', 'Obloha', 'Oběžná dráha', 'Měsíc', 'Slunce a planety', 'Okraj soustavy', 'Galaxie', 'Vesmír']; // kapitoly výpravy
 topics.sort((a, b) => (GROUPS.indexOf(a.group) + 99) % 99 - (GROUPS.indexOf(b.group) + 99) % 99);
 write('temata/seznam.json', JSON.stringify(topics, null, 1));
 write('temata/index.html', page({
