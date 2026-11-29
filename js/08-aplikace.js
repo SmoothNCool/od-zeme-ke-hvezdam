@@ -147,6 +147,8 @@ function overview() { // celkový pohled: soustava shora, nebo celá řada plane
   const mid = rowX / 2, d = (mid + 5) / (Math.tan(rad(camera.fov / 2)) * camera.aspect);
   return { pos: V(mid, d * .1, d), target: V(mid) };
 }
+// ve skutečných velikostech se planeta pustí, až když se oddálí skoro na celkový pohled (ten je dál než běžných 45)
+const sizesFar = () => { const o = overview(); return o.pos.distanceTo(o.target) * .85; };
 // přelet mezi zastávkami: odlétáme, dokud se svět nezmenší v tečku, a v dalším světě z té tečky vylétáme
 function go(i) {
   if (tr || LV[i] === L) return;

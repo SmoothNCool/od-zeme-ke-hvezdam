@@ -38,7 +38,7 @@ function frame(now) {
     p.holder.position.copy(q).lerp(p.row, sz);
     p.holder.scale.setScalar(1 + (p.k - 1) * sz);
     p.mesh.rotation.y += turn(p.rot);
-    for (const m of p.moons) m.pivot.rotation.y += turn(m.T, 1.5);
+    for (const m of p.moons) { m.pivot.rotation.y += turn(m.T, 1.5); m.mesh.position.x = m.x0 + (m.xs - m.x0) * sz; }
   }
   sunMesh.rotation.y = simT * .05; sunMesh.position.x = SUN_X * sz; sunMesh.scale.setScalar(1 + (SUN_BIG - 1) * sz);
   gOrb.visible = sz < .05; belt.rotation.y = days / 1600 * TAU;
@@ -106,7 +106,7 @@ function frame(now) {
     // oddálení až na doraz pokračuje do většího světa, přiblížení na doraz do menšího
     if (!flyTo && !zoomTo && !L.noChain && !quiz) { // oddálení na doraz nesmí ukončit rozehraný kvíz
       const d = camera.position.distanceTo(controls.target), i = LV.indexOf(L);
-      if (focus && d > 45) { unfocus(); card(baseCard()); recenter = !sizes; } // při oddálení se planeta pustí a střed se vrátí ke Slunci
+      if (focus && d > (sizes ? sizesFar() : 45)) { unfocus(); card(baseCard()); recenter = !sizes; } // při oddálení se planeta pustí a střed se vrátí ke Slunci
       else if (d >= L.max * .998 && !sizes && i < LV.length - 1) go(Math.max(NS, i + 1)); // pohledy na Zemi do řetězu nepatří, ven se letí rovnou do soustavy
       else if (d <= L.min * 1.002 && !focus && i >= NS) go(i === NS ? 0 : i - 1);
     }

@@ -69,6 +69,17 @@ addEventListener('wheel', e => {
     const base = tilted ? camOrbit : camera.position, h = base.length() - 1, nh = THREE.MathUtils.clamp(h * (e.deltaY < 0 ? .86 : 1 / .86), controls.minDistance - 1, controls.maxDistance - 1);
     base.setLength(1 + nh); mapFlyTo = null; return;
   }
+  // ve skutečných velikostech se přiblížení chytí planety, která je kurzoru nejblíž, jinak by se vše točilo jen kolem středu řady
+  if (sizes && !tr && e.deltaY < 0) {
+    let best = null, bd = 170;
+    for (const p of planets) { const v = p.holder.getWorldPosition(V()).project(camera), d = Math.hypot((v.x + 1) / 2 * W - e.clientX, (1 - v.y) / 2 * H - e.clientY); if (v.z < 1 && d < bd) { bd = d; best = p; } }
+    if (best) {
+      const was = focus, d = camera.position.distanceTo(best.holder.getWorldPosition(V())); setFocus(best);
+      // dokud je kamera daleko, doletí se k planetě samo; zblízka už kolečko přibližuje ručně
+      if (was !== best || d > zoomTo * 1.6) { e.preventDefault(); e.stopPropagation(); return; }
+      zoomTo = 0;
+    }
+  }
   if (focus || tr || !e.deltaY || L.id === 'mapa') return;
   const k = e.deltaY < 0 ? .95 : 1 / .95, dist = camera.position.distanceTo(controls.target);
   if (dist * k < controls.minDistance || dist * k > controls.maxDistance) return;
@@ -198,8 +209,8 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   renderer.setPixelRatio(Math.min(devicePixelRatio, L.id === 'mapa' ? 1.5 : 2)); // mapa má přes milion trojúhelníků, plné rozlišení by zbytečně dusilo grafiku
   renderer.setSize(W, H, false); camera.aspect = W / H;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
-  // střed scény se nehýbe podle toho, co je zrovna otevřené: jen stálý postranní pruh menu a článek tématu ho posouvají
-  const side = document.body.matches('.bare,.tour,.intro') ? 0 : document.body.matches('.tema') && W > 900 ? Math.min(560, W * .45) / 2 : W >= 1100 ? 86 : 0;
+  // střed scény se nehýbe podle toho, co je zrovna otevřené; posouvá ho jen článek tématu
+  const side = document.body.matches('.bare,.tour,.intro') ? 0 : document.body.matches('.tema') && W > 900 ? Math.min(560, W * .45) / 2 : 0;
   // při prohlídce je dole titulek, scéna jde na střed
   camera.setViewOffset(W, H, -side, document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();

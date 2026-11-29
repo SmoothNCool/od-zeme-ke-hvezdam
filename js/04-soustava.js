@@ -3,7 +3,7 @@
 const gS = new THREE.Group(); scene.add(gS);
 const gOrb = new THREE.Group(), gPath = new THREE.Group(); gS.add(gOrb); gOrb.add(gPath); // gPath = dráhy planet, jdou vypnout jako vrstva
 // // všechno, co v režimu skutečných velikostí mizí
-gS.add(new THREE.PointLight(0xffffff, 1.6, 0), new THREE.AmbientLight(0xffffff, .07));
+gS.add(new THREE.PointLight(0xffffff, 1.5, 0), new THREE.AmbientLight(0xffffff, .3));
 // povrch Slunce se převaluje (dvě posouvané vrstvy textury), u okraje tmavne jako doopravdy a kolem má korónu
 sunT.wrapS = sunT.wrapT = THREE.RepeatWrapping;
 const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3, 64, 40), new THREE.ShaderMaterial({ uniforms: { map: { value: sunT }, t: { value: 0 } },
@@ -78,7 +78,8 @@ const planets = [
     const m = new THREE.Mesh(new THREE.SphereGeometry(mr, 24, 16), new THREE.MeshLambertMaterial({ map: mn === 'Měsíc' ? moonT : (BODY_TEX[mn] || (() => craters(hex(color))))() }));
     m.position.x = p.r * (ringed ? 2.8 : 1.9) + j * p.r * .5; pivot.add(m); tg.add(pivot);
     pivot.rotation.y = j * 2.1;
-    return { name: mn, pivot, mesh: m, r: mr, T: MOON_DAYS[mn] };
+    // xs: v řadě skutečných velikostí obíhají měsíce těsně u planety, jinak by zvětšená dráha zasahovala do sousedních planet
+    return { name: mn, pivot, mesh: m, r: mr, T: MOON_DAYS[mn], x0: m.position.x, xs: p.r * ((ringed ? 2.5 : 1.15) + j * .07) };
   });
   gS.add(holder);
   // řada vedle sebe pro skutečné velikosti: 1 Země = 0,5 jednotky
