@@ -29,7 +29,7 @@ const SKY_FX = {
     txt: 'Nejsilnější roj roku, padá v prosinci. Zvláštní je tím, že ho nezpůsobuje kometa, ale planetka Phaethon. Meteory jsou pomalejší a často jasné.', note: SHOWER_NOTE,
     facts: [['Maximum', '13. až 14. prosince'], ['Za hodinu', 'až kolem 150 meteorů'], ['Mateřské těleso', 'planetka 3200 Phaethon'], ['Radiant', 'souhvězdí Blíženců']], wiki: { t: 'Geminidy' } },
   leonidy: { name: 'Leonidy', when: () => nextUTC(10, 18, 3), radiant: [10.13, 21.6], look: true,
-    txt: 'Listopadový roj z komety Tempel–Tuttle. Většinou je slabý, ale jednou za zhruba 33 let může nastat meteorický déšť s tisíci meteorů za hodinu, jako v letech 1833 a 1966. Meteory jsou nejrychlejší ze všech rojů.', note: SHOWER_NOTE,
+    txt: 'Listopadový roj z komety Tempel–Tuttle. Většinou je slabý, ale jednou za zhruba 33 let může nastat meteorický déšť s tisíci meteorů za hodinu, jako v letech 1833 a 1966. Meteory patří k nejrychlejším ze všech rojů.', note: SHOWER_NOTE,
     facts: [['Maximum', '17. až 18. listopadu, nad ránem'], ['Rychlost', '71 km/s'], ['Mateřská kometa', '55P/Tempel–Tuttle'], ['Radiant', 'souhvězdí Lva']], wiki: { t: 'Leonidy' } },
   kometa: { name: 'Jasná kometa', when: () => findTime(t => sunAltAt(t) < rad(-10)), look: true,
     txt: 'Párkrát za desetiletí přiletí kometa, kterou je vidět pouhým okem. Večer po setmění stojí nízko nad západem a její ohon míří od Slunce, které je pod obzorem. Tak to vypadalo třeba v říjnu 2024 s kometou Tsuchinshan–ATLAS.', note: 'Kometa v modelu je ukázka, ne skutečná kometa na nastavené datum. Jasné komety nejde dlouho dopředu předpovědět.',
@@ -38,11 +38,11 @@ const SKY_FX = {
     txt: 'Když Slunce vyvrhne obří oblak nabitých částic a ten narazí do Země, rozzáří se vysoko v atmosféře kyslík a dusík. U pólů je polární záře častá, u nás jen při nejsilnějších magnetických bouřích, nízko nad severním obzorem.', note: 'Zelenou barvu dává kyslík ve výšce asi 100 až 200 km, červenou kyslík ještě výš, nad 200 km. Z Česka byla výrazná polární záře vidět třeba v květnu a říjnu 2024.',
     facts: [['Výška', '80 až 500 km'], ['U nás je vidět', 'na severu, vzácně'], ['Zelená', 'kyslík'], ['Červená', 'kyslík ve větší výšce']], wiki: { t: 'Polární záře' } },
   zatmeni: { name: 'Zatmění Měsíce', ico: '🌘', when: () => { const e = ECLIPSES.moon.find(e => e[0] > simMs - 864e5); return e ? e[0] - 75 * 6e4 : null; }, look: true,
-    txt: 'Při úplňku se Měsíc dostane do stínu Země. Nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou, stejně červené jako při západu Slunce. Model přepne na nejbližší skutečné zatmění viditelné z Evropy.', note: 'Data zatmění: NASA. Zatmění Měsíce je vidět ze všech míst, kde je Měsíc zrovna nad obzorem, a dívat se na něj je úplně bezpečné.',
-    facts: [['Kdy', 'jen při úplňku'], ['Barva', 'tmavě červená až měděná'], ['Trvá', 'až kolem 4 hodin, úplná fáze nejvýš asi 1 hodinu 45 minut']], wiki: { t: 'Zatmění Měsíce' } },
+    txt: 'Při úplňku se Měsíc dostane do stínu Země. Nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou, stejně červené jako při západu Slunce. Model přepne na nejbližší částečné nebo úplné zatmění viditelné z Evropy.', note: 'Data zatmění: NASA. Zatmění Měsíce je vidět ze všech míst, kde je Měsíc zrovna nad obzorem, a dívat se na něj je úplně bezpečné.',
+    facts: [['Kdy', 'jen při úplňku'], ['Barva', 'tmavě červená až měděná'], ['Trvá', 'až kolem 4 hodin, úplná fáze nejvýš asi 1 hodinu 47 minut']], wiki: { t: 'Zatmění Měsíce' } },
   druzice: { name: 'Družice', when: () => findTime(t => sunAltAt(t) < rad(-8)), look: false,
     txt: 'Po setmění je vidět, jak po obloze pomalu a bez blikání plují světelné tečky. Jsou to družice, které jsou vysoko ještě na slunci a odrážejí jeho světlo. Za pár minut přeletí celou oblohu. Řada teček za sebou je vlak družic Starlink krátce po startu.', note: 'Družice v modelu letí po náhodných drahách, skutečné přelety se počítají z jejich drah. Nejjasnější je Mezinárodní vesmírná stanice.',
-    facts: [['Kdy jsou vidět', 'hlavně 1 až 2 hodiny po západu a před východem Slunce'], ['Na oběžné dráze', 'kolem 17 tisíc funkčních družic, dvě třetiny z nich jsou Starlink'], ['Nejjasnější', 'Mezinárodní vesmírná stanice']], wiki: { t: 'Umělá družice' } },
+    facts: [['Kdy jsou vidět', 'hlavně 1 až 2 hodiny po západu a před východem Slunce'], ['Na oběžné dráze', 'asi 16 tisíc funkčních družic, většina z nich patří do sítě Starlink'], ['Nejjasnější', 'Mezinárodní vesmírná stanice']], wiki: { t: 'Umělá družice' } },
 };
 let skyFx = null;
 const fxOn = key => !!(info && info.fx === key && L.id === 'obloha');

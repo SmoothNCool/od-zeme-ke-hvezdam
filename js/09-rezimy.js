@@ -21,11 +21,11 @@ const ECLIPSES = {
     [Date.UTC(2030, 5, 1, 6, 29), 'prstencové zatmění Slunce. Prstenec uvidí v Řecku a Turecku, u nás Měsíc zakryje část Slunce'],
     [Date.UTC(2030, 10, 25, 6, 52), 'úplné zatmění Slunce, vidět bude v jižní Africe a v Austrálii']],
   moon: [[Date.UTC(2028, 0, 12, 4, 14), 'částečné zatmění Měsíce, vidět bude i z Evropy'],
-    [Date.UTC(2028, 6, 6, 18, 21), 'částečné zatmění Měsíce, vidět bude i z Evropy'],
+    [Date.UTC(2028, 6, 6, 18, 21), 'částečné zatmění Měsíce, u nás jen závěr při východu Měsíce'],
     [Date.UTC(2028, 11, 31, 16, 53), 'úplné zatmění Měsíce na Silvestra, vidět bude i z Evropy'],
-    [Date.UTC(2029, 5, 26, 3, 23), 'úplné zatmění Měsíce, vidět bude i z Evropy'],
+    [Date.UTC(2029, 5, 26, 3, 23), 'úplné zatmění Měsíce, u nás začátek před západem Měsíce nad ránem'],
     [Date.UTC(2029, 11, 20, 22, 43), 'úplné zatmění Měsíce, vidět bude i z Evropy'],
-    [Date.UTC(2030, 5, 15, 18, 35), 'částečné zatmění Měsíce, vidět bude i z Evropy']],
+    [Date.UTC(2030, 5, 15, 18, 35), 'částečné zatmění Měsíce, u nás jen závěr při východu Měsíce']],
 };
 for (const k in ECLIPSES) for (const [t] of ECLIPSES[k]) { // každé datum musí padnout na nov, resp. úplněk
   const off = Math.abs(((moonPhi(t) - (k === 'sun' ? 0 : Math.PI)) / TAU + 1.5) % 1 - .5) * TAU;
