@@ -310,3 +310,18 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #nav2{right:max(16px,env(safe-area-inset-right,0px))}
 #nav2 .pill{min-height:40px;background:var(--panel)}
 @media (min-width:1100px){#brand,#nav2{display:flex}#topicsB,#gamesB{display:none}}
+/* horní lišta: plná, s oddělovací linkou; pohledy jsou záložky s podtržením, ne tlačítka */
+#levels{background:rgba(3,10,18,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);gap:4px;padding:0 12px;min-height:54px;align-items:stretch}
+#levels button{background:none;border:0;border-radius:0;border-block:2px solid transparent;color:var(--muted);padding:0 14px;min-height:54px;font-family:var(--display);font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+#levels button:hover{color:var(--ink)}
+#levels button[aria-pressed="true"]{background:none;color:var(--ink);border-color:transparent;border-bottom-color:var(--sun)}
+#brand,#nav2{top:0;min-height:54px;z-index:1}
+#nav2 .pill{background:none;border:0;color:var(--muted);font-family:var(--display);font-weight:600;font-size:15.5px;min-height:54px}
+#nav2 .pill:hover{color:var(--ink)}
+/* druhá řada: souvislý přepínač na plném podkladu, aby byl čitelný i nad světlou scénou */
+#sub{width:fit-content;max-width:calc(100vw - 16px);margin:10px auto 0;padding:4px;gap:2px;background:rgba(3,10,18,.94);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(16px);flex-wrap:wrap}
+#sub:empty{display:none}
+#sub button{background:none;border:0;border-radius:8px;min-height:34px;padding:0 13px;color:var(--muted);font-size:14px}
+#sub button:hover{color:var(--ink)}
+#sub button[aria-pressed="true"]{background:var(--sun);color:var(--sun-ink)}
+@media (max-width:700px){#levels{min-height:48px;justify-content:space-around;padding:0 4px}#levels button{min-height:48px;padding:0 9px;font-size:15px}#sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sub::-webkit-scrollbar{display:none}#sub button{flex:none;min-height:36px;font-size:13px;padding:0 7px}}
