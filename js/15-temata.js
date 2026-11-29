@@ -28,24 +28,33 @@ async function openCatalog(push = true) {
 function closeCatalog(restore = true) { if (topicsEl.hidden) return; topicsEl.hidden = true; if (restore) leaveTopics(); }
 function leaveTopics() { holdUrl(false); setTopicUrl(ROOT + '#' + L.id, true); document.title = 'Od Země ke hvězdám'; }
 
+// načtení modulu tématu; kliknutí na „Spustit průvodce“ na něj počká (na stránce pro vyhledávače je tlačítko v HTML dřív, než modul dorazí)
+let topicP = Promise.resolve();
+async function loadTopic(slug, el) {
+  if (topic && topic.slug === slug) return;
+  let mod, tpl;
+  try { [mod, tpl] = await Promise.all([import(ROOT + 'temata/' + slug + '.mjs'), import(ROOT + 'temata/sablona.mjs')]); }
+  catch (e) { const p = document.createElement('p'); p.textContent = 'Tohle téma se nepodařilo načíst. Zkus to prosím znovu.'; el.replaceChildren(p, pill('Zavřít', () => closeTopic())); delete el.dataset.slug; return; }
+  topic = mod.default;
+  // na stránce vygenerované pro vyhledávače už článek je, jinak se vykreslí ze stejné šablony
+  if (el.dataset.slug !== slug) { el.innerHTML = tpl.clanek(topic); el.dataset.slug = slug; }
+  document.title = topic.title + ' · Od Země ke hvězdám';
+}
 async function openTopic(slug, autostart, push = true) {
   closeCatalog(false); if (tour) endTour();
   const el = clanekEl();
-  if (!topic || topic.slug !== slug) {
-    let mod, tpl;
-    try { [mod, tpl] = await Promise.all([import(ROOT + 'temata/' + slug + '.mjs'), import(ROOT + 'temata/sablona.mjs')]); }
-    catch (e) { const p = document.createElement('p'); p.textContent = 'Tohle téma se nepodařilo načíst. Zkus to prosím znovu.'; el.replaceChildren(p, pill('Zavřít', () => closeTopic())); delete el.dataset.slug; el.hidden = false; document.body.classList.add('tema'); return; }
-    topic = mod.default;
-    // na stránce vygenerované pro vyhledávače už článek je, jinak se vykreslí ze stejné šablony
-    if (el.dataset.slug !== slug) { el.innerHTML = tpl.clanek(topic); el.dataset.slug = slug; }
-  }
-  $('#clanekGo').onclick = () => { el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }); };
-  $('#clanekX').onclick = () => closeTopic();
-  const k = el.querySelector('.kicker a'); if (k) k.onclick = e => { e.preventDefault(); openCatalog(); };
-  closeAll(); el.hidden = false; el.scrollTop = 0; holdUrl(true); setTopicUrl(topicUrl(slug), push); document.title = topic.title + ' · Od Země ke hvězdám';
-  document.body.classList.add('tema'); resize();
-  if (autostart) $('#clanekGo').click();
+  closeAll(); el.hidden = false; holdUrl(true); setTopicUrl(topicUrl(slug), push); document.body.classList.add('tema'); resize();
+  topicP = loadTopic(slug, el); await topicP; el.scrollTop = 0;
+  if (autostart && topic) startGuide();
 }
+function startGuide() { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }); }
+document.addEventListener('click', async e => {
+  const t = e.target.closest('#clanekGo,#clanekX,#clanek .kicker a'); if (!t) return;
+  e.preventDefault();
+  if (t.id === 'clanekX') return closeTopic();
+  if (t.id !== 'clanekGo') return openCatalog();
+  await topicP; if (topic && !tour) startGuide();
+});
 function closeTopic(restore = true) {
   if (!topic && !document.body.classList.contains('tema')) return;
   if (tour) { tour.onEnd = null; endTour(); }
