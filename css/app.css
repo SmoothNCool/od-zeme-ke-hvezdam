@@ -357,3 +357,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
   body.reading #nav2{right:auto}
   #dock{left:172px}
 }
+#zoom button{display:grid;place-items:center;color:var(--ink);font-family:var(--body);font-weight:500}
+#zoom button:hover{border-color:var(--sun);color:var(--sun)}
+@media (min-width:1100px){#zoom #topicsB,#zoom #gamesB{display:none}}
+@media (max-width:700px){#sub{justify-content:flex-start}}

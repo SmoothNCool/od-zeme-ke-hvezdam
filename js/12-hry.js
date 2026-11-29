@@ -76,7 +76,7 @@ const gEl = document.createElement('div'); gEl.id = 'games'; gEl.hidden = true;
 gEl.innerHTML = '<strong>Hry</strong><div class="gl"></div>';
 gEl.querySelector('.gl').append(...GAMES.map(([ico, name, sub, fn]) => { const b = document.createElement('button'); b.className = 'tile'; const i = document.createElement('span'), t = document.createElement('b'), s = document.createElement('small'); i.textContent = ico; t.textContent = name; s.textContent = sub; b.append(i, t, s); b.onclick = () => { gEl.hidden = true; $('#gamesB').setAttribute('aria-expanded', false); fn(); }; return b; }));
 document.body.append(gEl);
-$('#zoom').insertBefore(Object.assign(document.createElement('button'), { id: 'gamesB', title: 'Hry', textContent: '🎲' }), $('#setB').nextSibling);
+$('#zoom').insertBefore(Object.assign(document.createElement('button'), { id: 'gamesB', title: 'Hry', innerHTML: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>' }), $('#setB').nextSibling);
 $('#gamesB').setAttribute('aria-label', 'Hry'); $('#gamesB').setAttribute('aria-expanded', 'false');
 panels.gamesB = '#games';
 // na telefonu se při otevřeném panelu karta sbalí, jinak by se oba nevešly
