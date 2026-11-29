@@ -3,7 +3,7 @@
 const gS = new THREE.Group(); scene.add(gS);
 const gOrb = new THREE.Group(), gPath = new THREE.Group(); gS.add(gOrb); gOrb.add(gPath); // gPath = dráhy planet, jdou vypnout jako vrstva
 // // všechno, co v režimu skutečných velikostí mizí
-gS.add(new THREE.PointLight(0xffffff, 1.5, 0), new THREE.AmbientLight(0xffffff, .3));
+gS.add(new THREE.PointLight(0xffffff, 1.6, 0), new THREE.AmbientLight(0xffffff, .07));
 // povrch Slunce se převaluje (dvě posouvané vrstvy textury), u okraje tmavne jako doopravdy a kolem má korónu
 sunT.wrapS = sunT.wrapT = THREE.RepeatWrapping;
 const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3, 64, 40), new THREE.ShaderMaterial({ uniforms: { map: { value: sunT }, t: { value: 0 } },

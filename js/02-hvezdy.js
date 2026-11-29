@@ -20,11 +20,11 @@ const milky = (() => {
 })();
 const starTex = canvasTex((g, s) => { // hvězda má plné jádro a krátkou záři, aby nebyla jen mlhavá skvrna
   const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.38, 'rgba(255,255,255,1)'); r.addColorStop(.6, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.14, 'rgba(255,255,255,.9)'); r.addColorStop(.3, 'rgba(255,255,255,.28)'); r.addColorStop(.6, 'rgba(255,255,255,.06)'); r.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = r; g.fillRect(0, 0, s, s);
 }, 64);
 const skyPos = (ra, dec) => eqToScene(ra / 15, dec).multiplyScalar(2400);
-const starMats = [[1.5, 9], [3, 6], [4.2, 4], [9, 2.6]].map(([maxMag, size], i, a) => { // jasnější hvězda = větší tečka
+const starMats = [[1.5, 11], [3, 7], [4.2, 4.5], [9, 2.6]].map(([maxMag, size], i, a) => { // jasnější hvězda = větší tečka
   const flat = [];
   for (const [ra, dec, mag] of SKY.stars) if (mag < maxMag && mag >= (i ? a[i - 1][0] : -9)) { const q = skyPos(ra, dec); flat.push(q.x, q.y, q.z); }
   const m = new THREE.PointsMaterial({ color: 0xffffff, size, sizeAttenuation: false, map: starTex, transparent: true, depthWrite: false });
