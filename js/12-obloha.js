@@ -70,7 +70,8 @@ const radMark = new THREE.Object3D(); gO.add(radMark);
 label('Radiant', radMark, 0, () => !!(info && SKY_FX[info.fx] && SKY_FX[info.fx].radiant && L.id === 'obloha' && radMark.position.y > 60), null, 'star');
 let showerWait = 0;
 // meteor: svítící hlava letí z a do b a táhne za sebou slábnoucí stopu; pak zhasne
-const MET_FLY = .55, MET_FADE = .5;
+// pomalejší než doopravdy, aby šel meteor stihnout chytit; chytat jde, dokud je vidět stopa
+const MET_FLY = 1.1, MET_FADE = 1.3;
 const pos0 = (g, a) => { for (let i = 0; i < 3; i++) g.attributes.position.setXYZ(i, a.x, a.y, a.z); };
 function spawnMeteor(a, b, color) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Array(9).fill(0), 3)); // trojúhelník: špička vzadu, základna v hlavě
@@ -180,7 +181,7 @@ const catchEl = document.createElement('div'); catchEl.id = 'catch'; catchEl.hid
 renderer.domElement.addEventListener('pointerup', e => {
   if (L.id !== 'obloha' || !meteors.children.length) return;
   for (const m of meteors.children) {
-    const u = m.userData; if (u.t > MET_FLY + .3) continue; // zhaslý meteor už chytit nejde
+    const u = m.userData; if (u.t > MET_FLY + MET_FADE) continue;
     // stačí ťuknout kamkoli na jeho stopu, meteor je rychlý
     const scr = v3 => { const p = v3.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; }, h = scr(u.head.position), a0 = scr(u.a);
     const dx = h[0] - a0[0], dy = h[1] - a0[1], l2 = dx * dx + dy * dy || 1, k = THREE.MathUtils.clamp(((e.clientX - a0[0]) * dx + (e.clientY - a0[1]) * dy) / l2, 0, 1);

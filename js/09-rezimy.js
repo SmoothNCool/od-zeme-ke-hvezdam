@@ -67,10 +67,15 @@ function toggleSizes() {
   acts();
 }
 const QUIZ = [['Saturn', 'Najdi planetu s prstenci.'], ['Země', 'Najdi planetu, na které bydlíme.'], ['Mars', 'Najdi červenou planetu.'],
-  ['Jupiter', 'Najdi největší planetu.'], ['Slunce', 'Najdi hvězdu, která nám svítí.'], ['Merkur', 'Najdi planetu, která je nejblíž u Slunce.']];
+  ['Jupiter', 'Najdi největší planetu.'], ['Slunce', 'Najdi hvězdu, která nám svítí.'], ['Merkur', 'Najdi planetu, která je nejblíž u Slunce.'],
+  ['Venuše', 'Najdi nejteplejší planetu.'], ['Uran', 'Najdi planetu, která obíhá položená na boku.'], ['Neptun', 'Najdi planetu, která je od Slunce nejdál.'],
+  ['Jupiter', 'Najdi planetu s Velkou rudou skvrnou.'], ['Mars', 'Najdi planetu s nejvyšší sopkou Sluneční soustavy.'], ['Merkur', 'Najdi nejmenší planetu.'],
+  ['Saturn', 'Najdi planetu, která by plavala na vodě.'], ['Venuše', 'Najdi planetu, která je skoro stejně velká jako Země.']];
 const starsRow = () => game.stars ? '⭐'.repeat(game.stars) : 'Za každou správnou odpověď je hvězdička.';
 function ask() {
-  let q; do q = QUIZ[Math.random() * QUIZ.length | 0]; while (q === game.q);
+  // otázky se losují bez opakování: až když dojdou všechny, zamíchají se znovu (a nová sada nezačne tou, která právě byla)
+  if (!game.bag || !game.bag.length) { game.bag = [...QUIZ].sort(() => Math.random() - .5); if (game.bag[game.bag.length - 1] === game.q) game.bag.reverse(); }
+  const q = game.bag.pop();
   game.q = q; game.wait = false; card({ name: 'Najdi planetu', txt: q[1], note: starsRow(), say: q[1] }); say(q[1]);
 }
 function answer(p) {
