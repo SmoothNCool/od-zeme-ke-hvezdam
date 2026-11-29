@@ -19,7 +19,9 @@ const TOUR_S = 11; // sekund na jednu zastávku
 let tour = null;
 const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(e => e.textContent === text); if (e) e.click(); };
 // co smí kroky témat v aplikaci dělat
-const TEMA_API = { tap: tourTap, night: () => goNight(), fx: key => startFx(key) };
+const TEMA_API = { tap: tourTap, night: () => goNight(), fx: key => startFx(key), speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
+  // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
+  near: k => { flyTo = null; camera.position.sub(controls.target).multiplyScalar(k).add(controls.target); } };
 function tourStep(n) {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait);
   if (n >= tour.steps.length) return endTour();

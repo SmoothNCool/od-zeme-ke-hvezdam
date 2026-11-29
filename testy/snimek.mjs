@@ -65,4 +65,4 @@ try {
     if (s.wait) await sleep(s.wait);
     if (s.shot) await shot(s.shot);
   }
-} finally { if (errors.length) console.log(errors.join(' | ')); ws.close(); chrome.kill(); server.close(); await sleep(300); fs.rmSync(profile, { recursive: true, force: true }); }
+} finally { if (errors.length) console.log(errors.join(' | ')); ws.close(); chrome.kill(); server.close(); await sleep(300); try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch (e) { /* Chrome ještě drží soubor, dočasnou složku uklidí systém */ } }

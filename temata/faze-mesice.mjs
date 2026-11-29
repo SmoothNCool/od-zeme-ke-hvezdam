@@ -1,0 +1,29 @@
+// Téma: fáze Měsíce. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
+export default {
+  slug: 'faze-mesice', ico: '🌙', group: 'Země', thumb: 1, title: 'Fáze Měsíce: proč Měsíc dorůstá a couvá',
+  perex: 'Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.',
+  sections: [
+    { h: 'Jak fáze Měsíce vznikají', p: [
+      'Slunce svítí vždy na polovinu Měsíce, stejně jako svítí na polovinu Země. Měsíc ale obíhá kolem Země, a tak se mění, jak velkou část té osvětlené poloviny od nás vidíme.',
+      'Když je Měsíc zhruba mezi Zemí a Sluncem, je k nám obrácená jeho neosvětlená strana a je nov. Když je na opačné straně než Slunce, vidíme osvětlenou polovinu celou a je úplněk. Mezi tím vidíme srpek, polovinu kotouče nebo víc než polovinu.',
+      'Fáze nezpůsobuje stín Země. Ten na Měsíc dopadne jen při zatmění Měsíce.' ] },
+    { h: 'Osm fází Měsíce', p: [
+      'Koloběh začíná novem. Následuje dorůstající srpek, první čtvrť, dorůstající Měsíc a úplněk. Pak Měsíc couvá: couvající Měsíc, poslední čtvrť, couvající srpek a znovu nov.' ] },
+    { h: 'Jak dlouho trvá jeden koloběh', p: [
+      'Od novu k dalšímu novu uběhne asi 29 a půl dne. Samotný oběh kolem Země přitom Měsíci trvá jen asi 27 dní. Země se totiž mezitím posune po své dráze kolem Slunce, takže Měsíc musí popojet o kus dál, aby se dostal do stejné polohy vůči Slunci.',
+      'Měsíc se kolem své osy otočí za stejnou dobu, za jakou oběhne Zemi. Proto k nám má obrácenou pořád stejnou stranu.' ] },
+  ],
+  steps: [
+    { view: 'mesic', run: a => { a.speed(5); a.near(.5); }, text: 'Měsíc obíhá kolem Země. Slunce svítí vždy na jeho polovinu, tu obrácenou ke Slunci.' },
+    { view: 'mesic', keep: true, text: 'Ze Země vidíme z té osvětlené poloviny pokaždé jinou část. Když je Měsíc mezi námi a Sluncem, je nov. Když je na opačné straně, je úplněk.' },
+    { view: 'mesic', keep: true, text: 'Od novu k novu uběhne asi 29 a půl dne. Stín Země s fázemi nesouvisí, ten na Měsíc dopadne jen při zatmění.' },
+  ],
+  facts: [['Od novu k novu', 'asi 29 a půl dne'], ['Oběh kolem Země', 'asi 27 dní'], ['Osvětlená část', 'vždy polovina Měsíce'], ['K Zemi obrácená', 'stále stejná strana']],
+  sources: [
+    ['Moon Phases (NASA)', 'https://science.nasa.gov/moon/moon-phases/'],
+    ['Moon: Facts (NASA)', 'https://science.nasa.gov/moon/facts/'],
+    ['Top Moon Questions (NASA)', 'https://science.nasa.gov/moon/top-moon-questions/'],
+    ['What Are the Moon\'s Phases? (NASA Space Place)', 'https://spaceplace.nasa.gov/moon-phases/en/'],
+    ['Moon Fact Sheet (NASA NSSDC)', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html'],
+  ],
+};

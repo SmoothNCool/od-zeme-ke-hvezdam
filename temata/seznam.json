@@ -1,5 +1,23 @@
 [
  {
+  "slug": "faze-mesice",
+  "ico": "🌙",
+  "group": "Země",
+  "title": "Fáze Měsíce: proč Měsíc dorůstá a couvá",
+  "perex": "Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.",
+  "img": "temata/nahledy/faze-mesice.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "rocni-obdobi",
+  "ico": "🍂",
+  "group": "Země",
+  "title": "Roční období: proč je v létě teplo a v zimě zima",
+  "perex": "Roční období způsobuje sklon zemské osy, ne vzdálenost od Slunce. Polokoule přikloněná ke Slunci má léto, protože na ni světlo dopadá strměji a den je delší.",
+  "img": "temata/nahledy/rocni-obdobi.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "meteoricke-roje",
   "ico": "🌠",
   "group": "Obloha",
