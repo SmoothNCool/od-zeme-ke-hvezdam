@@ -18,7 +18,7 @@ PROBES.forEach(([name, lon, lat, cardO]) => {
   o.position.set(Math.cos(b) * Math.cos(l) * probeR, Math.sin(b) * probeR, -Math.cos(b) * Math.sin(l) * probeR); gOrb.add(o);
   const path = new THREE.Line(new THREE.BufferGeometry().setFromPoints([o.position.clone().multiplyScalar(.15), o.position.clone()]), new THREE.LineDashedMaterial({ color: 0x8d9bd6, dashSize: .8, gapSize: .6, transparent: true, opacity: .6 }));
   path.computeLineDistances(); gOrb.add(path); o.userData.path = path;
-  label(name, o, .35, () => inS() && !sizes && !!lay.sondy, () => showInfo(cardO));
+  label(name, o, .35, () => inS() && !sizes && !!lay.sondy && (W > 700 || kapI === 6), () => showInfo(cardO)); // na telefonu jen v kapitole Okraj soustavy, jinak je jmenovek moc
   PROBES.objs = (PROBES.objs || []).concat(o, path);
 });
 
@@ -27,12 +27,12 @@ const HISTORY = [
   ['1957', 'Sputnik 1', 'První umělá družice Země. Kovová koule s anténami obletěla Zemi za 96 minut a vysílala pípání, které chytali radioamatéři po celém světě.', '4. října 1957', 'Sputnik 1'],
   ['1957', 'Lajka', 'Fenka Lajka byla prvním živým tvorem na oběžné dráze. Start přežila, ale po několika hodinách zemřela, protože se kabina přehřála. S jejím návratem se nepočítalo.', '3. listopadu 1957', 'Lajka'],
   ['1961', 'Jurij Gagarin', 'První člověk ve vesmíru. V lodi Vostok 1 jednou obletěl Zemi, let trval 108 minut.', '12. dubna 1961', 'Jurij Gagarin'],
-  ['1963', 'Valentina Těreškovová', 'První žena ve vesmíru. Za tři dny obletěla Zemi 48krát.', '16. června 1963', 'Valentina Těreškovová'],
+  ['1963', 'Valentina Těreškovová', 'První žena ve vesmíru. Za necelé tři dny obletěla Zemi 48krát.', '16. června 1963', 'Valentina Těreškovová'],
   ['1965', 'Alexej Leonov', 'První výstup do volného prostoru. Mimo loď strávil 12 minut a skafandr se mu nafoukl tak, že se do lodi sotva vrátil.', '18. března 1965', 'Alexej Leonov'],
   ['1969', 'Apollo 11', 'První lidé na Měsíci. Neil Armstrong a Buzz Aldrin prošli po povrchu, Michael Collins čekal na oběžné dráze. Celkem na Měsíci chodilo 12 lidí, naposledy v roce 1972.', '20. července 1969', 'Apollo 11'],
   ['1977', 'Voyager 1 a 2', 'Dvě sondy odstartovaly na cestu k obřím planetám. Dnes jsou nejdál ze všech lidských výrobků.', 'srpen a září 1977', 'Voyager 1'],
   ['1978', 'Vladimír Remek', 'První Čechoslovák ve vesmíru a zároveň první člověk ve vesmíru, který nebyl z USA ani ze Sovětského svazu. Strávil týden na stanici Saljut 6.', '2. března 1978', 'Vladimír Remek'],
-  ['1990', 'Hubbleův dalekohled', 'Dalekohled na oběžné dráze nad atmosférou, která rozmazává obraz. Jeho snímky ukázaly, jak starý je vesmír, a staly se slavnými po celém světě.', '24. dubna 1990', 'Hubbleův vesmírný dalekohled'],
+  ['1990', 'Hubbleův dalekohled', 'Dalekohled na oběžné dráze nad atmosférou, která rozmazává obraz. Pomohl změřit, jak starý je vesmír. Jeho snímky se staly slavnými po celém světě.', '24. dubna 1990', 'Hubbleův vesmírný dalekohled'],
   ['1998', 'Mezinárodní vesmírná stanice', 'Začala stavba ISS, největší stavby ve vesmíru. Od listopadu 2000 se na ní posádky střídají bez přestávky.', '20. listopadu 1998', 'Mezinárodní vesmírná stanice'],
   ['2004', 'Cassini u Saturnu', 'Sonda Cassini začala obíhat Saturn a 13 let zkoumala jeho prstence a měsíce. Její výsadkový modul Huygens přistál na měsíci Titan.', '1. července 2004', 'Cassini-Huygens'],
   ['2012', 'Curiosity na Marsu', 'Vozítko velké jako auto přistálo na Marsu a zjistilo, že tam kdysi byla jezera vhodná pro život.', '6. srpna 2012', 'Mars Science Laboratory'],
