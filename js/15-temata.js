@@ -80,11 +80,13 @@ function routeTopics(push) {
 }
 // místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
 const misto = (text, slug, obj, r, show) => label(text, obj, r, show, () => openTopic(slug), 'misto');
-misto('Fáze Měsíce', 'faze-mesice', moon, .27, () => L.id === 'mesic');
-misto('Zatmění Měsíce', 'zatmeni-mesice', moon, .27, () => L.id === 'mesic' && !ecl);
+// místa kolem Měsíce sedí na jeho dráze tam, kde se úkaz děje: zatmění Slunce mezi Zemí a Sluncem, zatmění Měsíce ve stínu za Zemí, čtvrť z boku
+const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0, z); gE.add(o); return o; };
+misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');
+misto('Zatmění Měsíce', 'zatmeni-mesice', mistoAt(-MOON_D, 0), 0, () => L.id === 'mesic' && !ecl);
 misto('Roční období', 'rocni-obdobi', yEarth, 2.5, () => L.id === 'rok');
 misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && kapI === 5);
-misto('Zatmění Slunce', 'zatmeni-slunce', earth, 1, () => L.id === 'mesic' && !ecl);
+misto('Zatmění Slunce', 'zatmeni-slunce', mistoAt(MOON_D, 0), 0, () => L.id === 'mesic' && !ecl);
 misto('Skutečné velikosti planet', 'skutecne-velikosti', planets[4].holder, planets[4].r, () => inS() && !sizes && !focus && kapI === 5);
 misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && kapI === 6 && comet.holder.visible);
 misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
@@ -93,9 +95,9 @@ misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez'
 const mistoCut2 = new THREE.Object3D(); mistoCut2.position.copy(cutAt(3.6, .4)); cutG.add(mistoCut2);
 misto('Sopky', 'sopky', mistoCut2, 0, () => L.id === 'rez');
 misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);
-misto('Družice na obloze', 'druzice', iss, .05, () => L.id === 'zeme' && kapI === 3);
+misto('Družice na obloze', 'druzice', orbMarks.leo, 0, () => orbG.visible);
 misto('Galaxie v Andromedě', 'andromeda', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 8);
-misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 9);
+misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 9 && era > .2 && era < .5);
 misto('Slunce, naše hvězda', 'slunce', sunMesh, 3, () => inS() && !sizes && kapI === 5);
 misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && kapI === 6 && !!lay.sondy);
 misto('Přistání na Měsíci', 'pristani-na-mesici', moon, .27, () => L.id === 'mesic');

@@ -11,7 +11,8 @@ export default {
       'Sluneční soustavu jako celek ale neopustily. Daleko za Kuiperovým pásem astronomové předpokládají Oortův oblak, obrovskou zásobárnu ledových těles. K jejímu vnitřnímu okraji doletí Voyager 1 asi za 300 let.' ] },
   ],
   steps: [
-    { view: 'soustava', run: a => a.tap('Kuiperův pás'), text: 'Za drahou Neptunu začíná Kuiperův pás, prstenec ledových těles. Jeho hlavní část leží 30 až 50krát dál od Slunce než Země.' },
+    { view: 'soustava', run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'V téhle kapitole jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce, Země je skoro u něj.' },
+    { view: 'soustava', keep: true, run: a => a.tap('Kuiperův pás'), text: 'Za drahou Neptunu začíná Kuiperův pás, prstenec ledových těles. Jeho hlavní část leží 30 až 50krát dál od Slunce než Země.' },
     { view: 'soustava', run: a => a.tap('Pluto, trpasličí planeta'), text: 'Patří do něj i Pluto. Od roku 2006 se řadí mezi trpasličí planety.' },
     { view: 'soustava', run: a => a.tap('New Horizons'), text: 'Sonda New Horizons proletěla kolem Pluta 14. července 2015 a poslala první podrobné snímky jeho povrchu.' },
     { view: 'soustava', run: a => a.tap('Voyager 1'), text: 'Nejdál doletěly sondy Voyager, obě odstartovaly v roce 1977. Voyager 1 v srpnu 2012 opustil bublinu slunečního větru a letí mezihvězdným prostorem.' },

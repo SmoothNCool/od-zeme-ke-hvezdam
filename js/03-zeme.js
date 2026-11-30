@@ -34,7 +34,7 @@ const MOON_D = 5;
 const moonPivot = new THREE.Group(); gE.add(moonPivot);
 const moon = new THREE.Mesh(new THREE.SphereGeometry(.27, 32, 24), new THREE.MeshLambertMaterial({ map: moonT }));
 moon.position.x = MOON_D; moonPivot.add(moon);
-gE.add(ring(MOON_D));
+const moonRing = ring(MOON_D); gE.add(moonRing);
 const eLight = new THREE.DirectionalLight(0xffffff, 1.25); eLight.position.copy(SUN_DIR).multiplyScalar(10); gE.add(eLight);
 gE.add(new THREE.AmbientLight(0xffffff, .04));
 const farSun = glow(0xffe2a0, 18); farSun.position.copy(SUN_DIR).multiplyScalar(45); gE.add(farSun);

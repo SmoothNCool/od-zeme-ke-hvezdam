@@ -13,10 +13,10 @@ export default {
       'Z měření reliktního záření pochází i dnešní odhad stáří vesmíru, asi 13,8 miliardy let.' ] },
   ],
   steps: [
-    { view: 'vesmir', run: a => a.near(1.9), text: 'Ze všech směrů oblohy k nám přichází slabé mikrovlnné záření. Je to nejstarší světlo, jaké můžeme pozorovat.' },
-    { view: 'vesmir', keep: true, text: 'Vyrazilo na cestu asi 380 000 let po velkém třesku, když vesmír zchladl natolik, že vznikly první atomy.' },
+    { view: 'vesmir', run: a => { a.near(1.9); a.era(.3); }, text: 'Ze všech směrů oblohy k nám přichází slabé mikrovlnné záření. Je to nejstarší světlo, jaké můžeme pozorovat.' },
+    { view: 'vesmir', keep: true, run: a => a.era(.26), text: 'Vyrazilo na cestu asi 380 000 let po velkém třesku, když vesmír zchladl natolik, že vznikly první atomy.' },
     { view: 'vesmir', keep: true, text: 'V roce 1964 ho objevili Arno Penzias a Robert Wilson jako slabý šum v anténě, který přicházel z celé oblohy.' },
-    { view: 'vesmir', keep: true, text: 'Nepatrné rozdíly v jeho teplotě jsou stopy míst, kde byla hmota o trochu hustší. Z nich později vyrostly galaxie.' },
+    { view: 'vesmir', keep: true, run: a => a.era(.7), text: 'Nepatrné rozdíly v jeho teplotě jsou stopy míst, kde byla hmota o trochu hustší. Z nich později vyrostly galaxie.' },
   ],
   facts: [['Vzniklo', 'asi 380 000 let po velkém třesku'], ['Teplota dnes', 'asi 2,7 K'], ['Objev', '1964, Arno Penzias a Robert Wilson'], ['Nobelova cena', '1978'], ['Podrobně ho změřily', 'družice COBE, WMAP a Planck']],
   sources: [

@@ -323,7 +323,12 @@ try {
   await go('vesmir'); await sleep(800);
   check('vesmír: Místní skupina a Andromeda', await tapLabel('Galaxie v Andromedě') && await title() === 'Galaxie v Andromedě'); await shot('33-vesmir');
   await ev("[...document.querySelectorAll('#sub .dyn')].find(b => b.textContent === 'Kosmická pavučina').click()"); check('podmenu vesmíru mění kartu i pohled', await title() === 'Kosmická pavučina' && await until('__t.dist > 450', 5000));
-  await ev("document.querySelector('#kap-pocatek').click()"); check('kapitola Počátek má vlastní pozadí a dějiny vesmíru', await until("document.querySelector('#ttl').textContent === 'Počátek vesmíru' && cmb.visible", 6000) && await ev("document.querySelectorAll('#chipsB button').length") === 9);
+  await ev("document.querySelector('#kap-pocatek').click()"); check('kapitola Počátek začíná velkým třeskem a čas běží', await until("['Velký třesk', 'První minuty'].includes(document.querySelector('#ttl').textContent) && cmb.visible && era > 0 && era < .3", 8000) && await ev("document.querySelectorAll('#chipsB button').length") === 8);
+  await ev("(document.querySelector('#era').value = 520, document.querySelector('#era').dispatchEvent(new Event('input')))"); check('posuvník času: první hvězdy bez jmenovek dnešních galaxií', await title() === 'První hvězdy' && await ev("!eraRun && document.querySelector('#eraT').textContent") === '200 mil. let' && !(await tapLabel('Naše galaxie')));
+  await ev("[...document.querySelectorAll('#chipsB button')].find(b => b.textContent === 'Dnešní vesmír').click()"); check('zastávka Dnešní vesmír', await until("era === 1 && !cmb.visible && document.querySelector('#ttl').textContent === 'Dnešní vesmír'", 6000));
+  await ev("document.querySelector('#kap-vesmir').click()"); check('mimo Počátek je vesmír dnešní a posuvník času schovaný', await until("document.querySelector('#eraL').hidden && webU.uG.value === 1 && document.querySelector('#ttl').textContent === 'Vesmír'", 4000));
+  await ev("document.querySelector('#kap-obezna-draha').click()"); check('kapitola Oběžná dráha: dráhy družic, vlastní karta a Měsíc schovaný', await until("!tr && [...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent.startsWith('Geostac')) && __t.level === 'zeme' && orbG.visible && !moonPivot.visible && document.querySelector('#ttl').textContent === 'Oběžná dráha' && !!document.querySelector('#pribeh')", 9000) && await tapLabel('Geostacionární dráha, 35 786 km') && await title() === 'Geostacionární dráha');
+  await ev("document.querySelector('#kap-mesic').click()"); check('v kapitole Měsíc je Měsíc zpátky a dráhy družic pryč', await until("!tr && __t.level === 'mesic' && !orbG.visible && moonPivot.visible", 6000));
   await go('zeme'); check('Země má zase pohledy na Zemi v podmenu', await ev("!document.querySelector('#sub').hidden && !document.querySelector('#sub-zeme').hidden"));
 
   section('Ovládání');
@@ -383,7 +388,7 @@ try {
   await ev("document.querySelectorAll('#intro nav a')[4].click()");
   check('karta v atlasu otevře kapitolu a adresa ji drží', await until("__t.level === 'mesic' && location.hash === '#mesic' && document.querySelector('#intro').hidden && document.querySelector('#levels [aria-current]').id === 'kap-mesic'", 9000));
   await sleep(1300); await ev("document.querySelector('#kap-okraj-soustavy').click()");
-  check('krok v liště přepne kapitolu, Okraj soustavy otevře Kuiperův pás', await until("__t.level === 'soustava' && location.hash === '#okraj-soustavy' && document.querySelector('#ttl').textContent === 'Kuiperův pás'", 9000)); await sleep(1300); await shot('43b-kapitola');
+  check('krok v liště přepne kapitolu, Okraj soustavy ukáže skutečné vzdálenosti', await until("__t.level === 'soustava' && location.hash === '#okraj-soustavy' && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
   check('Okraj soustavy nemá podmenu planet a nabízí svůj příběh', await ev("document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
   await ev("document.querySelector('#kap-okraj-soustavy').click()");
   check('aktuální krok otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Okraj soustavy' && document.querySelector('#intro nav a.now b').textContent === 'Okraj soustavy'"));

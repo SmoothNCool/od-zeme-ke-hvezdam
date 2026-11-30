@@ -15,7 +15,7 @@ $('#read').onclick = () => {
 /* ---------- zatmění ---------- */
 // skutečná zatmění podle NASA (F. Espenak, Eclipses 2021–2030), čas největší fáze v UTC
 const ECLIPSES = {
-  sun: [[Date.UTC(2027, 7, 2, 10, 7), 'úplné zatmění Slunce. Celé Slunce se schová ve Španělsku a v Egyptě, u nás Měsíc zakryje jen jeho část'],
+  sun: [[Date.UTC(2027, 1, 6, 16, 0), 'prstencové zatmění Slunce, vidět bude v Chile a Argentině'], [Date.UTC(2027, 7, 2, 10, 7), 'úplné zatmění Slunce. Celé Slunce se schová ve Španělsku a v Egyptě, u nás Měsíc zakryje jen jeho část'],
     [Date.UTC(2028, 0, 26, 15, 9), 'prstencové zatmění Slunce, vidět bude ve Španělsku a v Jižní Americe'],
     [Date.UTC(2028, 6, 22, 2, 57), 'úplné zatmění Slunce, vidět bude v Austrálii'],
     [Date.UTC(2030, 5, 1, 6, 29), 'prstencové zatmění Slunce. Prstenec uvidí v Řecku a Turecku, u nás Měsíc zakryje část Slunce'],

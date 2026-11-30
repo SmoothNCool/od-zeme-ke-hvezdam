@@ -23,7 +23,7 @@ const LV = [
     txt: 'Kolem Slunce obíhá osm planet, trpasličí planety, komety a pás asteroidů. Pluto se od roku 2006 řadí mezi trpasličí planety, proto má čárkovanou dráhu. Ťukni na planetu nebo měsíc a přiletíme k nim.',
     note: 'Vzdálenosti a velikosti nejsou v měřítku, jinak by planety nebyly vidět. Polohy planet odpovídají nastavenému datu, dráhy mají skutečný sklon a tvar. Při rychlém čase model otáčení planet přibrzdí, aby nebyly rozmazané.' },
   { id: 'galaxie', ico: '🌌', name: 'Mléčná dráha', group: gG, cam: [0, 100, 92], min: 15, max: 200, def: 0, anchor: ourSun,
-    txt: 'Slunce je jedna ze stovek miliard hvězd Mléčné dráhy, spirální galaxie s příčkou. Ťukni na střed galaxie, mlhoviny a hvězdokupy a dozvíš se, co v nich je. Zelený kroužek kolem Slunce ukazuje, kde známe skoro všechny planety u jiných hvězd.',
+    txt: 'Slunce je jedna ze stovek miliard hvězd Mléčné dráhy, spirální galaxie s příčkou. Ťukni na střed galaxie, mlhoviny a hvězdokupy a dozvíš se, co v nich je. Zelený kroužek kolem Slunce ukazuje, kde leží většina známých planet u jiných hvězd.',
     note: 'Zvenku ji nikdo nevyfotil, žijeme uvnitř. Model ukazuje, jak si ji astronomové složili z měření.' },
   { id: 'vesmir', ico: '✨', name: 'Vesmír', group: gU, cam: [0, 50, 330], min: 40, max: 700, def: 0, anchor: ourGalaxy,
     txt: 'Mléčná dráha patří do Místní skupiny galaxií. Nejbližší velká galaxie je Andromeda, 2,5 milionu světelných let daleko. Každý obláček i tečka v pozadí je další galaxie s miliardami hvězd a v pozorovatelném vesmíru jich jsou stovky miliard. Galaxie se drží ve vláknech a kupách kolem obrovských prázdných bublin. Říká se tomu kosmická pavučina.',
@@ -42,9 +42,9 @@ const FACTS = {
   vesmir: [['Stáří', '13,8 miliardy let'], ['Galaxií', 'stovky miliard, možná i 2 biliony'], ['Nejbližší velká galaxie', 'Andromeda'], ['Daleko k Andromedě', '2,5 milionu světelných let'], ['Vesmír', 'se pořád rozpíná']],
   Slunce: [['Průměr', '1 392 000 km (109 Zemí vedle sebe)'], ['Teplota povrchu', '5 500 °C'], ['Teplota uprostřed', '15 milionů °C'], ['Stáří', '4,6 miliardy let'], ['Daleko od Země', '150 milionů km'], ['Světlo k nám letí', '8 minut'], ['Autem', '171 let'], ['Sondou (Parker)', '3 měsíce']],
   Merkur: [['Průměr', '4 879 km'], ['Daleko od Slunce', '58 milionů km'], ['Jedno otočení', '59 dní'], ['Rok', '88 dní'], ['Teplota', '−180 až 430 °C'], ['Měsíců', '0'], ['Autem', '88 let'], ['Sondou (Messenger)', '6 a půl roku']],
-  'Venuše': [['Průměr', '12 104 km'], ['Daleko od Slunce', '108 milionů km'], ['Jedno otočení', '243 dní, pozpátku'], ['Rok', '225 dní'], ['Teplota', '465 °C'], ['Měsíců', '0'], ['Autem', '43 let'], ['Sondou', 'asi 4 měsíce']],
+  'Venuše': [['Průměr', '12 104 km'], ['Daleko od Slunce', '108 milionů km'], ['Jedno otočení', '243 dní, pozpátku'], ['Rok', '225 dní'], ['Teplota', '465 °C'], ['Měsíců', '0'], ['Autem', '44 let'], ['Sondou', 'asi 4 měsíce']],
   'Země': [['Průměr', '12 742 km'], ['Daleko od Slunce', '150 milionů km'], ['Jedno otočení', '24 hodin'], ['Rok', '365 dní'], ['Průměrná teplota', '15 °C'], ['Měsíců', '1']],
-  Mars: [['Průměr', '6 779 km'], ['Daleko od Slunce', '228 milionů km'], ['Jedno otočení', '24 hodin 37 minut'], ['Rok', '687 dní'], ['Průměrná teplota', '−63 °C'], ['Měsíců', '2'], ['Autem', '63 let'], ['Sondou', 'asi 7 měsíců']],
+  Mars: [['Průměr', '6 779 km'], ['Daleko od Slunce', '228 milionů km'], ['Jedno otočení', '24 hodin 37 minut'], ['Rok', '687 dní'], ['Průměrná teplota', '−63 °C'], ['Měsíců', '2'], ['Autem', '62 let'], ['Sondou', 'asi 7 měsíců']],
   Jupiter: [['Průměr', '139 820 km (11 Zemí vedle sebe)'], ['Daleko od Slunce', '778 milionů km'], ['Jedno otočení', 'necelých 10 hodin'], ['Rok', '12 našich let'], ['Teplota v mracích', '−110 °C'], ['Měsíců', 'přes 110'], ['Autem', '670 let'], ['Sondou (Juno)', '5 let']],
   Saturn: [['Průměr', '116 460 km (9 Zemí vedle sebe)'], ['Daleko od Slunce', '1,4 miliardy km'], ['Jedno otočení', 'necelých 11 hodin'], ['Rok', '29 našich let'], ['Teplota v mracích', '−140 °C'], ['Měsíců', 'skoro 300'], ['Autem', '1 400 let'], ['Sondou (Cassini)', '7 let']],
   Uran: [['Průměr', '50 724 km (4 Země vedle sebe)'], ['Daleko od Slunce', '2,9 miliardy km'], ['Jedno otočení', '17 hodin, pozpátku'], ['Rok', '84 našich let'], ['Teplota v mracích', '−195 °C'], ['Měsíců', 'skoro 30'], ['Autem', '3 000 let'], ['Sondou (Voyager 2)', '8 a půl roku']],
@@ -66,7 +66,7 @@ const INFO = {
   Mesic: { name: 'Měsíc', txt: 'Náš nejbližší soused ve vesmíru. Je to velká kamenná koule plná kráterů. Vzduch tam není a voda jen jako led ukrytý v kráterech u pólů.', note: 'K Zemi je otočený pořád stejnou stranou.', facts: FACTS.mesic },
   Doma: { name: 'Výchozí místo', txt: 'Červená tečka je místo, pro které se počítá den a noc i obloha. Když je na osvětlené straně Země, je tam den. Když se Země otočí a tečka zajede do stínu, je tam noc.', note: 'Místo si vybereš v nastavení (ozubené kolečko vpravo). Bez nastavení je to střed Česka.', facts: [] },
   Pas: { name: 'Pás asteroidů', txt: 'Spousta kamenů a balvanů, které obíhají kolem Slunce mezi Marsem a Jupiterem. Jsou to zbytky ze stavby planet.', note: 'V modelu jsou kameny hodně zvětšené. Ve skutečnosti jsou od sebe tak daleko, že mezi nimi sondy proletí bez úhony.',
-    facts: [['Kde je', 'mezi Marsem a Jupiterem'], ['Těles větších než 1 km', 'přes milion'], ['Největší', 'Ceres, 940 km'], ['Všechny dohromady', 'váží míň než Měsíc']] },
+    facts: [['Kde je', 'mezi Marsem a Jupiterem'], ['Těles větších než 1 km', 'přes milion'], ['Největší těleso', 'trpasličí planeta Ceres, 940 km'], ['Všechny dohromady', 'váží míň než Měsíc']] },
   Phobos: { name: 'Phobos', txt: 'Větší z dvou měsíců Marsu. Vypadá jako hrbolatá brambora.', note: '', facts: [['Průměr', '22 km'], ['Jeden oběh', 'necelých 8 hodin'], ['Zvláštnost', 'obíhá rychleji, než se Mars otáčí']] },
   Deimos: { name: 'Deimos', txt: 'Menší měsíc Marsu. Je tak malý, že by se na něm dalo oběhnout dokola za jedno odpoledne.', note: '', facts: [['Průměr', '12 km'], ['Jeden oběh', '30 hodin']] },
   Io: { name: 'Io', txt: 'Měsíc plný sopek. Pořád z něj něco soptí, proto je žlutý a oranžový od síry.', note: '', facts: [['Průměr', '3 643 km'], ['Jeden oběh', 'necelé 2 dny'], ['Sopek', 'přes 400 činných, nejvíc v celé soustavě']] },
@@ -115,8 +115,9 @@ function acts() {
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
   if ((!info || info.name === KAP[kapI].home) && !quiz && !ecl && !game && L.id === KAP[kapI].views[0]) a.append(Object.assign(pill('▶ Příběh kapitoly', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }), ...(kapI < KAP.length - 1 && L.id !== 'mapa' ? [Object.assign(pill('Další: ' + KAP[kapI + 1].name + ' →', () => goKap(kapI + 1)), { id: 'dalsi' })] : []));
+  if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true; // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
-  if (L.id === 'zeme' || L.id === 'mesic') a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
+  if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   if (L.id === 'obloha') skyActs(a);
   if (L.id === 'soustava' && game) a.append(pill('Konec hry', toggleGame, true)); // skutečné velikosti jsou v horním menu, hry pod kostkou vpravo
 }
@@ -136,13 +137,14 @@ function setLevel(i, keepCam) {
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
   subMenu(); document.querySelectorAll('#sub button').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id));
-  $('#back').hidden = true; $('#moonView').hidden = L.group !== gE;
+  $('#back').hidden = true; orbSync();
   $('#speed').value = lay.rok && L.group === gE ? 6 : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
-  card(L); acts(); layPanel(); if (synth) synth.cancel();
+  card(baseCard()); acts(); layPanel(); if (synth) synth.cancel();
 }
 const home0 = () => ({ pos: preset(), target: V() });
 const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu.' };
-const baseCard = () => sizes ? SIZES_CARD : L;
+// kapitola, která sdílí pohled s jinou, může mít vlastní základní kartu
+const baseCard = () => sizes ? SIZES_CARD : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
 function overview() { // celkový pohled: soustava shora, nebo celá řada planet vedle sebe
   if (!sizes) return home0();
   const mid = rowX / 2, d = (mid + 5) / (Math.tan(rad(camera.fov / 2)) * camera.aspect);
@@ -177,8 +179,8 @@ function stepTransition(dt) {
 }
 function setFocus(p) {
   if (sizes && p === SUN) return; // zvětšené Slunce se do záběru nevejde
-  const R = p.r * (sizes ? (p.parent || p).k : 1); // v řadě skutečných velikostí je planeta jinak velká
-  focus = p; flyTo = null; zoomTo = p.parent ? Math.max(R * 9, .5) : Math.max(R * 7, sizes ? 1 : 3); controls.minDistance = R * 1.6; controls.enablePan = false; // u sledované planety by posun bojoval s kamerou
+  const far = distK > .5, R = p.r * (sizes ? (p.parent || p).k : far ? .05 : 1); // v řadě skutečných velikostí je planeta jinak velká
+  focus = p; flyTo = null; zoomTo = p.parent ? Math.max(R * 9, .5) : Math.max(R * 7, sizes ? 1 : far ? .25 : 3); controls.minDistance = R * 1.6; controls.enablePan = false; // u sledované planety by posun bojoval s kamerou
   card(p); $('#back').hidden = false;
 }
 function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; controls.minDistance = L.min; $('#back').hidden = true; }

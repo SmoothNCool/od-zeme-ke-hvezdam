@@ -103,3 +103,44 @@ INFO.Troposfera.facts.push(['Nejvyšší hora', 'Mount Everest, 8,8 km']);
 INFO.Mezosfera.facts.push(['Meteory shoří', 'většinou v 50 až 85 km']);
 INFO.Termosfera.facts.push(['Polární záře', '100 až 300 km']);
 applyLay();
+
+/* ---------- kapitola Oběžná dráha: dráhy družic ve správném měřítku k Zemi (poloměr Země 6 371 km = 1); družice jsou zvětšené a jejich počty i rozmístění ilustrační ---------- */
+const orbG = new THREE.Group(), geoG = new THREE.Group(); tilt.add(orbG); earth.add(geoG); orbG.visible = geoG.visible = false;
+const ORB_R = km => 1 + km / 6371, orbTurn = [], orbMarks = {};
+const orbDot = (pos, color, size) => points(pos, new THREE.PointsMaterial({ size, map: glowTex, color, transparent: true, depthWrite: false }));
+const orbMark = (key, parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); orbMarks[key] = o; };
+{
+  // geostacionární družice: nad rovníkem, jsou přichycené k Zemi, takže se točí s ní
+  const g = [], R = ORB_R(35786); for (let i = 0; i < 36; i++) g.push(Math.cos(i / 36 * TAU) * R, 0, Math.sin(i / 36 * TAU) * R);
+  geoG.add(orbDot(g, 0xffd27a, .38)); orbG.add(ring(R, 0x8a6a2a)); orbMark('geo', orbG, -R * .72, 0, R * .72);
+  // navigační družice GPS: šest drah skloněných o 55°, v modelu na každé čtyři družice, oběh za půl dne
+  for (let k = 0; k < 6; k++) {
+    const node = new THREE.Group(), inc = new THREE.Group(), piv = new THREE.Group(), R2 = ORB_R(20200), p = [];
+    node.rotation.y = k / 6 * TAU; inc.rotation.x = rad(55); node.add(inc); inc.add(ring(R2, 0x2f6f5a), piv); orbG.add(node);
+    for (let i = 0; i < 4; i++) { const a = (i / 4 + k * .13) * TAU; p.push(Math.cos(a) * R2, 0, Math.sin(a) * R2); }
+    piv.add(orbDot(p, 0x8ff0c8, .32)); orbTurn.push([piv, .4986]);
+    if (!k) orbMark('nav', inc, R2 * .77, 0, R2 * .64);
+  }
+  // nízké dráhy: roj družic do 2 000 km nad zemí, oblet kolem hodiny a půl
+  for (let k = 0; k < 10; k++) {
+    const piv = new THREE.Group(), sp = new THREE.Group(), p = []; piv.rotation.set(Math.random() * TAU, Math.random() * TAU, 0); piv.add(sp); orbG.add(piv);
+    for (let i = 0; i < 40; i++) { const a = Math.random() * TAU, R3 = ORB_R(300 + Math.random() * 1200); p.push(Math.cos(a) * R3, gauss() * .03, Math.sin(a) * R3); }
+    sp.add(orbDot(p, 0xbfe4ff, .07)); orbTurn.push([sp, .066 + k * .003]);
+  }
+  orbMark('leo', orbG, 0, 1.3, 0);
+}
+const ORB_INFO = {
+  leo: { name: 'Nízké oběžné dráhy', txt: 'Nejblíž Zemi, do výšky 2 000 km, létá většina družic. Patří sem i Mezinárodní vesmírná stanice. Zemi tu družice obletí zhruba za hodinu a půl až dvě.', note: 'Družice v modelu jsou zvětšené a je jich mnohem míň než doopravdy.', facts: [['Výška', 'do 2 000 km nad zemí'], ['Vesmírná stanice', 'asi 400 km'], ['Jeden oblet stanice', 'asi 90 minut']] },
+  nav: { name: 'Navigační družice', txt: 'Podle signálů z těchhle družic pozná telefon nebo navigace v autě, kde právě je. Americký systém se jmenuje GPS, evropský Galileo.', note: 'Model ukazuje dráhy systému GPS: šest drah skloněných k rovníku o 55 stupňů.', facts: [['Výška družic GPS', 'asi 20 200 km'], ['Jeden oběh družice GPS', 'necelých 12 hodin'], ['Výška družic Galileo', '23 222 km']] },
+  geo: { name: 'Geostacionární dráha', txt: 'V téhle výšce nad rovníkem oběhne družice Zemi přesně za dobu, za kterou se Země jednou otočí. Ze Země proto vypadá, že visí pořád nad stejným místem. Hodí se to pro televizní vysílání a pro družice, které sledují počasí.', note: 'Pusť čas: tyhle družice se točí spolu se Zemí.', facts: [['Výška', '35 786 km nad rovníkem'], ['Jeden oběh', '23 hodin 56 minut']] },
+};
+const orbIss = () => { flyTo = home0(); showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })); };
+const ORBIT_CARD = { name: 'Oběžná dráha', txt: 'Kolem Země obíhá přes 15 000 fungujících družic. Většina létá nízko, do 2 000 km nad zemí, stejně jako vesmírná stanice. Navigační družice obíhají ve výšce kolem 20 000 km. Nejdál z nich je kroužek družic, které visí pořád nad stejným místem na Zemi.',
+  note: 'Dráhy jsou ve správném měřítku k Zemi. Družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Měsíc tu chybí schválně: byl by devětkrát dál než vnější kroužek.',
+  facts: [['Vesmírná stanice', 'asi 400 km nad zemí'], ['Navigační družice GPS', 'asi 20 200 km'], ['Geostacionární dráha', '35 786 km'], ['Měsíc', '384 400 km']],
+  chipsTitle: 'Co tu najdeš', chips: [['Vesmírná stanice teď', orbIss], ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])])] };
+[['leo', 'Nízké dráhy, do 2 000 km'], ['nav', 'Navigační družice, 20 200 km'], ['geo', 'Geostacionární dráha, 35 786 km']].forEach(([k, t]) => label(t, orbMarks[k], 0, () => orbG.visible, () => showInfo(ORB_INFO[k]), 'sky'));
+const inOrb = () => KAP[kapI].slug === 'obezna-draha' && L.id === 'zeme';
+// v kapitole Oběžná dráha jsou vidět dráhy družic a Měsíc se schová, v měřítku drah by byl daleko mimo záběr
+function orbSync() { const on = inOrb(); orbG.visible = geoG.visible = on; moonPivot.visible = moonRing.visible = !on; $('#moonView').hidden = L.group !== gE || on; }
+function stepOrb(turn) { if (orbG.visible) for (const [g, T] of orbTurn) g.rotation.y += turn(T, 1.2); }

@@ -6,13 +6,13 @@ const KAP = [
   { slug: 'domov', name: 'Domov', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
   { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', short: 'Pod povrchem', views: ['rez'] },
   { slug: 'obloha', name: 'Obloha', views: ['obloha'] },
-  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], enter: () => TEMA_API.iss() },
+  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: preset().multiplyScalar(3.6), target: V() }; } },
   { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
   { slug: 'slunce-a-planety', name: 'Slunce a planety', short: 'Planety', views: ['soustava'] },
-  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, home: 'Kuiperův pás', enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
+  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, card: () => EDGE_CARD, enter: () => { flyTo = { pos: preset().multiplyScalar(2.1), target: V() }; } },
   { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
-  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, home: 'Počátek vesmíru', enter: () => { showInfo(ORIGIN_CARD()); flyTo = { pos: preset().multiplyScalar(1.9), target: V() }; } },
+  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: preset().multiplyScalar(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
@@ -35,7 +35,8 @@ function goKap(i) {
 function syncKap() {
   if (!KAP[kapI].views.includes(L.id)) kapI = KAP.findIndex(k => k.views.includes(L.id));
   document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', j < kapI); });
-  if (typeof cmb === 'object') cmb.visible = KAP[kapI].slug === 'pocatek';
+  if (typeof applyEra === 'function') { if (!inEra()) { era = 1; eraRun = false; eraTo = null; } eraI = -1; applyEra(); }
+  if (typeof orbSync === 'function') orbSync();
   if (!kapReady) return;
   kapLast = KAP[kapI].slug; try { localStorage.setItem('kap', kapLast); } catch (e) { /* nevadí */ }
 }
@@ -123,17 +124,17 @@ const front = (obj, ball) => { obj.getWorldPosition(wp); ball.getWorldPosition(v
 const inS = () => L.id === 'soustava' && !game;
 const tip = key => () => showInfo(INFO[key]);
 label('Vesmírná stanice teď', iss, .05, () => L.group === gE && lay.iss && !!issNow && front(iss, earth), () => showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })));
-label('Měsíc', moon, .27, () => L.group === gE, tip('Mesic'));
+label('Měsíc', moon, .27, () => L.group === gE && moonPivot.visible, tip('Mesic'));
 SEASONS.forEach((s, i) => label(s[0].toUpperCase() + s.slice(1), seasonMarks[i], 0, () => L.id === 'rok'));
 label('Slunce', sunMesh, 3, () => inS() && !sizes, () => setFocus(SUN));
 planets.forEach(p => {
-  label(p.dwarf ? p.name + ', trpasličí planeta' : p.name, p.holder, p.r, () => inS() && focus !== p, () => setFocus(p), p.dwarf && 'dwarf');
+  label(p.dwarf ? p.name + ', trpasličí planeta' : p.name, p.holder, p.r, () => inS() && focus !== p && !(distK > .5 && (camera.position.distanceTo(controls.target) > 60 ? p.name !== 'Neptun' : p.R < 15 && p.name !== 'Země')), () => setFocus(p), p.dwarf && 'dwarf');
   p.moons.forEach(m => label(m.name, m.mesh, m.r, () => inS() && focus !== m && (focus === p || (focus && focus.parent === p)), () => setFocus(m)));
 });
 label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && comet.holder.visible, () => setFocus(comet));
-label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas, tip('Pas'));
+label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas && distK < .5, tip('Pas'));
 label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', tip('NaseSlunce'), 'home');
-label('Naše galaxie', ourGalaxy, 6, () => L.id === 'vesmir', tip('NaseGalaxie'), 'home');
+label('Naše galaxie', ourGalaxy, 6, () => L.id === 'vesmir' && eraOk(), tip('NaseGalaxie'), 'home');
 layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible, tip(key), 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
 compass.forEach(([name, o]) => label(name, o, 0, () => L.id === 'obloha', null, 'home'));
 // souhvězdí a hvězdy mají jmenovky jen na obloze, a to ty nad obzorem

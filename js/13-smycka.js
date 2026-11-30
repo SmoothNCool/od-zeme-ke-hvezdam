@@ -16,7 +16,7 @@ function frame(now) {
   // ve 12:00 UTC míří ke Slunci nultý poledník; při čase po dnech a rychlejším by Země jen náhodně poskakovala, proto se ukazuje vždy v poledne našeho času
   earth.rotation.y = ((playing && !ecl && rate >= 86400 ? 11 / 24 : days % 1) - .5) * TAU - lean; stepSeasons();
   const phi = moonPhi(simMs);
-  moonPivot.rotation.y = phi; issPivot.rotation.y += turn(1 / 15.5, 1); // stanice obletí Zemi 15,5krát za den
+  moonPivot.rotation.y = phi; issPivot.rotation.y += turn(1 / 15.5, 1); stepOrb(turn); // stanice obletí Zemi 15,5krát za den
   moon.getWorldPosition(moonW);
   if (ecl === 'moon') {
     const s = moonW.x < 0 ? 1 - THREE.MathUtils.smoothstep(Math.hypot(moonW.y, moonW.z), .7, 1.25) : 0;
@@ -32,18 +32,19 @@ function frame(now) {
 
   // sluneční soustava
   sz += ((sizes ? 1 : 0) - sz) * Math.min(1, dt * 3);
+  stepDist(dt);
   for (const p of planets) {
     const q = orbitPos(p, kepler((((p.a0 - p.peri + j2k / p.T * TAU) / TAU % 1) + 1) % 1 * TAU, p.e)); // střední anomálie = střední délka − délka přísluní
     p.ang = Math.atan2(-q.z, q.x); // ekliptikální délka, podle ní se planeta hledá na obloze
-    p.holder.position.copy(q).lerp(p.row, sz);
-    p.holder.scale.setScalar(1 + (p.k - 1) * sz);
+    p.holder.position.copy(q).multiplyScalar(1 + (p.df - 1) * distK).lerp(p.row, sz);
+    p.holder.scale.setScalar((1 + (p.k - 1) * sz) * (1 - .95 * distK));
     p.mesh.rotation.y += turn(p.rot);
     for (const m of p.moons) { m.pivot.rotation.y += turn(m.T, 1.5); m.mesh.position.x = m.x0 + (m.xs - m.x0) * sz; }
   }
-  sunMesh.rotation.y = simT * .05; sunMesh.position.x = SUN_X * sz; sunMesh.scale.setScalar(1 + (SUN_BIG - 1) * sz);
+  sunMesh.rotation.y = simT * .05; sunMesh.position.x = SUN_X * sz; sunMesh.scale.setScalar((1 + (SUN_BIG - 1) * sz) * (1 - .975 * distK));
   gOrb.visible = sz < .05; belt.rotation.y = days / 1600 * TAU;
   stepComet(playing && !tr ? dt : 0); stepMeteors(dt, now);
-  gG.rotation.y = simT * .02; gU.rotation.y = simT * .01;
+  gG.rotation.y = simT * .02; gU.rotation.y = simT * .01; stepEra(dt);
   if (L.id === 'rez') layoutCut();
   if (L.group === gE) stepEarthIss(now);
   if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = true; tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
