@@ -33,9 +33,9 @@ let tour = null;
 const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(e => e.textContent === text); if (e) e.click(); };
 // co smí kroky témat v aplikaci dělat
 // režimy, které krok průvodce zapnul, se s dalším krokem a na konci zase vypnou
-const tourLays = [];
-function tourClean() { if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
-const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => startFx(key), speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
+const tourLays = []; let tourFx = false;
+function tourClean() { if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
+const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => { tourFx = true; startFx(key); }, speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
   near: k => { flyTo = null; camera.position.sub(controls.target).multiplyScalar(k).add(controls.target); } };
 function tourStep(n) {

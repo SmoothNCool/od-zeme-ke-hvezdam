@@ -185,7 +185,7 @@ function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; contro
 // na telefonu se karta po ťuknutí na jmenovku rozbalí, na širším displeji zůstává bublina a číst se dá tlačítkem Víc
 function showInfo(o) { info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(false); }
 const goBack = () => {
-  if (info) { info = null; mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
+  if (info) { if (info.fx) simMs = Date.now(); info = null; mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
   if (focus && focus.parent) return setFocus(focus.parent); // od měsíce zpět k jeho planetě
   unfocus(); flyTo = overview(); card(baseCard());
 };

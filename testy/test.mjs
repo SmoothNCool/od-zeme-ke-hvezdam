@@ -322,7 +322,8 @@ try {
   check('exoplanety z karty galaxie', await ev("[...document.querySelectorAll('#chipsB button')].find(b => b.textContent === 'Exoplanety').click(), document.querySelector('#ttl').textContent") === 'Exoplanety'); await shot('32-galaxie');
   await go('vesmir'); await sleep(800);
   check('vesmír: Místní skupina a Andromeda', await tapLabel('Galaxie v Andromedě') && await title() === 'Galaxie v Andromedě'); await shot('33-vesmir');
-  await ev("[...document.querySelectorAll('#sub .dyn')].find(b => b.textContent === 'Dějiny vesmíru').click()"); check('dějiny vesmíru', await title() === 'Dějiny vesmíru' && await ev("document.querySelectorAll('#chipsB button').length") === 9);
+  await ev("[...document.querySelectorAll('#sub .dyn')].find(b => b.textContent === 'Kosmická pavučina').click()"); check('podmenu vesmíru mění kartu i pohled', await title() === 'Kosmická pavučina' && await until('__t.dist > 450', 5000));
+  await ev("document.querySelector('#kap-pocatek').click()"); check('kapitola Počátek má vlastní pozadí a dějiny vesmíru', await until("document.querySelector('#ttl').textContent === 'Počátek vesmíru' && cmb.visible", 6000) && await ev("document.querySelectorAll('#chipsB button').length") === 9);
   await go('zeme'); check('Země má zase pohledy na Zemi v podmenu', await ev("!document.querySelector('#sub').hidden && !document.querySelector('#sub-zeme').hidden"));
 
   section('Ovládání');

@@ -80,12 +80,9 @@ function routeTopics(push) {
 }
 // místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
 const misto = (text, slug, obj, r, show) => label(text, obj, r, show, () => openTopic(slug), 'misto');
-const mistoSky = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); gO.add(o); return o; };
 misto('Fáze Měsíce', 'faze-mesice', moon, .27, () => L.id === 'mesic');
+misto('Zatmění Měsíce', 'zatmeni-mesice', moon, .27, () => L.id === 'mesic' && !ecl);
 misto('Roční období', 'rocni-obdobi', yEarth, 2.5, () => L.id === 'rok');
-misto('Polární záře', 'polarni-zare', mistoSky(0, 560, -1900), 0, () => L.id === 'obloha');
-misto('Meteorické roje', 'meteoricke-roje', mistoSky(1500, 1100, -500), 0, () => L.id === 'obloha');
-misto('Zatmění Měsíce', 'zatmeni-mesice', mistoSky(-600, 1000, 1500), 0, () => L.id === 'obloha');
 misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && kapI === 5);
 misto('Zatmění Slunce', 'zatmeni-slunce', earth, 1, () => L.id === 'mesic' && !ecl);
 misto('Skutečné velikosti planet', 'skutecne-velikosti', planets[4].holder, planets[4].r, () => inS() && !sizes && !focus && kapI === 5);

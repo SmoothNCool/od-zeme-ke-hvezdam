@@ -12,7 +12,7 @@ const KAP = [
   { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, home: 'Kuiperův pás', enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
   { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
-  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, home: 'Dějiny vesmíru', enter: () => { showCosmic(); flyTo = { pos: preset().multiplyScalar(1.9), target: V() }; } },
+  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, home: 'Počátek vesmíru', enter: () => { showInfo(ORIGIN_CARD()); flyTo = { pos: preset().multiplyScalar(1.9), target: V() }; } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
@@ -35,6 +35,7 @@ function goKap(i) {
 function syncKap() {
   if (!KAP[kapI].views.includes(L.id)) kapI = KAP.findIndex(k => k.views.includes(L.id));
   document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', j < kapI); });
+  if (typeof cmb === 'object') cmb.visible = KAP[kapI].slug === 'pocatek';
   if (!kapReady) return;
   kapLast = KAP[kapI].slug; try { localStorage.setItem('kap', kapLast); } catch (e) { /* nevadí */ }
 }
