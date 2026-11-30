@@ -75,6 +75,15 @@
   "thumb": 2
  },
  {
+  "slug": "polarka",
+  "ico": "🧭",
+  "group": "Obloha",
+  "title": "Polárka: jak ji najít a proč ukazuje sever",
+  "perex": "Polárka je hvězda, která na obloze skoro nemění místo. Leží téměř přesně nad severním pólem Země, takže ukazuje sever. Není to nejjasnější hvězda oblohy, jak si lidé často myslí, ale dá se snadno najít podle Velkého vozu.",
+  "img": "temata/nahledy/polarka.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "polarni-zare",
   "ico": "🌌",
   "group": "Obloha",
@@ -103,6 +112,15 @@
   "thumb": 1
  },
  {
+  "slug": "dejiny-letu",
+  "ico": "🚀",
+  "group": "Oběžná dráha",
+  "title": "Dějiny letů do vesmíru: od Sputniku po vesmírnou stanici",
+  "perex": "Kosmický věk začal 4. října 1957, kdy Sovětský svaz vypustil první umělou družici Sputnik 1. V dubnu 1961 obletěl Zemi první člověk a o osm let později stáli lidé na Měsíci. Od listopadu 2000 žijí lidé ve vesmíru bez přestávky.",
+  "img": "temata/nahledy/dejiny-letu.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "druzice",
   "ico": "🛰️",
   "group": "Oběžná dráha",
@@ -129,6 +147,15 @@
   "perex": "Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.",
   "img": "temata/nahledy/faze-mesice.jpg",
   "thumb": 1
+ },
+ {
+  "slug": "pristani-na-mesici",
+  "ico": "👨‍🚀",
+  "group": "Měsíc",
+  "title": "Přistání na Měsíci: lety Apollo a první lidé na jiném světě",
+  "perex": "Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11. Do roku 1972 na Měsíci přistálo ještě pět dalších posádek. Celkem po něm chodilo dvanáct lidí.",
+  "img": "temata/nahledy/pristani-na-mesici.jpg",
+  "thumb": 0
  },
  {
   "slug": "zatmeni-slunce",
@@ -168,6 +195,15 @@
   "thumb": 1
  },
  {
+  "slug": "slunce",
+  "ico": "☀️",
+  "group": "Slunce a planety",
+  "title": "Slunce: naše hvězda a jak svítí",
+  "perex": "Slunce je hvězda, obří koule žhavého plynu uprostřed Sluneční soustavy. V jeho jádru se vodík mění na helium a uvolněná energie nám dává světlo a teplo. Bez Slunce by na Zemi nebyl život.",
+  "img": "temata/nahledy/slunce.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "okraj-soustavy",
   "ico": "🧊",
   "group": "Okraj soustavy",
@@ -187,6 +223,15 @@
   "thumb": 1
  },
  {
+  "slug": "sondy-voyager",
+  "ico": "📡",
+  "group": "Okraj soustavy",
+  "title": "Sondy Voyager: nejvzdálenější lidské výtvory",
+  "perex": "Dvě sondy Voyager odstartovaly v roce 1977 k obřím planetám. Dnes jsou obě v mezihvězdném prostoru a Voyager 1 je nejvzdálenějším předmětem, jaký kdy lidé vyrobili.",
+  "img": "temata/nahledy/sondy-voyager.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "galaxie",
   "ico": "🌌",
   "group": "Galaxie",
@@ -203,6 +248,15 @@
   "title": "Exoplanety: planety u cizích hvězd a jak je hledáme",
   "perex": "Exoplaneta je planeta, která obíhá jinou hvězdu než Slunce. První byly objeveny v devadesátých letech, dnes jich astronomové potvrdili přes šest tisíc. Většina z nich leží v malém kousku Mléčné dráhy, do několika tisíc světelných let od Slunce.",
   "img": "temata/nahledy/exoplanety.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "zivot-hvezd",
+  "ico": "⭐",
+  "group": "Galaxie",
+  "title": "Život hvězd: od mlhoviny po supernovu",
+  "perex": "Hvězdy se rodí v oblacích plynu a prachu, většinu života svítí díky jaderné fúzi a nakonec zanikají. Jak hvězda skončí, záleží na její hmotnosti. Z menších hvězd, jako je Slunce, zbude bílý trpaslík, ty největší vybuchnou jako supernova.",
+  "img": "temata/nahledy/zivot-hvezd.jpg",
   "thumb": 1
  },
  {

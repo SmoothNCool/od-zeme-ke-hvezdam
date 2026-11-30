@@ -2,7 +2,7 @@
 /* ---------- sondy na cestě ze sluneční soustavy ---------- */
 // směr: ekliptikální délka a šířka v roce 2026 (přepočteno z rektascenze a deklinace), vzdálenost zaokrouhlená; v modelu stojí kousek za drahou Pluta, ve skutečnosti jsou mnohem dál
 const PROBES = [
-  ['Voyager 1', 255.9, 34.9, { name: 'Voyager 1', txt: 'Nejvzdálenější věc, kterou kdy lidé vyrobili. Odstartovala v roce 1977, proletěla kolem Jupiteru a Saturnu a v roce 2012 jako první opustila bublinu slunečního větru a vstoupila do mezihvězdného prostoru. Pořád posílá data.',
+  ['Voyager 1', 255.9, 34.9, { name: 'Voyager 1', txt: 'Nejvzdálenější věc, kterou kdy lidé vyrobili. Odstartovala v roce 1977, proletěla kolem Jupiteru a Saturnu a v roce 2012 jako první opustila bublinu slunečního větru a vstoupila do mezihvězdného prostoru.',
     note: 'V modelu stojí hned za Kuiperovým pásem, ve skutečnosti je čtyřikrát dál než Pluto. Signál od ní letí k Zemi celý den.', facts: [['Start', '5. září 1977'], ['Daleko od Slunce', 'přes 170 au, skoro 26 miliard km'], ['Rychlost', 'asi 61 000 km/h'], ['Na palubě', 'Zlatá deska se zvuky a obrázky Země']], wiki: { t: 'Voyager 1' } }],
   ['Voyager 2', 290.5, -38.4, { name: 'Voyager 2', txt: 'Jediná sonda, která navštívila všechny čtyři obří planety: Jupiter, Saturn, Uran a Neptun. Uran a Neptun zblízka nikdo jiný nefotil. Od roku 2018 je taky v mezihvězdném prostoru.',
     note: 'V modelu stojí hned za Kuiperovým pásem, ve skutečnosti je víc než třikrát dál než Pluto.', facts: [['Start', '20. srpna 1977'], ['Daleko od Slunce', 'přes 140 au'], ['Navštívila', 'Jupiter, Saturn, Uran, Neptun']], wiki: { t: 'Voyager 2' } }],
@@ -30,7 +30,7 @@ const HISTORY = [
   ['1963', 'Valentina Těreškovová', 'První žena ve vesmíru. Za tři dny obletěla Zemi 48krát.', '16. června 1963', 'Valentina Těreškovová'],
   ['1965', 'Alexej Leonov', 'První výstup do volného prostoru. Mimo loď strávil 12 minut a skafandr se mu nafoukl tak, že se do lodi sotva vrátil.', '18. března 1965', 'Alexej Leonov'],
   ['1969', 'Apollo 11', 'První lidé na Měsíci. Neil Armstrong a Buzz Aldrin prošli po povrchu, Michael Collins čekal na oběžné dráze. Celkem na Měsíci chodilo 12 lidí, naposledy v roce 1972.', '20. července 1969', 'Apollo 11'],
-  ['1977', 'Voyager 1 a 2', 'Dvě sondy odstartovaly na cestu k obřím planetám. Dnes jsou nejdál ze všech lidských výrobků a pořád posílají data.', 'srpen a září 1977', 'Voyager 1'],
+  ['1977', 'Voyager 1 a 2', 'Dvě sondy odstartovaly na cestu k obřím planetám. Dnes jsou nejdál ze všech lidských výrobků.', 'srpen a září 1977', 'Voyager 1'],
   ['1978', 'Vladimír Remek', 'První Čechoslovák ve vesmíru a zároveň první člověk ve vesmíru, který nebyl z USA ani ze Sovětského svazu. Strávil týden na stanici Saljut 6.', '2. března 1978', 'Vladimír Remek'],
   ['1990', 'Hubbleův dalekohled', 'Dalekohled na oběžné dráze nad atmosférou, která rozmazává obraz. Jeho snímky ukázaly, jak starý je vesmír, a staly se slavnými po celém světě.', '24. dubna 1990', 'Hubbleův vesmírný dalekohled'],
   ['1998', 'Mezinárodní vesmírná stanice', 'Začala stavba ISS, největší stavby ve vesmíru. Od listopadu 2000 na ní bez přestávky žijí lidé.', '20. listopadu 1998', 'Mezinárodní vesmírná stanice'],

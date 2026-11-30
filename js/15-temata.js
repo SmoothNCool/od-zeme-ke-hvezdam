@@ -99,6 +99,13 @@ misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);
 misto('Družice na obloze', 'druzice', iss, .05, () => L.id === 'zeme' && kapI === 3);
 misto('Galaxie v Andromedě', 'andromeda', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 8);
 misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 9);
+misto('Slunce, naše hvězda', 'slunce', sunMesh, 3, () => inS() && !sizes && kapI === 5);
+misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && kapI === 6 && !!lay.sondy);
+misto('Přistání na Měsíci', 'pristani-na-mesici', moon, .27, () => L.id === 'mesic');
+misto('Dějiny letů do vesmíru', 'dejiny-letu', iss, .05, () => L.id === 'zeme' && kapI === 3);
+misto('Polárka', 'polarka', starMarks.find(st => st.name === 'Polárka').mark, 0, () => L.id === 'obloha');
+const mistoOrion = new THREE.Object3D(); { const g = GAL_OBJ.find(g => g[0] === 'Mlhovina v Orionu'); mistoOrion.position.copy(galAt(g[1], g[2], g[3])); gG.add(mistoOrion); }
+misto('Život hvězd', 'zivot-hvezd', mistoOrion, .6, () => L.id === 'galaxie');
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };
