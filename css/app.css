@@ -405,7 +405,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #levels [aria-current]{min-height:30px;height:30px;padding:0 11px 0 4px;border-radius:9px;background:var(--sun);color:var(--sun-ink)}
 #levels [aria-current] i{display:block;border-color:transparent;background:none;color:inherit}
 #levels [aria-current] span{display:block}
-@media (min-width:1180px){
+@media (min-width:1260px){
   #levels span{display:block}
   #levels button:not([aria-current]) i{width:auto;height:auto;border:0;background:none;line-height:1;color:var(--sun)}
   #levels button:hover{color:var(--ink)}
@@ -419,3 +419,5 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
   #levels button+button{margin-left:9px}
   #levels button+button::before{left:-8px;width:7px}
 }
+/* deset kapitol v atlasu: na širokém displeji pět vedle sebe */
+@media (min-width:1100px){#intro nav{grid-template-columns:repeat(5,1fr)}#intro nav b{font-size:17px}}

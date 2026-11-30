@@ -142,5 +142,15 @@
   "perex": "Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.",
   "img": "temata/nahledy/vesmir.jpg",
   "thumb": 0
+ },
+ {
+  "slug": "pocatek",
+  "ico": "💥",
+  "group": "Počátek",
+  "kap": 10,
+  "title": "Velký třesk: jak vznikl vesmír a jak to víme",
+  "perex": "Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 200 milionech let první hvězdy.",
+  "img": "temata/nahledy/pocatek.jpg",
+  "thumb": 0
  }
 ]

@@ -377,7 +377,7 @@ try {
 
   section('Úvod, prohlídka a adresa')
   await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
-  check('bez odkazu na pohled se ukáže atlas výpravy s devíti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 9"));
+  check('bez odkazu na pohled se ukáže atlas výpravy s deseti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 10"));
   await shot('43-uvod');
   await ev("document.querySelectorAll('#intro nav a')[4].click()");
   check('karta v atlasu otevře kapitolu a adresa ji drží', await until("__t.level === 'mesic' && location.hash === '#mesic' && document.querySelector('#intro').hidden && document.querySelector('#levels [aria-current]').id === 'kap-mesic'", 9000));

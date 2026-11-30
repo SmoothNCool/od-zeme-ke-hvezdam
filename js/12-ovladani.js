@@ -1,6 +1,6 @@
 // Ovládání, jmenovky, ťuknutí do scény. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 /* ---------- ovládání ---------- */
-// hlavní menu = kapitoly výpravy od domova na okraj vesmíru; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
+// hlavní menu = kapitoly výpravy od domova na okraj vesmíru a k jeho počátku; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
   { slug: 'domov', name: 'Domov', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
@@ -9,9 +9,10 @@ const KAP = [
   { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], enter: () => TEMA_API.iss() },
   { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
   { slug: 'slunce-a-planety', name: 'Slunce a planety', short: 'Planety', views: ['soustava'] },
-  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, home: 'Kuiper', enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
+  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, home: 'Kuiperův pás', enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
   { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
+  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, home: 'Dějiny vesmíru', enter: () => { showCosmic(); flyTo = { pos: preset().multiplyScalar(1.9), target: V() }; } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }

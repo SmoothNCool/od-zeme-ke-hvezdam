@@ -56,11 +56,11 @@ for (const f of files) {
   topics.push({ slug: t.slug, ico: t.ico, group: t.group, kap: t.kap, title: t.title, perex: t.perex, img, thumb: t.thumb });
 }
 // pořadí skupin v katalogu; téma bez známé skupiny jde na konec
-const GROUPS = ['Domov', 'Pod povrchem a nad hlavou', 'Obloha', 'Oběžná dráha', 'Měsíc', 'Slunce a planety', 'Okraj soustavy', 'Galaxie', 'Vesmír']; // kapitoly výpravy
+const GROUPS = ['Domov', 'Pod povrchem a nad hlavou', 'Obloha', 'Oběžná dráha', 'Měsíc', 'Slunce a planety', 'Okraj soustavy', 'Galaxie', 'Vesmír', 'Počátek']; // kapitoly výpravy
 topics.sort((a, b) => (GROUPS.indexOf(a.group) + 99) % 99 - (GROUPS.indexOf(b.group) + 99) % 99 || !!b.kap - !!a.kap); // v každé kapitole nejdřív její příběh
 write('temata/seznam.json', JSON.stringify(topics, null, 1));
 write('temata/index.html', page({
-  url: ORIGIN + '/temata/', title: `Místa k objevení · ${SITE}`, desc: 'Příběhy devíti kapitol výpravy od domova na okraj vesmíru a průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',
+  url: ORIGIN + '/temata/', title: `Místa k objevení · ${SITE}`, desc: 'Příběhy deseti kapitol výpravy od domova na okraj vesmíru a průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',
   body: '<nav id="topicsStatic" aria-label="Témata"><h1>Místa k objevení</h1><ul>' + topics.map(t => `<li><a href="temata/${t.slug}/">${esc(t.title)}</a>: ${esc(t.perex)}</li>`).join('') + '</ul></nav>',
   ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Témata', inLanguage: 'cs', url: ORIGIN + '/temata/', hasPart: topics.map(t => `${ORIGIN}/temata/${t.slug}/`) },
 }));
