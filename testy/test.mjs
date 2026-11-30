@@ -411,6 +411,8 @@ try {
   await ev("document.querySelector('#topics .jx').click()"); check('zavření katalogu vrátí aplikaci', await ev("document.querySelector('#topics').hidden && !location.pathname.includes('temata')"));
 
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(300);
+  await ev("openTopic('sopky', true)"); check('průvodce místa zapne vrstvu mapy a data se stáhnou i z adresy místa', await until("location.pathname === '/temata/sopky/' && __t.level === 'mapa' && __t.lay.sopky === 1 && __t.volc > 100", 15000));
+  await ev("document.querySelector('#tourEnd').click()"); check('po konci průvodce se vrstva zase vypne', await ev('__t.lay.sopky === 0')); await ev("document.querySelector('#clanekX').click()"); await sleep(400);
   await go('mesic'); await sleep(1500);
   await ev("document.querySelector('#pribeh').click()"); check('příběh kapitoly je průvodce s vlastní stránkou', await until("location.pathname === '/temata/mesic/' && document.body.classList.contains('tour') && document.querySelector('#tourT').textContent.includes('384 400')", 6000));
   await ev("document.querySelector('#tourEnd').click()"); await ev("document.querySelector('#clanekX').click()"); await sleep(400);

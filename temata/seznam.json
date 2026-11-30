@@ -10,6 +10,15 @@
   "thumb": 0
  },
  {
+  "slug": "den-a-noc",
+  "ico": "🌗",
+  "group": "Domov",
+  "title": "Den a noc: proč se střídají a proč nejsou stejně dlouhé",
+  "perex": "Den a noc se střídají, protože se Země otáčí kolem své osy. Slunce svítí vždy jen na polovinu planety. Kdo je zrovna na osvětlené polovině, má den, kdo na odvrácené, má noc.",
+  "img": "temata/nahledy/den-a-noc.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "rocni-obdobi",
   "ico": "🍂",
   "group": "Domov",
@@ -26,6 +35,24 @@
   "title": "Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru",
   "perex": "Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.",
   "img": "temata/nahledy/pod-povrchem.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "sopky",
+  "ico": "🌋",
+  "group": "Pod povrchem a nad hlavou",
+  "title": "Sopky: kde na Zemi jsou a proč soptí",
+  "perex": "Sopka je místo, kde se roztavená hornina z hlubin dostává na povrch. Na Zemi je asi 1 350 sopek, které mohou být činné, a většina z nich leží na hranicích litosférických desek, mnoho kolem Tichého oceánu.",
+  "img": "temata/nahledy/sopky.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "zemetreseni",
+  "ico": "🌐",
+  "group": "Pod povrchem a nad hlavou",
+  "title": "Zemětřesení a litosférické desky: proč se Země třese",
+  "perex": "Pevný povrch Země je rozlámaný na desky, které se velmi pomalu pohybují. Tam, kde se desky stýkají, se hromadí napětí. Když se náhle uvolní, zem se zatřese.",
+  "img": "temata/nahledy/zemetreseni.jpg",
   "thumb": 1
  },
  {
@@ -76,6 +103,15 @@
   "thumb": 1
  },
  {
+  "slug": "druzice",
+  "ico": "🛰️",
+  "group": "Oběžná dráha",
+  "title": "Družice na noční obloze: jak je poznat a kdy je vidět stanice ISS",
+  "perex": "Po setmění je na obloze často vidět světelná tečka, která pomalu a bez blikání pluje mezi hvězdami. Je to družice. Sama nesvítí, jen odráží sluneční světlo. Velmi jasná je Mezinárodní vesmírná stanice.",
+  "img": "temata/nahledy/druzice.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "mesic",
   "ico": "🌙",
   "group": "Měsíc",
@@ -93,6 +129,15 @@
   "perex": "Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.",
   "img": "temata/nahledy/faze-mesice.jpg",
   "thumb": 1
+ },
+ {
+  "slug": "zatmeni-slunce",
+  "ico": "🌑",
+  "group": "Měsíc",
+  "title": "Zatmění Slunce: proč se ve dne setmí",
+  "perex": "Při zatmění Slunce se Měsíc dostane přesně mezi Slunce a Zemi a jeho stín dopadne na zemský povrch. Kdo stojí v nejtmavší části stínu, uvidí na pár minut místo Slunce černý kotouč se zářící korónou.",
+  "img": "temata/nahledy/zatmeni-slunce.jpg",
+  "thumb": 0
  },
  {
   "slug": "slunce-a-planety",
@@ -114,6 +159,15 @@
   "thumb": 7
  },
  {
+  "slug": "skutecne-velikosti",
+  "ico": "⚖️",
+  "group": "Slunce a planety",
+  "title": "Jak velké jsou planety doopravdy: srovnání velikostí",
+  "perex": "V běžném modelu Sluneční soustavy jsou planety zvětšené, jinak by nebyly vidět. Když je postavíš vedle sebe ve správném poměru, ukáže se, jak malá je Země vedle Jupiteru a jak malý je Jupiter vedle Slunce.",
+  "img": "temata/nahledy/skutecne-velikosti.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "okraj-soustavy",
   "ico": "🧊",
   "group": "Okraj soustavy",
@@ -122,6 +176,15 @@
   "perex": "Za drahou Neptunu Sluneční soustava nekončí. Začíná tam Kuiperův pás, prstenec ledových těles, do kterého patří i Pluto. Ještě dál doletěly sondy Voyager, které už opustily bublinu slunečního větru.",
   "img": "temata/nahledy/okraj-soustavy.jpg",
   "thumb": 0
+ },
+ {
+  "slug": "komety",
+  "ico": "☄️",
+  "group": "Okraj soustavy",
+  "title": "Komety: ledové návštěvy z okraje Sluneční soustavy",
+  "perex": "Kometa je kus ledu, prachu a kamení, který zbyl ze vzniku Sluneční soustavy. Většinu času je to tmavé zmrzlé těleso daleko od Slunce. Když se ke Slunci přiblíží, začne se vypařovat a narostou jí ohony dlouhé miliony kilometrů.",
+  "img": "temata/nahledy/komety.jpg",
+  "thumb": 1
  },
  {
   "slug": "galaxie",
@@ -134,6 +197,15 @@
   "thumb": 0
  },
  {
+  "slug": "exoplanety",
+  "ico": "🪐",
+  "group": "Galaxie",
+  "title": "Exoplanety: planety u cizích hvězd a jak je hledáme",
+  "perex": "Exoplaneta je planeta, která obíhá jinou hvězdu než Slunce. První byly objeveny v devadesátých letech, dnes jich astronomové potvrdili přes šest tisíc. Většina z nich leží v malém kousku Mléčné dráhy, do několika tisíc světelných let od Slunce.",
+  "img": "temata/nahledy/exoplanety.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "vesmir",
   "ico": "🔭",
   "group": "Vesmír",
@@ -144,6 +216,15 @@
   "thumb": 0
  },
  {
+  "slug": "andromeda",
+  "ico": "🌀",
+  "group": "Vesmír",
+  "title": "Galaxie v Andromedě: nejbližší velká sousedka Mléčné dráhy",
+  "perex": "Galaxie v Andromedě je nejbližší velká galaxie. Je asi 2,5 milionu světelných let daleko, a přesto je za tmavé noci vidět pouhým okem jako slabá mlhavá skvrnka. Světlo, které z ní dnes vidíme, vyrazilo na cestu před 2,5 milionu let.",
+  "img": "temata/nahledy/andromeda.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "pocatek",
   "ico": "💥",
   "group": "Počátek",
@@ -151,6 +232,15 @@
   "title": "Velký třesk: jak vznikl vesmír a jak to víme",
   "perex": "Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 200 milionech let první hvězdy.",
   "img": "temata/nahledy/pocatek.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "reliktni-zareni",
+  "ico": "📡",
+  "group": "Počátek",
+  "title": "Reliktní záření: nejstarší světlo ve vesmíru",
+  "perex": "Reliktní záření je světlo, které se vesmírem šíří už od doby, kdy mu bylo asi 380 000 let. Přichází ze všech směrů oblohy a je to nejstarší světlo, jaké můžeme pozorovat. Okem ho nevidíme, zachytí ho jen přístroje citlivé na mikrovlny.",
+  "img": "temata/nahledy/reliktni-zareni.jpg",
   "thumb": 0
  }
 ]

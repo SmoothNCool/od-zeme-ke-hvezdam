@@ -87,6 +87,18 @@ misto('Polární záře', 'polarni-zare', mistoSky(0, 560, -1900), 0, () => L.id
 misto('Meteorické roje', 'meteoricke-roje', mistoSky(1500, 1100, -500), 0, () => L.id === 'obloha');
 misto('Zatmění Měsíce', 'zatmeni-mesice', mistoSky(-600, 1000, 1500), 0, () => L.id === 'obloha');
 misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && kapI === 5);
+misto('Zatmění Slunce', 'zatmeni-slunce', earth, 1, () => L.id === 'mesic' && !ecl);
+misto('Skutečné velikosti planet', 'skutecne-velikosti', planets[4].holder, planets[4].r, () => inS() && !sizes && !focus && kapI === 5);
+misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && kapI === 6 && comet.holder.visible);
+misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
+const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45)); cutG.add(mistoCut);
+misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez');
+const mistoCut2 = new THREE.Object3D(); mistoCut2.position.copy(cutAt(3.6, .4)); cutG.add(mistoCut2);
+misto('Sopky', 'sopky', mistoCut2, 0, () => L.id === 'rez');
+misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);
+misto('Družice na obloze', 'druzice', iss, .05, () => L.id === 'zeme' && kapI === 3);
+misto('Galaxie v Andromedě', 'andromeda', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 8);
+misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 9);
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };

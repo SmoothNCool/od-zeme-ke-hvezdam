@@ -32,7 +32,10 @@ const TOUR_S = 11; // sekund na jednu zastávku
 let tour = null;
 const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(e => e.textContent === text); if (e) e.click(); };
 // co smí kroky témat v aplikaci dělat
-const TEMA_API = { tap: tourTap, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => startFx(key), speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
+// režimy, které krok průvodce zapnul, se s dalším krokem a na konci zase vypnou
+const tourLays = [];
+function tourClean() { if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
+const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => startFx(key), speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
   near: k => { flyTo = null; camera.position.sub(controls.target).multiplyScalar(k).add(controls.target); } };
 function tourStep(n) {
@@ -40,7 +43,7 @@ function tourStep(n) {
   if (n >= tour.steps.length) return endTour();
   tour.n = n; tour.here = false; tourRun(); const st = tour.steps[n], i = LV.findIndex(l => l.id === st.view);
   $('#tourT').textContent = st.text; $('#tourN').textContent = (n + 1) + ' / ' + tour.steps.length; $('#tourPrev').disabled = !n;
-  if (!st.keep) closeAll();
+  if (!st.keep) { tourClean(); closeAll(); }
   if (LV[i] !== L) go(i);
   // až po příletu: akce zastávky, pomalé otáčení a odpočet do další
   tour.wait = setInterval(() => {
@@ -61,7 +64,7 @@ function tourRun() {
 function startTour(steps, onEnd) { if (tour) return; tour = { steps, onEnd }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(0); }
 function endTour() {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); const done = tour.onEnd; tour = null;
-  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; resize(); closeAll();
+  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; resize(); tourClean(); closeAll();
   if (done) done();
 }
 $('#tourNext').onclick = () => tourStep(tour.n + 1); $('#tourPrev').onclick = () => tourStep(tour.n - 1);

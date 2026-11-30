@@ -16,7 +16,7 @@ const unwrap = flat => { // čára nebo prstenec přes 180. poledník se narovn�
 };
 const dec = a => { const out = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; out.push(x / 1000, y / 1000); } return out; }; // data jsou rozdíly v tisícinách stupně
 let ARCS, RIVERS, LAKES, geoShapes; // naplní se v initMapData, až dorazí data mapy
-const getJson = url => fetch(url, { signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const getJson = url => fetch(/^https?:/.test(url) ? url : SITE + url, { signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 let geoWait = null; // data mapy a údaje o státech se stahují jednou, až je někdo potřebuje (mapa nebo hledání)
 const loadGeo = () => geoWait || (geoWait = Promise.all([getJson('data/geo.json'), getJson('data/staty.json')]).then(([g, s]) => { window.GEO = g; window.STATY = s; initMapData(); }).catch(err => { geoWait = null; throw err; }));
 function ringOf(idx) { // prstenec = úseky za sebou; záporný index znamená úsek pozpátku (~i)
@@ -137,7 +137,7 @@ function setMapMode(mode) {
   mapMat.color.set(nature ? 0xffffff : OCEAN); mapMat.map = nature ? (photo8k && photo8k.image ? photo8k : dayT) : null; mapMat.needsUpdate = true;
   // podrobnější fotka pro přírodní mapu se stahuje až na vyžádání a jen na větší obrazovce, na telefonu by zabrala moc paměti
   if (nature && !photo8k && W >= 900 && renderer.capabilities.maxTextureSize >= 8192)
-    photo8k = loader.load('tex/earth_daymap_8k.jpg', t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (mapMode === 'priroda') { mapMat.map = t; mapMat.needsUpdate = true; } });
+    photo8k = loader.load(SITE + 'tex/earth_daymap_8k.jpg', t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (mapMode === 'priroda') { mapMat.map = t; mapMat.needsUpdate = true; } });
   acts();
 }
 function countryAt(lon, lat) { // který stát leží pod bodem: paprskový test bod v mnohoúhelníku

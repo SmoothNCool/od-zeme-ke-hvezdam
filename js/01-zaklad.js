@@ -9,7 +9,9 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 6000);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.listenToKeyEvents(window); // posun: dva prsty, pravé tlačítko myši nebo šipky
-const loader = new THREE.TextureLoader(), tex = n => loader.load('tex/' + n);
+// kořen webu zachycený při načtení; adresa se později mění na /temata/<slug>/ a relativní cesty by mířily jinam
+const SITE = new URL('.', document.baseURI).href;
+const loader = new THREE.TextureLoader(), tex = n => loader.load(SITE + 'tex/' + n);
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) * 0.82;
 const basic = color => new THREE.MeshBasicMaterial({ color });
 
