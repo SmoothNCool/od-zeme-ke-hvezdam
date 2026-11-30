@@ -27,6 +27,7 @@ KAP[0].views.forEach((v, j) => $('#sub').append(Object.assign(pill(KAP[0].tabs[j
 function goKap(i) {
   if (tr) return;
   leaveTopicPage(); closeIntro(); closeAll(); kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  if (k.slug === 'pocatek' && !reduced) era = 0; // přílet rovnou do žáru počátku, ne do dnešního vesmíru
   if (LV[v] === L) { setLevel(v, true); flyTo = home0(); } else go(v);
   clearInterval(kapWait);
   if (k.enter) kapWait = setInterval(() => { if (tr) return; clearInterval(kapWait); if (kapI === i && L.id === k.views[0]) k.enter(); }, 200);
@@ -184,7 +185,7 @@ function drawLabels() {
     const vis = on && l.show() && !hidden(l.obj) && project(l.obj) && wp.x > -50 && wp.x < W + 50 && wp.y > 0 && wp.y < H + 50;
     l.el.hidden = !vis;
     if (!vis) continue;
-    if (l.align) { const [ax, ay] = l.align(); l.el.style.transform = `translate(${wp.x}px,${wp.y}px) translate(${ax}%,${ay}%)`; continue; } // jmenovka s pevným umístěním, rozmístění hlídá sám pohled
+    if (l.align) { const [ax, ay] = l.align(); if (!l.w) l.w = l.el.offsetWidth; const lx = l.w < W - 8 ? Math.max(4, Math.min(W - l.w - 4, wp.x + ax / 100 * l.w)) : wp.x + ax / 100 * l.w; l.el.style.transform = `translate(${lx}px,${wp.y}px) translate(0,${ay}%)`; continue; } // jmenovka s pevným umístěním, rozmístění hlídá sám pohled
     if (!l.w) l.w = l.el.offsetWidth; // text se nemění, stačí změřit jednou
     // dlouhá jmenovka u kraje se neusekne, posune se dovnitř obrazovky
     const x = l.w < W - 8 ? Math.max(l.w / 2 + 4, Math.min(W - l.w / 2 - 4, wp.x)) : wp.x, rp = l.r * l.obj.scale.x * pxPerUnit / wp.z, y0 = wp.y - rp - 8; let y = y0;

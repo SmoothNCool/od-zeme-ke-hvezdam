@@ -105,6 +105,13 @@ misto('Dějiny letů do vesmíru', 'dejiny-letu', iss, .05, () => L.id === 'zeme
 misto('Polárka', 'polarka', starMarks.find(st => st.name === 'Polárka').mark, 0, () => L.id === 'obloha');
 const mistoOrion = new THREE.Object3D(); { const g = GAL_OBJ.find(g => g[0] === 'Mlhovina v Orionu'); mistoOrion.position.copy(galAt(g[1], g[2], g[3])); gG.add(mistoOrion); }
 misto('Život hvězd', 'zivot-hvezd', mistoOrion, .6, () => L.id === 'galaxie');
+const mistoIn = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
+misto('K čemu jsou družice', 'k-cemu-jsou-druzice', mistoIn(orbG, ORB_R(35786) * .72, 0, -ORB_R(35786) * .72), 0, () => orbG.visible);
+misto('Heliosféra', 'heliosfera', mistoIn(helio, HELIO_R * .7, 0, -HELIO_R * .7), 0, () => inS() && helio.visible);
+misto('Skutečné vzdálenosti', 'skutecne-vzdalenosti', planets[7].holder, planets[7].r, () => inS() && !sizes && !focus && kapI === 5);
+misto('Černé díry', 'cerne-diry', mistoIn(gG, 0, 0, 0), 2, () => L.id === 'galaxie');
+misto('Temná hmota a temná energie', 'temna-hmota-a-energie', mistoIn(gU, -170, 30, 60), 0, () => L.id === 'vesmir' && kapI === 8);
+misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 9 && era > .5 && era < .75);
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };

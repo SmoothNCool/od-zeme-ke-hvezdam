@@ -432,3 +432,5 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
   body.era #card.min #txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
 }
 @media (hover:none) and (pointer:coarse){button.lbl{pointer-events:none}}
+@media (max-width:700px){#eraT::after{content:" po třesku"}}
+.lbl.pic{font-size:12px;font-weight:700;color:#fff;padding:3px 5px;text-shadow:0 0 5px #06122c,0 0 3px #06122c,0 0 2px #06122c}

@@ -98,6 +98,12 @@ $('#homeOff').onclick = () => setHome(HOME0[0], HOME0[1], '');
 const panels = { layB: '#lays', setB: '#sets' }; // vpravo je vždy otevřený nejvýš jeden panel
 for (const id in panels) $('#' + id).onclick = () => { for (const k in panels) { const open = k === id && $(panels[k]).hidden; $(panels[k]).hidden = !open; $('#' + k).setAttribute('aria-expanded', open); } };
 try { const h = JSON.parse(localStorage.getItem('domov')); if (Array.isArray(h) && Number.isFinite(h[0]) && Number.isFinite(h[1])) setHome(h[0], h[1], String(h[2] || '').slice(0, 60), false); else setHome(HOME0[0], HOME0[1], '', false); } catch (e) { setHome(HOME0[0], HOME0[1], '', false); }
+// co se ve které vrstvě atmosféry děje, rovnou ve výseči; ťuknutí otevře kartu vrstvy (údaje jsou na kartách)
+[['letadla', 5.4, .25, 'Troposfera'], ['balony', 6.15, .5, 'Stratosfera'], ['ozonová vrstva', 6.45, -.4, 'Stratosfera'], ['tady shoří meteory', 7.3, .1, 'Mezosfera'],
+  ['hranice vesmíru, 100 km', 7.85, -.5, 'Termosfera'], ['polární záře', 8.2, .5, 'Termosfera'], ['vesmírná stanice', 8.55, -.2, 'Termosfera']].forEach(([t, r, k, key]) => {
+  const o = new THREE.Object3D(); o.position.copy(cutAt(r, k)); airG.add(o);
+  label(t, o, 0, () => L.id === 'rez' && airG.visible && camera.position.distanceTo(controls.target) < 22, tip(key), 'sky pic'); labels[labels.length - 1].align = () => [-50, -50];
+});
 INFO.Kura.facts.push(['Nejhlubší vrt', '12 km, Kolský poloostrov']);
 INFO.Troposfera.facts.push(['Nejvyšší hora', 'Mount Everest, 8,8 km']);
 INFO.Mezosfera.facts.push(['Meteory shoří', 'většinou v 50 až 85 km']);

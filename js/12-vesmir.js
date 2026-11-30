@@ -288,7 +288,7 @@ const webU = { uG: { value: 1 }, uF: { value: 1 } }, eraGal = [];
 function applyEra() {
   const on = inEra(), p = on ? era : 1, ss = THREE.MathUtils.smoothstep;
   cmb.visible = on && p < .5; cmbU.white.value = 1 - ss(p, 0, .12); cmbU.hot.value = 1 - ss(p, .14, .26); cmbU.b.value = 1 - ss(p, .28, .48);
-  webU.uG.value = ss(p, .4, .94); webU.uF.value = ss(p, .44, .74);
+  webU.uG.value = ss(p, .4, .9); webU.uF.value = ss(p, .44, .74);
   for (const [m, t] of eraGal) m.opacity = ss(p, t, t + .1);
   gU.scale.setScalar(.5 + .5 * ss(p, .2, 1)); // rozpínání jen naznačené
   $('#eraL').hidden = !on; document.body.classList.toggle('era', on); if (!on) return;

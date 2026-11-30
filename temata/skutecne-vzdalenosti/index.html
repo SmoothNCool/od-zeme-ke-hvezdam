@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skutečné vzdálenosti: proč modely Sluneční soustavy nejsou v měřítku · Od Země ke hvězdám</title>
+<meta name="description" content="Planety jsou od sebe mnohem dál, než ukazují běžné obrázky a modely. Vnitřní planety obíhají blízko Slunce, vnější jsou od sebe velmi daleko. Kdyby model ukázal vzdálenosti i velikosti ve stejném měřítku, planety by v něm nebyly vidět.">
+<link rel="canonical" href="https://vesmir.pages.dev/temata/skutecne-vzdalenosti/">
+<meta name="theme-color" content="#02060c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://vesmir.pages.dev/temata/skutecne-vzdalenosti/">
+<meta property="og:title" content="Skutečné vzdálenosti: proč modely Sluneční soustavy nejsou v měřítku · Od Země ke hvězdám">
+<meta property="og:description" content="Planety jsou od sebe mnohem dál, než ukazují běžné obrázky a modely. Vnitřní planety obíhají blízko Slunce, vnější jsou od sebe velmi daleko. Kdyby model ukázal vzdálenosti i velikosti ve stejném měřítku, planety by v něm nebyly vidět.">
+<meta property="og:image" content="https://vesmir.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Skutečné vzdálenosti: proč modely Sluneční soustavy nejsou v měřítku","description":"Planety jsou od sebe mnohem dál, než ukazují běžné obrázky a modely. Vnitřní planety obíhají blízko Slunce, vnější jsou od sebe velmi daleko. Kdyby model ukázal vzdálenosti i velikosti ve stejném měřítku, planety by v něm nebyly vidět.","inLanguage":"cs","url":"https://vesmir.pages.dev/temata/skutecne-vzdalenosti/","image":"https://vesmir.pages.dev/og.jpg","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Od Země ke hvězdám","url":"https://vesmir.pages.dev/"},"citation":["https://science.nasa.gov/earth/facts/","https://science.nasa.gov/sun/facts/","https://science.nasa.gov/mars/facts/","https://science.nasa.gov/jupiter/jupiter-facts/","https://science.nasa.gov/saturn/facts/","https://science.nasa.gov/neptune/neptune-facts/","https://science.nasa.gov/solar-system/kuiper-belt/facts/"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2305070f'/%3E%3Cellipse cx='50' cy='52' rx='44' ry='11' fill='none' stroke='%233cdcff' stroke-width='5' transform='rotate(-20 50 50)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%233cdcff'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="tex/earth_daymap.jpg" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@500;700&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/00-start.js"></script>
+<canvas id="c"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="boot" role="status">Načítám vesmír…</div>
+<div id="labels"></div>
+<div id="top"><a id="brand" href="./" title="Úvod: přehled všech kapitol" aria-label="Úvod: přehled všech kapitol"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="currentColor" stroke-width="5" transform="rotate(-20 50 50)"/><circle cx="50" cy="50" r="24" fill="currentColor"/></svg><span>Úvod</span></a><nav id="nav2" aria-label="Sekce"><button class="pill" id="navTopics">Místa</button><button class="pill" id="navGames">Hry</button></nav><nav id="levels" aria-label="Kapitoly výpravy"></nav><nav id="sub" aria-label="Pohledy v kapitole"></nav></div>
+<button id="sunHint" hidden title="Natočit pohled ke Slunci">Slunce</button>
+<div id="zoom"><button id="topicsB" aria-label="Místa k objevení" title="Místa k objevení: příběhy kapitol a průvodci po jevech"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></button><button id="findB" aria-label="Hledat" title="Hledat (klávesa /)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="layB" aria-label="Vrstvy" title="Vrstvy: co je vidět" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="3" width="13" height="13" rx="2.5" fill="#1c2748" stroke="currentColor" stroke-width="2"/></svg></button><button id="setB" aria-label="Nastavení" title="Nastavení: datum, čas a výchozí místo" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button id="zin" aria-label="Přiblížit">+</button><button id="zout" aria-label="Oddálit">−</button></div>
+<div id="find" hidden><input id="q" type="search" placeholder="Hledat stát, město, horu, planetu…" autocomplete="off" aria-label="Hledat"><p id="findNote"></p><div id="hits"></div></div>
+<div id="lays" hidden><strong>Co je vidět</strong><label id="namesL"><input id="names" type="checkbox" checked> Popisky</label><div id="laysB"></div></div>
+<div id="sets" hidden><strong>Nastavení</strong><label id="whenL" hidden>Datum a čas <input id="when" type="datetime-local"></label>
+  <div id="homeBox"><span>Výchozí místo, pro které se počítá den a noc a obloha</span><small id="homeNow"></small><input id="homeQ" type="search" placeholder="Najdi své město…" autocomplete="off" aria-label="Najdi své město"><div id="homeHits"></div><button id="homeOff" class="pill" hidden>Zpět na střed Česka</button><small>Volba zůstává jen v tomhle prohlížeči. Hodiny ukazují český čas.</small></div>
+  <button id="tourB" class="pill">▶ Prohlídka od Země ke hvězdám</button>
+  <button id="hideUi" class="pill">Schovat ovládání (klávesa H)</button>
+  <details id="credits"><summary>Zdroje dat a obrázků</summary>
+  <p id="credit">Textury planet a panorama Mléčné dráhy: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, CC BY 4.0. Data zatmění: NASA. Hvězdy a souhvězdí: d3-celestial. Hranice států: Natural Earth. Údaje a české názvy: Wikidata a mledoze/countries (ODbL). Zemětřesení: USGS. Sopky: Smithsonian Institution, Global Volcanism Program. Poloha ISS: wheretheiss.at. Exoplanety: NASA Exoplanet Archive. Hranice desek: Peter Bird (2003), H. Ahlenius, ODC-BY. Články a obrázky: <a href="https://cs.wikipedia.org/" target="_blank" rel="noopener">Wikipedie</a>, CC BY-SA. Menší města: GeoNames, CC BY 4.0. Vlajky: Twemoji, CC BY 4.0. Články z Wikipedie a zemětřesení z USGS si prohlížeč stahuje přímo z jejich serverů.</p>
+  </details></div>
+<div id="tileCredit" hidden>Snímky: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, EOX IT Services GmbH (obsahuje upravená data Copernicus Sentinel 2024), CC BY-NC-SA 4.0 · Výšky: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a></div>
+<div id="fade" aria-hidden="true"></div>
+<div id="intro" hidden><div><header><div><p class="h">Výprava od domova na okraj vesmíru</p><p>Živý 3D model Země, Sluneční soustavy a vesmíru. Deset kapitol, v každé scéna, kterou si můžeš volně prohlédnout.</p></div><span><button class="pill" id="introGo">Vyrazit</button><button class="pill" id="introTour">▶ Prohlídka</button><a class="pill" id="introTopics" href="temata/">Místa k objevení</a></span></header><nav aria-label="Kapitoly výpravy"><a href="temata/domov/"><img src="tex/kap-1.jpg" alt="" width="480" height="300"><small>Kapitola 1</small><b>Domov</b><span>Mapa světa, státy a města, den a noc, roční období</span></a><a href="temata/pod-povrchem/"><img src="tex/kap-2.jpg" alt="" width="480" height="300"><small>Kapitola 2</small><b>Pod povrchem a nad hlavou</b><span>Řez Zemí od jádra po okraj atmosféry</span></a><a href="temata/obloha/"><img src="tex/kap-3.jpg" alt="" width="480" height="300"><small>Kapitola 3</small><b>Obloha</b><span>Souhvězdí, polární záře, meteorické roje, zatmění</span></a><a href="temata/obezna-draha/"><img src="tex/kap-4.jpg" alt="" width="480" height="300"><small>Kapitola 4</small><b>Oběžná dráha</b><span>Dráhy družic ve správném měřítku, vesmírná stanice tam, kde právě letí</span></a><a href="temata/mesic/"><img src="tex/kap-5.jpg" alt="" width="480" height="300"><small>Kapitola 5</small><b>Měsíc</b><span>Oběh kolem Země, fáze a zatmění</span></a><a href="temata/slunce-a-planety/"><img src="tex/kap-6.jpg" alt="" width="480" height="300"><small>Kapitola 6</small><b>Slunce a planety</b><span>Osm planet, jejich měsíce a skutečné velikosti</span></a><a href="temata/okraj-soustavy/"><img src="tex/kap-7.jpg" alt="" width="480" height="300"><small>Kapitola 7</small><b>Okraj soustavy</b><span>Skutečné vzdálenosti, Kuiperův pás a sondy Voyager</span></a><a href="temata/galaxie/"><img src="tex/kap-8.jpg" alt="" width="480" height="300"><small>Kapitola 8</small><b>Galaxie</b><span>Mléčná dráha, mlhoviny, hvězdokupy a exoplanety</span></a><a href="temata/vesmir/"><img src="tex/kap-9.jpg" alt="" width="480" height="300"><small>Kapitola 9</small><b>Vesmír</b><span>Místní skupina galaxií a kosmická pavučina</span></a><a href="temata/pocatek/"><img src="tex/kap-10.jpg" alt="" width="480" height="300"><small>Kapitola 10</small><b>Počátek</b><span>Cesta časem od velkého třesku po dnešek</span></a></nav></div></div>
+<div id="tour" hidden><p id="tourT" aria-live="polite"></p><div><span id="tourN"></span><button id="tourPrev" aria-label="Předchozí zastávka" title="Předchozí">⏮</button><button id="tourPlay" aria-label="Pozastavit prohlídku">⏸</button><button id="tourNext" aria-label="Další zastávka" title="Další">⏭</button><button class="pill" id="tourEnd">Ukončit</button></div></div>
+<div id="dock">
+  <section id="card">
+    <div id="head"><span id="flag" hidden></span><h2 id="ttl" aria-live="polite"></h2><button id="read" aria-label="Přečíst nahlas">🔊</button><button id="more" aria-label="Sbalit nebo rozbalit povídání" aria-expanded="true">▾</button><button id="close" aria-label="Zrušit výběr" title="Zrušit výběr (Esc)" hidden>✕</button></div>
+    <button id="back" class="pill" hidden>← Zpět</button>
+    <div id="legend" hidden></div>
+    <span id="dn" hidden></span>
+    <span id="clock"></span>
+    <p id="txt"></p>
+    <p id="note"></p>
+    <dl id="facts"></dl>
+    <button id="factsMore" class="pill" hidden>Všechny údaje</button>
+    <div id="chips" hidden><small id="chipsT"></small><div id="chipsB"></div></div>
+    <figure id="pic" hidden><img id="picI" alt=""></figure>
+    <p id="wiki" hidden><span id="wikiT"></span> <a id="wikiA" target="_blank" rel="noopener">Celý článek na Wikipedii</a></p>
+    <div id="moonView" hidden><canvas id="phase" width="128" height="128" style="width:64px;height:64px"></canvas><span><small>Takhle ho vidíme z okna</small><span id="phaseName"></span></span></div>
+    <div id="acts"></div>
+  </section>
+  <div id="ctl">
+    <button id="play" aria-label="Zastavit čas">⏸</button>
+    <label id="speedL"><span class="cap">Čas</span> <input id="speed" type="range" min="0" max="8" step="1" value="3"> <span id="rate"></span></label>
+    <label id="eraL" hidden><span class="cap">Čas od velkého třesku</span> <input id="era" type="range" min="0" max="1000" step="1" value="1000" aria-label="Čas od velkého třesku"> <span id="eraT"></span></label>
+    <button id="now" class="pill" title="Vrátit se do skutečného dneška">Teď</button>
+    <button id="center" aria-label="Celý pohled">⌖<span class="cap">Celý pohled</span></button>
+    <button id="full" aria-label="Celá obrazovka" hidden>⤢<span class="cap">Celá obrazovka</span></button>
+  </div>
+</div>
+<button id="showUi" class="pill" hidden title="Ukázat ovládání (klávesa H)">Ovládání</button>
+<article id="clanek" data-slug="skutecne-vzdalenosti"><button id="clanekX" aria-label="Zavřít" title="Zavřít">✕</button><p class="kicker"><a href="temata/">Místa k objevení</a></p><h1>Skutečné vzdálenosti: proč modely Sluneční soustavy nejsou v měřítku</h1><p class="perex">Planety jsou od sebe mnohem dál, než ukazují běžné obrázky a modely. Vnitřní planety obíhají blízko Slunce, vnější jsou od sebe velmi daleko. Kdyby model ukázal vzdálenosti i velikosti ve stejném měřítku, planety by v něm nebyly vidět.</p><p><button class="pill" id="clanekGo">▶ Spustit průvodce</button></p><h2>Astronomická jednotka místo kilometrů</h2><p>Vzdálenosti ve Sluneční soustavě jsou tak velké, že se v kilometrech špatně představují. Astronomové proto používají astronomickou jednotku, zkráceně au. Je to vzdálenost Země od Slunce, tedy asi 150 milionů km.</p><p>Světlu trvá cesta ze Slunce k Zemi asi 8 minut.</p><h2>Vnitřní planety u Slunce, vnější daleko od sebe</h2><p>Čtyři vnitřní planety, Merkur, Venuše, Země a Mars, obíhají blízko Slunce. Nejvzdálenější z nich, Mars, je od Slunce 1,5 au.</p><p>Vnější planety jsou mnohem dál. Jupiter obíhá 5,2 au od Slunce, Saturn 9,5 au a Neptun 30 au, tedy asi 4,5 miliardy km. Světlo ze Slunce letí k Jupiteru 43 minut a k Neptunu 4 hodiny. U dráhy Neptunu začíná Kuiperův pás. Jeho hlavní část končí asi 50 au od Slunce.</p><h2>Proč modely nejsou v měřítku</h2><p>Slunce má průměr asi 1,4 milionu km a je asi stokrát širší než Země. Země od něj přitom obíhá asi 150 milionů km daleko. Planety jsou proti vzdálenostem mezi nimi nepatrné.</p><p>Model, který by ukázal vzdálenosti i velikosti ve stejném měřítku, by byl skoro prázdný a planety by v něm nebyly vidět. Běžné modely proto planety zvětšují a kreslí je blízko sebe.</p><h2>Co uvidíš v průvodci</h2><ol><li>Tohle je běžný model Sluneční soustavy. Planety jsou zvětšené a blízko sebe, vzdálenosti ani velikosti tu nejsou v měřítku.</li><li>Země obíhá asi 150 milionů km od Slunce. Téhle vzdálenosti se říká astronomická jednotka, zkráceně au. Světlo ji uletí asi za 8 minut.</li><li>Tady jsou vzdálenosti od Slunce ve správném měřítku. Slunce a planety jsou ale zvětšené, jinak by nebyly vidět.</li><li>Vnitřní planety jsou natěsnané u Slunce, Mars obíhá jen 1,5 au daleko. Jupiter je 5,2 au od Slunce a Saturn 9,5 au.</li><li>Neptun obíhá 30 au od Slunce, tedy asi 4,5 miliardy km. Světlo ze Slunce k němu letí 4 hodiny.</li></ol><h2>Fakta</h2><dl><div><dt>1 au</dt><dd>vzdálenost Země od Slunce, asi 150 milionů km</dd></div><div><dt>Světlo ze Slunce k Zemi</dt><dd>asi 8 minut</dd></div><div><dt>Mars</dt><dd>1,5 au</dd></div><div><dt>Jupiter</dt><dd>5,2 au</dd></div><div><dt>Neptun</dt><dd>30 au, asi 4,5 miliardy km</dd></div><div><dt>Světlo ze Slunce k Neptunu</dt><dd>4 hodiny</dd></div></dl><h2>Zdroje</h2><ul class="src"><li><a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">Earth: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener">Sun: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/mars/facts/" target="_blank" rel="noopener">Mars: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/jupiter/jupiter-facts/" target="_blank" rel="noopener">Jupiter: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noopener">Saturn: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/neptune/neptune-facts/" target="_blank" rel="noopener">Neptune: Facts (NASA)</a></li><li><a href="https://science.nasa.gov/solar-system/kuiper-belt/facts/" target="_blank" rel="noopener">Kuiper Belt: Facts (NASA)</a></li></ul></article>
+<noscript><p style="padding:24px;max-width:640px">Od Země ke hvězdám je interaktivní 3D atlas: Země s dnem a nocí, Měsíc a jeho fáze, mapa světa s údaji o všech státech, řez Zemí a atmosférou, hvězdná obloha s 88 souhvězdími, Sluneční soustava s planetami na skutečných místech, Mléčná dráha a vzdálený vesmír. Ke spuštění je potřeba zapnutý JavaScript.</p></noscript>
+<div id="fail" hidden>Tenhle prohlížeč bohužel neumí 3D grafiku. Zkus to v Chromu nebo Safari.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegmentsGeometry.js" integrity="sha384-K16bQ6/nRHsU0eKd3hdm7CCI7l/Wc4UK45tdqGZ2AHDp1J9J+rdIColaZ4H6gue+" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineMaterial.js" integrity="sha384-KUlsSdq9I0VYm+p1QmmjxRuyYzwsUg4mG/X1AjjChqhEgxf3QG1fZeGihaCJr8z9" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegments2.js" integrity="sha384-SdmZCNq3efiCrMjlE29B4nkMMBrkOJgoNunzIT8FfiNaynKJ/ZNeIr88NLHyt/Me" crossorigin="anonymous"></script>
+<script src="data/sky.js"></script>
+<script src="js/01-zaklad.js"></script>
+<script src="js/02-hvezdy.js"></script>
+<script src="js/03-zeme.js"></script>
+<script src="js/04-soustava.js"></script>
+<script src="js/05-galaxie.js"></script>
+<script src="js/06-mapa.js"></script>
+<script src="js/06-dlazdice.js"></script>
+<script src="js/07-rez-obloha.js"></script>
+<script src="js/08-aplikace.js"></script>
+<script src="js/09-rezimy.js"></script>
+<script src="js/10-encyklopedie.js"></script>
+<script src="js/11-kviz.js"></script>
+<script src="js/12-ovladani.js"></script>
+<script src="js/12-vrstvy.js"></script>
+<script src="js/12-mapa-vrstvy.js"></script>
+<script src="js/12-vesmir.js"></script>
+<script src="js/12-obloha.js"></script>
+<script src="js/12-hry.js"></script>
+<script src="js/13-smycka.js"></script>
+<script src="js/14-uvod.js"></script>
+<script src="js/15-temata.js"></script>

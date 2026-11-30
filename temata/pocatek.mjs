@@ -23,7 +23,7 @@ export default {
     { view: 'vesmir', keep: true, run: a => a.era(0), text: 'Před asi 13,8 miliardy let byl celý vesmír nesmírně horký a hustý. Od té doby se rozpíná a chladne. Tomu počátku říkáme velký třesk.' },
     { view: 'vesmir', keep: true, run: a => a.era(.27), text: 'Během prvních minut vznikla jádra vodíku a helia. Asi po 380 000 letech vznikly první atomy a vesmírem se rozletělo světlo, které dodnes pozorujeme jako reliktní záření.' },
     { view: 'vesmir', keep: true, run: a => a.era(.56), text: 'První hvězdy se rozsvítily asi 200 milionů let po velkém třesku. Uhlík, kyslík i železo vznikly až ve hvězdách.' },
-    { view: 'vesmir', keep: true, run: a => a.era(.75), text: 'Hvězdy se shlukly do galaxií a galaxie do vláken a kup. Asi 9 miliard let po velkém třesku vzniklo v jedné z galaxií Slunce.' },
+    { view: 'vesmir', keep: true, run: a => a.era(.9), text: 'Hvězdy se shlukly do galaxií a galaxie do vláken a kup. Asi 9 miliard let po velkém třesku vzniklo v jedné z galaxií Slunce.' },
     { view: 'vesmir', keep: true, run: a => a.era(1), text: 'Co bylo před velkým třeskem, zatím nikdo neví.' },
   ],
   facts: [['Stáří vesmíru', 'asi 13,8 miliardy let'], ['První jádra vodíku a helia', 'během prvních minut'], ['První atomy a reliktní záření', 'asi 380 000 let po velkém třesku'], ['První hvězdy', 'asi 200 milionů let po velkém třesku'], ['Těžší prvky', 'vznikly ve hvězdách'], ['Běžná hmota', 'asi 5 % vesmíru'], ['Temná hmota a temná energie', 'asi 27 % a 68 %']],
