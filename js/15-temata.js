@@ -88,7 +88,7 @@ misto('Roční období', 'rocni-obdobi', yEarth, 2.5, () => L.id === 'rok');
 misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && kapI === 5);
 misto('Zatmění Slunce', 'zatmeni-slunce', mistoAt(MOON_D, 0), 0, () => L.id === 'mesic' && !ecl);
 misto('Skutečné velikosti planet', 'skutecne-velikosti', planets[4].holder, planets[4].r, () => inS() && !sizes && !focus && kapI === 5);
-misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && kapI === 6 && comet.holder.visible);
+misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && kapI === 6 && comet.holder.visible && !distFar());
 misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
 const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45)); cutG.add(mistoCut);
 misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez');

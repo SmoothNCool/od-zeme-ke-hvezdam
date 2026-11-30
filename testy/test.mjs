@@ -349,8 +349,14 @@ try {
   // dotyk: tažení jedním prstem otáčí, dvěma prsty se přibližuje
   const touch = (type, pts) => send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
   const d0 = await ev('__t.dist'), pos0 = await ev('camera.position.toArray().join()');
-  await touch('touchStart', [[195, 420]]); for (let k = 1; k <= 8; k++) { await touch('touchMove', [[195 + k * 15, 420]]); await sleep(16); } await touch('touchEnd', []); await sleep(400);
+  const ty = await ev("[420, 480, 360, 540, 300].find(y => [195, 255, 315].every(x => document.elementFromPoint(x, y) === renderer.domElement))"); // volné místo scény, jmenovka by tažení pohltila
+  await touch('touchStart', [[195, ty]]); for (let k = 1; k <= 8; k++) { await touch('touchMove', [[195 + k * 15, ty]]); await sleep(16); } await touch('touchEnd', []); await sleep(400);
   check('tažení prstem otáčí pohledem', await ev('camera.position.toArray().join()') !== pos0);
+  { // jmenovky na dotykovém displeji dotyk propouštějí (tažení přes ně otáčí), ťuknutí na ně ale funguje
+    const pt = await ev("(() => { const e = [...document.querySelectorAll('.lbl')].find(e => !e.hidden && e.textContent === 'Saturn'), r = e && e.getBoundingClientRect(); return r ? [r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(e).pointerEvents] : null; })()");
+    if (pt) { await touch('touchStart', [[pt[0], pt[1]]]); await touch('touchEnd', []); }
+    check('ťuknutí prstem na jmenovku přiletí k planetě', !!pt && pt[2] === 'none' && await until("__t.focus === 'Saturn'", 3000), JSON.stringify(pt)); await ev("document.querySelector('#close').click()"); await sleep(1500);
+  }
   await touch('touchStart', [[195, 380], [195, 460]]); for (let k = 1; k <= 8; k++) { await touch('touchMove', [[195, 380 - k * 12], [195, 460 + k * 12]]); await sleep(16); } await touch('touchEnd', []); await sleep(600);
   check('dvěma prsty se přibližuje', await ev('__t.dist') < d0 * .9, d0.toFixed(1) + ' → ' + (await ev('__t.dist')).toFixed(1));
   // výkon na pomalém telefonu: procesor 4× zpomalený, grafika je ale softwarová, takže snímků je méně než na skutečném telefonu

@@ -128,10 +128,10 @@ label('Měsíc', moon, .27, () => L.group === gE && moonPivot.visible, tip('Mesi
 SEASONS.forEach((s, i) => label(s[0].toUpperCase() + s.slice(1), seasonMarks[i], 0, () => L.id === 'rok'));
 label('Slunce', sunMesh, 3, () => inS() && !sizes, () => setFocus(SUN));
 planets.forEach(p => {
-  label(p.dwarf ? p.name + ', trpasličí planeta' : p.name, p.holder, p.r, () => inS() && focus !== p && !(distK > .5 && (camera.position.distanceTo(controls.target) > 60 ? p.name !== 'Neptun' : p.R < 15 && p.name !== 'Země')), () => setFocus(p), p.dwarf && 'dwarf');
+  label(p.dwarf ? p.name + ', trpasličí planeta' : p.name, p.holder, p.r, () => inS() && focus !== p && !(distFar() ? p.name !== 'Neptun' : distK > .5 && p.R < 15 && p.name !== 'Země'), () => setFocus(p), p.dwarf && 'dwarf');
   p.moons.forEach(m => label(m.name, m.mesh, m.r, () => inS() && focus !== m && (focus === p || (focus && focus.parent === p)), () => setFocus(m)));
 });
-label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && comet.holder.visible, () => setFocus(comet));
+label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && comet.holder.visible && !distFar(), () => setFocus(comet));
 label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas && distK < .5, tip('Pas'));
 label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', tip('NaseSlunce'), 'home');
 label('Naše galaxie', ourGalaxy, 6, () => L.id === 'vesmir' && eraOk(), tip('NaseGalaxie'), 'home');
@@ -186,9 +186,13 @@ function drawLabels() {
     if (!vis) continue;
     if (l.align) { const [ax, ay] = l.align(); l.el.style.transform = `translate(${wp.x}px,${wp.y}px) translate(${ax}%,${ay}%)`; continue; } // jmenovka s pevným umístěním, rozmístění hlídá sám pohled
     if (!l.w) l.w = l.el.offsetWidth; // text se nemění, stačí změřit jednou
-    const x = wp.x; let y = wp.y - l.r * l.obj.scale.x * pxPerUnit / wp.z - 8;
+    // dlouhá jmenovka u kraje se neusekne, posune se dovnitř obrazovky
+    const x = l.w < W - 8 ? Math.max(l.w / 2 + 4, Math.min(W - l.w / 2 - 4, wp.x)) : wp.x, rp = l.r * l.obj.scale.x * pxPerUnit / wp.z, y0 = wp.y - rp - 8; let y = y0;
     // jmenovky se nesmí překrývat: ta, která koliduje s už umístěnou, uhne o řádek výš
-    for (let n = 0; n < 6 && placed.some(q => Math.abs(q[0] - x) < (q[2] + l.w) / 2 + 4 && Math.abs(q[1] - y) < 34); n++) y -= 34;
+    const taken = yy => placed.some(q => Math.abs(q[0] - x) < (q[2] + l.w) / 2 + 4 && Math.abs(q[1] - yy) < 34);
+    for (let n = 0; n < 6 && taken(y); n++) y -= 34;
+    // když sloupec jmenovek vyjede až pod horní lištu, zkusí se místo pod tělesem
+    if (y !== y0 && underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { y = wp.y + rp + 38; for (let n = 0; n < 6 && taken(y); n++) y += 34; }
     if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { l.el.hidden = true; continue; }
     placed.push([x, y, l.w]);
     l.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
@@ -213,6 +217,8 @@ const ray = new THREE.Raycaster(); let down = null;
 renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
 renderer.domElement.addEventListener('pointerup', e => {
   if (!down || tr || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
+  // na dotykovém displeji jmenovky dotyk propouštějí, aby šla scéna otáčet i tažením přes ně; ťuknutí na jmenovku se proto pozná tady
+  if (e.pointerType === 'touch') for (const el of document.querySelectorAll('#labels button.lbl:not([hidden])')) { const r = el.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return el.click(); }
   ray.setFromCamera({ x: e.clientX / W * 2 - 1, y: 1 - e.clientY / H * 2 }, camera);
   if (L.id === 'mapa') { // ťuknutí na stát
     const hit = ray.intersectObject(globe)[0], i = hit ? countryAt(hit.uv.x * 360 - 180, hit.uv.y * 180 - 90) : -1;

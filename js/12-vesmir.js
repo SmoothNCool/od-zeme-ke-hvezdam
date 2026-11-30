@@ -25,7 +25,7 @@ PROBES.forEach(([name, lon, lat, cardO]) => {
 /* ---------- časová osa dobývání vesmíru ---------- */
 const HISTORY = [
   ['1957', 'Sputnik 1', 'První umělá družice Země. Kovová koule s anténami obletěla Zemi za 96 minut a vysílala pípání, které chytali radioamatéři po celém světě.', '4. října 1957', 'Sputnik 1'],
-  ['1957', 'Lajka', 'Fenka Lajka byla prvním živým tvorem na oběžné dráze. Ukázala, že živý organismus start a beztíži přežije. Na Zemi se už nevrátila.', '3. listopadu 1957', 'Lajka'],
+  ['1957', 'Lajka', 'Fenka Lajka byla prvním živým tvorem na oběžné dráze. Start přežila, ale po několika hodinách zemřela, protože se kabina přehřála. S jejím návratem se nepočítalo.', '3. listopadu 1957', 'Lajka'],
   ['1961', 'Jurij Gagarin', 'První člověk ve vesmíru. V lodi Vostok 1 jednou obletěl Zemi, let trval 108 minut.', '12. dubna 1961', 'Jurij Gagarin'],
   ['1963', 'Valentina Těreškovová', 'První žena ve vesmíru. Za tři dny obletěla Zemi 48krát.', '16. června 1963', 'Valentina Těreškovová'],
   ['1965', 'Alexej Leonov', 'První výstup do volného prostoru. Mimo loď strávil 12 minut a skafandr se mu nafoukl tak, že se do lodi sotva vrátil.', '18. března 1965', 'Alexej Leonov'],
@@ -106,6 +106,7 @@ const DIST_U = .4, AU9 = [.387, .723, 1, 1.524, 5.203, 9.537, 19.19, 30.07, 39.4
 let distK = 0, distWas = -1;
 const inDist = () => KAP[kapI].slug === 'okraj-soustavy' && L.id === 'soustava' && !sizes && !game;
 planets.forEach((p, i) => p.df = AU9[i] * DIST_U / p.R);
+const distFar = () => distK > .5 && camera.position.distanceTo(controls.target) > 60; // z dálky se vnitřek soustavy slije, jmenovky drobností by se jen kupily
 // hranice bubliny slunečního větru; ve skutečnosti to není přesná koule
 const helio = new THREE.Group(); helio.visible = false; gOrb.add(helio);
 helio.add(ring(HELIO_R, 0x5f8fe0), new THREE.Mesh(new THREE.SphereGeometry(HELIO_R, 48, 24), new THREE.MeshBasicMaterial({ color: 0x4a7bd0, transparent: true, opacity: .07, depthWrite: false, side: THREE.BackSide })));
@@ -114,7 +115,7 @@ INFO.Helio = { name: 'Hranice slunečního větru', txt: 'Slunce do všech stran
   facts: [['Voyager 1 ji překročil', 'v srpnu 2012'], ['Voyager 2 ji překročil', 'v listopadu 2018'], ['Jak daleko', 'asi 120 au od Slunce']], wiki: { t: 'Heliopauza' } };
 label('Hranice slunečního větru, asi 120 au', helioMark, 0, () => inS() && helio.visible, () => showInfo(INFO.Helio), 'sky');
 const EDGE_CARD = { name: 'Okraj soustavy', txt: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce a Země je skoro u něj. Za Neptunem leží Kuiperův pás. Ještě dál je hranice bubliny slunečního větru, kterou už obě sondy Voyager překročily.',
-  note: 'Slunce a planety jsou zvětšené, jinak by nebyly vidět. Oortův oblak, zásobárna komet, začíná nejméně desetkrát dál, než kam doletěl Voyager 1. Nejbližší hvězda je víc než 1 500krát dál než Voyager 1.',
+  note: 'Slunce a planety jsou zvětšené, jinak by nebyly vidět. Oortův oblak, zásobárna komet, začíná mnohem dál. Voyager 1 k němu poletí ještě asi 300 let. Nejbližší hvězda je víc než 1 500krát dál než Voyager 1.',
   facts: [['Co je au', 'vzdálenost Země od Slunce, 150 milionů km'], ['Neptun', '30 au od Slunce'], ['Kuiperův pás', 'asi 30 až 50 au'], ['Hranice slunečního větru', 'asi 120 au'], ['Voyager 1', 'přes 170 au']],
   chipsTitle: 'Co tu najdeš', chips: [['Kuiperův pás', () => showInfo(INFO.Kuiper)], ['Hranice slunečního větru', () => showInfo(INFO.Helio)], ...PROBES.map(p => [p[0], () => showInfo(p[3])])] };
 const sunGlows = gOrb.children.filter(o => o.isSprite).map(o => [o, o.scale.x]), kuiperAt = kuiperMark.position.clone(), probeObjs = PROBES.objs.filter(o => o.isMesh), probeAt = probeObjs.map(o => o.position.clone());
@@ -290,7 +291,7 @@ function applyEra() {
   webU.uG.value = ss(p, .4, .94); webU.uF.value = ss(p, .44, .74);
   for (const [m, t] of eraGal) m.opacity = ss(p, t, t + .1);
   gU.scale.setScalar(.5 + .5 * ss(p, .2, 1)); // rozpínání jen naznačené
-  $('#eraL').hidden = !on; if (!on) return;
+  $('#eraL').hidden = !on; document.body.classList.toggle('era', on); if (!on) return;
   $('#era').value = Math.round(p * 1000); $('#eraT').textContent = eraText(eraTime(p));
   let i = ERA.length - 1; while (i && ERA[i][0] > p + .004) i--;
   if (i !== eraI) { eraI = i; if (!info) { card(eraCard(i)); acts(); } }
