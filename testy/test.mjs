@@ -199,7 +199,7 @@ try {
   check('ťuknutí na souseda otevře jeho kartu', await title() === 'Rakousko');
   await ev("document.querySelector('#back').click()");
   check('Zpět zruší výběr', await title() === 'Mapa světa' && !(await ev('__t.selected')));
-  await tapLabel('Evropa'); check('karta světadílu', await title() === 'Evropa' && await ev("document.querySelectorAll('#chipsB button').length") > 5, await title());
+  await ev("[...document.querySelectorAll('.lbl')].find(e => e.textContent === 'Evropa').click()"); check('karta světadílu', await title() === 'Evropa' && await ev("document.querySelectorAll('#chipsB button').length") > 5, await title());
   await ev("document.querySelector('#back').click()");
 
   section('Tematické mapy');

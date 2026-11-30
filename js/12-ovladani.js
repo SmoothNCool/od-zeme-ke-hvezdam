@@ -8,7 +8,7 @@ const KAP = [
   { slug: 'obloha', name: 'Obloha', views: ['obloha'] },
   { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], enter: () => TEMA_API.iss() },
   { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
-  { slug: 'slunce-a-planety', name: 'Slunce a planety', views: ['soustava'] },
+  { slug: 'slunce-a-planety', name: 'Slunce a planety', short: 'Planety', views: ['soustava'] },
   { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, home: 'Kuiper', enter: () => { showInfo(INFO.Kuiper); flyTo = { pos: preset().multiplyScalar(2.2), target: V() }; } },
   { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
@@ -19,7 +19,7 @@ try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště s
 const kapHash = () => '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 KAP.forEach((k, i) => {
   const b = document.createElement('button'); b.id = 'kap-' + k.slug; b.title = 'Kapitola ' + (i + 1) + ': ' + k.name;
-  b.innerHTML = '<i>' + (i + 1) + '</i><span>' + (i + 1) + ' ' + (k.short || k.name) + '</span>';
+  b.innerHTML = '<i>' + (i + 1) + '</i><span>' + (k.short || k.name) + '</span>';
   b.onclick = () => i === kapI ? openIntro() : goKap(i); $('#levels').append(b);
 });
 KAP[0].views.forEach((v, j) => $('#sub').append(Object.assign(pill(KAP[0].tabs[j], () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })));

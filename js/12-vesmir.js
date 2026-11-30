@@ -194,7 +194,7 @@ for (const [name, pos, size, cardO] of LOCAL) {
 // ostatní galaxie daleko za Místní skupinou; ve skutečnosti jsou nejbližší další skupiny miliony světelných let daleko
 for (const s of gU.children.slice(0, 600)) { s.position.setLength(520 + Math.random() * 1300); s.scale.multiplyScalar(2.6); }
 const localMark = new THREE.Object3D(); localMark.position.set(60, 45, -120); gU.add(localMark);
-const LOCAL_CARD = { name: 'Místní skupina', txt: 'Mléčná dráha patří do skupiny několika desítek galaxií, které drží pohromadě gravitace. Největší jsou Andromeda a naše galaxie, ostatní jsou většinou malé trpasličí galaxie.', note: 'Místní skupina je v modelu zhruba ve správných vzdálenostech. Ostatní galaxie jsou ve skutečnosti mnohem dál, než jak je model ukazuje.', facts: [['Galaxií', 'několik desítek'], ['Průměr', 'asi 10 milionů světelných let'], ['Největší', 'Andromeda a Mléčná dráha']], wiki: { t: 'Místní skupina galaxií' } };
+const LOCAL_CARD = { name: 'Místní skupina', txt: 'Mléčná dráha patří do skupiny více než padesáti galaxií, které drží pohromadě gravitace. Největší jsou Andromeda a naše galaxie, ostatní jsou většinou malé trpasličí galaxie.', note: 'Místní skupina je v modelu zhruba ve správných vzdálenostech. Ostatní galaxie jsou ve skutečnosti mnohem dál, než jak je model ukazuje.', facts: [['Galaxií', 'více než 50'], ['Průměr', 'asi 10 milionů světelných let'], ['Největší', 'Andromeda a Mléčná dráha']], wiki: { t: 'Místní skupina galaxií' } };
 label('Místní skupina galaxií', localMark, 0, () => L.id === 'vesmir', () => showInfo(LOCAL_CARD), 'star');
 
 /* ---------- dějiny vesmíru: od Velkého třesku po člověka ---------- */

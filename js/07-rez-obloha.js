@@ -6,7 +6,7 @@ const gC = new THREE.Group(); scene.add(gC);
 const cutG = new THREE.Group(), airG = new THREE.Group(), airClouds = new THREE.Group(); gC.add(cutG); cutG.add(airG, airClouds);
 const CUT_A = rad(20); // polovina úhlu výseče
 // [klíč karty, jmenovka, vnější poloměr v modelu, barva u spodního okraje, barva u horního okraje, patří k atmosféře]
-const CUT = [['Jadro1', 'Vnitřní jádro\n5 150 až 6 371 km hluboko', 1.2, '#fffdf0', '#ffe98a'], ['Jadro2', 'Vnější jádro\n2 900 až 5 150 km', 2.6, '#ffe070', '#f4a024'], ['Plast', 'Plášť\npod kůrou do 2 900 km', 4.2, '#f59331', '#a12c18'], ['Kura', 'Kůra\n5 až 70 km', 4.8, '#8f6d47', '#57412c'],
+const CUT = [['Jadro1', 'Vnitřní jádro\npoloměr asi 1 221 km', 1.2, '#fffdf0', '#ffe98a'], ['Jadro2', 'Vnější jádro\nasi 2 300 km silné', 2.6, '#ffe070', '#f4a024'], ['Plast', 'Plášť\nasi 2 900 km silný', 4.2, '#f59331', '#a12c18'], ['Kura', 'Kůra\n5 km pod oceány, 30 km pod pevninou', 4.8, '#8f6d47', '#57412c'],
   ['Troposfera', 'Troposféra\n0 až 12 km', 5.8, '#cfe9ff', '#9ccdfa', 1], ['Stratosfera', 'Stratosféra\n12 až 50 km', 6.8, '#8ec3f6', '#6aa7ea', 1], ['Mezosfera', 'Mezosféra\n50 až 85 km', 7.7, '#5c97df', '#4479c8', 1], ['Termosfera', 'Termosféra\n85 až 600 km', 8.8, '#3d68bb', '#2b4590', 1], ['Exosfera', 'Exosféra\nnad 600 km', 10, '#27407f', '#0c1430', 1]];
 const cutAt = (r, k) => V(Math.sin(CUT_A * k) * r, Math.cos(CUT_A * k) * r, 0); // bod výseče: r od středu Země, k = −1 levý okraj až 1 pravý
 const cutPicks = [], layerMarks = [];

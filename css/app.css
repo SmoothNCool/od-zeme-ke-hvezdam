@@ -392,3 +392,30 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 .lbl.misto:hover{background:var(--sun);color:var(--sun-ink)}
 #pribeh{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
 .tc em{font:600 11.5px var(--data);letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
+/* ---------- orientace: tlačítko Úvod vlevo a názvy kapitol v liště (na úzkém displeji jen čísla a název té aktuální) ---------- */
+#brand{display:flex;position:absolute;left:8px;top:7px;z-index:1;min-height:30px;height:30px;padding:0 10px 0 6px;gap:6px;align-items:center;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--sun);font:700 13.5px var(--body);letter-spacing:0;text-decoration:none}
+#brand svg{width:22px;height:22px}
+#brand span{color:var(--ink)}
+#brand:hover{border-color:var(--sun)}
+#levels{padding-left:96px}
+#levels button{position:relative;gap:6px}
+#levels button+button{margin-left:14px}
+#levels button+button::before{position:absolute;left:-12px;top:50%;width:10px;height:2px;margin-top:-1px}
+#levels span{display:none;height:auto;padding:0;border-radius:0;background:none;color:inherit;font-weight:700;font-size:13.5px;line-height:1;white-space:nowrap}
+#levels [aria-current]{min-height:30px;height:30px;padding:0 11px 0 4px;border-radius:9px;background:var(--sun);color:var(--sun-ink)}
+#levels [aria-current] i{display:block;border-color:transparent;background:none;color:inherit}
+#levels [aria-current] span{display:block}
+@media (min-width:1180px){
+  #levels span{display:block}
+  #levels button:not([aria-current]) i{width:auto;height:auto;border:0;background:none;line-height:1;color:var(--sun)}
+  #levels button:hover{color:var(--ink)}
+  #levels button+button{margin-left:22px}
+  #levels button+button::before{left:-17px;width:12px}
+}
+@media (max-width:700px){
+  #brand{top:9px;padding:0 5px}
+  #brand span{display:none}
+  #levels{padding-left:48px}
+  #levels button+button{margin-left:9px}
+  #levels button+button::before{left:-8px;width:7px}
+}

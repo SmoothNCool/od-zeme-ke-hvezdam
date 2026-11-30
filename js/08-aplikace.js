@@ -32,7 +32,7 @@ const LV = [
 // fakta do informačního panelu; „autem“ = nepřetržitě stovkou, k planetám v době, kdy jsou Zemi nejblíž; „sondou“ = jak dlouho letěla skutečná sonda
 const FACTS = {
   mapa: [['Států na světě', 'skoro 200'], ['Světadílů', '7'], ['Oceánů', '5'], ['Největší stát', 'Rusko'], ['Nejvíc lidí', 'Indie a Čína'], ['Nejdelší řeky', 'Nil a Amazonka, kolem 6 500 km'], ['Nejvyšší hora', 'Mount Everest, 8 849 m'], ['Největší horká poušť', 'Sahara']],
-  rez: [['Poloměr Země', '6 371 km'], ['Hranice vesmíru', '100 km nad zemí'], ['Kůra', '5 až 70 km, pevný kámen'], ['Plášť', '2 900 km, horký kámen'], ['Vnější jádro', '2 200 km, tekuté železo'], ['Vnitřní jádro', 'koule 1 220 km, pevné železo'], ['Nejhlubší vrt', '12 km']],
+  rez: [['Poloměr Země', '6 371 km'], ['Hranice vesmíru', '100 km nad zemí'], ['Kůra', 'asi 5 km pod oceány, průměrně 30 km pod pevninou'], ['Plášť', 'asi 2 900 km, horký kámen'], ['Vnější jádro', 'asi 2 300 km, tekuté železo a nikl'], ['Vnitřní jádro', 'koule o poloměru asi 1 221 km, pevné železo a nikl'], ['Nejhlubší vrt', '12 km']],
   obloha: [['Souhvězdí na celé obloze', '88'], ['Hvězd vidět očima', 'asi 3 000 najednou'], ['Nejjasnější hvězda noci', 'Sirius'], ['Nejbližší hvězda po Slunci', 'Proxima Centauri, 4,2 světelného roku'], ['Polárka', 'ukazuje sever'], ['Planety poznáš', 'neblikají']],
   zeme: [['Průměr Země', '12 742 km'], ['Jedno otočení', '24 hodin'], ['Daleko k Měsíci', '384 400 km'], ['Oběh Měsíce', '27 dní, od úplňku k úplňku 29 a půl'], ['Rychlost na rovníku', '1 670 km/h'], ['Průměrná teplota', '15 °C'], ['Vesmírná stanice letí', '400 km nad zemí, 28 000 km/h'], ['Osa míří', 'k hvězdě Polárce']],
   mesic: [['Průměr Měsíce', '3 474 km'], ['Daleko od Země', '384 400 km'], ['Jeden oběh', '27 dní'], ['Od úplňku k úplňku', '29 a půl dne'], ['Teplota', '−170 až 130 °C'], ['Autem', '160 dní'], ['Raketou (Apollo)', '3 dny'], ['Lidí, kteří tam chodili', '12']],
@@ -57,10 +57,10 @@ LV.forEach(l => l.facts = FACTS[l.id]);
 planets.forEach(p => p.facts.push(['Sklon dráhy', p.inc ? String(p.inc).replace('.', ',') + '°' : '0°, podle Země se měří']));
 // prvky, ke kterým se nelétá, ale po ťuknutí na jmenovku ukážou kartu
 const INFO = {
-  Kura: { name: 'Zemská kůra', txt: 'Tenká pevná slupka, po které chodíme. Jsou na ní hory, moře i města. V poměru k Zemi je tenčí než slupka na jablku.', note: '', facts: [['Tloušťka', '5 až 70 km'], ['Z čeho je', 'pevný kámen'], ['Pod mořem', 'je nejtenčí']] },
-  Plast: { name: 'Zemský plášť', txt: 'Nejtlustší vrstva. Je to horký kámen, který se pomaličku hýbe jako hodně hustý med. Kvůli tomu se posouvají světadíly a soptí sopky.', note: '', facts: [['Tloušťka', '2 900 km'], ['Teplota', 'přes 1 000 °C']] },
-  Jadro2: { name: 'Vnější jádro', txt: 'Roztavené železo a nikl. Jak se přelévá, dělá ze Země obrovský magnet. Díky tomu funguje kompas.', note: '', facts: [['Tloušťka', '2 200 km'], ['Skupenství', 'tekuté']] },
-  Jadro1: { name: 'Vnitřní jádro', txt: 'Koule ze železa uprostřed Země. Je horká jako povrch Slunce, ale tlačí na ni tolik kamení, že zůstává pevná.', note: '', facts: [['Poloměr', '1 220 km'], ['Teplota', 'asi 5 400 °C'], ['Skupenství', 'pevné']] },
+  Kura: { name: 'Zemská kůra', txt: 'Tenká pevná slupka, po které chodíme. Jsou na ní hory, moře i města. V poměru k Zemi je tenčí než slupka na jablku.', note: '', facts: [['Tloušťka pod oceány', 'asi 5 km'], ['Tloušťka pod pevninou', 'průměrně asi 30 km'], ['Z čeho je', 'pevný kámen'], ['Pod mořem', 'je nejtenčí']] },
+  Plast: { name: 'Zemský plášť', txt: 'Nejtlustší vrstva. Je to horký kámen, který se pomaličku hýbe jako hodně hustý med. Kvůli tomu se posouvají světadíly a soptí sopky.', note: '', facts: [['Tloušťka', 'asi 2 900 km'], ['Teplota', 'přes 1 000 °C']] },
+  Jadro2: { name: 'Vnější jádro', txt: 'Roztavené železo a nikl. Jak se přelévá, dělá ze Země obrovský magnet. Díky tomu funguje kompas.', note: '', facts: [['Tloušťka', 'asi 2 300 km'], ['Skupenství', 'tekuté']] },
+  Jadro1: { name: 'Vnitřní jádro', txt: 'Koule ze železa uprostřed Země. Je horká jako povrch Slunce, ale tlačí na ni tolik kamení, že zůstává pevná.', note: '', facts: [['Poloměr', 'asi 1 221 km'], ['Teplota', 'až 5 400 °C'], ['Skupenství', 'pevné']] },
   ISS: { name: 'Vesmírná stanice ISS', txt: 'Laboratoř na oběžné dráze a největší stavba, jakou lidé ve vesmíru postavili. Posádka v ní žije ve stavu beztíže, spí ve spacácích přivázaných ke stěně a jídlo se jí vznáší.', note: 'V modelu letí dál od Země, než doopravdy je, jinak by nebyla vidět.',
     facts: [['Výška nad zemí', '400 km'], ['Rychlost', '28 000 km/h'], ['Jeden oblet Země', '92 minut'], ['Délka', '109 m, jako fotbalové hřiště'], ['Posádka', 'obvykle 7 lidí'], ['Lidé tam žijí', 'bez přestávky od roku 2000']] },
   Mesic: { name: 'Měsíc', txt: 'Náš nejbližší soused ve vesmíru. Je to velká kamenná koule plná kráterů. Vzduch tam není a voda jen jako led ukrytý v kráterech u pólů.', note: 'K Zemi je otočený pořád stejnou stranou.', facts: FACTS.mesic },
@@ -113,8 +113,8 @@ function pill(text, on, pressed) { const b = document.createElement('button'); b
 function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
-  // příběh kapitoly: krátký průvodce, nabízí se v základním pohledu kapitoly
-  if ((!info || info === INFO[KAP[kapI].home]) && !quiz && !ecl && !game && L.id === KAP[kapI].views[0]) a.append(Object.assign(pill('▶ Příběh kapitoly', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }));
+  // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
+  if ((!info || info === INFO[KAP[kapI].home]) && !quiz && !ecl && !game && L.id === KAP[kapI].views[0]) a.append(Object.assign(pill('▶ Příběh kapitoly', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }), ...(kapI < KAP.length - 1 && L.id !== 'mapa' ? [Object.assign(pill('Další: ' + KAP[kapI + 1].name + ' →', () => goKap(kapI + 1)), { id: 'dalsi' })] : []));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true; // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if (L.id === 'zeme' || L.id === 'mesic') a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   if (L.id === 'obloha') skyActs(a);
