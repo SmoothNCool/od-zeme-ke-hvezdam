@@ -410,6 +410,11 @@ try {
   await ev("location.hash = '#obloha'"); check('změna adresy přepne pohled', await until("__t.level === 'obloha'", 9000));
 
   section('Témata')
+  { // každá jmenovka, na kterou průvodci ťukají, musí v aplikaci existovat, jinak krok potichu nic neudělá
+    const taps = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'temata')).filter(f => f.endsWith('.mjs'))) for (const m of fs.readFileSync(path.join(ROOT, 'temata', f), 'utf8').matchAll(/a\.tap\('((?:[^'\\]|\\.)*)'\)/g)) taps.add(m[1].split('\\n').join('\n'));
+    const missing = await ev(`(() => { const have = new Set([...document.querySelectorAll('.lbl')].map(e => e.textContent)); return ${JSON.stringify([...taps])}.filter(x => !have.has(x)); })()`);
+    check('průvodci ťukají jen na existující jmenovky', missing.length === 0, missing.join(', '));
+  }
   await send('Page.navigate', { url: URL0 + 'temata/polarni-zare/' }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
   check('stránka tématu má článek už v HTML a bez úvodní obrazovky', await until("!document.querySelector('#clanek').hidden && document.querySelector('#clanek h1').textContent.startsWith('Polární záře') && document.querySelector('#intro').hidden", 6000));
   check('téma má zdroje', await ev("document.querySelectorAll('#clanek .src a').length") >= 3, await ev("document.querySelectorAll('#clanek .src a').length"));

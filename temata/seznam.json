@@ -139,6 +139,15 @@
   "thumb": 3
  },
  {
+  "slug": "start-rakety",
+  "ico": "🚀",
+  "group": "Oběžná dráha",
+  "title": "Start rakety: osm minut ze Země na oběžnou dráhu",
+  "perex": "Nahoru do vesmíru je to blízko, asi 100 km. Raketa tu výšku zvládne za pár minut. Těžší je získat rychlost do strany, asi 28 000 km/h, aby loď kolem Země padala a nikdy nespadla.",
+  "img": "temata/nahledy/start-rakety.jpg",
+  "thumb": 5
+ },
+ {
   "slug": "mesic",
   "ico": "🌙",
   "group": "Měsíc",

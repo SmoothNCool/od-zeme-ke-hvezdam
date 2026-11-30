@@ -100,7 +100,7 @@ for (const id in panels) $('#' + id).onclick = () => { for (const k in panels) {
 try { const h = JSON.parse(localStorage.getItem('domov')); if (Array.isArray(h) && Number.isFinite(h[0]) && Number.isFinite(h[1])) setHome(h[0], h[1], String(h[2] || '').slice(0, 60), false); else setHome(HOME0[0], HOME0[1], '', false); } catch (e) { setHome(HOME0[0], HOME0[1], '', false); }
 // co se ve které vrstvě atmosféry děje, rovnou ve výseči; ťuknutí otevře kartu vrstvy (údaje jsou na kartách)
 [['letadla', 5.4, .25, 'Troposfera'], ['balony', 6.15, .5, 'Stratosfera'], ['ozonová vrstva', 6.45, -.4, 'Stratosfera'], ['tady shoří meteory', 7.3, .1, 'Mezosfera'],
-  ['hranice vesmíru, 100 km', 7.85, -.5, 'Termosfera'], ['polární záře', 8.2, .5, 'Termosfera'], ['vesmírná stanice', 8.55, -.2, 'Termosfera']].forEach(([t, r, k, key]) => {
+  ['hranice vesmíru, 100 km', 7.8, -.5, 'Termosfera'], ['polární záře', 8.2, .5, 'Termosfera'], ['vesmírná stanice', 8.4, -.2, 'Termosfera']].forEach(([t, r, k, key]) => {
   const o = new THREE.Object3D(); o.position.copy(cutAt(r, k)); airG.add(o);
   label(t, o, 0, () => L.id === 'rez' && airG.visible && camera.position.distanceTo(controls.target) < 22, tip(key), 'sky pic'); labels[labels.length - 1].align = () => [-50, -50];
 });
@@ -144,9 +144,36 @@ const orbIss = () => { flyTo = home0(); showInfo(Object.assign(issCard(false), {
 const ORBIT_CARD = { name: 'Oběžná dráha', txt: 'Kolem Země obíhá přes 15 000 fungujících družic. Většina létá nízko, do 2 000 km nad zemí, stejně jako vesmírná stanice. Navigační družice obíhají ve výšce kolem 20 000 km. Nejdál z nich je kroužek družic, které visí pořád nad stejným místem na Zemi.',
   note: 'Dráhy jsou ve správném měřítku k Zemi. Družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Měsíc tu chybí schválně: byl by devětkrát dál než vnější kroužek.',
   facts: [['Vesmírná stanice', 'asi 400 km nad zemí'], ['Navigační družice GPS', 'asi 20 200 km'], ['Geostacionární dráha', '35 786 km'], ['Měsíc', '384 400 km']],
-  chipsTitle: 'Co tu najdeš', chips: [['Vesmírná stanice teď', orbIss], ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])])] };
+  chipsTitle: 'Co tu najdeš', chips: [['Vesmírná stanice teď', orbIss], ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])]), ['Jak se sem raketa dostane', () => openTopic('start-rakety')]] };
 [['leo', 'Nízké dráhy, do 2 000 km'], ['nav', 'Navigační družice, 20 200 km'], ['geo', 'Geostacionární dráha, 35 786 km']].forEach(([k, t]) => label(t, orbMarks[k], 0, () => orbG.visible, () => showInfo(ORB_INFO[k]), 'sky'));
 const inOrb = () => KAP[kapI].slug === 'obezna-draha' && L.id === 'zeme';
 // v kapitole Oběžná dráha jsou vidět dráhy družic a Měsíc se schová, v měřítku drah by byl daleko mimo záběr
 function orbSync() { const on = inOrb(); orbG.visible = geoG.visible = on; moonPivot.visible = moonRing.visible = !on; $('#moonView').hidden = L.group !== gE || on; }
 function stepOrb(turn) { if (orbG.visible) for (const [g, T] of orbTurn) g.rotation.y += turn(T, 1.2); }
+
+/* ---------- start rakety ve výseči atmosféry: raketa stoupá po ose výseče do zadané výšky, na oběžné dráze letí do strany ---------- */
+// výška v km -> poloměr ve výseči; vrstvy nejsou v měřítku, proto po úsecích podle hranic vrstev
+const CUT_KM = [[0, 4.8], [12, 5.8], [50, 6.8], [85, 7.7], [600, 8.8], [10000, 10]];
+const cutR = km => { let i = 1; while (i < CUT_KM.length - 1 && km > CUT_KM[i][0]) i++; const [a, ra] = CUT_KM[i - 1], [b, rb] = CUT_KM[i]; return ra + (rb - ra) * Math.min(1, Math.max(0, (km - a) / (b - a))); };
+console.assert(Math.abs(cutR(100) - 7.732) < .01 && cutR(0) === 4.8 && cutR(12) === 5.8, 'cutR: výšky ve výseči');
+const rocket = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, map: canvasTex((g, s) => {
+  const f = g.createLinearGradient(0, s * .68, 0, s); f.addColorStop(0, '#fff3b0'); f.addColorStop(.4, '#ff9a2e'); f.addColorStop(1, 'rgba(255,90,20,0)'); // plamen
+  g.fillStyle = f; g.beginPath(); g.moveTo(s * .42, s * .68); g.lineTo(s * .58, s * .68); g.lineTo(s * .5, s); g.fill();
+  g.fillStyle = '#e8473c'; g.beginPath(); g.moveTo(s * .4, s * .5); g.lineTo(s * .28, s * .72); g.lineTo(s * .4, s * .68); g.fill(); g.beginPath(); g.moveTo(s * .6, s * .5); g.lineTo(s * .72, s * .72); g.lineTo(s * .6, s * .68); g.fill(); // křidélka
+  g.fillStyle = '#f4f6fb'; g.beginPath(); g.moveTo(s * .5, s * .04); g.quadraticCurveTo(s * .62, s * .2, s * .6, s * .34); g.lineTo(s * .6, s * .7); g.lineTo(s * .4, s * .7); g.lineTo(s * .4, s * .34); g.quadraticCurveTo(s * .38, s * .2, s * .5, s * .04); g.fill(); // trup
+  g.fillStyle = '#3a8fd6'; g.beginPath(); g.arc(s * .5, s * .32, s * .055, 0, TAU); g.fill();
+}) }));
+rocket.scale.set(.95, .95, 1); rocket.renderOrder = 5; rocket.visible = false; airG.add(rocket);
+const rocketTrail = new THREE.Line(new THREE.BufferGeometry().setFromPoints([cutAt(4.8, 0), cutAt(4.8, 0)]), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })); rocketTrail.position.z = .02; rocketTrail.visible = false; airG.add(rocketTrail);
+let rocketKm = 0, rocketTo = 0, rocketOrbit = false, rocketK = 0;
+// průvodce: doletí do výšky; orbit = na dráze letí do strany kolem Země
+function rocketFly(km, orbit) { if (!rocket.visible) { rocketKm = 0; rocketK = 0; } rocket.visible = rocketTrail.visible = true; rocketTo = km; rocketOrbit = !!orbit; if (!lay.atmo) setLay('atmo', 1); }
+function rocketOff() { rocket.visible = rocketTrail.visible = false; rocketOrbit = false; }
+function stepRocket(dt) {
+  if (!rocket.visible) return;
+  rocketKm += (rocketTo - rocketKm) * Math.min(1, dt * .9);
+  rocketK = rocketOrbit && Math.abs(rocketTo - rocketKm) < 5 ? (rocketK + dt * .22 + .9) % 1.8 - .9 : rocketK * (1 - Math.min(1, dt * 3)); // na dráze přelétá výsečí pořád dokola
+  const r = cutR(rocketKm); rocket.position.copy(cutAt(r, rocketK)).setZ(.06);
+  rocket.material.rotation = (cutFlat ? -Math.PI / 2 : 0) + (rocketOrbit && Math.abs(rocketTo - rocketKm) < 5 ? -Math.PI / 2 - CUT_A * rocketK : 0);
+  const p = rocketTrail.geometry.attributes.position; p.setXYZ(1, 0, r, 0); p.needsUpdate = true; rocketTrail.visible = !(rocketOrbit && Math.abs(rocketTo - rocketKm) < 5);
+}

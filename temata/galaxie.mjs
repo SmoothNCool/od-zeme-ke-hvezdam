@@ -14,7 +14,7 @@ export default {
   steps: [
     { view: 'galaxie', text: 'Mléčná dráha je spirální galaxie s příčkou, široká asi 100 000 světelných let. Zvenku ji nikdo nevyfotil, model ukazuje, jak si ji astronomové složili z měření.' },
     { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Slunce leží asi 26 000 světelných let od středu. Jeden oběh kolem něj mu trvá zhruba 230 milionů let.' },
-    { view: 'galaxie', run: a => a.tap('Střed Mléčné dráhy'), text: 'Uprostřed je obří černá díra Sagittarius A*, asi čtyřmilionkrát hmotnější než Slunce.' },
+    { view: 'galaxie', run: a => a.tap('Střed galaxie'), text: 'Uprostřed je obří černá díra Sagittarius A*, asi čtyřmilionkrát hmotnější než Slunce.' },
     { view: 'galaxie', run: a => a.tap('Mlhovina v Orionu'), text: 'V mlhovinách, jako je ta v Orionu, se z plynu a prachu rodí nové hvězdy.' },
   ],
   facts: [['Typ', 'spirální galaxie s příčkou'], ['Průměr', 'asi 100 000 světelných let'], ['Hvězd', 'nejméně 100 miliard'], ['Slunce od středu', 'asi 26 000 světelných let'], ['Oběh Slunce kolem středu', 'zhruba 230 milionů let'], ['Černá díra ve středu', 'Sagittarius A*, asi 4 miliony hmotností Slunce']],

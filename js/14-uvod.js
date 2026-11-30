@@ -34,10 +34,12 @@ const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(
 // co smí kroky témat v aplikaci dělat
 // režimy, které krok průvodce zapnul, se s dalším krokem a na konci zase vypnou
 const tourLays = []; let tourFx = false;
-function tourClean() { if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
+function tourClean() { rocketOff(); if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
 const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => { tourFx = true; startFx(key); },
   // cesta časem v kapitole Počátek: doletí na zastávku (0 = velký třesk, 1 = dnes)
   // přepne kapitolu, když jich jeden pohled sdílí víc (dráhy družic, skutečné vzdálenosti, cesta časem)
+  // start rakety ve výseči atmosféry: výška v km, orbit = na dráze letí do strany
+  rocket: (km, orbit) => rocketFly(km, orbit),
   kap: s => { kapI = KAP.findIndex(k => k.slug === s); syncKap(); },
   era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)

@@ -45,7 +45,7 @@ function frame(now) {
   gOrb.visible = sz < .05; belt.rotation.y = days / 1600 * TAU;
   stepComet(playing && !tr ? dt : 0); stepMeteors(dt, now);
   gG.rotation.y = simT * .02; gU.rotation.y = simT * .01; stepEra(dt);
-  if (L.id === 'rez') layoutCut();
+  if (L.id === 'rez') { layoutCut(); stepRocket(dt); }
   if (L.group === gE) stepEarthIss(now);
   if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = true; tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
   coreGlow.scale.setScalar(1 + .08 * Math.sin(now / 450));

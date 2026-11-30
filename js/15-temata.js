@@ -94,6 +94,8 @@ const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45));
 misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez');
 const mistoCut2 = new THREE.Object3D(); mistoCut2.position.copy(cutAt(3.6, .4)); cutG.add(mistoCut2);
 misto('Sopky', 'sopky', mistoCut2, 0, () => L.id === 'rez');
+const mistoCut3 = new THREE.Object3D(); mistoCut3.position.copy(cutAt(9.4, 0)); airG.add(mistoCut3);
+misto('Start rakety', 'start-rakety', mistoCut3, 0, () => L.id === 'rez' && airG.visible);
 misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);
 misto('Družice na obloze', 'druzice', orbMarks.leo, 0, () => orbG.visible);
 misto('Galaxie v Andromedě', 'andromeda', ourGalaxy, 6, () => L.id === 'vesmir' && kapI === 8);

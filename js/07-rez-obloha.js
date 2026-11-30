@@ -28,7 +28,7 @@ let cutFlat = true;
 function layoutCut() { // na šířku vodorovně a posunuté doprava od karty, na výšku svisle a zúžené
   cutFlat = camera.aspect >= 1;
   if (cutFlat) { cutG.rotation.z = -Math.PI / 2; cutG.scale.set(1, 1, 1); cutG.position.set(-4.6, -.3, 0); }
-  else { cutG.rotation.z = 0; cutG.scale.set(.55, 1, 1); cutG.position.set(0, -4.6, 0); }
+  else { cutG.rotation.z = 0; cutG.scale.set(.55, .84, 1); cutG.position.set(0, -4.2, 0); }
 }
 // jmenovka vrstvy stojí vně výseče: na šířku nad a pod ní, na výšku vlevo a vpravo; vrací posun v procentech šířky a výšky jmenovky
 const cutAlign = side => cutFlat ? [-50, side < 0 ? -100 : 0] : [side < 0 ? -100 : 0, -50];
