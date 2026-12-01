@@ -3,7 +3,9 @@ let introTo = -1; // kam vede hlavní tlačítko atlasu; -1 = jen zavřít a vr�
 function openIntro(back = true) {
   closeAll(); const last = KAP.findIndex(k => k.slug === kapLast), now = back ? kapI : last;
   introTo = back ? -1 : Math.max(0, last);
-  $('#introGo').textContent = back ? 'Zpět: ' + KAP[kapI].name : last > 0 ? 'Pokračovat: ' + KAP[last].name : 'Vyrazit';
+  $('#introGo').textContent = back ? 'Zpět: ' + KAP[kapI].name : last > 0 ? 'Pokračovat: ' + KAP[last].name : 'Vyrazit na výpravu';
+  document.querySelectorAll('#intro nav a').forEach((a, j) => a.classList.toggle('seen', seen.k.includes(KAP[j].slug)));
+  $('#introSeen').textContent = seen.k.length || seen.t.length ? 'Navštíveno: ' + seen.k.length + ' z ' + KAP.length + ' kapitol' + (seen.t.length ? ', míst a průvodců ' + seen.t.length : '') + '.' : '';
   document.querySelectorAll('#intro nav a').forEach((a, j) => { a.classList.toggle('now', j === now); a.dataset.now = back ? 'Jsi tady' : 'Naposledy'; });
   document.body.classList.add('intro'); $('#intro').hidden = false; $('#intro').scrollTop = 0; controls.autoRotate = true; controls.autoRotateSpeed = .5; resize();
 }
@@ -78,5 +80,14 @@ function endTour() {
 $('#tourNext').onclick = () => tourStep(tour.n + 1); $('#tourPrev').onclick = () => tourStep(tour.n - 1);
 $('#tourPlay').onclick = () => { tour.paused = !tour.paused; tourRun(); }; $('#tourEnd').onclick = endTour;
 $('#tourB').onclick = () => openTopic('od-zeme-ke-hvezdam', true);
+// konec výpravy: z počátku vesmíru zpátky domů, pak atlas
+function finale() {
+  startTour([
+    { view: 'vesmir', run: a => a.kap('vesmir'), text: 'Došli jsme až na začátek času. Od velkého třesku uplynulo asi 13,8 miliardy let. Teď se vrátíme domů.' },
+    { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Mléčná dráha, naše galaxie. Slunce je jedna z jejích stovek miliard hvězd.' },
+    { view: 'soustava', run: a => { a.kap('slunce-a-planety'); a.tap('Země'); }, text: 'Sluneční soustava. Třetí planeta od Slunce je ta naše.' },
+    { view: 'zeme', run: a => { a.kap('domov'); a.dayside(); }, text: 'Jsme doma. Všechno, co jsi na výpravě viděl, je pořád tam nahoře nad tebou.' },
+  ], () => { try { localStorage.setItem('kap', kapLast = 'domov'); } catch (e) { /* nevadí */ } openIntro(false); $('#introSeen').textContent = 'Výprava je u konce a jsi zpátky doma. ' + $('#introSeen').textContent; });
+}
 addEventListener('keydown', e => { if (tour && e.key === 'Escape') endTour(); });
 $('#boot').remove(); // všechny skripty doběhly a scéna se kreslí

@@ -25,7 +25,8 @@ async function openCatalog(push = true) {
     a.href = topicUrl(t.slug); a.className = 'tc';
     if (t.img) { const im = document.createElement('img'); im.src = ROOT + t.img; im.alt = ''; im.loading = 'lazy'; a.append(im); }
     else { const i = document.createElement('span'); i.textContent = t.ico || '✦'; a.append(i); }
-    if (t.kap) { const k = document.createElement('em'); k.textContent = 'Příběh kapitoly ' + t.kap; a.append(k); }
+    if (t.kap) { const k = document.createElement('em'); k.textContent = 'Průvodce kapitolou ' + t.kap; a.append(k); }
+    if (seen.t.includes(t.slug)) a.classList.add('seen');
     b.textContent = t.title; p.textContent = t.perex; a.append(b, p);
     a.onclick = e => { e.preventDefault(); openTopic(t.slug); }; g.append(a);
   }
@@ -55,7 +56,7 @@ async function openTopic(slug, autostart, push = true) {
   closeCatalog(false); if (tour) endTour();
   const el = clanekEl();
   closeAll(); el.hidden = false; holdUrl(true); setTopicUrl(topicUrl(slug), push); document.body.classList.add('tema'); resize();
-  topicP = loadTopic(slug, el); await topicP; el.scrollTop = 0;
+  topicP = loadTopic(slug, el); await topicP; el.scrollTop = 0; if (topic) markSeen('t', slug);
   if (autostart && topic) startGuide();
 }
 function startGuide() { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }); }

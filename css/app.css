@@ -447,3 +447,28 @@ body.tour .lbl.misto{display:none}
 #acts{scrollbar-width:none}
 #acts::-webkit-scrollbar{display:none}
 @media (max-width:700px){#card{overflow-x:hidden}#card.min{padding-bottom:10px}}
+/* rám výpravy: titulek při příletu, nadtitulek karty, úvod se živou scénou, navštívené */
+#arrive{position:fixed;left:50%;top:21%;z-index:6;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;max-width:92vw;text-align:center;pointer-events:none;text-shadow:0 0 14px #000,0 0 6px #000,0 0 3px #000;animation:arrive 4.2s both}
+#arrive[hidden]{display:none}
+#arrive small{font:600 12.5px var(--data);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+#arrive b{font:700 clamp(24px,3.2vw,32px)/1.15 var(--display);letter-spacing:-.02em;color:var(--ink)}
+#arrive span{font:600 clamp(14px,1.5vw,16px) var(--body);color:#cfe4ee}
+@keyframes arrive{0%{opacity:0;transform:translate(-50%,10px)}12%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media (prefers-reduced-motion:reduce){#arrive{animation:none}}
+#kick{font:600 11.5px var(--data);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+#kick:empty{display:none}
+#intro{background:linear-gradient(rgba(2,6,12,.05),rgba(2,6,12,.3) 22vh,rgba(2,6,12,.94) 36vh)}
+#intro header{min-height:26vh;align-items:flex-end;padding-bottom:6px}
+#intro h1,#intro header p{text-shadow:0 0 12px #02060c,0 0 5px #02060c}
+#intro h1{font-size:clamp(23px,2.6vw,30px)}
+#intro header p:not(.h){color:#cfe0ea}
+#introSeen:empty{display:none}
+#intro header #introSeen{color:var(--sun);font-weight:700;font-size:14px}
+#intro nav a.seen small::after{content:" ✓"}
+.tc.seen b::after{content:" ✓";color:var(--sun)}
+@media (max-width:700px){#arrive{top:17%}#intro header{min-height:20vh}#kick{font-size:10.5px}}
+#labels{transition:opacity .5s}
+body.arriving #labels{opacity:0}
+#kick{position:relative;z-index:2}
+#kick:not(:empty)+#head{margin-top:-8px;padding-top:2px;top:-8px}
+#card.min #kick:not(:empty){display:block}

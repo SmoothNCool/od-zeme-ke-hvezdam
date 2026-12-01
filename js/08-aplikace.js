@@ -105,7 +105,8 @@ function preset() {
 }
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
 const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
-function card(o) { $('#ttl').textContent = o.name; $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
+function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + ' · ' + KAP[kapI].name : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
+  $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů
   $('#facts').replaceChildren(...(o.facts || []).map(([k, val]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = val; d.append(dt, dd); return d; }));
   $('#card').classList.toggle('show', !!o.say);
@@ -116,7 +117,7 @@ function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
-  if ((!info || info.name === KAP[kapI].home) && !quiz && !ecl && !game && L.id === KAP[kapI].views[0]) a.append(Object.assign(pill('▶ Příběh kapitoly', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }), ...(kapI < KAP.length - 1 && L.id !== 'mapa' ? [Object.assign(pill('Další: ' + KAP[kapI + 1].name + ' →', () => goKap(kapI + 1)), { id: 'dalsi' })] : []));
+  if ((!info || info.name === KAP[kapI].home) && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill('▶ Průvodce kapitolou', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
   if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true; // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));

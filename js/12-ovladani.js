@@ -3,25 +3,41 @@
 // hlavní menu = kapitoly výpravy od domova na okraj vesmíru a k jeho počátku; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
-  { slug: 'domov', name: 'Domov', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
-  { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', short: 'Pod povrchem', views: ['rez'] },
-  { slug: 'obloha', name: 'Obloha', views: ['obloha'] },
-  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
-  { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
-  { slug: 'slunce-a-planety', name: 'Slunce a planety', short: 'Planety', views: ['soustava'] },
-  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, card: () => EDGE_CARD, enter: () => { flyTo = { pos: presetK(2.1), target: V() }; } },
-  { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
-  { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
-  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
+  { slug: 'domov', name: 'Domov', far: 'Tady výprava začíná', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
+  { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', far: '6 371 km do středu Země, 100 km na okraj vesmíru', short: 'Pod povrchem', views: ['rez'] },
+  { slug: 'obloha', name: 'Obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
+  { slug: 'obezna-draha', name: 'Oběžná dráha', far: '400 km nad domovem', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
+  { slug: 'mesic', name: 'Měsíc', far: '384 400 km od domova', views: ['mesic'] },
+  { slug: 'slunce-a-planety', name: 'Slunce a planety', far: '150 milionů km ke Slunci', short: 'Planety', views: ['soustava'] },
+  { slug: 'okraj-soustavy', name: 'Okraj soustavy', far: 'Přes 25 miliard km od domova', views: ['soustava'], subs: false, card: () => EDGE_CARD, enter: () => { flyTo = { pos: presetK(2.1), target: V() }; } },
+  { slug: 'galaxie', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
+  { slug: 'vesmir', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
+  { slug: 'pocatek', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
+// co už návštěvník viděl (kapitoly k, místa t); jen v jeho prohlížeči, nikam se neposílá
+const seen = { k: [], t: [] };
+try { const o = JSON.parse(localStorage.getItem('videl')); if (o && Array.isArray(o.k) && Array.isArray(o.t)) { seen.k = o.k.filter(x => typeof x === 'string').slice(0, 20); seen.t = o.t.filter(x => typeof x === 'string').slice(0, 200); } } catch (e) { /* bez úložiště se nic nepamatuje */ }
+function markSeen(kind, slug) { if (seen[kind].includes(slug)) return; seen[kind].push(slug); try { localStorage.setItem('videl', JSON.stringify(seen)); } catch (e) { /* nevadí */ } }
+// titulek při příletu do kapitoly: číslo, název a jak daleko od domova jsme
+const arriveEl = Object.assign(document.createElement('div'), { id: 'arrive', hidden: true }); arriveEl.setAttribute('aria-hidden', 'true'); arriveEl.append(document.createElement('small'), document.createElement('b'), document.createElement('span')); document.body.append(arriveEl);
+let arriveAt = -1, arriveWait = 0, arriveOff = 0;
+function arrive() {
+  if (arriveAt === kapI) return; arriveAt = kapI; clearInterval(arriveWait); clearTimeout(arriveOff); arriveEl.hidden = true; document.body.classList.remove('arriving');
+  arriveWait = setInterval(() => {
+    if (tr) return; clearInterval(arriveWait);
+    if (tour || document.body.classList.contains('intro') || document.body.dataset.tema) return;
+    const k = KAP[kapI]; arriveEl.children[0].textContent = 'Kapitola ' + (kapI + 1); arriveEl.children[1].textContent = k.name; arriveEl.children[2].textContent = k.far;
+    arriveEl.hidden = false; document.body.classList.add('arriving'); arriveOff = setTimeout(() => { arriveEl.hidden = true; document.body.classList.remove('arriving'); }, 4200);
+  }, 150);
+}
 // adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
 const kapHash = () => '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 KAP.forEach((k, i) => {
   const b = document.createElement('button'); b.id = 'kap-' + k.slug; b.title = 'Kapitola ' + (i + 1) + ': ' + k.name;
   b.innerHTML = '<i>' + (i + 1) + '</i><span>' + (k.short || k.name) + '</span>';
-  b.onclick = () => i === kapI ? openIntro() : goKap(i); $('#levels').append(b);
+  b.onclick = () => goKap(i); $('#levels').append(b); // ťuknutí na aktuální krok vrátí výchozí pohled kapitoly, atlas otevírá tlačítko Úvod
 });
 KAP[0].views.forEach((v, j) => $('#sub').append(Object.assign(pill(KAP[0].tabs[j], () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })));
 function goKap(i, push = true) {
@@ -36,11 +52,12 @@ function goKap(i, push = true) {
 // volá setLevel: kapitola podle pohledu, zvýraznění kroků a zapamatování pro „Pokračovat“
 function syncKap() {
   if (!KAP[kapI].views.includes(L.id)) kapI = KAP.findIndex(k => k.views.includes(L.id));
-  document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', j < kapI); });
+  document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', seen.k.includes(KAP[j].slug)); });
   if (typeof applyEra === 'function') { if (!inEra()) { era = 1; eraRun = false; eraTo = null; } eraI = -1; applyEra(); }
   if (typeof orbSync === 'function') orbSync();
   if (!kapReady) return;
   kapLast = KAP[kapI].slug; try { localStorage.setItem('kap', kapLast); } catch (e) { /* nevadí */ }
+  if (!document.body.classList.contains('intro')) { markSeen('k', kapLast); arrive(); }
 }
 function syncPlay() { $('#play').textContent = playing ? '⏸' : '▶'; $('#play').setAttribute('aria-label', playing ? 'Zastavit čas' : 'Pustit čas'); }
 $('#play').onclick = () => { playing = !playing; syncPlay(); };
@@ -250,7 +267,7 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   renderer.setSize(W, H, false); camera.aspect = W / H;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
   // střed scény se nehýbe podle toho, co je zrovna otevřené; posouvá ho jen článek tématu
-  const side = document.body.matches('.bare,.tour,.intro') ? 0 : document.body.matches('.tema') && W > 900 ? Math.min(560, W * .45) / 2 : 0;
-  // při prohlídce je dole titulek, scéna jde na střed
-  camera.setViewOffset(W, H, -side, document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
+  const intro = document.body.matches('.intro'), side = document.body.matches('.bare,.tour,.intro') ? 0 : document.body.matches('.tema') && W > 900 ? Math.min(560, W * .45) / 2 : 0;
+  // při prohlídce je dole titulek, scéna jde na střed; v úvodu je scéna nahoře za nadpisem, karty kapitol jsou pod ní
+  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();

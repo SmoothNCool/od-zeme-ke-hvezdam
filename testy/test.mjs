@@ -396,8 +396,8 @@ try {
   await sleep(1300); await ev("document.querySelector('#kap-okraj-soustavy').click()");
   check('krok v liště přepne kapitolu, Okraj soustavy ukáže skutečné vzdálenosti', await until("__t.level === 'soustava' && location.hash === '#okraj-soustavy' && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
   check('Okraj soustavy nemá podmenu planet a nabízí svůj příběh', await ev("document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
-  await ev("document.querySelector('#kap-okraj-soustavy').click()");
-  check('aktuální krok otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Okraj soustavy' && document.querySelector('#intro nav a.now b').textContent === 'Okraj soustavy'"));
+  await ev("document.querySelector('#brand').click()");
+  check('tlačítko Úvod otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Okraj soustavy' && document.querySelector('#intro nav a.now b').textContent === 'Okraj soustavy'"));
   await ev("document.querySelector('#introTour').click()");
   check('prohlídka běží a má titulek', await until("document.querySelector('#intro').hidden && document.body.classList.contains('tour') && !document.querySelector('#tour').hidden && document.querySelector('#tourT').textContent.length > 20", 6000));
   check('prohlídka je téma s vlastní adresou', await ev('location.pathname') === '/temata/od-zeme-ke-hvezdam/');
