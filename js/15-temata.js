@@ -59,7 +59,7 @@ async function openTopic(slug, autostart, push = true) {
   topicP = loadTopic(slug, el); await topicP; el.scrollTop = 0; if (topic) markSeen('t', slug);
   if (autostart && topic) startGuide();
 }
-function startGuide() { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }); }
+function startGuide() { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }, true); }
 document.addEventListener('click', async e => {
   const t = e.target.closest('#clanekGo,#clanekX,#clanek .kicker a'); if (!t) return;
   e.preventDefault();
@@ -115,6 +115,16 @@ misto('Skutečné vzdálenosti', 'skutecne-vzdalenosti', planets[7].holder, plan
 misto('Černé díry', 'cerne-diry', mistoIn(gG, 0, 0, 0), 2, () => L.id === 'galaxie');
 misto('Temná hmota a temná energie', 'temna-hmota-a-energie', mistoIn(gU, -170, 30, 60), 0, () => L.id === 'vesmir' && kapI === 8);
 misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, .4, () => L.id === 'vesmir' && kapI === 9 && era > .5 && era < .75);
+// hledání zná i místa, průvodce a kapitoly; k názvu přidává slova, pod kterými je lidé hledají
+const TOPIC_WORDS = { 'cerne-diry': 'černá díra', pocatek: 'velký třesk vznik vesmíru big bang', 'temna-hmota-a-energie': 'temná energie', 'reliktni-zareni': 'kosmické mikrovlnné pozadí', 'k-cemu-jsou-druzice': 'gps satelit', 'start-rakety': 'raketa', 'obezna-draha': 'iss vesmírná stanice družice', heliosfera: 'sluneční vítr heliopauza', 'zivot-hvezd': 'supernova mlhovina hvězda', 'pristani-na-mesici': 'apollo armstrong', 'dejiny-letu': 'gagarin sputnik kosmonaut', 'sondy-voyager': 'voyager sonda', andromeda: 'andromeda galaxie', galaxie: 'mléčná dráha', 'zatmeni-slunce': 'zatmění slunce', 'faze-mesice': 'úplněk nov fáze', zemetreseni: 'tektonické desky', 'den-a-noc': 'den noc', 'rocni-obdobi': 'léto zima jaro podzim', 'skutecne-vzdalenosti': 'astronomická jednotka au vzdálenost' };
+const findListT = findList; let topicIdx = null;
+fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l; if (findFixed) findTopics(); }).catch(() => {});
+function findTopics() {
+  if (!topicIdx || findFixed.topics) return; findFixed.topics = true;
+  KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), n: norm(k.name), run: () => goKap(i) }));
+  for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'místo s průvodcem', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), run: () => openTopic(t.slug) });
+}
+findList = () => { const l = findListT(); findTopics(); return l; };
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };

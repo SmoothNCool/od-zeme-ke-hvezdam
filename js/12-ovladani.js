@@ -96,6 +96,18 @@ $('#sunHint').onclick = () => { const d = camera.position.distanceTo(controls.ta
 $('#center').onclick = () => { mapFlyTo = null; focus ? goBack() : (flyTo = overview()); };
 if (document.fullscreenEnabled) { $('#full').hidden = false; $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
 
+/* ---------- přílet k věci, o které karta mluví, a kroužek kolem ní ---------- */
+let spotObj = null;
+const spotEl = Object.assign(document.createElement('div'), { id: 'spot', hidden: true }); spotEl.setAttribute('aria-hidden', 'true'); document.body.append(spotEl);
+// dist = odkud se na věc díváme; musí být nad nejmenší vzdáleností pohledu, jinak by přiblížení přeletělo do menšího světa
+function spot(obj, dist) {
+  spotObj = obj; if (focus) return;
+  const p = obj.getWorldPosition(V()), dir = camera.position.clone().sub(controls.target).normalize();
+  flyTo = { pos: p.clone().addScaledVector(dir, Math.max(dist, L.min * 1.15)), target: p };
+}
+function unspot(back) { if (!spotObj) return; spotObj = null; spotEl.hidden = true; if (back && !focus) flyTo = home0(); }
+const cardAt = (c, dist) => { showInfo(c); if (c.obj) spot(c.obj, dist); };
+
 /* ---------- popisky přichycené k tělesům ---------- */
 const labels = [], wp = V(), v = V(), t1 = V();
 function label(text, obj, r, show, onClick, cls) {
@@ -153,8 +165,8 @@ planets.forEach(p => {
 });
 label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && comet.holder.visible && !distFar(), () => setFocus(comet));
 label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas && distK < .5, tip('Pas'));
-label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', tip('NaseSlunce'), 'home');
-label('Naše galaxie', ourGalaxy, .4, () => L.id === 'vesmir' && eraOk(), tip('NaseGalaxie'), 'home');
+label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', () => { showInfo(INFO.NaseSlunce); spot(ourSun, 26); }, 'home');
+label('Naše galaxie', ourGalaxy, .4, () => L.id === 'vesmir' && eraOk(), () => { showInfo(INFO.NaseGalaxie); spot(ourGalaxy, 70); }, 'home');
 layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible, tip(key), 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
 compass.forEach(([name, o]) => label(name, o, 0, () => L.id === 'obloha', null, 'home'));
 // souhvězdí a hvězdy mají jmenovky jen na obloze, a to ty nad obzorem
@@ -217,6 +229,7 @@ function drawLabels() {
     placed.push([x, y, l.w]);
     l.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
   }
+  if (spotObj) { const ok = !tr && project(spotObj) && wp.x > 0 && wp.x < W && wp.y > 0 && wp.y < H; spotEl.hidden = !ok; if (ok) spotEl.style.transform = `translate(${wp.x}px,${wp.y}px)`; }
   drawMapLabels(placed, on);
   // když Slunce není v záběru, ukaž na kraji obrazovky, odkud svítí
   const hint = $('#sunHint'); let show = L.group === gE && !tr;

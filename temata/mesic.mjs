@@ -15,7 +15,7 @@ export default {
   steps: [
     { view: 'mesic', text: 'Měsíc je od Země průměrně 384 400 km. Vešlo by se mezi ně asi třicet Zemí vedle sebe. V modelu je kvůli přehlednosti blíž.' },
     { view: 'mesic', keep: true, run: a => a.speed(5), text: 'Zemi oběhne asi za 27 dní a za stejnou dobu se jednou otočí. Proto vidíme pořád stejnou stranu.' },
-    { view: 'mesic', keep: true, run: a => a.near(.5), text: 'Nejspíš vznikl před 4,5 miliardy let, když do mladé Země narazilo těleso velké asi jako Mars.' },
+    { view: 'mesic', keep: true, run: a => a.tap('Měsíc'), text: 'Nejspíš vznikl před 4,5 miliardy let, když do mladé Země narazilo těleso velké asi jako Mars.' },
     { view: 'mesic', keep: true, text: 'Po jeho povrchu chodilo dvanáct lidí, všichni při letech Apollo v letech 1969 až 1972.' },
   ],
   facts: [['Vzdálenost od Země', 'průměrně 384 400 km'], ['Poloměr', 'asi 1 740 km'], ['Oběh kolem Země', 'asi 27 dní'], ['Stáří', 'asi 4,5 miliardy let'], ['Lidé na povrchu', '12, v letech 1969 až 1972']],

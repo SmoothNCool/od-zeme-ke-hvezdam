@@ -13,7 +13,7 @@ export default {
       'Od prosince 1972 žádný člověk na Měsíci nestál.' ] },
   ],
   steps: [
-    { view: 'mesic', run: a => a.near(.5), text: 'Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11.' },
+    { view: 'mesic', run: a => a.tap('Měsíc'), text: 'Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11.' },
     { view: 'mesic', keep: true, text: 'Třetí člen posádky, Michael Collins, na ně čekal na oběžné dráze kolem Měsíce.' },
     { view: 'mesic', keep: true, text: 'Do prosince 1972 přistálo na Měsíci šest výprav. Po povrchu chodilo dvanáct lidí a přivezli 382 kilogramů hornin.' },
     { view: 'mesic', keep: true, text: 'Od té doby žádný člověk na Měsíci nestál.' },

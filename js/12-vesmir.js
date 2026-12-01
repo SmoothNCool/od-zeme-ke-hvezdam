@@ -18,7 +18,7 @@ PROBES.forEach(([name, lon, lat, cardO]) => {
   o.position.set(Math.cos(b) * Math.cos(l) * probeR, Math.sin(b) * probeR, -Math.cos(b) * Math.sin(l) * probeR); gOrb.add(o);
   const path = new THREE.Line(new THREE.BufferGeometry().setFromPoints([o.position.clone().multiplyScalar(.15), o.position.clone()]), new THREE.LineDashedMaterial({ color: 0x8d9bd6, dashSize: .8, gapSize: .6, transparent: true, opacity: .6 }));
   path.computeLineDistances(); gOrb.add(path); o.userData.path = path;
-  label(name, o, .35, () => inS() && !sizes && !!lay.sondy && (W > 700 || kapI === 6), () => showInfo(cardO)); // na telefonu jen v kapitole Okraj soustavy, jinak je jmenovek moc
+  cardO.obj = o; label(name, o, .35, () => inS() && !sizes && !!lay.sondy && (W > 700 || kapI === 6), () => cardAt(cardO, 18)); // na telefonu jen v kapitole Okraj soustavy, jinak je jmenovek moc
   PROBES.objs = (PROBES.objs || []).concat(o, path);
 });
 
@@ -117,10 +117,11 @@ label('Hranice slunečního větru, asi 120 au', helioMark, 0, () => inS() && he
 const EDGE_CARD = { name: 'Okraj soustavy', txt: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce a Země je skoro u něj. Za Neptunem leží Kuiperův pás. Ještě dál je hranice bubliny slunečního větru, kterou už obě sondy Voyager překročily.',
   note: 'Slunce a planety jsou zvětšené, jinak by nebyly vidět. Oortův oblak, zásobárna komet, začíná mnohem dál. Voyager 1 k němu poletí ještě asi 300 let. Nejbližší hvězda je víc než 1 500krát dál než Voyager 1.',
   facts: [['Co je au', 'vzdálenost Země od Slunce, 150 milionů km'], ['Neptun', '30 au od Slunce'], ['Kuiperův pás', 'asi 30 až 50 au'], ['Hranice slunečního větru', 'asi 120 au'], ['Voyager 1', 'přes 170 au']],
-  chipsTitle: 'Co tu najdeš', chips: [['Kuiperův pás', () => showInfo(INFO.Kuiper)], ['Hranice slunečního větru', () => showInfo(INFO.Helio)], ...PROBES.map(p => [p[0], () => showInfo(p[3])])] };
+  chipsTitle: 'Co tu najdeš', chips: [['Kuiperův pás', () => showInfo(INFO.Kuiper)], ['Hranice slunečního větru', () => showInfo(INFO.Helio)], ...PROBES.map(p => [p[0], () => cardAt(p[3], 18)])] };
 const sunGlows = gOrb.children.filter(o => o.isSprite).map(o => [o, o.scale.x]), kuiperAt = kuiperMark.position.clone(), probeObjs = PROBES.objs.filter(o => o.isMesh), probeAt = probeObjs.map(o => o.position.clone());
 function stepDist(dt) {
-  const to = inDist() ? 1 : 0; distK += (to - distK) * Math.min(1, dt * 2.5); if (Math.abs(to - distK) < .002) distK = to;
+  if (tr) return; // měřítko se mění až po příletu, aby bylo vidět, jak se planety stáhnou ke Slunci
+  const to = inDist() ? 1 : 0; distK += (to - distK) * Math.min(1, dt * .9); if (Math.abs(to - distK) < .002) distK = to;
   if (distK === distWas) return; distWas = distK; const mix = f => 1 + (f - 1) * distK;
   gPath.children.forEach((o, i) => o.scale.setScalar(mix(planets[i].df)));
   sunGlows.forEach(([o, s]) => o.scale.set(s * mix(.012), s * mix(.012), 1));
@@ -199,12 +200,12 @@ const GAL_OBJ = [
 ];
 for (const [name, l, b, ly, color, size, cardO] of GAL_OBJ) {
   const o = size ? glow(color, size) : new THREE.Object3D(); o.position.copy(l || b || ly < 25000 ? galAt(l, b, ly) : V()); gG.add(o);
-  label(name, o, size ? .6 : 2, () => L.id === 'galaxie', () => showInfo(cardO), 'sky');
+  cardO.obj = o; label(name, o, size ? .6 : 2, () => L.id === 'galaxie', () => cardAt(cardO, 26), 'sky');
 }
 // kroužek kolem Slunce: do 3 000 světelných let leží asi 80 % známých exoplanet (NASA Exoplanet Archive, listopad 2026)
 const exoRing = ring(3, 0x8ff0c8); exoRing.material.opacity = .9; exoRing.position.copy(ourSun.position); gG.add(exoRing);
 // na kartě galaxie tlačítka ke všem objektům a k exoplanetám
-LV[lv('galaxie')].chips = [['Exoplanety', () => showExo()], ...GAL_OBJ.map(o => [o[0], () => showInfo(o[6])])]; LV[lv('galaxie')].chipsTitle = 'Co v galaxii najdeš';
+LV[lv('galaxie')].chips = [['Exoplanety', () => showExo()], ...GAL_OBJ.map(o => [o[0], () => cardAt(o[6], 26)])]; LV[lv('galaxie')].chipsTitle = 'Co v galaxii najdeš';
 Object.assign(INFO.NaseSlunce, { txt: 'Slunce leží v menším rameni galaxie, kterému se říká Orionovo rameno, asi 26 000 světelných let od středu. Kolem středu galaxie oběhne jednou za zhruba 230 milionů let.', note: 'Zelený kroužek ukazuje 3 000 světelných let kolem Slunce. Leží v něm asi čtyři z pěti známých exoplanet.', facts: [['Rameno', 'Orionovo rameno'], ['Daleko od středu', 'asi 26 000 světelných let'], ['Jeden oběh kolem středu', 'asi 230 milionů let']],
   chips: [['Exoplanety', () => showExo()]], chipsTitle: 'Planety u jiných hvězd' });
 
@@ -217,7 +218,7 @@ const LOCAL = [
 ];
 for (const [name, pos, size, cardO] of LOCAL) {
   const s = galaxy(size, size > 5); s.material.color.set(0xdfe6ff); s.position.copy(pos); gU.add(s);
-  label(name, s, .36, () => L.id === 'vesmir' && eraOk(), () => showInfo(cardO), 'sky'); cardO.obj = s;
+  label(name, s, .36, () => L.id === 'vesmir' && eraOk(), () => cardAt(cardO, size > 20 ? 130 : size > 8 ? 90 : 60), 'sky'); cardO.obj = s;
 }
 // ostatní galaxie daleko za Místní skupinou; ve skutečnosti jsou nejbližší další skupiny miliony světelných let daleko
 for (const s of gU.children.slice(0, 600)) { s.position.setLength(520 + Math.random() * 1300); s.scale.multiplyScalar(2.6); }
@@ -305,4 +306,4 @@ function stepEra(dt) {
 function eraStart() { era = 0; eraTo = null; eraRun = true; playing = true; syncPlay(); applyEra(); }
 $('#era').oninput = () => { eraRun = false; eraTo = null; era = $('#era').value / 1000; applyEra(); };
 $('#play').addEventListener('click', () => { if (playing && inEra()) eraRun = era < 1; });
-LV[lv('vesmir')].chipsTitle = 'Co ve vesmíru najdeš'; LV[lv('vesmir')].chips = [['Galaxie v Andromedě', () => showInfo(LOCAL[2][3])], ['Magellanova mračna', () => showInfo(LOCAL[0][3])], ['Místní skupina', () => showInfo(LOCAL_CARD)], ['Dějiny vesmíru', showCosmic]];
+LV[lv('vesmir')].chipsTitle = 'Co ve vesmíru najdeš'; LV[lv('vesmir')].chips = [['Galaxie v Andromedě', () => cardAt(LOCAL[2][3], 130)], ['Magellanova mračna', () => cardAt(LOCAL[0][3], 60)], ['Místní skupina', () => showInfo(LOCAL_CARD)], ['Dějiny vesmíru', showCosmic]];

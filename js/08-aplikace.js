@@ -105,7 +105,7 @@ function preset() {
 }
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
 const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
-function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + ' · ' + KAP[kapI].name : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
+function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + (o.name === KAP[kapI].name ? '' : ' · ' + KAP[kapI].name) : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
   $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů
   $('#facts').replaceChildren(...(o.facts || []).map(([k, val]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = val; d.append(dt, dd); return d; }));
@@ -127,12 +127,12 @@ function acts() {
 function endModes() {
   ecl = null; earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff);
   quiz = null; mapSelect(null); mapFlyTo = null;
-  sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
+  unspot(); sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
 }
 function setLevel(i, keepCam) {
   endModes(); L = LV[i]; syncKap();
   if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
-  [gE, gY, gC, gM, gO, gS, gG, gU].forEach(g => g.visible = g === L.group);
+  [gE, gY, gC, gM, gO, gS, gG, gU].forEach(g => g.visible = g === L.group); document.body.dataset.view = L.id;
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
   sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';
   const flat = L.id === 'rez'; controls.enableRotate = !flat && !(L.id === 'mapa' && tiltOn); controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; // plochý řez se neotáčí, tažením se posouvá
@@ -190,7 +190,7 @@ function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; contro
 // na telefonu se karta po ťuknutí na jmenovku rozbalí, na širším displeji zůstává bublina a číst se dá tlačítkem Víc
 function showInfo(o) { info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(false); }
 const goBack = () => {
-  if (info) { if (info.fx) simMs = Date.now(); info = null; mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
+  if (info) { if (info.fx) simMs = Date.now(); info = null; unspot(true); mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
   if (focus && focus.parent) return setFocus(focus.parent); // od měsíce zpět k jeho planetě
   unfocus(); flyTo = overview(); card(baseCard());
 };

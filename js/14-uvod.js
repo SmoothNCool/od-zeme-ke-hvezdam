@@ -30,7 +30,7 @@ addEventListener('hashchange', () => {
 });
 
 /* ---------- průvodce: prochází kroky tématu s titulky; krok = { view: pohled, text: titulek, run: co udělat po příletu, keep: nezavírat předchozí } ---------- */
-const TOUR_S = 11; // sekund na jednu zastávku
+const tourMs = text => Math.min(17, Math.max(7, 4 + text.length / 13)) * 1000; // delší titulek zůstane déle
 let tour = null;
 const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(e => e.textContent === text); if (e) e.click(); };
 // co smí kroky témat v aplikaci dělat
@@ -45,12 +45,15 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   kap: s => { kapI = KAP.findIndex(k => k.slug === s); syncKap(); },
   era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { tourSpeed = true; $('#speed').value = n; playing = true; syncPlay(); },
   // natočí pohled na Zemi tak, aby byla vidět hranice dne a noci
+  // na obloze se otočí k severu a zvedne pohled k Polárce
+  north: () => { camera.position.set(0, -.077, .064); },
   dayside: () => { flyTo = { pos: V(2.2, 1.1, 4).setLength(preset().length()), target: V() }; },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
   near: k => { flyTo = null; const t = controls.target, d = THREE.MathUtils.clamp((focus ? camera.position.distanceTo(t) : preset().length()) * k, controls.minDistance * 1.1, L.max * .9); camera.position.sub(t).setLength(d).add(t); } };
 function tourStep(n) {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait);
-  if (n >= tour.steps.length) return endTour();
+  if (n >= tour.steps.length) return tour.ask ? tourAsk() : endTour();
+  $('#tour').classList.remove('done');
   tour.n = n; tour.here = false; tourRun(); const st = tour.steps[n], i = LV.findIndex(l => l.id === st.view);
   $('#tourT').textContent = st.text; $('#tourN').textContent = (n + 1) + ' / ' + tour.steps.length; $('#tourPrev').disabled = !n;
   if (!st.keep) { tourClean(); closeAll(); }
@@ -68,17 +71,22 @@ function tourStep(n) {
 // po příletu: pomalé otáčení a odpočet do další zastávky; při pauze obojí stojí a jde se volně rozhlížet
 function tourRun() {
   clearTimeout(tour.timer); controls.autoRotate = !tour.paused && tour.steps[tour.n].view !== 'obloha'; controls.autoRotateSpeed = .5;
-  if (!tour.paused && tour.here) tour.timer = setTimeout(() => tourStep(tour.n + 1), TOUR_S * 1000);
+  if (!tour.paused && tour.here) tour.timer = setTimeout(() => tourStep(tour.n + 1), tourMs(tour.steps[tour.n].text));
   $('#tourPlay').textContent = tour.paused ? '▶' : '⏸'; $('#tourPlay').setAttribute('aria-label', tour.paused ? 'Pokračovat v průvodci' : 'Pozastavit průvodce');
 }
-function startTour(steps, onEnd) { if (tour) return; tour = { steps, onEnd }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(0); }
+// ask = po posledním kroku nabídnout, co dál (znovu, článek, zpět do výpravy)
+function tourAsk() { clearTimeout(tour.timer); clearInterval(tour.wait); controls.autoRotate = false; $('#tourT').textContent = 'To je konec průvodce.'; $('#tour').classList.add('done'); $('#tourOn').focus(); }
+function startTour(steps, onEnd, ask) { if (tour) return; tour = { steps, onEnd, ask, from: kapI }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(0); }
 function endTour() {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); const done = tour.onEnd; tour = null;
-  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; resize(); tourClean(); closeAll();
+  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done'); resize(); tourClean(); closeAll();
   if (done) done();
 }
 $('#tourNext').onclick = () => tourStep(tour.n + 1); $('#tourPrev').onclick = () => tourStep(tour.n - 1);
 $('#tourPlay').onclick = () => { tour.paused = !tour.paused; tourRun(); }; $('#tourEnd').onclick = endTour;
+$('#tourAgain').onclick = () => tourStep(0); $('#tourRead').onclick = endTour;
+// zpět do výpravy: zavře místo a vrátí do kapitoly, ze které návštěvník vyšel
+$('#tourOn').onclick = () => { const from = tour.from; tour.onEnd = null; endTour(); closeTopic(); if (from !== kapI) goKap(from, false); };
 $('#tourB').onclick = () => openTopic('od-zeme-ke-hvezdam', true);
 // konec výpravy: z počátku vesmíru zpátky domů, pak atlas
 function finale() {

@@ -118,7 +118,9 @@ const orbMark = (key, parent, x, y, z) => { const o = new THREE.Object3D(); o.po
 {
   // geostacionární družice: nad rovníkem, jsou přichycené k Zemi, takže se točí s ní
   const g = [], R = ORB_R(35786); for (let i = 0; i < 36; i++) g.push(Math.cos(i / 36 * TAU) * R, 0, Math.sin(i / 36 * TAU) * R);
-  geoG.add(orbDot(g, 0xffd27a, .38)); orbG.add(ring(R, 0x8a6a2a)); orbMark('geo', orbG, -R * .72, 0, R * .72);
+  geoG.add(orbDot(g, 0xffd27a, .38)); orbG.add(ring(R, 0x8a6a2a));
+  // tři družice mají čáru k místu na rovníku, nad kterým visí; čára se točí se Zemí, takže je vidět, že družice nad tím místem zůstává
+  for (const i of [3, 15, 27]) { const a = i / 36 * TAU, c = Math.cos(a), sn = Math.sin(a); geoG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(c, 0, sn), V(c * R, 0, sn * R)]), new THREE.LineBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .7 })), orbDot([c * R, 0, sn * R], 0xfff2c4, .7)); } orbMark('geo', orbG, -R * .72, 0, -R * .72);
   // navigační družice GPS: šest drah skloněných o 55°, v modelu na každé čtyři družice, oběh za půl dne
   for (let k = 0; k < 6; k++) {
     const node = new THREE.Group(), inc = new THREE.Group(), piv = new THREE.Group(), R2 = ORB_R(20200), p = [];
@@ -138,7 +140,7 @@ const orbMark = (key, parent, x, y, z) => { const o = new THREE.Object3D(); o.po
 const ORB_INFO = {
   leo: { name: 'Nízké oběžné dráhy', txt: 'Nejblíž Zemi, do výšky 2 000 km, létá většina družic. Patří sem i Mezinárodní vesmírná stanice. Zemi tu družice obletí zhruba za hodinu a půl až dvě.', note: 'Družice v modelu jsou zvětšené a je jich mnohem míň než doopravdy.', facts: [['Výška', 'do 2 000 km nad zemí'], ['Vesmírná stanice', 'asi 400 km'], ['Jeden oblet stanice', 'asi 90 minut']] },
   nav: { name: 'Navigační družice', txt: 'Podle signálů z těchhle družic pozná telefon nebo navigace v autě, kde právě je. Americký systém se jmenuje GPS, evropský Galileo.', note: 'Model ukazuje dráhy systému GPS: šest drah skloněných k rovníku o 55 stupňů.', facts: [['Výška družic GPS', 'asi 20 200 km'], ['Jeden oběh družice GPS', 'necelých 12 hodin'], ['Výška družic Galileo', '23 222 km']] },
-  geo: { name: 'Geostacionární dráha', txt: 'V téhle výšce nad rovníkem oběhne družice Zemi přesně za dobu, za kterou se Země jednou otočí. Ze Země proto vypadá, že visí pořád nad stejným místem. Hodí se to pro televizní vysílání a pro družice, které sledují počasí.', note: 'Pusť čas: tyhle družice se točí spolu se Zemí.', facts: [['Výška', '35 786 km nad rovníkem'], ['Jeden oběh', '23 hodin 56 minut']] },
+  geo: { name: 'Geostacionární dráha', txt: 'V téhle výšce nad rovníkem oběhne družice Zemi přesně za dobu, za kterou se Země jednou otočí. Ze Země proto vypadá, že visí pořád nad stejným místem. Hodí se to pro televizní vysílání a pro družice, které sledují počasí.', note: 'Tři družice mají čáru k místu na rovníku, nad kterým visí. Pusť čas a sleduj je: točí se spolu se Zemí a čára pořád míří na stejné místo.', facts: [['Výška', '35 786 km nad rovníkem'], ['Jeden oběh', '23 hodin 56 minut']] },
 };
 const orbIss = () => { flyTo = home0(); showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })); };
 const ORBIT_CARD = { name: 'Oběžná dráha', txt: 'Kolem Země obíhá přes 15 000 fungujících družic. Většina létá nízko, do 2 000 km nad zemí, stejně jako vesmírná stanice. Navigační družice obíhají ve výšce kolem 20 000 km. Nejdál z nich je kroužek družic, které visí pořád nad stejným místem na Zemi.',

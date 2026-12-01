@@ -437,7 +437,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 /* opravy po auditu 1. 12. */
 #clanek{box-sizing:border-box}
 #acts{flex:none}
-#head{background:#06111d}
+#card:not(.min) #head{background:#06111d}
 #wiki small{color:var(--muted);font-weight:700}
 body.tour .lbl.misto{display:none}
 @media (max-width:700px){
@@ -472,3 +472,17 @@ body.arriving #labels{opacity:0}
 #kick{position:relative;z-index:2}
 #kick:not(:empty)+#head{margin-top:-8px;padding-top:2px;top:-8px}
 #card.min #kick:not(:empty){display:block}
+/* kroužek kolem věci, o které mluví karta nebo průvodce */
+#spot{position:fixed;left:0;top:0;z-index:4;width:0;height:0;pointer-events:none}
+#spot[hidden]{display:none}
+#spot::before,#spot::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid var(--sun);box-shadow:0 0 14px rgba(60,220,255,.6);animation:spot 2s ease-out infinite}
+#spot::after{animation-delay:1s}
+@keyframes spot{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#spot::before{animation:none}#spot::after{display:none}}
+/* konec průvodce: nabídka, co dál */
+#tourDone{display:none;flex-wrap:wrap;gap:8px}
+#tour.done #tourDone{display:flex}
+#tour.done #tourN,#tour.done #tourPrev,#tour.done #tourPlay,#tour.done #tourNext,#tour.done #tourEnd{display:none}
+#tourOn{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+/* v kapitole Měsíc je fáze z okna vidět i ve sbalené kartě */
+body[data-view="mesic"] #card.min #moonView:not([hidden]){display:flex}
