@@ -95,7 +95,7 @@ function finale() {
     { view: 'vesmir', run: a => a.kap('vesmir'), text: 'Došli jsme až na začátek času. Od velkého třesku uplynulo asi 13,8 miliardy let. Teď se vrátíme domů.' },
     { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Mléčná dráha, naše galaxie. Slunce je jedna z jejích stovek miliard hvězd.' },
     { view: 'soustava', run: a => { a.kap('slunce-a-planety'); a.tap('Země'); }, text: 'Sluneční soustava. Třetí planeta od Slunce je ta naše.' },
-    { view: 'zeme', run: a => { a.kap('domov'); a.dayside(); }, text: 'Jsme doma. Všechno, co jsi na výpravě viděl, je pořád tam nahoře nad tebou.' },
+    { view: 'zeme', run: a => { a.kap('domov'); a.dayside(); }, text: 'Jsme doma. Všechno, co jsme na výpravě viděli, je pořád tam nahoře nad námi.' },
   ], () => { try { localStorage.setItem('kap', kapLast = 'domov'); } catch (e) { /* nevadí */ } openIntro(false); $('#introSeen').textContent = 'Výprava je u konce a jsi zpátky doma. ' + $('#introSeen').textContent; });
 }
 addEventListener('keydown', e => { if (tour && e.key === 'Escape') endTour(); });

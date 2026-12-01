@@ -4,7 +4,7 @@
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
   { slug: 'domov', name: 'Domov', far: 'Tady výprava začíná', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
-  { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', far: '6 371 km do středu Země, 100 km na okraj vesmíru', short: 'Pod povrchem', views: ['rez'] },
+  { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', far: '6 371 km do středu Země, 100 km k hranici vesmíru', short: 'Pod povrchem', views: ['rez'] },
   { slug: 'obloha', name: 'Obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'obezna-draha', name: 'Oběžná dráha', far: '400 km nad domovem', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
   { slug: 'mesic', name: 'Měsíc', far: '384 400 km od domova', views: ['mesic'] },

@@ -131,7 +131,7 @@ function stepBeam(dt) {
   if (distK < .98 || tr) return; beamT = Math.min(BEAM_S, beamT + dt);
   const au = PROBE_AU[0] * Math.pow(beamT / BEAM_S, 2.4), min = au * 8.317, last = [...BEAM_MARKS].reverse().find(m => au >= m[0]);
   beam.visible = beamLine.visible = true; beam.position.copy(probeAt[0]).normalize().multiplyScalar(au * DIST_U); beamLine.geometry.attributes.position.setXYZ(1, beam.position.x, beam.position.y, beam.position.z); beamLine.geometry.attributes.position.needsUpdate = true;
-  const time = min < 90 ? Math.round(min) + ' minut' : String(Math.round(min / 6) / 10).replace('.', ',') + ' hodiny';
+  const time = min < 90 ? Math.round(min) + ' min' : String(Math.round(min / 6) / 10).replace('.', ',') + ' h';
   const tx = beamT >= BEAM_S ? 'Paprsek dorazil k sondě Voyager 1. Letěl skoro celý den.' : 'Paprsek letí ze Slunce už ' + time + '.' + (last ? ' Je tak daleko jako ' + last[1] + '.' : '');
   if (tx !== beamTx) $('#txt').textContent = beamTx = tx;
 }

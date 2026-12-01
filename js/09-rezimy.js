@@ -75,7 +75,7 @@ const QUIZ = [['Saturn', 'Najdi planetu s prstenci.'], ['Země', 'Najdi planetu,
 const starsRow = () => game.stars ? '⭐'.repeat(game.stars) : 'Za každou správnou odpověď je hvězdička.';
 const GAME_N = 8; // otázek v jednom kole
 function ask() {
-  if (game.n >= GAME_N) { game.over = true; game.wait = true; spotObj = null; spotEl.hidden = true; const t = 'Konec kola. Napoprvé jsi našel ' + game.first + ' z ' + GAME_N + '.'; card({ name: 'Konec kola', txt: t, note: game.first === GAME_N ? 'Všechno napoprvé, znáš soustavu jako doma.' : 'Zkus další kolo, otázky se střídají.', say: t }); say(t); return acts(); }
+  if (game.n >= GAME_N) { game.over = true; game.wait = true; spotObj = null; spotEl.hidden = true; const t = 'Konec kola. Napoprvé se ti povedlo ' + game.first + ' z ' + GAME_N + '.'; card({ name: 'Konec kola', txt: t, note: game.first === GAME_N ? 'Všechno napoprvé. Ve sluneční soustavě se vyznáš jako doma.' : 'Zkus další kolo, otázky se střídají.', say: t }); say(t); return acts(); }
   game.n++; game.miss = false;
   // otázky se losují bez opakování: až když dojdou všechny, zamíchají se znovu (a nová sada nezačne tou, která právě byla)
   if (!game.bag || !game.bag.length) { game.bag = [...QUIZ].sort(() => Math.random() - .5); if (game.bag[game.bag.length - 1] === game.q) game.bag.reverse(); }

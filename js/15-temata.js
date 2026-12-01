@@ -92,9 +92,9 @@ misto('Skutečné velikosti planet', 'skutecne-velikosti', planets[4].holder, pl
 misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && kapI === 6 && comet.holder.visible && !distFar());
 misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
 const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45)); cutG.add(mistoCut);
-misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez');
+misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez' && cutK < .5);
 const mistoCut2 = new THREE.Object3D(); mistoCut2.position.copy(cutAt(3.6, .4)); cutG.add(mistoCut2);
-misto('Sopky', 'sopky', mistoCut2, 0, () => L.id === 'rez');
+misto('Sopky', 'sopky', mistoCut2, 0, () => L.id === 'rez' && cutK < .5);
 const mistoCut3 = new THREE.Object3D(); mistoCut3.position.copy(cutAt(9.4, 0)); airG.add(mistoCut3);
 misto('Start rakety', 'start-rakety', mistoCut3, 0, () => L.id === 'rez' && airG.visible && cutK < .5);
 misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);

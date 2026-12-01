@@ -54,7 +54,7 @@ const FACTS = {
 };
 [SUN, comet, ...planets].forEach(o => o.facts = FACTS[o.name]);
 LV.forEach(l => l.facts = FACTS[l.id]);
-const GRAV = { Merkur: [.38, .241], 'Venuše': [.91, .615], Mars: [.38, 1.881], Jupiter: [2.36, 11.862], Saturn: [.92, 29.447], Uran: [.89, 84.011], Neptun: [1.12, 164.79], Pluto: [.06, 247.94] };
+const GRAV = { Merkur: [.38, .241], 'Venuše': [.91, .615], Mars: [.38, 1.881], Jupiter: [2.36, 11.862], Saturn: [.916, 29.447], Uran: [.89, 84.011], Neptun: [1.12, 164.79], Pluto: [.063, 247.94] };
 planets.forEach(p => { const g = GRAV[p.name]; if (!g) return; const age = 10 / g[1], gas = p.real > 3;
   p.facts.push(['Kdo na Zemi váží 30 kg', 'tady by vážil asi ' + Math.round(30 * g[0]) + ' kg' + (gas ? ', u vrcholků mraků' : '')], ['Komu je na Zemi 10 let', age < 1 ? 'tady by ještě neoslavil první narozeniny' : 'tomu by tu bylo asi ' + (age >= 10 ? Math.round(age) + ' let' : String(Math.round(age * 10) / 10).replace('.', ',') + ' roku')]); });
 FACTS.mesic.push(['Kdo na Zemi váží 30 kg', 'na Měsíci by vážil asi 5 kg']);
@@ -100,7 +100,7 @@ const Y0 = Date.UTC(2026, 0, 1), J2000 = Date.UTC(2000, 0, 1, 12), SYN = 29.5305
 const moonPhi = ms => ((ms - NEW0) / SYN % 1 + 1) % 1 * TAU; // 0 = nov, π = úplněk
 console.assert(Math.abs(moonPhi(Date.UTC(2026, 10, 24, 14, 53)) - Math.PI) < .2, 'moonPhi: úplněk 24. 11. 2026');
 function dayLen() {
-  const n = (simMs - Date.UTC(new Date(simMs).getUTCFullYear(), 0, 1)) / 864e5, dec = -rad(23.44) * Math.cos(TAU * (n + 10) / 365.24), la = rad(HOME[0]), c = (Math.sin(rad(-.833)) - Math.sin(la) * Math.sin(dec)) / (Math.cos(la) * Math.cos(dec)); // −0,833° = horní okraj Slunce na obzoru včetně lomu světla
+  const d = (simMs - Date.UTC(2000, 0, 1, 12)) / 864e5, dec = Math.asin(Math.sin(rad(23.44)) * Math.sin(rad(280.46 + .9856474 * d + 1.915 * Math.sin(rad(357.53 + .9856003 * d))))), la = rad(HOME[0]), c = (Math.sin(rad(-.833)) - Math.sin(la) * Math.sin(dec)) / (Math.cos(la) * Math.cos(dec)); // −0,833° = horní okraj Slunce na obzoru včetně lomu světla
   const h = c <= -1 ? 24 : c >= 1 ? 0 : 2 * Math.acos(c) / TAU * 24, m = Math.round(h * 6) * 10;
   return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
 }
@@ -200,7 +200,7 @@ function setFocus(p) {
 }
 function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; controls.minDistance = L.min; $('#back').hidden = true; }
 // na telefonu se karta po ťuknutí na jmenovku rozbalí, na širším displeji zůstává bublina a číst se dá tlačítkem Víc
-function showInfo(o) { info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(false); }
+function showInfo(o) { info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(!!o.onClose); } // karta režimu (skutečný poměr, vzdálenost, paprsek) zůstává sbalená, jinak by zakryla to, co ukazuje
 const goBack = () => {
   if (info) { if (info.fx) simMs = Date.now(); const was = info; info = null; if (was.onClose) was.onClose(); unspot(true); mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
   if (focus && focus.parent) return setFocus(focus.parent); // od měsíce zpět k jeho planetě
