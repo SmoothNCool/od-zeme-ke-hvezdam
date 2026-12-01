@@ -45,7 +45,8 @@ function frame(now) {
   gOrb.visible = sz < .05; belt.rotation.y = days / 1600 * TAU;
   stepComet(playing && !tr ? dt : 0); stepMeteors(dt, now);
   gG.rotation.y = simT * .02; gU.rotation.y = simT * .01; stepEra(dt);
-  if (L.id === 'rez') { layoutCut(); stepRocket(dt); }
+  if (L.id === 'rez') { layoutCut(); stepCut(dt); stepRocket(dt); }
+  stepMoonFar(dt); stepBeam(dt);
   if (L.group === gE) stepEarthIss(now);
   if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = true; tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
   coreGlow.scale.setScalar(1 + .08 * Math.sin(now / 450));
@@ -125,11 +126,12 @@ function frame(now) {
 
   if (L.group === gE) { const d = home.getWorldPosition(v).dot(SUN_DIR) > 0; chip((d ? 'U nás je den' : 'U nás je noc') + (lay.rok ? ', ' + seasonNow() : ''), d ? 'day' : ''); }
   else if (L.id === 'rok') {
-    chip('U nás je ' + SEASONS[Math.floor(((ya / TAU) % 1 + 1) % 1 * 4)] + ', ' + fmtM.format(simMs), 'day');
+    chip('U nás je ' + SEASONS[Math.floor(((ya / TAU) % 1 + 1) % 1 * 4)] + ', ' + fmtM.format(simMs) + ', den trvá asi ' + dayLen(), 'day');
   } else if (L.id === 'obloha') chip(sunAlt > 0 ? 'U nás je den' : sunAlt > rad(-8) ? 'U nás je soumrak' : 'U nás je noc', sunAlt > 0 ? 'day' : '');
   else chip('');
   const ck = L.def ? 'Čas u nás: ' + (rate >= 86400 || ecl ? fmtD : fmtDT).format(simMs) : '', rt = RATE_NAMES[$('#speed').value];
-  if (ck !== clockText) $('#clock').textContent = clockText = ck;
+  if (ck !== clockText) { $('#clock').textContent = clockText = ck; }
+  document.body.classList.toggle('shifted', !info && Math.abs(simMs - Date.now()) > 432e5);
   if (rt !== rateText) $('#rate').textContent = rateText = rt;
 }
 kapI = Math.max(0, KAP.findIndex(k => '#' + k.slug === location.hash));

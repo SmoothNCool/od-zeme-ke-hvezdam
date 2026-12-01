@@ -339,6 +339,29 @@ try {
   check('kvíz Najdi stát jde odpovědět z klávesnice', await ev("(() => { const i = document.querySelector('#quizIn'); i.value = GEO.c[__t.quiz.list[0]][0]; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return document.querySelector('#ttl').textContent === 'Správně'; })()"));
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Ukončit kvíz').click()");
 
+  section('Rám výpravy a scény v měřítku');
+  await ev("document.querySelector('#kap-mesic').click()"); check('přílet do kapitoly ukáže titulek se vzdáleností od domova', await until("!tr && !document.querySelector('#arrive').hidden && document.querySelector('#arrive b').textContent === 'Měsíc' && document.querySelector('#arrive span').textContent === '384 400 km od domova'", 12000));
+  check('karta má nadtitulek kapitoly a tlačítko Další', await ev("document.querySelector('#kick').textContent === 'Kapitola 5 · Měsíc' && document.querySelector('#dalsi').textContent.startsWith('Další: ')"));
+  const hist0 = await ev('history.length'); await ev("document.querySelector('#dalsi').click()"); await until("!tr && __t.level === 'soustava'", 12000);
+  check('změna kapitoly je krok v historii prohlížeče', await ev('history.length') === hist0 + 1 && await ev('location.hash') === '#slunce-a-planety');
+  await ev('history.back()'); check('zpět v prohlížeči vrátí předchozí kapitolu', await until("!tr && __t.level === 'mesic' && location.hash === '#mesic'", 12000));
+  await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečná vzdálenost').click()"); check('skutečná vzdálenost Měsíce: Měsíc se odsune na 60 poloměrů Země', await until('moon.position.x > 59 && moonRing.scale.x > 11.9', 9000) && await title() === 'Skutečná vzdálenost Měsíce');
+  await ev("document.querySelector('#close').click()"); check('zavření karty vrátí Měsíc do modelu', await until('!moonFar && moon.position.x < 5.2', 9000));
+  await tapLabel('Měsíc'); check('k Měsíci jde přiletět', await until("__t.focus === 'Měsíc' && __t.dist < 4", 6000)); await ev("document.querySelector('#close').click()"); await sleep(1200);
+  await ev("document.querySelector('#kap-pod-povrchem').click()"); await until("!tr && __t.level === 'rez'", 12000); await sleep(600);
+  await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečný poměr vrstev').click()"); check('skutečný poměr vrstev smrští kůru a atmosféru', await until('cutK === 1 && Math.abs(cutMapR(5.8) - 4.809) < .001 && Math.abs(cutMapR(1.2) - .92) < .001', 6000));
+  await ev("document.querySelector('#close').click()"); check('zavření vrátí roztaženou výseč', await until('cutK === 0 && !cutReal', 6000));
+  await ev("document.querySelector('#kap-okraj-soustavy').click()"); await until("!tr && distK === 1", 14000);
+  await ev("[...document.querySelectorAll('#chipsB button')].find(b => b.textContent === 'Pošli paprsek světla').click()"); check('paprsek světla letí od Slunce a počítá čas', await until("beam.visible && /Paprsek letí ze Slunce už [0-9]/.test(document.querySelector('#txt').textContent)", 9000)); await ev("document.querySelector('#close').click()");
+  await ev("document.querySelector('#kap-galaxie').click()"); await until("!tr && __t.level === 'galaxie'", 12000); await sleep(600);
+  check('ťuknutí na objekt galaxie k němu přiletí a označí ho', await tapLabel('Krabí mlhovina') && await until("spotObj && !document.querySelector('#spot').hidden && controls.target.length() > 5", 6000)); await ev("document.querySelector('#close').click()"); check('zavření karty vrátí celkový pohled', await until('!spotObj && controls.target.length() < 1', 6000));
+  check('hledání najde místa i pod běžnými slovy', (await ev("__t.findHits('černá díra').map(h => h.text)")).includes('Černé díry') && (await ev("__t.findHits('velký třesk').map(h => h.text)")).includes('Velký třesk'));
+  await ev("document.querySelector('#kap-pocatek').click()"); await until("!tr && __t.level === 'vesmir' && !!document.querySelector('#dalsi')", 12000);
+  check('poslední kapitola nabízí cestu zpátky domů', await ev("document.querySelector('#dalsi').textContent") === 'Zpátky domů →');
+  await ev("document.querySelector('#dalsi').click()"); check('závěr výpravy běží jako průvodce', await until("document.body.classList.contains('tour')", 4000));
+  await ev('tourStep(99)'); check('po závěru se otevře atlas se zprávou o konci výpravy', await until("document.body.classList.contains('intro') && document.querySelector('#introSeen').textContent.startsWith('Výprava je u konce')", 6000));
+  await ev("document.querySelectorAll('#intro nav a')[0].click()"); await until("!tr && __t.level === 'mapa'", 12000);
+
   section('Telefon na výšku');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });

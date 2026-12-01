@@ -102,7 +102,7 @@ try { const h = JSON.parse(localStorage.getItem('domov')); if (Array.isArray(h) 
 [['letadla', 5.4, .25, 'Troposfera'], ['balony', 6.15, .5, 'Stratosfera'], ['ozonová vrstva', 6.45, -.4, 'Stratosfera'], ['tady shoří meteory', 7.3, .1, 'Mezosfera'],
   ['hranice vesmíru, 100 km', 7.8, -.5, 'Termosfera'], ['polární záře', 8.2, .5, 'Termosfera'], ['vesmírná stanice', 8.4, -.2, 'Termosfera']].forEach(([t, r, k, key]) => {
   const o = new THREE.Object3D(); o.position.copy(cutAt(r, k)); airG.add(o);
-  label(t, o, 0, () => L.id === 'rez' && airG.visible && camera.position.distanceTo(controls.target) < 22, tip(key), 'sky pic'); labels[labels.length - 1].align = () => [-50, -50];
+  label(t, o, 0, () => L.id === 'rez' && airG.visible && cutK < .5 && camera.position.distanceTo(controls.target) < 22, tip(key), 'sky pic'); labels[labels.length - 1].align = () => [-50, -50];
 });
 INFO.Kura.facts.push(['Nejhlubší vrt', '12 km, Kolský poloostrov']);
 INFO.Troposfera.facts.push(['Nejvyšší hora', 'Mount Everest, 8,8 km']);
@@ -175,7 +175,44 @@ function stepRocket(dt) {
   if (!rocket.visible) return;
   rocketKm += (rocketTo - rocketKm) * Math.min(1, dt * .9);
   rocketK = rocketOrbit && Math.abs(rocketTo - rocketKm) < 5 ? (rocketK + dt * .22 + .9) % 1.8 - .9 : rocketK * (1 - Math.min(1, dt * 3)); // na dráze přelétá výsečí pořád dokola
-  const r = cutR(rocketKm); rocket.position.copy(cutAt(r, rocketK)).setZ(.06);
+  const r = cutMapR(cutR(rocketKm)); rocket.position.copy(cutAt(r, rocketK)).setZ(.06);
   rocket.material.rotation = (cutFlat ? -Math.PI / 2 : 0) + (rocketOrbit && Math.abs(rocketTo - rocketKm) < 5 ? -Math.PI / 2 - CUT_A * rocketK : 0);
   const p = rocketTrail.geometry.attributes.position; p.setXYZ(1, 0, r, 0); p.needsUpdate = true; rocketTrail.visible = !(rocketOrbit && Math.abs(rocketTo - rocketKm) < 5);
 }
+
+/* ---------- skutečná vzdálenost Měsíce: model má Měsíc blízko, tlačítko ho odsune na 30 průměrů Země ---------- */
+const MOON_REAL = 60.3 / MOON_D, moonMarks = []; let moonFar = false, moonK = 0;
+const MOON_FAR_CARD = { name: 'Skutečná vzdálenost Měsíce', txt: 'Takhle daleko je Měsíc doopravdy. Mezi Zemi a Měsíc by se vešlo třicet Zemí vedle sebe. I světlu trvá cesta přes sekundu.', note: 'Velikost Země a Měsíce i jejich vzdálenost jsou teď ve stejném měřítku.', facts: [['Průměrná vzdálenost', '384 400 km'], ['Světlo ji uletí', 'asi za 1,3 sekundy'], ['Raketou (Apollo)', '3 dny']], onClose: () => { if (moonFar) toggleMoonFar(); } };
+function toggleMoonFar() {
+  if (ecl) endEclipse(); unfocus(); moonFar = !moonFar;
+  if (moonFar) { showInfo(MOON_FAR_CARD); flyTo = { pos: V(0, 55, 150), target: V() }; } else { if (info === MOON_FAR_CARD) { info = null; card(baseCard()); $('#back').hidden = true; } flyTo = home0(); acts(); }
+}
+function stepMoonFar(dt) {
+  const to = moonFar && L.id === 'mesic' ? 1 : 0; if (moonK === to) return;
+  moonK += (to - moonK) * Math.min(1, dt * 1.4); if (Math.abs(to - moonK) < .002) moonK = to;
+  const f = 1 + (MOON_REAL - 1) * moonK; farSun.visible = moonK < .1; moon.position.x = MOON_D * f; moonRing.scale.setScalar(f); moonMarks.forEach(([o, p]) => o.position.copy(p).multiplyScalar(f));
+}
+
+/* ---------- skutečný poměr vrstev Země: výseč je roztažená, tlačítko ji smrští na skutečné tloušťky ---------- */
+// [poloměr ve výseči, skutečný poloměr ve stejných jednotkách (povrch = 4,8)]; atmosféra je nakreslená do výšky 2 000 km
+const CUT_REAL = [[0, 0], [1.2, .92], [2.6, 2.63], [4.2, 4.777], [4.8, 4.8], [5.8, 4.809], [6.8, 4.838], [7.7, 4.864], [8.8, 5.252], [10, 6.31]];
+let cutReal = false, cutK = 0;
+const cutMapR = r => { let i = 1; while (i < CUT_REAL.length - 1 && r > CUT_REAL[i][0]) i++; const [a, ra] = CUT_REAL[i - 1], [b, rb] = CUT_REAL[i]; return r + (ra + (rb - ra) * (r - a) / (b - a) - r) * cutK; };
+const cutParts = []; // [objekt nebo geometrie, původní souřadnice]
+cutG.traverse(o => {
+  if (o === rocket || o === rocketTrail || o === cutG || o === airG || o === airClouds) return;
+  if (o.geometry && (o.isMesh || o.isLine) && !o.isSprite) cutParts.push([o.geometry, Float32Array.from(o.geometry.attributes.position.array)]);
+  else cutParts.push([o, o.position.clone()]);
+});
+function applyCut() {
+  for (const [o, p] of cutParts) {
+    if (o.isBufferGeometry) { const a = o.attributes.position; for (let i = 0; i < a.count; i++) { const x = p[i * 3], y = p[i * 3 + 1], r = Math.hypot(x, y), k = r > 1e-6 ? cutMapR(r) / r : 1; a.setXY(i, x * k, y * k); } a.needsUpdate = true; o.computeBoundingSphere(); }
+    else { const r = Math.hypot(p.x, p.y), k = r > 1e-6 ? cutMapR(r) / r : 1; o.position.set(p.x * k, p.y * k, p.z); }
+  }
+}
+function stepCut(dt) { const to = cutReal ? 1 : 0; if (cutK === to) return; cutK += (to - cutK) * Math.min(1, dt * 1.6); if (Math.abs(to - cutK) < .002) cutK = to; applyCut(); }
+const CUT_REAL_CARD = { name: 'Skutečný poměr vrstev', txt: 'Takhle tlusté jsou vrstvy doopravdy. Kůra, po které chodíme, a vzduch, který dýcháme, jsou jen tenká slupka. Skoro celou Zemi tvoří plášť a jádro.', note: 'Atmosféra je tu nakreslená do výšky 2 000 km. Exosféra ve skutečnosti řídne ještě mnohem dál.', facts: [['Poloměr Země', '6 371 km'], ['Kůra pod pevninou', 'průměrně asi 30 km'], ['Počasí se odehrává', 'do výšky asi 12 km'], ['Hranice vesmíru', '100 km']], onClose: () => { if (cutReal) toggleCutReal(); } };
+function toggleCutReal() { cutReal = !cutReal; if (cutReal) showInfo(CUT_REAL_CARD); else { if (info === CUT_REAL_CARD) { info = null; card(baseCard()); $('#back').hidden = true; } acts(); } }
+const CUT_THIN = new Set(['Kura', 'Troposfera', 'Stratosfera', 'Mezosfera']);
+const thinMark = new THREE.Object3D(); thinMark.position.copy(cutAt(4.25, 0)); cutG.add(thinMark);
+label('kůra a vzduch do 85 km: jen tahle tenká čára', thinMark, 0, () => L.id === 'rez' && cutK > .5, () => showInfo(CUT_REAL_CARD), 'sky pic'); labels[labels.length - 1].align = () => cutFlat ? [-100, -50] : [-50, 60];

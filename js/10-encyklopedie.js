@@ -161,7 +161,7 @@ function findList() {
 }
 function findHits(q) {
   const n = norm(q.trim()), out = [], seen = new Set(); if (n.length < 2) return out;
-  const all = [findList(), window.GEO ? mapPool : []];
+  const all = L.id === 'mapa' && window.GEO ? [mapPool, findList()] : [findList(), window.GEO ? mapPool : []]; // na mapě mají přednost místa na mapě
   for (const test of [t => t.startsWith(n), t => !t.startsWith(n) && t.includes(n)]) // nejdřív hesla, která hledaným textem začínají
     for (const list of all) for (const m of list) {
       if (out.length >= 8) return out;

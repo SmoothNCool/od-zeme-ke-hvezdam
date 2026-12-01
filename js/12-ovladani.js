@@ -167,7 +167,7 @@ label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && co
 label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas && distK < .5, tip('Pas'));
 label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', () => { showInfo(INFO.NaseSlunce); spot(ourSun, 26); }, 'home');
 label('Naše galaxie', ourGalaxy, .4, () => L.id === 'vesmir' && eraOk(), () => { showInfo(INFO.NaseGalaxie); spot(ourGalaxy, 70); }, 'home');
-layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible, tip(key), 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
+layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible && !(cutK > .5 && CUT_THIN.has(key)), tip(key), 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
 compass.forEach(([name, o]) => label(name, o, 0, () => L.id === 'obloha', null, 'home'));
 // souhvězdí a hvězdy mají jmenovky jen na obloze, a to ty nad obzorem
 const FAMOUS = { UMa: 'Velký vůz', Ori: 'Orion', Cas: 'Kasiopeja' }, up = o => o.getWorldPosition(v).y > 60;

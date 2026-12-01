@@ -33,6 +33,7 @@ for (const k in ECLIPSES) for (const [t] of ECLIPSES[k]) { // každé datum mus�
 }
 function eclipse(kind) {
   if (ecl === kind) return endEclipse();
+  moonFar = false; // zatmění se předvádí v modelu s Měsícem blízko
   const list = ECLIPSES[kind], ev = list.find(e => e[0] > simMs + 864e5) || list[0], half = kind === 'sun' ? 0 : .5;
   const syzygy = NEW0 + (Math.round((ev[0] - NEW0) / SYN - half) + half) * SYN; // nov nebo úplněk modelu nejbližší skutečnému zatmění
   ecl = kind; playing = true; syncPlay(); earth.material.uniforms.ecl.value = kind === 'sun' ? 1 : 0; moon.material.color.set(0xffffff);
@@ -72,7 +73,10 @@ const QUIZ = [['Saturn', 'Najdi planetu s prstenci.'], ['Země', 'Najdi planetu,
   ['Jupiter', 'Najdi planetu s Velkou rudou skvrnou.'], ['Mars', 'Najdi planetu s nejvyšší sopkou Sluneční soustavy.'], ['Merkur', 'Najdi nejmenší planetu.'],
   ['Saturn', 'Najdi planetu, která by plavala na vodě.'], ['Venuše', 'Najdi planetu, která je skoro stejně velká jako Země.']];
 const starsRow = () => game.stars ? '⭐'.repeat(game.stars) : 'Za každou správnou odpověď je hvězdička.';
+const GAME_N = 8; // otázek v jednom kole
 function ask() {
+  if (game.n >= GAME_N) { game.over = true; game.wait = true; spotObj = null; spotEl.hidden = true; const t = 'Konec kola. Napoprvé jsi našel ' + game.first + ' z ' + GAME_N + '.'; card({ name: 'Konec kola', txt: t, note: game.first === GAME_N ? 'Všechno napoprvé, znáš soustavu jako doma.' : 'Zkus další kolo, otázky se střídají.', say: t }); say(t); return acts(); }
+  game.n++; game.miss = false;
   // otázky se losují bez opakování: až když dojdou všechny, zamíchají se znovu (a nová sada nezačne tou, která právě byla)
   if (!game.bag || !game.bag.length) { game.bag = [...QUIZ].sort(() => Math.random() - .5); if (game.bag[game.bag.length - 1] === game.q) game.bag.reverse(); }
   const q = game.bag.pop();
@@ -81,13 +85,13 @@ function ask() {
 function answer(p) {
   if (game.wait) return;
   if (p.name === game.q[0]) {
-    game.stars++; game.wait = true; const t = 'Správně! To je ' + p.name + '.';
+    game.stars++; game.wait = true; if (!game.miss) game.first++; spotObj = p.holder; const t = 'Správně! To je ' + p.name + '.';
     card({ name: 'Správně!', txt: 'To je ' + p.name + '.', note: starsRow(), say: t }); say(t);
-    const g = game; setTimeout(() => game === g && ask(), 2600);
-  } else { const t = 'Tohle je ' + p.name + '. Zkus to znovu. ' + game.q[1]; card({ name: 'Zkus to znovu', txt: 'Tohle je ' + p.name + '. ' + game.q[1], note: starsRow(), say: t }); say(t); }
+    const g = game; setTimeout(() => { if (game === g) { spotObj = null; spotEl.hidden = true; ask(); } }, 2600);
+  } else { game.miss = true; const t = 'Tohle je ' + p.name + '. Zkus to znovu. ' + game.q[1]; card({ name: 'Zkus to znovu', txt: 'Tohle je ' + p.name + '. ' + game.q[1], note: starsRow(), say: t }); say(t); }
 }
 function toggleGame() {
   if (game) { game = null; if (synth) synth.cancel(); card(L); return acts(); }
   if (sizes) toggleSizes(); unfocus(); flyTo = home0();
-  game = { stars: 0 }; ask(); acts();
+  game = { stars: 0, n: 0, first: 0 }; ask(); acts();
 }

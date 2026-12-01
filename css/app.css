@@ -486,3 +486,4 @@ body.arriving #labels{opacity:0}
 #tourOn{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
 /* v kapitole Měsíc je fáze z okna vidět i ve sbalené kartě */
 body[data-view="mesic"] #card.min #moonView:not([hidden]){display:flex}
+body.shifted #card.min #clock:not(:empty){display:block}

@@ -4,7 +4,7 @@ const LV = [
   { id: 'zeme', ico: '🌍', name: 'Země a Měsíc', tab: 'Země a Měsíc', group: gE, cam: [1.3, 1.1, 4.4], min: 1.6, max: 30, def: 2, anchor: gE,
     txt: 'Země se otočí kolem své osy jednou za 24 hodin. Na straně přivrácené ke Slunci je den, na odvrácené noc. Kolem Země obíhá Měsíc, jedno kolo mu trvá 27 dní. Sám nesvítí, jen odráží sluneční světlo, a podle toho, jak se díváme na jeho osvětlenou polovinu, vidíme nov, srpek, čtvrť nebo úplněk.',
     note: 'Oddal se a uvidíš celou dráhu Měsíce. Bílá čára je zemská osa, je nakloněná o 23,4°. Vesmírná stanice je ve své skutečné poloze. Ve skutečnosti je Měsíc dál, mezi něj a Zemi by se vešlo třicet Zemí.' },
-  { id: 'mesic', ico: '🌙', name: 'Země a Měsíc', tab: 'Měsíc', hidden: true, group: gE, cam: [0, 7, 15], min: 1.6, max: 30, def: 2, anchor: gE,
+  { id: 'mesic', ico: '🌙', name: 'Země a Měsíc', tab: 'Měsíc', hidden: true, group: gE, cam: [0, 7, 15], min: 1.6, max: 175, def: 2, anchor: gE,
     txt: 'Měsíc oběhne Zemi jednou za 27 dní. Sám nesvítí, jen odráží sluneční světlo. Podle toho, z jakého úhlu se díváme na jeho osvětlenou polovinu, vidíme nov, srpek, čtvrť nebo úplněk.',
     note: 'Pomůcka: vypadá jako D, dorůstá. Vypadá jako C, couvá. V modelu je Měsíc blíž, než odpovídá měřítku. Ve skutečnosti by se mezi něj a Zemi vešlo třicet Zemí vedle sebe.' },
   { id: 'rok', ico: '🍂', name: 'Roční období', hidden: true, group: gY, cam: [0, 20, 42], min: 6, max: 90, def: 6, anchor: yHolder,
@@ -54,6 +54,10 @@ const FACTS = {
 };
 [SUN, comet, ...planets].forEach(o => o.facts = FACTS[o.name]);
 LV.forEach(l => l.facts = FACTS[l.id]);
+const GRAV = { Merkur: [.38, .241], 'Venuše': [.91, .615], Mars: [.38, 1.881], Jupiter: [2.36, 11.862], Saturn: [.92, 29.447], Uran: [.89, 84.011], Neptun: [1.12, 164.79], Pluto: [.06, 247.94] };
+planets.forEach(p => { const g = GRAV[p.name]; if (!g) return; const age = 10 / g[1], gas = p.real > 3;
+  p.facts.push(['Kdo na Zemi váží 30 kg', 'tady by vážil asi ' + Math.round(30 * g[0]) + ' kg' + (gas ? ', u vrcholků mraků' : '')], ['Komu je na Zemi 10 let', age < 1 ? 'tady by ještě neoslavil první narozeniny' : 'tomu by tu bylo asi ' + (age >= 10 ? Math.round(age) + ' let' : String(Math.round(age * 10) / 10).replace('.', ',') + ' roku')]); });
+FACTS.mesic.push(['Kdo na Zemi váží 30 kg', 'na Měsíci by vážil asi 5 kg']);
 planets.forEach(p => p.facts.push(['Sklon dráhy', p.inc ? String(p.inc).replace('.', ',') + '°' : '0°, podle Země se měří']));
 // prvky, ke kterým se nelétá, ale po ťuknutí na jmenovku ukážou kartu
 const INFO = {
@@ -95,6 +99,12 @@ const RATE_NAMES = ['skutečný čas', '1 s = 1 minuta', '1 s = 10 minut', '1 s 
 const Y0 = Date.UTC(2026, 0, 1), J2000 = Date.UTC(2000, 0, 1, 12), SYN = 29.530588853 * 864e5, NEW0 = Date.UTC(2000, 0, 6, 18, 14); // NEW0 = známý nov
 const moonPhi = ms => ((ms - NEW0) / SYN % 1 + 1) % 1 * TAU; // 0 = nov, π = úplněk
 console.assert(Math.abs(moonPhi(Date.UTC(2026, 10, 24, 14, 53)) - Math.PI) < .2, 'moonPhi: úplněk 24. 11. 2026');
+function dayLen() {
+  const n = (simMs - Date.UTC(new Date(simMs).getUTCFullYear(), 0, 1)) / 864e5, dec = -rad(23.44) * Math.cos(TAU * (n + 10) / 365.24), la = rad(HOME[0]), c = (Math.sin(rad(-.833)) - Math.sin(la) * Math.sin(dec)) / (Math.cos(la) * Math.cos(dec)); // −0,833° = horní okraj Slunce na obzoru včetně lomu světla
+  const h = c <= -1 ? 24 : c >= 1 ? 0 : 2 * Math.acos(c) / TAU * 24, m = Math.round(h * 6) * 10;
+  return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
+}
+console.assert((() => { const s = simMs; simMs = Date.UTC(2026, 5, 21); const a = dayLen(); simMs = Date.UTC(2026, 11, 21); const b = dayLen(); simMs = s; return a.startsWith('16 h') && b.startsWith('8 h'); })() || HOME[0] !== 49.8, 'dayLen: slunovraty ve středu Česka');
 const czFmt = o => new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', ...o });
 const fmtDT = czFmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }), fmtD = czFmt({ day: 'numeric', month: 'long', year: 'numeric' }), fmtM = czFmt({ month: 'long' });
 let clockText = '', rateText = '';
@@ -122,12 +132,14 @@ function acts() {
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true; // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   if (L.id === 'obloha') skyActs(a);
-  if (L.id === 'soustava' && game) a.append(pill('Konec hry', toggleGame, true)); // skutečné velikosti jsou v horním menu, hry pod kostkou vpravo
+  if (L.id === 'soustava' && game) a.append(...(game.over ? [pill('Další kolo', () => { game = { stars: 0, n: 0, first: 0 }; ask(); acts(); })] : []), pill('Konec hry', toggleGame, true));
+  if (L.id === 'mesic' && !ecl) a.append(pill('Skutečná vzdálenost', toggleMoonFar, moonFar));
+  if (L.id === 'rez' && (!info || info === CUT_REAL_CARD)) a.append(pill('Skutečný poměr vrstev', toggleCutReal, cutReal)); // skutečné velikosti jsou v horním menu, hry pod kostkou vpravo
 }
 function endModes() {
   ecl = null; earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff);
   quiz = null; mapSelect(null); mapFlyTo = null;
-  unspot(); sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
+  unspot(); moonFar = false; cutReal = false; sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
 }
 function setLevel(i, keepCam) {
   endModes(); L = LV[i]; syncKap();
@@ -190,7 +202,7 @@ function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; contro
 // na telefonu se karta po ťuknutí na jmenovku rozbalí, na širším displeji zůstává bublina a číst se dá tlačítkem Víc
 function showInfo(o) { info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(false); }
 const goBack = () => {
-  if (info) { if (info.fx) simMs = Date.now(); info = null; unspot(true); mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
+  if (info) { if (info.fx) simMs = Date.now(); const was = info; info = null; if (was.onClose) was.onClose(); unspot(true); mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
   if (focus && focus.parent) return setFocus(focus.parent); // od měsíce zpět k jeho planetě
   unfocus(); flyTo = overview(); card(baseCard());
 };

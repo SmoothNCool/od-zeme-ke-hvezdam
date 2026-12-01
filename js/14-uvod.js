@@ -17,6 +17,7 @@ $('#introGo').onclick = () => introTo < 0 ? closeIntro() : goKap(introTo);
 document.querySelectorAll('#intro nav a').forEach((a, i) => a.onclick = e => { e.preventDefault(); if (i === kapI && introTo < 0) closeIntro(); else goKap(i); });
 $('#introTour').onclick = () => { closeIntro(); openTopic('od-zeme-ke-hvezdam', true); };
 $('#introTopics').onclick = e => { e.preventDefault(); closeIntro(); openCatalog(); };
+$('#introGames').onclick = () => { closeIntro(); $('#gamesB').click(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && introTo < 0) closeIntro(); });
 if (location.hash || location.pathname.includes('/temata/')) $('#intro').hidden = true; else openIntro(false);
 document.documentElement.classList.remove('deep');

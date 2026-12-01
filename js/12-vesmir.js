@@ -117,8 +117,24 @@ label('Hranice slunečního větru, asi 120 au', helioMark, 0, () => inS() && he
 const EDGE_CARD = { name: 'Okraj soustavy', txt: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce a Země je skoro u něj. Za Neptunem leží Kuiperův pás. Ještě dál je hranice bubliny slunečního větru, kterou už obě sondy Voyager překročily.',
   note: 'Slunce a planety jsou zvětšené, jinak by nebyly vidět. Oortův oblak, zásobárna komet, začíná mnohem dál. Voyager 1 k němu poletí ještě asi 300 let. Nejbližší hvězda je víc než 1 500krát dál než Voyager 1.',
   facts: [['Co je au', 'vzdálenost Země od Slunce, 150 milionů km'], ['Neptun', '30 au od Slunce'], ['Kuiperův pás', 'asi 30 až 50 au'], ['Hranice slunečního větru', 'asi 120 au'], ['Voyager 1', 'přes 170 au']],
-  chipsTitle: 'Co tu najdeš', chips: [['Kuiperův pás', () => showInfo(INFO.Kuiper)], ['Hranice slunečního větru', () => showInfo(INFO.Helio)], ...PROBES.map(p => [p[0], () => cardAt(p[3], 18)])] };
+  chipsTitle: 'Co tu najdeš', chips: [['Pošli paprsek světla', () => beamStart()], ['Kuiperův pás', () => showInfo(INFO.Kuiper)], ['Hranice slunečního větru', () => showInfo(INFO.Helio)], ...PROBES.map(p => [p[0], () => cardAt(p[3], 18)])] };
 const sunGlows = gOrb.children.filter(o => o.isSprite).map(o => [o, o.scale.x]), kuiperAt = kuiperMark.position.clone(), probeObjs = PROBES.objs.filter(o => o.isMesh), probeAt = probeObjs.map(o => o.position.clone());
+// paprsek světla: letí od Slunce směrem k Voyageru 1, čas běží podle skutečné rychlosti světla (8,3 minuty na 1 au), jen zrychleně
+const beam = glow(0xfff6c0, 5); beam.visible = false; gOrb.add(beam);
+const beamLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(), V()]), new THREE.LineBasicMaterial({ color: 0xfff0a0, transparent: true, opacity: .8 })); beamLine.visible = false; beamLine.frustumCulled = false; gOrb.add(beamLine);
+const BEAM_S = 28, BEAM_MARKS = [[1, 'Země'], [5.2, 'Jupiter'], [9.5, 'Saturn'], [19.2, 'Uran'], [30, 'Neptun'], [50, 'vnější okraj Kuiperova pásu'], [120, 'hranice slunečního větru']];
+let beamT = -1, beamTx = '';
+const BEAM_CARD = { name: 'Paprsek světla', txt: 'Paprsek právě opouští Slunce.', note: 'Světlo je nejrychlejší věc ve vesmíru, za sekundu uletí 300 000 km. I tak mu cesta na okraj soustavy trvá hodiny.', facts: [['Ze Slunce k Zemi', 'asi 8 minut'], ['K Neptunu', 'asi 4 hodiny'], ['K sondě Voyager 1', 'skoro celý den']], onClose: () => { beamT = -1; beam.visible = beamLine.visible = false; } };
+function beamStart() { beamT = 0; beamTx = ''; showInfo(BEAM_CARD); flyTo = { pos: presetK(2.1), target: V() }; }
+function stepBeam(dt) {
+  if (beamT < 0) return; if (!inDist() || info !== BEAM_CARD) { beamT = -1; beam.visible = beamLine.visible = false; return; }
+  if (distK < .98 || tr) return; beamT = Math.min(BEAM_S, beamT + dt);
+  const au = PROBE_AU[0] * Math.pow(beamT / BEAM_S, 2.4), min = au * 8.317, last = [...BEAM_MARKS].reverse().find(m => au >= m[0]);
+  beam.visible = beamLine.visible = true; beam.position.copy(probeAt[0]).normalize().multiplyScalar(au * DIST_U); beamLine.geometry.attributes.position.setXYZ(1, beam.position.x, beam.position.y, beam.position.z); beamLine.geometry.attributes.position.needsUpdate = true;
+  const time = min < 90 ? Math.round(min) + ' minut' : String(Math.round(min / 6) / 10).replace('.', ',') + ' hodiny';
+  const tx = beamT >= BEAM_S ? 'Paprsek dorazil k sondě Voyager 1. Letěl skoro celý den.' : 'Paprsek letí ze Slunce už ' + time + '.' + (last ? ' Je tak daleko jako ' + last[1] + '.' : '');
+  if (tx !== beamTx) $('#txt').textContent = beamTx = tx;
+}
 function stepDist(dt) {
   if (tr) return; // měřítko se mění až po příletu, aby bylo vidět, jak se planety stáhnou ke Slunci
   const to = inDist() ? 1 : 0; distK += (to - distK) * Math.min(1, dt * .9); if (Math.abs(to - distK) < .002) distK = to;
@@ -304,6 +320,7 @@ function stepEra(dt) {
 }
 // začátek cesty časem: skok na velký třesk a přehrávání až po dnešek
 function eraStart() { era = 0; eraTo = null; eraRun = true; playing = true; syncPlay(); applyEra(); }
+{ const dl = Object.assign(document.createElement('datalist'), { id: 'eraTicks' }); ERA.forEach(e => dl.append(Object.assign(document.createElement('option'), { value: Math.round(e[0] * 1000) }))); document.body.append(dl); $('#era').setAttribute('list', 'eraTicks'); }
 $('#era').oninput = () => { eraRun = false; eraTo = null; era = $('#era').value / 1000; applyEra(); };
 $('#play').addEventListener('click', () => { if (playing && inEra()) eraRun = era < 1; });
 LV[lv('vesmir')].chipsTitle = 'Co ve vesmíru najdeš'; LV[lv('vesmir')].chips = [['Galaxie v Andromedě', () => cardAt(LOCAL[2][3], 130)], ['Magellanova mračna', () => cardAt(LOCAL[0][3], 60)], ['Místní skupina', () => showInfo(LOCAL_CARD)], ['Dějiny vesmíru', showCosmic]];
