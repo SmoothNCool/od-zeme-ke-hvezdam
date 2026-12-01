@@ -24,7 +24,7 @@ if (KAP[kapI].enter && location.hash === '#' + KAP[kapI].slug) setTimeout(KAP[ka
 // adresa drží kapitolu nebo pohled, takže jde poslat odkaz třeba rovnou na oblohu
 addEventListener('hashchange', () => {
   const h = location.hash.slice(1), k = KAP.findIndex(k => k.slug === h), i = LV.findIndex(l => l.id === h);
-  if (k >= 0) { if (k !== kapI || L.id !== KAP[k].views[0]) goKap(k); } else if (i >= 0 && LV[i] !== L) go(i);
+  if (k >= 0) { if (k !== kapI || L.id !== KAP[k].views[0]) goKap(k, false); } else if (i >= 0 && LV[i] !== L) go(i); else if (!h && !document.body.dataset.tema) openIntro(false);
 });
 
 /* ---------- průvodce: prochází kroky tématu s titulky; krok = { view: pohled, text: titulek, run: co udělat po příletu, keep: nezavírat předchozí } ---------- */
@@ -33,17 +33,19 @@ let tour = null;
 const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(e => e.textContent === text); if (e) e.click(); };
 // co smí kroky témat v aplikaci dělat
 // režimy, které krok průvodce zapnul, se s dalším krokem a na konci zase vypnou
-const tourLays = []; let tourFx = false;
-function tourClean() { rocketOff(); if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
+const tourLays = []; let tourFx = false, tourSpeed = false;
+function tourClean() { rocketOff(); if (tourSpeed) { tourSpeed = false; $('#speed').value = L.id === 'mapa' ? 0 : L.def || 3; } if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
 const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => { tourFx = true; startFx(key); },
   // cesta časem v kapitole Počátek: doletí na zastávku (0 = velký třesk, 1 = dnes)
   // přepne kapitolu, když jich jeden pohled sdílí víc (dráhy družic, skutečné vzdálenosti, cesta časem)
   // start rakety ve výseči atmosféry: výška v km, orbit = na dráze letí do strany
   rocket: (km, orbit) => rocketFly(km, orbit),
   kap: s => { kapI = KAP.findIndex(k => k.slug === s); syncKap(); },
-  era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { $('#speed').value = n; playing = true; syncPlay(); },
+  era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { tourSpeed = true; $('#speed').value = n; playing = true; syncPlay(); },
+  // natočí pohled na Zemi tak, aby byla vidět hranice dne a noci
+  dayside: () => { flyTo = { pos: V(2.2, 1.1, 4).setLength(preset().length()), target: V() }; },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
-  near: k => { flyTo = null; camera.position.sub(controls.target).multiplyScalar(k).add(controls.target); } };
+  near: k => { flyTo = null; const t = controls.target, d = THREE.MathUtils.clamp((focus ? camera.position.distanceTo(t) : preset().length()) * k, controls.minDistance * 1.1, L.max * .9); camera.position.sub(t).setLength(d).add(t); } };
 function tourStep(n) {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait);
   if (n >= tour.steps.length) return endTour();

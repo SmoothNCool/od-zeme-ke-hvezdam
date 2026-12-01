@@ -61,7 +61,7 @@ const fxChips = () => [];
 const showSkyFx = () => showInfo({ name: 'Úkazy na obloze', txt: 'Vyber úkaz. Model přepne čas na noc, kdy je vidět, a natočí pohled tam, kam se dívat. Padající hvězdy jde chytat ťuknutím.', note: 'Čas běží pomalu, 1 s = 1 minuta. Tlačítkem Teď dole se vrátíš do skutečného okamžiku.', facts: [], tiles: fxTiles(), chipsTitle: 'Úkazy' });
 function skyActs(a) {
   const night = sunAlt < rad(-6);
-  a.append(pill('Noc', goNight, night), pill('Den', goDay, sunAlt > 0), pill('Úkazy na obloze', showSkyFx));
+  a.append(pill('Noc', () => { goNight(); setTimeout(acts, 250); }, night), pill('Den', () => { goDay(); setTimeout(acts, 250); }, sunAlt > 0), pill('Úkazy na obloze', showSkyFx));
 }
 
 /* ---------- kreslení úkazů ---------- */

@@ -6,13 +6,13 @@ const KAP = [
   { slug: 'domov', name: 'Domov', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
   { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', short: 'Pod povrchem', views: ['rez'] },
   { slug: 'obloha', name: 'Obloha', views: ['obloha'] },
-  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: preset().multiplyScalar(3.6), target: V() }; } },
+  { slug: 'obezna-draha', name: 'Oběžná dráha', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
   { slug: 'mesic', name: 'Měsíc', views: ['mesic'] },
   { slug: 'slunce-a-planety', name: 'Slunce a planety', short: 'Planety', views: ['soustava'] },
-  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, card: () => EDGE_CARD, enter: () => { flyTo = { pos: preset().multiplyScalar(2.1), target: V() }; } },
+  { slug: 'okraj-soustavy', name: 'Okraj soustavy', views: ['soustava'], subs: false, card: () => EDGE_CARD, enter: () => { flyTo = { pos: presetK(2.1), target: V() }; } },
   { slug: 'galaxie', name: 'Galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', views: ['vesmir'] },
-  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: preset().multiplyScalar(1.9), target: V() }; if (!reduced) eraStart(); } },
+  { slug: 'pocatek', name: 'Počátek', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
@@ -24,9 +24,10 @@ KAP.forEach((k, i) => {
   b.onclick = () => i === kapI ? openIntro() : goKap(i); $('#levels').append(b);
 });
 KAP[0].views.forEach((v, j) => $('#sub').append(Object.assign(pill(KAP[0].tabs[j], () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })));
-function goKap(i) {
+function goKap(i, push = true) {
   if (tr) return;
-  leaveTopicPage(); closeIntro(); closeAll(); kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  leaveTopicPage(); closeIntro(); closeAll(); const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  if (push && (i !== from || !location.hash) && !document.body.dataset.tema) history.pushState(null, '', '#' + k.slug); // tlačítko zpět v prohlížeči se vrací po kapitolách
   if (k.slug === 'pocatek' && !reduced) era = 0; // přílet rovnou do žáru počátku, ne do dnešního vesmíru
   if (LV[v] === L) { setLevel(v, true); flyTo = home0(); } else go(v);
   clearInterval(kapWait);
@@ -69,7 +70,7 @@ addEventListener('keydown', e => {
 function setMin(m) { $('#card').classList.toggle('min', m); document.body.classList.toggle('reading', !m); $('#more').setAttribute('aria-expanded', !m); $('#more').textContent = m ? 'Víc' : 'Sbalit'; $('#card').scrollTop = 0; }
 setMin(true);
 $('#more').onclick = () => setMin(!$('#card').classList.contains('min'));
-$('#now').onclick = () => { simMs = Date.now(); $('#speed').value = L.def; $('#when').value = ''; };
+$('#now').onclick = () => { simMs = Date.now(); $('#speed').value = L.id === 'mapa' ? 0 : L.def; $('#when').value = ''; };
 const localIso = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16); // tvar, který čeká pole datetime-local
 $('#when').onfocus = () => { if (!$('#when').value) $('#when').value = localIso(simMs); };
 $('#when').onchange = () => { const t = new Date($('#when').value).getTime(); if (!isNaN(t)) { simMs = t; playing = false; syncPlay(); } }; // čas se zastaví, ať zvolený okamžik neuteče
@@ -125,7 +126,8 @@ const front = (obj, ball) => { obj.getWorldPosition(wp); ball.getWorldPosition(v
 const inS = () => L.id === 'soustava' && !game;
 const tip = key => () => showInfo(INFO[key]);
 label('Vesmírná stanice teď', iss, .05, () => L.group === gE && lay.iss && !!issNow && front(iss, earth), () => showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })));
-label('Měsíc', moon, .27, () => L.group === gE && moonPivot.visible, tip('Mesic'));
+const MOON_F = Object.assign({ holder: moon, r: .27, moons: [] }, INFO.Mesic); // přílet k Měsíci jako k planetě
+label('Měsíc', moon, .27, () => L.group === gE && moonPivot.visible && focus !== MOON_F, () => setFocus(MOON_F));
 SEASONS.forEach((s, i) => label(s[0].toUpperCase() + s.slice(1), seasonMarks[i], 0, () => L.id === 'rok'));
 label('Slunce', sunMesh, 3, () => inS() && !sizes, () => setFocus(SUN));
 planets.forEach(p => {
@@ -135,7 +137,7 @@ planets.forEach(p => {
 label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && comet.holder.visible && !distFar(), () => setFocus(comet));
 label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas && distK < .5, tip('Pas'));
 label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', tip('NaseSlunce'), 'home');
-label('Naše galaxie', ourGalaxy, 6, () => L.id === 'vesmir' && eraOk(), tip('NaseGalaxie'), 'home');
+label('Naše galaxie', ourGalaxy, .4, () => L.id === 'vesmir' && eraOk(), tip('NaseGalaxie'), 'home');
 layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible, tip(key), 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
 compass.forEach(([name, o]) => label(name, o, 0, () => L.id === 'obloha', null, 'home'));
 // souhvězdí a hvězdy mají jmenovky jen na obloze, a to ty nad obzorem
@@ -145,7 +147,7 @@ function constInfo(c) {
   const raH = ((c.ra / 15) % 24 + 24) % 24, month = MONTH_IN[((Math.round(raH / 2 - 2.08) % 12) + 12) % 12]; // měsíc, kdy je souhvězdí večer nejvýš
   const when = c.dec < -45 ? 'z Česka není vidět nikdy' : c.dec > 50 ? 'u nás celý rok' : c.dec < -25 ? 'jen nízko nad obzorem, večer ' + month : 'večer nejlíp ' + month;
   const known = INFO[FAMOUS[c.id]];
-  return { name: c.cz, txt: known ? known.txt : 'Jedno z 88 souhvězdí, na která je rozdělená celá obloha. Lidé si z hvězd odjakživa skládali obrázky, aby se na obloze vyznali.', note: '', facts: [['Latinsky', c.la], ['Kdy je vidět', when]], wiki: { s: 'souhvězdí ' + c.cz, name: c.cz, word: 'souhvězdí', km: Infinity } };
+  return { name: c.cz, txt: known ? known.txt : 'Jedno z 88 souhvězdí, na která je rozdělená celá obloha. Lidé si z hvězd odjakživa skládali obrázky, aby se na obloze vyznali.', note: '', facts: [['Latinsky', c.la], ['Kdy je vidět', when]], wiki: { s: 'souhvězdí ' + c.cz, name: c.cz, word: 'souhvězdí', km: Infinity, avoid: /znamení|astrolog|zvěrokruh/i } };
 }
 constMarks.forEach(c => label(c.cz, c.mark, 0, () => L.id === 'obloha' && lay.jmenaS && up(c.mark), () => showInfo(constInfo(c)), 'sky'));
 starMarks.forEach(st => label(st.name, st.mark, 0, () => L.id === 'obloha' && lay.hvezdy && up(st.mark), st.name === 'Polárka' ? tip('Polárka') : null, 'star'));
@@ -193,7 +195,7 @@ function drawLabels() {
     const taken = yy => placed.some(q => Math.abs(q[0] - x) < (q[2] + l.w) / 2 + 4 && Math.abs(q[1] - yy) < 34);
     for (let n = 0; n < 6 && taken(y); n++) y -= 34;
     // když sloupec jmenovek vyjede až pod horní lištu, zkusí se místo pod tělesem
-    if (y !== y0 && underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { y = wp.y + rp + 38; for (let n = 0; n < 6 && taken(y); n++) y += 34; }
+    if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { y = wp.y + rp + 38; for (let n = 0; n < 6 && taken(y); n++) y += 34; }
     if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { l.el.hidden = true; continue; }
     placed.push([x, y, l.w]);
     l.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;

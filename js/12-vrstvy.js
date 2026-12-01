@@ -148,7 +148,7 @@ const ORBIT_CARD = { name: 'Oběžná dráha', txt: 'Kolem Země obíhá přes 1
 [['leo', 'Nízké dráhy, do 2 000 km'], ['nav', 'Navigační družice, 20 200 km'], ['geo', 'Geostacionární dráha, 35 786 km']].forEach(([k, t]) => label(t, orbMarks[k], 0, () => orbG.visible, () => showInfo(ORB_INFO[k]), 'sky'));
 const inOrb = () => KAP[kapI].slug === 'obezna-draha' && L.id === 'zeme';
 // v kapitole Oběžná dráha jsou vidět dráhy družic a Měsíc se schová, v měřítku drah by byl daleko mimo záběr
-function orbSync() { const on = inOrb(); orbG.visible = geoG.visible = on; moonPivot.visible = moonRing.visible = !on; $('#moonView').hidden = L.group !== gE || on; }
+function orbSync() { const on = inOrb(); iss.scale.setScalar(on ? 2.6 : 1); orbG.visible = geoG.visible = on; moonPivot.visible = moonRing.visible = !on; $('#moonView').hidden = L.group !== gE || on; }
 function stepOrb(turn) { if (orbG.visible) for (const [g, T] of orbTurn) g.rotation.y += turn(T, 1.2); }
 
 /* ---------- start rakety ve výseči atmosféry: raketa stoupá po ose výseče do zadané výšky, na oběžné dráze letí do strany ---------- */

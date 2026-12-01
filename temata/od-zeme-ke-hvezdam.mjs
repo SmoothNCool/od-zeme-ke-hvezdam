@@ -4,7 +4,7 @@ export default {
   perex: 'Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí.',
   stepsTitle: 'Zastávky prohlídky',
   steps: [
-    { view: 'zeme', text: 'Tohle je Země, jak vypadá právě teď. Na jedné straně je den, na druhé svítí města do noci.' },
+    { view: 'zeme', run: a => a.dayside(), text: 'Tohle je Země, jak vypadá právě teď. Na jedné straně je den, na druhé svítí města do noci.' },
     { view: 'soustava', text: 'Kolem Slunce obíhá osm planet. Proletíme je jednu po druhé, od nejbližší po nejvzdálenější.' },
     { view: 'soustava', run: a => a.tap('Slunce'), text: 'Slunce tvoří 99,8 % hmoty celé soustavy. Světlo z něj k nám letí osm minut.' },
     { view: 'soustava', run: a => a.tap('Merkur'), text: 'Merkur je Slunci nejblíž. Ve dne je tam 430 °C, v noci mrzne na −180 °C.' },

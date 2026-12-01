@@ -30,6 +30,7 @@ const saveStars = () => { try { localStorage.setItem('cesta', JSON.stringify([..
 const jEl = document.createElement('section'); jEl.id = 'journey'; jEl.hidden = true; jEl.setAttribute('aria-label', 'Cesta do vesmíru'); document.body.append(jEl);
 function badgeText() { const b = BADGES.filter(x => jStars.size >= x[0]).pop(), n = BADGES.find(x => jStars.size < x[0]); return (b ? b[1] + ' ' + b[2] : 'Zatím bez odznaku') + (n ? ' · do odznaku ' + n[2] + ' chybí ' + (n[0] - jStars.size) + ' ⭐' : ''); }
 function drawJourney() {
+  const keep = jEl.querySelector('.jw') ? jEl.querySelector('.jw').scrollLeft : 0; // překreslení nesmí osu vrátit na začátek
   const n = HISTORY.length, Wp = 150 * n + 200, Hp = 420, x = i => 190 + i * 150, y = i => Hp - 70 - JOURNEY[i][1] * 70;
   let d = 'M 20 ' + (Hp - 30); for (let i = 0; i < n; i++) d += ' C ' + (x(i) - 75) + ' ' + (i ? y(i - 1) : Hp - 30) + ', ' + (x(i) - 75) + ' ' + y(i) + ', ' + x(i) + ' ' + y(i);
   const bands = ZONES.map((z, k) => `<text class="jz" x="12" y="${Hp - 64 - k * 70}">${z}</text><line class="jl" x1="0" x2="${Wp}" y1="${Hp - 70 - k * 70}" y2="${Hp - 70 - k * 70}"/>`).join('');
@@ -37,6 +38,7 @@ function drawJourney() {
   jEl.innerHTML = `<header><div><h2>Cesta do vesmíru</h2><p>${jStars.size} z ${n} ⭐ · ${badgeText()}</p></div><button class="jx" aria-label="Zavřít">✕</button></header>
     <div class="jw"><svg viewBox="0 0 ${Wp} ${Hp}" width="${Wp}" height="${Hp}"><rect class="jg" x="0" y="${Hp - 30}" width="${Wp}" height="30"/>${bands}<path class="jp" d="${d}"/>${nodes}</svg></div>
     <div class="jd"></div>`;
+  jEl.querySelector('.jw').scrollLeft = keep;
   jEl.querySelector('.jx').onclick = closeJourney;
   jEl.querySelectorAll('.jn').forEach(g => { g.onclick = () => pickStop(+g.dataset.i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickStop(+g.dataset.i); } }; });
   // obsah (text, obrázek a otázka) je ze statických dat aplikace, uživatelský vstup se do HTML nevkládá
@@ -58,8 +60,8 @@ function answerStop(i, o, b) {
   if (!right) { b.classList.add('wrong'); r.textContent = 'Vedle. Správně je: ' + JOURNEY[i][2][1] + '. Zkus jinou zastávku a pak se sem vrať.'; setTimeout(() => { if (jSel === i) showStop(i); }, 2500); return; }
   const before = jStars.size; jStars.add(i); saveStars();
   const b2 = BADGES.find(x => x[0] === jStars.size && x[0] > before);
-  r.textContent = b2 ? 'Správně! Získáváš odznak ' + b2[1] + ' ' + b2[2] + '.' : 'Správně! Máš hvězdičku.';
-  setTimeout(() => { if (jSel === i) { const nx = HISTORY.findIndex((e, k) => !jStars.has(k) && k > i); jSel = nx >= 0 ? nx : i; drawJourney(); } }, 1600);
+  r.textContent = (b2 ? 'Správně! Získáváš odznak ' + b2[1] + ' ' + b2[2] + '.' : 'Správně! Máš hvězdičku.') + (jStars.size === HISTORY.length ? ' Máš všechny hvězdičky, prošel jsi celé dobývání vesmíru.' : '');
+  setTimeout(() => { if (jSel === i) { const nx = HISTORY.findIndex((e, k) => !jStars.has(k) && k > i); if (nx >= 0) pickStop(nx); else drawJourney(); } }, jStars.size === HISTORY.length ? 4000 : 1600);
 }
 function openJourney(i) { closeFind(); jSel = i >= 0 ? i : -1; jEl.hidden = false; document.body.classList.add('jopen'); drawJourney(); if (i >= 0) pickStop(i); }
 function closeJourney() { jEl.hidden = true; document.body.classList.remove('jopen'); }

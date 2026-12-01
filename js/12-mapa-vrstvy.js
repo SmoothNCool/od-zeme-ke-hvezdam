@@ -73,7 +73,7 @@ function loadZones() {
       g.fillStyle = tzColor(z); g.beginPath();
       for (const r of rings) { const flat = dec(r); for (let k = 0; k < flat.length; k += 2) g[k ? 'lineTo' : 'moveTo']((flat[k] + 180) / 360 * W2, (90 - flat[k + 1]) / 180 * H2); g.closePath(); seg(lines, flat, 1.0012); }
       g.fill('evenodd');
-      for (const [la, lo] of marks) mapLabel(tzName(z) + ' · ' + tzTime(z), la, lo, tzBest.get(z)[0] === la && tzBest.get(z)[1] === lo ? 99 : 2.1, 'tz', 'pasma', () => showZone(z), 'časové pásmo'); mapPool[mapPool.length - 1].tz = z;
+      for (const [la, lo] of marks) { mapLabel(tzName(z) + ' · ' + tzTime(z), la, lo, tzBest.get(z)[0] === la && tzBest.get(z)[1] === lo ? 99 : 2.1, 'tz', 'pasma', () => showZone(z), 'časové pásmo'); mapPool[mapPool.length - 1].tz = z; }
     }
     ovU.tzT.value = new THREE.CanvasTexture(cv);
     const f = fat(lines, 2.2); f.material.color.set(0xffffff); f.material.opacity = .85; tzG.add(f);
@@ -176,8 +176,8 @@ label('Vesmírná stanice teď', issDot, 0, () => L.id === 'mapa' && !!lay.issNo
 function issCard(fly) {
   if (fly && issNow) mapFly(issNow.latitude, issNow.longitude, 1.9);
   if (!issNow) return { name: 'Vesmírná stanice teď', txt: 'Zjišťuji, kde stanice právě je…', note: '', facts: [] };
-  const i = countryAt(issNow.longitude, issNow.latitude);
-  return { name: 'Vesmírná stanice teď', txt: 'Mezinárodní vesmírná stanice právě letí nad ' + (i >= 0 ? 'státem ' + GEO.c[i][0] : 'mořem') + '. Poloha se obnovuje každých pět vteřin.', note: 'Poloha: wheretheiss.at. Čas na mapě běží podle nastavení, stanice ale ukazuje skutečný okamžik.', wiki: INFO.ISS.wiki,
+  const i = window.GEO ? countryAt(issNow.longitude, issNow.latitude) : -1; // bez načtené mapy se nedá říct, nad čím letí
+  return { name: 'Vesmírná stanice teď', txt: (window.GEO ? 'Mezinárodní vesmírná stanice právě letí nad ' + (i >= 0 ? 'státem ' + GEO.c[i][0] : 'mořem') + '.' : 'Tady právě letí Mezinárodní vesmírná stanice.') + ' Poloha se obnovuje každých pět vteřin.', note: 'Poloha: wheretheiss.at. Čas na mapě běží podle nastavení, stanice ale ukazuje skutečný okamžik.', wiki: INFO.ISS.wiki,
     facts: [['Výška', num(Math.round(issNow.altitude)) + ' km'], ['Rychlost', num(Math.round(issNow.velocity)) + ' km/h'], ['Je nad ní', issNow.visibility === 'daylight' ? 'den' : 'noc'], ['Poloha', issNow.latitude.toFixed(1).replace('.', ',') + '°, ' + issNow.longitude.toFixed(1).replace('.', ',') + '°']] };
 }
 function pollIss(now) {

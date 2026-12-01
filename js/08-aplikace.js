@@ -101,8 +101,10 @@ let clockText = '', rateText = '';
 
 function preset() {
   const k = Math.max(1, Math.min(2.2, 1 / camera.aspect)); // na výšku postavený mobil potřebuje odstup
-  return V(...L.cam).multiplyScalar(k);
+  const p = V(...L.cam).multiplyScalar(k); return p.setLength(Math.min(p.length(), L.max * .9)); // na výšku by odstup přelezl hranici pohledu a model by odletěl do většího světa
 }
+// výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
+const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
 function card(o) { $('#ttl').textContent = o.name; $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů
   $('#facts').replaceChildren(...(o.facts || []).map(([k, val]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = val; d.append(dt, dd); return d; }));
@@ -138,7 +140,7 @@ function setLevel(i, keepCam) {
   controls.minDistance = L.min; controls.maxDistance = L.max;
   subMenu(); document.querySelectorAll('#sub button').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id));
   $('#back').hidden = true; orbSync();
-  $('#speed').value = lay.rok && L.group === gE ? 6 : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
+  $('#speed').value = lay.rok && L.group === gE ? 6 : L.id === 'mapa' ? 0 : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
   card(baseCard()); acts(); layPanel(); if (synth) synth.cancel();
 }
 const home0 = () => ({ pos: preset(), target: V() });

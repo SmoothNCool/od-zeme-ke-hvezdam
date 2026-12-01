@@ -11,6 +11,7 @@ function wikiGet(spec) {
     const pages = Object.values(d.query && d.query.pages || {}).filter(p => p.extract && !(p.pageprops && 'disambiguation' in p.pageprops)).sort((a, b) => (a.index || 0) - (b.index || 0));
     const hit = pages.find(p => {
       if (spec.t) return true;
+      if (spec.avoid && spec.avoid.test(p.title + ' ' + p.extract.slice(0, 160))) return false;
       if (norm(p.title.replace(/ \(.*\)$/, '')) !== norm(spec.name)) return false;
       const c = p.coordinates && p.coordinates[0];
       return c ? gcKm(c.lat, c.lon, spec.lat, spec.lon) <= spec.km : norm(p.extract).includes(norm(spec.word));

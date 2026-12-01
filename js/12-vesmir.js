@@ -217,7 +217,7 @@ const LOCAL = [
 ];
 for (const [name, pos, size, cardO] of LOCAL) {
   const s = galaxy(size, size > 5); s.material.color.set(0xdfe6ff); s.position.copy(pos); gU.add(s);
-  label(name, s, size / 3, () => L.id === 'vesmir' && eraOk(), () => showInfo(cardO), 'sky');
+  label(name, s, .36, () => L.id === 'vesmir' && eraOk(), () => showInfo(cardO), 'sky'); cardO.obj = s;
 }
 // ostatní galaxie daleko za Místní skupinou; ve skutečnosti jsou nejbližší další skupiny miliony světelných let daleko
 for (const s of gU.children.slice(0, 600)) { s.position.setLength(520 + Math.random() * 1300); s.scale.multiplyScalar(2.6); }
@@ -229,7 +229,7 @@ label('Místní skupina galaxií', localMark, 0, () => L.id === 'vesmir' && eraO
 const COSMIC = [
   ['před 13,8 miliardy let', 'Velký třesk', 'Vesmír vznikl z nesmírně horkého a hustého stavu a od té doby se rozpíná. Prostor, čas i hmota vznikly zároveň.', 'Velký třesk'],
   ['asi 380 000 let po třesku', 'Vesmír zprůhledněl', 'Vesmír vychladl natolik, že se z částic poskládaly atomy a světlo mohlo volně letět. To nejstarší světlo zachycujeme dodnes jako reliktní záření.', 'Reliktní záření'],
-  ['asi 100 až 200 milionů let po třesku', 'První hvězdy', 'Z oblaků vodíku a hélia se zrodily první hvězdy. Byly obří a v jejich nitru vznikly těžší prvky, ze kterých jsme dnes složení i my.', 'Hvězda'],
+  ['asi 200 milionů let po třesku', 'První hvězdy', 'Z oblaků vodíku a hélia se zrodily první hvězdy. Byly obří a v jejich nitru vznikly těžší prvky, ze kterých jsme dnes složení i my.', 'Hvězda'],
   ['před asi 13 miliardami let', 'Mléčná dráha', 'Nejstarší hvězdy naší galaxie jsou staré přes 13 miliard let. Galaxie rostla tím, že pohlcovala menší galaxie.', 'Galaxie Mléčná dráha'],
   ['před 4,6 miliardy let', 'Slunce', 'Z oblaku plynu a prachu se zrodilo Slunce. Ze zbytku kolem něj vznikly planety.', 'Slunce'],
   ['před 4,5 miliardy let', 'Země a Měsíc', 'Země se zformovala ze srážek menších těles. Brzy do ní narazilo těleso velké jako Mars a z vyvrženého materiálu vznikl Měsíc.', 'Země'],

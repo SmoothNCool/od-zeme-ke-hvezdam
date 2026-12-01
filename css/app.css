@@ -434,3 +434,16 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 @media (hover:none) and (pointer:coarse){button.lbl{pointer-events:none}}
 @media (max-width:700px){#eraT::after{content:" po třesku"}}
 .lbl.pic{font-size:12px;font-weight:700;color:#fff;padding:3px 5px;text-shadow:0 0 5px #06122c,0 0 3px #06122c,0 0 2px #06122c}
+/* opravy po auditu 1. 12. */
+#clanek{box-sizing:border-box}
+#acts{flex:none}
+#head{background:#06111d}
+#wiki small{color:var(--muted);font-weight:700}
+body.tour .lbl.misto{display:none}
+@media (max-width:700px){
+  #card.min #acts:not(:empty){display:flex}
+  #card.min #acts .pill{min-height:38px;font-size:13.5px}
+}
+#acts{scrollbar-width:none}
+#acts::-webkit-scrollbar{display:none}
+@media (max-width:700px){#card{overflow-x:hidden}#card.min{padding-bottom:10px}}
