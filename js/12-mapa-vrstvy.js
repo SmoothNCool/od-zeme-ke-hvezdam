@@ -4,16 +4,15 @@ LAY_VIEWS.mapa.push(['noc', 'Den a noc'], ['pasma', 'Časová pásma'], ['podneb
 Object.assign(lay, { noc: 0, pasma: 0, podnebi: 0, lide: 0, proudy: 0, sopky: 0, issNow: 0 });
 
 /* ---------- průsvitná koule nad pevninou: noc, podnebné pásy, hustota lidí ---------- */
-const ovU = { sunDir: { value: V(1, 0, 0) }, night: { value: 0 }, climate: { value: 0 }, dens: { value: 0 }, densT: { value: null }, nightT: { value: nightT }, tz: { value: 0 }, tzT: { value: null } };
+const ovU = { sunDir: { value: V(1, 0, 0) }, night: { value: 0 }, climate: { value: 0 }, dens: { value: 0 }, densT: { value: null }, climT: { value: null }, nightT: { value: nightT }, tz: { value: 0 }, tzT: { value: null } };
 const overlay = new THREE.Mesh(new THREE.SphereGeometry(1.00085, 160, 100), new THREE.ShaderMaterial({
   // bez hloubkového testu: pevnina je poskládaná z rovných trojúhelníků a koule by se s ní ve stejné výšce přetahovala; kreslí se jen přivrácená polokoule
   uniforms: ovU, transparent: true, depthWrite: false, depthTest: false,
   vertexShader: 'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  // podnebné pásy zjednodušeně podle zeměpisné šířky; noc ztmaví povrch a rozsvítí města z noční fotky
-  fragmentShader: 'uniform vec3 sunDir;uniform float night,climate,dens,tz;uniform sampler2D densT,nightT,tzT;varying vec2 vUv;varying vec3 vN;' +
-    'vec3 band(float a){return a<23.44?vec3(.91,.36,.25):a<40.0?vec3(.95,.66,.25):a<60.0?vec3(.42,.75,.42):a<66.56?vec3(.35,.66,.84):vec3(.9,.94,.98);}' +
-    'void main(){vec3 c=vec3(0.0);float ca=0.0;float lat=degrees(asin(clamp(vN.y,-1.0,1.0)));' +
-    'if(climate>0.5){c=band(abs(lat));ca=0.88;}' +
+  // podnebí je obrázek Köppenovy klasifikace (data/podnebi.png); noc ztmaví povrch a rozsvítí města z noční fotky
+  fragmentShader: 'uniform vec3 sunDir;uniform float night,climate,dens,tz;uniform sampler2D densT,nightT,tzT,climT;varying vec2 vUv;varying vec3 vN;' +
+    'void main(){vec3 c=vec3(0.0);float ca=0.0;' +
+    'if(climate>0.5){vec4 d=texture2D(climT,vUv);c=d.rgb;ca=d.a*0.86;}' +
     'if(dens>0.5){vec4 d=texture2D(densT,vUv);c=mix(c,d.rgb,d.a);ca=max(ca,d.a);}' +
     'if(tz>0.5){vec4 d=texture2D(tzT,vUv);c=mix(c,d.rgb,d.a);ca=max(ca,d.a);}' +
     'float k=0.0;if(night>0.5)k=1.0-smoothstep(-0.1,0.08,dot(vN,sunDir));float an=k*0.55;vec3 lights=texture2D(nightT,vUv).rgb*k*1.3;' +
@@ -32,25 +31,7 @@ label('Slunce v nadhlavníku', sunDot, 0, () => L.id === 'mapa' && !!lay.noc && 
 // jmenovka na mapě je vidět jen na přivrácené straně Země
 const front0 = o => o.getWorldPosition(t1).dot(camera.position) > 1.02;
 
-/* ---------- kde žijí lidé: z 25 000 měst nad 15 000 obyvatel se nakreslí hustotní mapa ---------- */
-function densTex() {
-  const W2 = 2048, H2 = 1024, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
-  const g = cv.getContext('2d'); g.globalCompositeOperation = 'lighter';
-  for (const [, lat, lon, pop] of GEO.towns) {
-    if (!(pop > 0 && Number.isFinite(lat) && Number.isFinite(lon))) continue;
-    const x = (lon + 180) / 360 * W2, y = (90 - lat) / 180 * H2, r = 3 + Math.sqrt(pop) / 260, a = Math.min(.8, .05 + pop / 5e6);
-    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
-  }
-  const im = g.getImageData(0, 0, W2, H2), p = im.data, RAMP3 = [[255, 243, 176], [255, 154, 60], [215, 48, 31], [120, 0, 40]];
-  for (let i = 0; i < p.length; i += 4) { // jeden odstín od světlé po tmavou: víc lidí = tmavší a sytější
-    const v = Math.sqrt(p[i + 3] / 255); if (v < .08) { p[i + 3] = 0; continue; } // intenzita je v průhlednosti, barva bílé je po rozpočítání vždy 255
-    const t = Math.min(.999, v) * 3, k = Math.floor(t), f = t - k, A = RAMP3[k], B = RAMP3[k + 1];
-    p[i] = A[0] + (B[0] - A[0]) * f; p[i + 1] = A[1] + (B[1] - A[1]) * f; p[i + 2] = A[2] + (B[2] - A[2]) * f; p[i + 3] = 90 + 150 * v;
-  }
-  g.globalCompositeOperation = 'copy'; g.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(cv); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
-}
+/* ---------- kde žijí lidé: hustota zalidnění v šesti třídách (data/hustota.png, GHS-POP 2020) ---------- */
 
 /* ---------- časová pásma tak, jak opravdu jsou (Natural Earth): barevné oblasti, hranice a jmenovky s časem ---------- */
 const tzG = new THREE.Group(); tzG.visible = false; gM.add(tzG);
@@ -65,7 +46,7 @@ function loadZones() {
   if (tzWait) return tzWait;
   return tzWait = getJson('data/pasma.json').then(list => {
     tzData = list;
-    const W2 = 4096, H2 = 2048, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d'); g.globalAlpha = .9;
+    const W2 = 4096, H2 = 2048, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d'); g.globalAlpha = .5; // průsvitně, ať jsou pod pásmy vidět státy a krajina
     const lines = [];
     const tzBest = new Map();
     for (const [z, , marks] of list) for (const [la, lo] of marks) { const b = tzBest.get(z); if (!b || Math.abs(la) < Math.abs(b[0])) tzBest.set(z, [la, lo]); }
@@ -119,7 +100,6 @@ const CURRENTS = [
   ['Antarktický cirkumpolární proud', 0, [-180, -58, -160, -60, -140, -60, -120, -59, -100, -58, -80, -58, -60, -57, -40, -54, -20, -52, 0, -51, 20, -50, 40, -50, 60, -50, 80, -51, 100, -52, 120, -53, 140, -55, 160, -57, 180, -58]],
 ];
 const curG = new THREE.Group(); curG.visible = false; gM.add(curG);
-const curMats = [];
 function smooth(flat) { // Catmull-Rom: z lomené čáry hladká křivka
   const pts = []; for (let i = 0; i < flat.length; i += 2) pts.push(new THREE.Vector2(flat[i], flat[i + 1]));
   const out = [];
@@ -131,18 +111,48 @@ function smooth(flat) { // Catmull-Rom: z lomené čáry hladká křivka
   }
   out.push(pts[pts.length - 1].x, pts[pts.length - 1].y); return out;
 }
+// Skutečné proudy: data/proudy.png nese roční průměr rychlosti těsně pod hladinou (R = k východu, G = k severu, 128 = 0, ±1,5 m/s; B = kde jsou data). Tisíce částic se nechají polem unášet a táhnou za sebou stopu.
+let curNamed = false, curField = null, curP = null;
+const CUR_N = innerWidth <= 700 ? 2500 : 7000, CUR_TAIL = 10;
 function buildCurrents() {
-  const named = new Set();
-  for (const [name, warm, pts] of CURRENTS) {
-    const line = smooth(unwrap(pts)), out = [], col = warm ? 0xff7d5c : 0x5cc8ff; seg(out, line, 1.0013);
-    // široký průsvitný pruh ukazuje, kudy proud teče, čárky po něm plynou ve směru proudu
-    const band = fat(out, 9); band.material.color.set(col); band.material.opacity = .22; curG.add(band);
-    const f = fat(out, 3.4, .035); f.material.gapSize = .02; f.material.color.set(col); f.material.opacity = .95; f.renderOrder = 1; curG.add(f); curMats.push(f.material);
+  curNamed = true; const named = new Set();
+  for (const [name, warm, pts] of CURRENTS) { // z původního schématu zůstávají jména proudů
     if (named.has(name)) continue; named.add(name);
-    const m = (line.length >> 2) << 1;
-    mapLabel(name, line[m + 1], ((line[m] + 540) % 360) - 180, 3.4, warm ? 'curW' : 'curC', 'proudy', () => showInfo({ name, txt: name + (warm ? ', teplý' : ', studený') + ' mořský proud.', note: 'Na mapě je zjednodušené schéma, skutečný proud se vlní a mění se během roku.', facts: [['Druh', warm ? 'teplý proud' : 'studený proud']], wiki: { s: name, name, word: 'proud', km: Infinity } }), 'mořský proud');
+    const line = smooth(unwrap(pts)), m = (line.length >> 2) << 1;
+    mapLabel(name, line[m + 1], ((line[m] + 540) % 360) - 180, 3.4, warm ? 'curW' : 'curC', 'proudy', () => showInfo({ name, txt: name + (warm ? ', teplý' : ', studený') + ' mořský proud.', note: 'Proud se vlní a mění během roku, mapa ukazuje dlouhodobý průměr.', facts: [['Druh', warm ? 'teplý proud' : 'studený proud']], wiki: { s: name, name, word: 'proud', km: Infinity } }), 'mořský proud');
   }
   mapPool.sort((a, b) => b.maxD - a.maxD);
+  const im = new Image(); im.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = 720; cv.height = 360; const g = cv.getContext('2d'); g.drawImage(im, 0, 0); curField = g.getImageData(0, 0, 720, 360).data;
+    // stopa je lomená čára s tloušťkou v pixelech (obyčejná čára má všude jen 1 px a zdálky by nebyla vidět)
+    const n = CUR_N * (CUR_TAIL - 1), mesh = fat(new Float32Array(n * 6), 1.8); mesh.geometry.setColors(new Float32Array(n * 6)); mesh.material.vertexColors = true; mesh.material.blending = THREE.AdditiveBlending; mesh.material.depthWrite = false; mesh.material.needsUpdate = true; mesh.frustumCulled = false; curG.add(mesh);
+    curP = { pos: mesh.geometry.attributes.instanceStart.data, col: mesh.geometry.attributes.instanceColorStart.data, lon: new Float32Array(CUR_N), lat: new Float32Array(CUR_N), age: new Float32Array(CUR_N), life: new Float32Array(CUR_N), tail: new Float32Array(CUR_N * CUR_TAIL * 3), sp: new Float32Array(CUR_N), tick: 0 };
+    for (let i = 0; i < CUR_N; i++) curSpawn(i);
+  }; im.src = SITE + 'data/proudy.png';
+}
+const curAt = (lon, lat) => { const x = ((Math.floor((lon + 180) * 2) % 720) + 720) % 720, y = Math.min(359, Math.max(0, Math.floor((90 - lat) * 2))), k = (y * 720 + x) * 4; return curField[k + 2] ? [(curField[k] - 128) / 85, (curField[k + 1] - 128) / 85] : null; };
+function curSpawn(i) { // nové místo v oceánu; rovnoměrně po ploše koule, ne po obrázku
+  const p = curP; let lon, lat, tries = 0; do { lon = Math.random() * 360 - 180; lat = Math.asin(Math.random() * 1.9 - .95) / Math.PI * 180; } while (!curAt(lon, lat) && ++tries < 30);
+  p.lon[i] = lon; p.lat[i] = lat; p.age[i] = 0; p.life[i] = 5 + Math.random() * 7; const w = mapP(lon, lat, 1.0013); for (let t = 0; t < CUR_TAIL; t++) p.tail.set([w.x, w.y, w.z], (i * CUR_TAIL + t) * 3);
+}
+function stepCurrents(dt) {
+  const p = curP; if (!p) return; const pos = p.pos.array, col = p.col.array, T = CUR_TAIL, grow = (p.tick = (p.tick + 1) % 4) === 0; // stopa si pamatuje polohu každý čtvrtý snímek, ať je dost dlouhá
+  for (let i = 0; i < CUR_N; i++) {
+    const uv = curAt(p.lon[i], p.lat[i]); p.age[i] += dt;
+    if (!uv || p.age[i] > p.life[i]) { curSpawn(i); continue; }
+    // směr je skutečný, rychlost zvýrazněná: pomalé proudy by jinak stály (1 m/s je necelý stupeň za den)
+    const s = Math.hypot(uv[0], uv[1]), k = s > 1e-3 ? 9 * Math.pow(s, .55) / s * dt : 0; p.sp[i] = s;
+    p.lat[i] = Math.max(-89, Math.min(89, p.lat[i] + uv[1] * k)); p.lon[i] += uv[0] * k / Math.max(.2, Math.cos(rad(p.lat[i]))); if (p.lon[i] > 180) p.lon[i] -= 360; else if (p.lon[i] < -180) p.lon[i] += 360;
+    const b = i * T * 3, w = mapP(p.lon[i], p.lat[i], 1.0013);
+    if (grow) p.tail.copyWithin(b + 3, b, b + (T - 1) * 3); p.tail[b] = w.x; p.tail[b + 1] = w.y; p.tail[b + 2] = w.z;
+    const fade = Math.min(1, p.age[i] * 2, (p.life[i] - p.age[i]) * 2), f = Math.min(1, s / .6), cr = .3 + .7 * f, cg = .75 + .15 * f, cb = 1 - .8 * f; // pomalé modrobílé, rychlé do žluta
+    for (let t = 0; t < T - 1; t++) {
+      const o = (i * (T - 1) + t) * 6, q = b + t * 3, a = fade * (1 - t / (T - 1)), a2 = fade * (1 - (t + 1) / (T - 1));
+      for (let c = 0; c < 6; c++) pos[o + c] = p.tail[q + c];
+      col[o] = cr * a; col[o + 1] = cg * a; col[o + 2] = cb * a; col[o + 3] = cr * a2; col[o + 4] = cg * a2; col[o + 5] = cb * a2;
+    }
+  }
+  p.pos.needsUpdate = p.col.needsUpdate = true;
 }
 
 /* ---------- sopky (Smithsonian GVP), stahují se až při zapnutí vrstvy ---------- */
@@ -194,9 +204,10 @@ function pollIss(now) {
 const MAP_LAY_CARDS = {
   noc: () => ({ name: 'Den a noc na mapě', txt: 'Tmavá část Země je právě v noci, rozsvícená místa jsou města. Žlutá tečka je místo, kde je Slunce právě přímo nad hlavou. Hranice dne a noci se posouvá na západ o 15° za hodinu.', note: 'Čas a jeho rychlost nastavíš dole, datum v ozubeném kolečku. Hranici světla model kreslí bez soumraku a lomu světla v atmosféře.', facts: [['Jedno otočení Země', '24 hodin'], ['Rychlost hranice na rovníku', 'asi 1 670 km/h']], wiki: { t: 'Den', noImg: true } }),
   pasma: () => ({ name: 'Časová pásma', txt: 'Země se otočí o 15° za hodinu, proto se svět dělí na časová pásma. Ve stejném pásmu ukazují hodiny stejný čas. Hranice pásem se drží hranic států, proto jsou klikaté, a některé státy mají posun o půl hodiny. Jmenovky ukazují, kolik je v pásmu právě hodin.', note: 'Hranice pásem: Natural Earth. Čas je bez letního času a řídí se hodinami dole.', legend: [[TZ_EVEN, 'celé hodiny'], [TZ_ODD, 'sousední celé hodiny'], [TZ_HALF, 'posun o půl nebo čtvrt hodiny']], facts: [['Česko', 'UTC+1, v létě UTC+2'], ['Nejvíc pásem', 'Francie se zámořím, 12']], wiki: { t: 'Časové pásmo' } }),
-  podnebi: () => ({ name: 'Podnebné pásy', txt: 'Čím dál od rovníku, tím šikměji dopadá sluneční světlo a tím je chladněji. Proto se Země dělí na podnebné pásy: tropický, subtropický, mírný, subpolární a polární.', note: 'Na mapě jsou pásy zjednodušeně podle zeměpisné šířky. Skutečné hranice posouvají moře, proudy a hory.', facts: [['Tropický', 'mezi obratníky'], ['Subtropický', 'do 40°'], ['Mírný', 'do 60°, tady žijeme'], ['Subpolární', 'do polárních kruhů'], ['Polární', 'za polárními kruhy']], wiki: { t: 'Klasifikace podnebí' }, legend: [['#e85c40', 'tropický'], ['#f2a840', 'subtropický'], ['#6bbf6b', 'mírný'], ['#59a8d6', 'subpolární'], ['#e6eff9', 'polární']] }),
-  lide: () => ({ name: 'Kde žijí lidé', txt: 'Na Zemi žije přes 8 miliard lidí, ale rozložení je velmi nerovné. Nejvíc jich žije ve východní a jižní Asii, v Evropě a podél řek a pobřeží. Pouště, hory a polární oblasti jsou skoro prázdné.', note: 'Mapa je spočítaná z 25 000 měst nad 15 000 obyvatel (GeoNames), lidé na venkově v ní chybí.', facts: [['Lidí na Zemi', 'přes 8 miliard'], ['Ve městech', 'víc než polovina']], wiki: { t: 'Hustota zalidnění' }, legend: [['#fff3b0', 'málo'], ['#ff9a3c', ''], ['#d7301f', ''], ['#780028', 'nejvíc']] }),
-  proudy: () => ({ name: 'Mořské proudy', txt: 'Mořská voda neustále proudí jako obří řeky v oceánu. Teplé proudy (červeně) nesou teplo od rovníku k pólům, studené (modře) vracejí chladnou vodu. Díky Golfskému proudu je v Evropě tepleji než v Kanadě ve stejné zeměpisné šířce.', note: 'Na mapě je zjednodušené schéma hlavních proudů.', facts: [['Teplé proudy', 'červeně'], ['Studené proudy', 'modře'], ['Největší', 'Antarktický cirkumpolární proud']], wiki: { t: 'Mořský proud' }, legend: [['#ff6f4f', 'teplý proud'], ['#4fc3ff', 'studený proud']] }),
+  podnebi: () => ({ name: 'Podnebné pásy', txt: 'Podnebí určuje hlavně vzdálenost od rovníku: čím dál od něj, tím šikměji dopadá sluneční světlo a tím je chladněji. Hranice ale posouvají moře, mořské proudy a hory, proto pásy nejsou rovné pruhy. Mapa ukazuje podnebí tak, jak ho vědci třídí podle teplot a srážek.', note: 'Köppenova–Geigerova klasifikace za roky 1991 až 2020, zjednodušená do deseti skupin. Data: Beck a kol. 2023, Scientific Data, CC BY 4.0.', facts: [['Česko', 'mírné vlhké, na horách kontinentální']], wiki: { t: 'Köppenova klasifikace podnebí' },
+    legend: [['#0B5D3B', 'tropický deštný les'], ['#B8C44A', 'savana'], ['#F3DFA2', 'poušť'], ['#B5651D', 'step'], ['#C8456B', 'středomořské'], ['#58B368', 'mírné vlhké'], ['#7FB2E5', 'kontinentální'], ['#2F5C9E', 'subarktické, tajga'], ['#9E9E9E', 'tundra'], ['#FFFFFF', 'věčný led']] }),
+  lide: () => ({ name: 'Kde žijí lidé', txt: 'Na Zemi žije přes 8 miliard lidí, ale rozložení je velmi nerovné. Nejvíc jich žije ve východní a jižní Asii, v Evropě a podél řek a pobřeží. Pouště, hory a polární oblasti jsou skoro prázdné. Barva říká, kolik lidí připadá na jeden kilometr čtvereční.', note: 'Hustota je průměr za políčko o straně zhruba 20 km, proto i velká města vycházejí řidší než jejich centra. Místa s méně než jedním člověkem na km² jsou bez barvy. Data: GHS-POP R2023A za rok 2020, Evropská komise, JRC (Schiavina a kol. 2023).', facts: [['Lidí na Zemi', 'přes 8 miliard'], ['Na 2 % povrchu Země', 'žijí tři čtvrtiny lidí'], ['Česko', 'průměrně asi 140 lidí na km²']], wiki: { t: 'Hustota zalidnění' }, legend: [['#fff3b0', '1 až 10 lidí na km²'], ['#fdbb5a', '10 až 50'], ['#f07030', '50 až 200'], ['#c41e3a', '200 až 1 000'], ['#5a0030', 'víc než 1 000']] }),
+  proudy: () => ({ name: 'Mořské proudy', txt: 'Mořská voda neustále proudí jako obří řeky v oceánu. Každá čárka je kousek vody unášený proudem. Teplé proudy nesou teplo od rovníku k pólům, studené vracejí chladnou vodu. Díky Golfskému proudu je v Evropě tepleji než v Kanadě ve stejné zeměpisné šířce.', note: 'Směr je skutečný: dlouhodobý průměr z měření tisíců plovoucích bójí. Rychlost je v modelu zvýrazněná, ve skutečnosti i rychlý proud urazí jen kolem sta kilometrů za den. Data: NOAA Global Drifter Program, Laurindo a kol. 2017, CC BY 4.0, upraveno (převzorkování, doplněné mezery u ledu).', facts: [['Nejrychlejší', 'Golfský proud, Kurošio a Agulhaský proud, kolem 1 m/s i víc'], ['Největší', 'Antarktický cirkumpolární proud'], ['Jména proudů', 'červená teplý, modrá studený']], wiki: { t: 'Mořský proud' }, legend: [['#73cce6', 'pomalý proud'], ['#ffec73', 'rychlý proud']] }),
   sopky: () => volc ? ({ name: 'Sopky', txt: 'Na mapě je ' + num(volc.length) + ' sopek, které soptily v posledních zhruba 12 000 letech. Větší trojúhelník znamená erupci od roku 2000. Většina leží na hranicích tektonických desek, hlavně kolem Tichého oceánu v takzvaném Ohnivém kruhu.', note: 'Údaje: Smithsonian Institution, Global Volcanism Program. Ťukni na jméno sopky a dozvíš se víc.', facts: [['Sopek na mapě', num(volc.length)], ['Soptily od roku 2000', num(volc.filter(v => v[5] >= 2000).length)]], wiki: { t: 'Sopka' },
     chips: volc.slice(0, 10).map(v => [v[0], () => { mapSelect({ lat: v[1], lon: v[2] }); showInfo(volcCard(v)); mapFly(v[1], v[2], 1.25); }]), chipsTitle: 'Soptily naposledy' }) : ({ name: 'Sopky', txt: 'Stahuji seznam sopek…', note: '', facts: [] }),
   issNow: () => issCard(true),
@@ -214,8 +225,9 @@ const setLay0 = setLay;
 setLay = (key, on) => { // stávající přepínání vrstev doplněné o vrstvy mapy
   setLay0(key, on);
   if (!(key in MAP_LAY_CARDS) || L.id !== 'mapa') return;
-  if (key === 'lide' && on && !ovU.densT.value) ovU.densT.value = densTex();
-  if (key === 'proudy' && on && !curG.children.length) buildCurrents();
+  if (key === 'lide' && on && !ovU.densT.value) loader.load(SITE + 'data/hustota.png', t => { t.magFilter = THREE.NearestFilter; ovU.densT.value = t; });
+  if (key === 'podnebi' && on && !ovU.climT.value) loader.load(SITE + 'data/podnebi.png', t => { t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; ovU.climT.value = t; }); // nejbližší soused: barvy tříd se na hranicích nemíchají
+  if (key === 'proudy' && on && !curNamed) buildCurrents();
   if (key === 'pasma' && on) loadZones().catch(() => { $('#note').textContent = 'Časová pásma se nepodařilo stáhnout.'; });
   if (key === 'sopky' && on) loadVolcanoes().then(() => { volc.obj.forEach(o => o.visible = !!lay.sopky); if (lay.sopky && info && info.layer === 'sopky') mapLayCard('sopky'); }).catch(() => { $('#note').textContent = 'Sopky se nepodařilo stáhnout.'; });
   if (key === 'sopky' && volc && volc.obj) volc.obj.forEach(o => o.visible = !!on);
@@ -225,9 +237,9 @@ setLay = (key, on) => { // stávající přepínání vrstev doplněné o vrstvy
 let mapLayLast = 0;
 function stepMapLayers(now) { // volá hlavní smyčka v pohledu na mapu
   const dt = Math.min(.1, (now - mapLayLast) / 1000); mapLayLast = now;
-  ovU.night.value = lay.noc; ovU.climate.value = lay.podnebi; ovU.dens.value = lay.lide && ovU.densT.value ? 1 : 0; ovU.tz.value = lay.pasma && ovU.tzT.value ? 1 : 0;
+  ovU.night.value = lay.noc; ovU.climate.value = lay.podnebi && ovU.climT.value ? 1 : 0; ovU.dens.value = lay.lide && ovU.densT.value ? 1 : 0; ovU.tz.value = lay.pasma && ovU.tzT.value ? 1 : 0;
   overlay.visible = !!(lay.noc || lay.podnebi || lay.lide || lay.pasma);
-  for (const m of curMats) m.dashOffset -= dt * .02;
+  if (lay.proudy) stepCurrents(dt);
   const [la, lo] = subSolar(simMs); ovU.sunDir.value.copy(latLon(la, lo)); sunDot.position.copy(ovU.sunDir.value).multiplyScalar(1.002); sunDot.visible = !!lay.noc;
   tzG.visible = !!lay.pasma; if (lay.pasma) stepZones();
   curG.visible = !!lay.proudy;

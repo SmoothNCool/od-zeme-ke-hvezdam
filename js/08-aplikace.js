@@ -106,6 +106,7 @@ function dayLen() {
 }
 console.assert((() => { const s = simMs; simMs = Date.UTC(2026, 5, 21); const a = dayLen(); simMs = Date.UTC(2026, 11, 21); const b = dayLen(); simMs = s; return a.startsWith('16 h') && b.startsWith('8 h'); })() || HOME[0] !== 49.8, 'dayLen: slunovraty ve středu Česka');
 const czFmt = o => new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', ...o });
+const fmtD2 = czFmt({ day: 'numeric', month: 'numeric', year: 'numeric' }), fmtDT2 = czFmt({ day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }); // krátký tvar do lišty času
 const fmtDT = czFmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }), fmtD = czFmt({ day: 'numeric', month: 'long', year: 'numeric' }), fmtM = czFmt({ month: 'long' });
 let clockText = '', rateText = '';
 

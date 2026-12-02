@@ -59,11 +59,16 @@ async function openTopic(slug, autostart, push = true) {
   topicP = loadTopic(slug, el); await topicP; el.scrollTop = 0; if (topic) markSeen('t', slug);
   if (autostart && topic) startGuide();
 }
-function startGuide() { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }, true); }
+function startGuide(n0 = 0) { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }, true, n0); }
 document.addEventListener('click', async e => {
-  const t = e.target.closest('#clanekGo,#clanekX,#clanek .kicker a'); if (!t) return;
+  const t = e.target.closest('#clanekGo,#clanekX,#clanek .kicker a,#clanek .jdi');
+  if (!t) { // ťuknutí do ztmaveného okolí článek zavře
+    if (e.target.id === 'clanek') { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeTopic(); }
+    return;
+  }
   e.preventDefault();
   if (t.id === 'clanekX') return closeTopic();
+  if (t.dataset.krok) { await topicP; if (topic && !tour) startGuide(+t.dataset.krok); return; } // krok průvodce z článku: model přeletí rovnou na to místo
   if (t.id !== 'clanekGo') return openCatalog();
   await topicP; if (topic && !tour) startGuide();
 });
@@ -129,7 +134,7 @@ findList = () => { const l = findListT(); findTopics(); return l; };
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };
-[['topicsB', 'Místa'], ['findB', 'Hledat'], ['layB', 'Vrstvy'], ['setB', 'Nastavení'], ['gamesB', 'Hry'], ['zin', 'Blíž'], ['zout', 'Dál']].forEach(([id, t]) => { if ($('#' + id)) $('#' + id).dataset.cap = t; });
+[['topicsB', 'Místa'], ['findB', 'Hledat'], ['layB', 'Vrstvy'], ['setB', 'Nastavení'], ['gamesB', 'Hry'], ['zin', 'Blíž'], ['center', 'Výchozí'], ['zout', 'Dál']].forEach(([id, t]) => { if ($('#' + id)) $('#' + id).dataset.cap = t; });
 $('#brand').onclick = e => { e.preventDefault(); closeCatalog(false); closeTopic(); openIntro(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !tour) { if (!topicsEl.hidden) closeCatalog(); else if (topic) closeTopic(); } });
 routeTopics(false);

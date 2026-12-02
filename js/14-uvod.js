@@ -75,13 +75,13 @@ function tourStep(n) {
 }
 // po příletu: pomalé otáčení a odpočet do další zastávky; při pauze obojí stojí a jde se volně rozhlížet
 function tourRun() {
-  clearTimeout(tour.timer); controls.autoRotate = !tour.paused && tour.steps[tour.n].view !== 'obloha'; controls.autoRotateSpeed = .5;
+  clearTimeout(tour.timer); controls.autoRotate = !tour.paused && !['obloha', 'mapa'].includes(tour.steps[tour.n].view); // mapa je zblízka, otáčení by z ní udělalo šmouhu controls.autoRotateSpeed = .5;
   if (!tour.paused && tour.here) tour.timer = setTimeout(() => tourStep(tour.n + 1), tourMs(tour.steps[tour.n].text));
   $('#tourPlay').textContent = tour.paused ? '▶' : '⏸'; $('#tourPlay').setAttribute('aria-label', tour.paused ? 'Pokračovat v průvodci' : 'Pozastavit průvodce');
 }
 // ask = po posledním kroku nabídnout, co dál (znovu, článek, zpět do výpravy)
 function tourAsk() { clearTimeout(tour.timer); clearInterval(tour.wait); controls.autoRotate = false; $('#tourT').textContent = 'To je konec průvodce.'; $('#tour').classList.add('done'); $('#tourOn').focus(); }
-function startTour(steps, onEnd, ask) { if (tour) return; tour = { steps, onEnd, ask, from: kapI }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(0); }
+function startTour(steps, onEnd, ask, n0 = 0) { if (tour) return; tour = { steps, onEnd, ask, from: kapI }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(n0); }
 function endTour() {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); const done = tour.onEnd; tour = null;
   controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done'); resize(); tourClean(); closeAll();

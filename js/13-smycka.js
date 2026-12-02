@@ -64,7 +64,7 @@ function frame(now) {
   camD = camera.position.length();
   if (L.id === 'mapa') {
     controls.minDistance = mapMode === 'priroda' ? 1.0025 : 1.035; // příroda má dlaždice až do detailu, vektorová data blíž nic dalšího neukážou
-    updateTiles(); $('#tileCredit').hidden = !tileG.visible; stepMapLayers(now);
+    updateTiles(); $('#tileCredit').hidden = !tileG.visible; stepMapLayers(now); stepSurf();
     const h = camD - 1; // výška nad povrchem; čím níž, tím jemněji se otáčí i zoomuje
     controls.rotateSpeed = THREE.MathUtils.clamp(h / 2.1, .0008, 1); controls.zoomSpeed = THREE.MathUtils.clamp(h * 5, .02, 1);
     // ve 3D je terén blízko kamery, proto bližší ořez; vzdálený ořez se zkrátí, jinak by hloubka nestačila a hory by se prolínaly
@@ -130,7 +130,7 @@ function frame(now) {
   } else if (L.id === 'obloha') chip(sunAlt > 0 ? 'U nás je den' : sunAlt > rad(-8) ? 'U nás je soumrak' : 'U nás je noc', sunAlt > 0 ? 'day' : '');
   else chip('');
   const ck = L.def ? 'Čas u nás: ' + (rate >= 86400 || ecl ? fmtD : fmtDT).format(simMs) : '', rt = RATE_NAMES[$('#speed').value];
-  if (ck !== clockText) { $('#clock').textContent = clockText = ck; }
+  if (ck !== clockText) { $('#clock').textContent = clockText = ck; $('#when2').textContent = L.def ? (rate >= 86400 || ecl ? fmtD2 : fmtDT2).format(simMs) : ''; }
   document.body.classList.toggle('shifted', !info && Math.abs(simMs - Date.now()) > 432e5);
   if (rt !== rateText) $('#rate').textContent = rateText = rt;
 }

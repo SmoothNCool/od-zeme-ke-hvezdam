@@ -32,7 +32,7 @@ const baseColor = i => GEO.c[i][0] === 'Antarktida' ? '#eef2f7' : GEO_COLORS[GEO
 const fatMats = []; // materiály tlustých čar potřebují znát velikost okna
 const OCEAN = 0x17365f, mapMat = new THREE.MeshBasicMaterial({ color: OCEAN });
 const globe = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), mapMat); gM.add(globe, atmosphere(1, V(.4, .5, .75).normalize()));
-let mapMode = 'staty', camD = 9, vec = null, photo8k = null;
+let mapMode = 'priroda', camD = 9, vec = null, photo8k = null;
 const mapP = (lon, lat, r) => latLon(lat, lon).multiplyScalar(r);
 function seg(out, flat, r) { // lomená čára; dlouhé úseky se dělí, jinak by vedly tětivou pod povrchem koule
   for (let k = 2; k < flat.length; k += 2) {
@@ -97,6 +97,13 @@ function buildVector() {
 let building = false, buildMs = 0;
 // výběr na mapě: obrys vybraného státu nebo špendlík na vybraném místě
 let selLine = null, selPin = null;
+// Čáry, tečky a jmenovky jsou postavené 7 km nad povrchem, aby se zdálky nepřetahovaly s koulí. Zblízka nad fotkou by ale proti snímku při posunu mapy ujížděly, proto tam klesnou těsně nad dlaždice. Řeky z hrubých dat zblízka zmizí, na snímku jsou vidět skutečné.
+let surfK = 1;
+function stepSurf() {
+  if (!vec) return; const nature = mapMode === 'priroda', k = (1 + (nature && tilt3d < .02 ? THREE.MathUtils.clamp((camD - 1) * .05, .0003, .0011) : .0011)) / 1.0011;
+  if (nature) vec.river.material.opacity = vec.bigRiver.material.opacity = THREE.MathUtils.clamp((camD - 1.008) / .03, 0, .7);
+  surfK = k; for (const o of [vec.coast, vec.adm1, vec.border, vec.river, vec.bigRiver, vec.caps, ...vec.towns, selLine, czLine]) if (o && o.scale.x !== k) o.scale.setScalar(k);
+}
 // Česko položené na vybraný stát: obrys ve skutečné velikosti, ať je rozdíl rozlohy vidět
 let czLine = null;
 function czOff() { if (czLine) { gM.remove(czLine); czLine.geometry.dispose(); czLine.material.dispose(); fatMats.splice(fatMats.indexOf(czLine.material), 1); czLine = null; } }
@@ -145,8 +152,10 @@ function setMapMode(mode) {
   }
   vec.land.visible = !nature;
   const style = (line, color, opacity) => { line.material.color.set(color); line.material.opacity = opacity; };
-  style(vec.border, nature ? 0xffffff : 0x16233f, nature ? .8 : 1); style(vec.coast, nature ? 0xffffff : 0x0e1a33, nature ? .3 : 1);
-  style(vec.river, nature ? 0x7cc8ff : 0x1c74d9, 1); style(vec.bigRiver, nature ? 0x7cc8ff : 0x1c74d9, 1); style(vec.adm1, nature ? 0xfff1c9 : 0x3d3f52, nature ? .55 : .8); // řeky modré a plné, hranice krajů čárkované a neutrální
+  style(vec.border, nature ? 0xffffff : 0x16233f, nature ? .6 : 1); style(vec.coast, nature ? 0xffffff : 0x0e1a33, nature ? .3 : 1);
+  style(vec.river, nature ? 0x8fcdf5 : 0x1c74d9, 1); style(vec.bigRiver, nature ? 0x8fcdf5 : 0x1c74d9, 1); style(vec.adm1, nature ? 0xfff1c9 : 0x3d3f52, nature ? .55 : .8); // řeky modré a plné, hranice krajů čárkované a neutrální
+  // nad fotkou jsou čáry tenčí a průsvitné, ať krajinu nepřekreslují
+  vec.border.material.linewidth = nature ? 1.3 : 1.9; vec.river.material.linewidth = nature ? 1 : 1.5; vec.bigRiver.material.linewidth = nature ? 1.7 : 2.6;
   mapMat.color.set(nature ? 0xffffff : OCEAN); mapMat.map = nature ? (photo8k && photo8k.image ? photo8k : dayT) : null; mapMat.needsUpdate = true;
   // podrobnější fotka pro přírodní mapu se stahuje až na vyžádání a jen na větší obrazovce, na telefonu by zabrala moc paměti
   if (nature && !photo8k && W >= 900 && renderer.capabilities.maxTextureSize >= 8192)
@@ -212,7 +221,7 @@ function drawMapLabels(placed, on) {
       if (m.maxD <= cd || next.length >= 140) break; // seřazeno od nejdřív viditelných, dál už není nic
       if (m.mode && !lay[m.mode] || m.dir.dot(camDir) < minDot) continue; // mode = vrstva, ke které jmenovka patří
       // h = výška vrcholu v metrech; ve 3D se jmenovka zvedne stejně jako terén
-      wp.copy(m.dir).multiplyScalar(1.0008 + (m.h ? m.h * lift.value / 6371000 : 0)).project(camera);
+      wp.copy(m.dir).multiplyScalar(1.0008 * surfK + (m.h ? m.h * lift.value / 6371000 : 0)).project(camera);
       const x = (wp.x + 1) / 2 * W, y = (1 - wp.y) / 2 * H;
       if (x < -40 || x > W + 40 || y < 0 || y > H + 30) continue;
       if (!m.el) { // prvek vzniká až teď

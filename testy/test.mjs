@@ -186,7 +186,7 @@ try {
   check('ťuknutí na mapu otevře kartu státu', await title() !== 'Mapa světa' && await ev("document.querySelectorAll('#facts > div').length >= 2"), await title());
   check('obrázek s vlajkami se načetl', await ev("new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 100); i.onerror = () => r(false); i.src = getComputedStyle(document.querySelector('#flag')).backgroundImage.slice(5, -2); })"));
   await ev("document.querySelector('#back').click()");
-  await wheel(22, -1); await sleep(900);
+  await ev("pickMode('staty')"); await wheel(22, -1); await sleep(900); // jmenovky měst a států patří k politické mapě, výchozí je přírodní
   check('po přiblížení přibudou jmenovky', (await ev('__t.mapShown')).length > 15, (await ev('__t.mapShown')).slice(0, 8).join(', ')); await shot('07-mapa-blizko');
   const before = (await ev('__t.mapShown')).length; await ev("__t.setLay('mesta', 0), __t.setLay('regiony', 0)"); await sleep(400);
   check('vypnutí měst a regionů ubere jmenovky', (await ev('__t.mapShown')).length < before, before + ' → ' + (await ev('__t.mapShown')).length);
@@ -281,11 +281,11 @@ try {
   check('zdálky má každý posun nejvýš jeden popisek', tzFar.length > 3 && new Set(tzFar.map(t => t.split(' ')[0])).size === tzFar.length, tzFar.length + ' popisků');
   check('časová pásma ukazují UTC a čas', (await lbls()).some(t => /^UTC([+−]\d+)? · \d\d:\d\d$/.test(t)), (await lbls()).filter(t => t.startsWith('UTC')).slice(0, 3).join(', ')); await shot('24-pasma');
   await ev("__t.setLay('pasma', 0), __t.setLay('podnebi', 1)"); await sleep(500);
-  check('podnebné pásy s legendou', await title() === 'Podnebné pásy' && await ev("document.querySelectorAll('#legend span').length") === 5); await shot('25-podnebi');
+  check('podnebné pásy s legendou', await title() === 'Podnebné pásy' && await ev("document.querySelectorAll('#legend span').length") === 10 && await until('ovU.climT.value && ovU.climate.value === 1', 8000)); await shot('25-podnebi');
   await ev("__t.setLay('podnebi', 0), __t.setLay('lide', 1)"); await sleep(1500);
   check('kde žijí lidé', await title() === 'Kde žijí lidé'); await shot('26-lide');
   await ev("__t.setLay('lide', 0), __t.setLay('proudy', 1)"); await sleep(600);
-  check('mořské proudy s popisky', await title() === 'Mořské proudy' && (await lbls()).some(t => /proud|Kurošio/.test(t)), (await lbls()).filter(t => /proud/.test(t)).slice(0, 3).join(', ')); await shot('27-proudy');
+  check('mořské proudy s popisky', await title() === 'Mořské proudy' && (await lbls()).some(t => /proud|Kurošio/.test(t)) && await until('curP && curP.sp.some(v => v > .5)', 8000), (await lbls()).filter(t => /proud/.test(t)).slice(0, 3).join(', ')); await shot('27-proudy');
   await ev("__t.setLay('proudy', 0), __t.setLay('sopky', 1)"); await until('__t.volc > 1000', 10000); await sleep(800);
   check('sopky: karta se soptícími a jmenovky', await title() === 'Sopky' && await ev("document.querySelectorAll('#chipsB button').length") === 10, await title());
   await ev("document.querySelector('#chipsB button').click()"); await sleep(1800);
@@ -357,7 +357,7 @@ try {
 
   section('Ovládání');
   await go('zeme'); await sleep(500);
-  check('ikony v ovládání mají viditelný popisek', await ev("getComputedStyle(document.querySelector('#center .cap')).display !== 'none'"));
+  check('ikony v ovládání mají viditelný popisek', await ev("getComputedStyle(document.querySelector('#full .cap')).display !== 'none' && document.querySelector('#zoom #center').textContent === '100 %'"));
   await ev("const sh = document.querySelector('#sunHint'); if (!sh.hidden) sh.click()"); await sleep(1500);
   await go('mapa'); await ev("__t.quizStart('najdi')"); await sleep(400);
   check('kvíz Najdi stát jde odpovědět z klávesnice', await ev("(() => { const i = document.querySelector('#quizIn'); i.value = GEO.c[__t.quiz.list[0]][0]; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return document.querySelector('#ttl').textContent === 'Správně'; })()"));

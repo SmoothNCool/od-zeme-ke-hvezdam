@@ -87,7 +87,7 @@ addEventListener('keydown', e => {
 function setMin(m) { $('#card').classList.toggle('min', m); document.body.classList.toggle('reading', !m); $('#more').setAttribute('aria-expanded', !m); $('#more').textContent = m ? 'Víc' : 'Sbalit'; $('#card').scrollTop = 0; }
 setMin(true);
 $('#more').onclick = () => setMin(!$('#card').classList.contains('min'));
-$('#now').onclick = () => { simMs = Date.now(); $('#speed').value = L.id === 'mapa' ? 0 : L.def; $('#when').value = ''; };
+$('#now').onclick = () => { simMs = Date.now(); $('#speed').value = L.id === 'mapa' ? 0 : L.def; $('#when').value = ''; $('#when2').classList.remove('flash'); void $('#when2').offsetWidth; $('#when2').classList.add('flash'); }; // datum a čas v liště bliknou, ať je vidět, kam se model vrátil
 const localIso = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16); // tvar, který čeká pole datetime-local
 $('#when').onfocus = () => { if (!$('#when').value) $('#when').value = localIso(simMs); };
 $('#when').onchange = () => { const t = new Date($('#when').value).getTime(); if (!isNaN(t)) { simMs = t; playing = false; syncPlay(); } }; // čas se zastaví, ať zvolený okamžik neuteče
@@ -309,7 +309,7 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   renderer.setSize(W, H, false); camera.aspect = W / H;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
   // střed scény se nehýbe podle toho, co je zrovna otevřené; posouvá ho jen článek tématu
-  const intro = document.body.matches('.intro'), side = document.body.matches('.bare,.tour,.intro') ? 0 : document.body.matches('.tema') && W > 900 ? Math.min(560, W * .45) / 2 : 0;
+  const intro = document.body.matches('.intro'), side = 0;
   // při prohlídce je dole titulek, scéna jde na střed; v úvodu je scéna nahoře za nadpisem, karty kapitol jsou pod ní
   camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();

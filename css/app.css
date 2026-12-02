@@ -504,3 +504,23 @@ body.shifted #card.min #clock:not(:empty){display:block}
 #clanek .hero figcaption{margin-top:4px;font-size:12.5px;color:var(--muted)}
 #introSky{background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:14px;color:#fff;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px;text-shadow:inherit}
 #introSky:hover,#introSky:focus-visible{color:var(--sun)}
+/* lišta času: datum a čas modelu, výchozí pohled mezi tlačítky přiblížení */
+#when2{font-family:var(--data);font-weight:600;font-size:14.5px;white-space:nowrap;padding:5px 9px;border-radius:9px;border:1px solid var(--line)}
+#when2:empty{display:none}
+#when2.flash{animation:when2 1.6s}
+@keyframes when2{0%,45%{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}100%{background:none}}
+#zoom #center{width:46px;min-width:0;height:46px;padding:0;border-radius:12px;background:var(--panel);font:700 12px var(--display);gap:0}
+select.pill option{color:#10131c;background:#fff}
+@media (max-width:700px){#when2{font-size:12px;padding:4px 5px}#zoom #center{width:44px;height:50px;font-size:11px}}
+@media (max-width:700px){#zoom{gap:5px}#zoom button,#zoom #center{width:40px}}
+/* článek místa: okno uprostřed, okolí ztmavené, čtení je hlavní */
+#clanek{left:0;right:0;top:4vh;bottom:4vh;margin:0 auto;width:min(780px,94vw);padding:26px clamp(20px,5vw,56px) 44px;border:1px solid var(--line);border-radius:18px;background:#070a16;backdrop-filter:none;font-size:17px;line-height:1.6;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#clanek::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(2,4,10,.78)}
+#clanek>*{position:relative}
+#clanek #clanekX{position:sticky;top:0;z-index:2}
+#clanek .perex{font-size:19.5px}
+#clanek p,#clanek li{max-width:68ch}
+#clanek dl{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+#clanek .jdi{border:0;background:none;padding:0 2px;color:var(--sun);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+#clanek .jdi:hover{text-decoration:underline}
+@media (max-width:700px){#clanek{top:calc(8px + env(safe-area-inset-top,0px));bottom:8px;width:auto;margin:0 8px;max-height:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px 30px;font-size:16px}}
