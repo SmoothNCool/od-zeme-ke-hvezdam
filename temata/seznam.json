@@ -195,6 +195,24 @@
   "thumb": 0
  },
  {
+  "slug": "heliosfera",
+  "ico": "🫧",
+  "group": "Slunce a planety",
+  "title": "Heliosféra: bublina slunečního větru a kde končí",
+  "perex": "Heliosféra je obří bublina, kterou kolem Slunce a planet vytváří sluneční vítr. Její vnější okraj se jmenuje heliopauza a sonda Voyager 1 ho překročila asi 122 au od Slunce. Sluneční soustava ale sahá mnohem dál, až k Oortovu oblaku.",
+  "img": "temata/nahledy/heliosfera.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "komety",
+  "ico": "☄️",
+  "group": "Slunce a planety",
+  "title": "Komety: ledové návštěvy z okraje Sluneční soustavy",
+  "perex": "Kometa je kus ledu, prachu a kamení, který zbyl ze vzniku Sluneční soustavy. Většinu času je to tmavé zmrzlé těleso daleko od Slunce. Když se ke Slunci přiblíží, začne se vypařovat a narostou jí ohony dlouhé miliony kilometrů.",
+  "img": "temata/nahledy/komety.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "od-zeme-ke-hvezdam",
   "ico": "🚀",
   "group": "Slunce a planety",
@@ -202,6 +220,15 @@
   "perex": "Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí.",
   "img": "temata/nahledy/od-zeme-ke-hvezdam.jpg",
   "thumb": 7
+ },
+ {
+  "slug": "okraj-soustavy",
+  "ico": "🧊",
+  "group": "Slunce a planety",
+  "title": "Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager",
+  "perex": "Za drahou Neptunu Sluneční soustava nekončí. Začíná tam Kuiperův pás, prstenec ledových těles, do kterého patří i Pluto. Ještě dál doletěly sondy Voyager, které už opustily bublinu slunečního větru.",
+  "img": "temata/nahledy/okraj-soustavy.jpg",
+  "thumb": 0
  },
  {
   "slug": "skutecne-velikosti",
@@ -231,37 +258,9 @@
   "thumb": 0
  },
  {
-  "slug": "okraj-soustavy",
-  "ico": "🧊",
-  "group": "Okraj soustavy",
-  "kap": 7,
-  "title": "Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager",
-  "perex": "Za drahou Neptunu Sluneční soustava nekončí. Začíná tam Kuiperův pás, prstenec ledových těles, do kterého patří i Pluto. Ještě dál doletěly sondy Voyager, které už opustily bublinu slunečního větru.",
-  "img": "temata/nahledy/okraj-soustavy.jpg",
-  "thumb": 0
- },
- {
-  "slug": "heliosfera",
-  "ico": "🫧",
-  "group": "Okraj soustavy",
-  "title": "Heliosféra: bublina slunečního větru a kde končí",
-  "perex": "Heliosféra je obří bublina, kterou kolem Slunce a planet vytváří sluneční vítr. Její vnější okraj se jmenuje heliopauza a sonda Voyager 1 ho překročila asi 122 au od Slunce. Sluneční soustava ale sahá mnohem dál, až k Oortovu oblaku.",
-  "img": "temata/nahledy/heliosfera.jpg",
-  "thumb": 1
- },
- {
-  "slug": "komety",
-  "ico": "☄️",
-  "group": "Okraj soustavy",
-  "title": "Komety: ledové návštěvy z okraje Sluneční soustavy",
-  "perex": "Kometa je kus ledu, prachu a kamení, který zbyl ze vzniku Sluneční soustavy. Většinu času je to tmavé zmrzlé těleso daleko od Slunce. Když se ke Slunci přiblíží, začne se vypařovat a narostou jí ohony dlouhé miliony kilometrů.",
-  "img": "temata/nahledy/komety.jpg",
-  "thumb": 1
- },
- {
   "slug": "sondy-voyager",
   "ico": "📡",
-  "group": "Okraj soustavy",
+  "group": "Slunce a planety",
   "title": "Sondy Voyager: nejvzdálenější lidské výtvory",
   "perex": "Dvě sondy Voyager odstartovaly v roce 1977 k obřím planetám. Dnes jsou obě v mezihvězdném prostoru a Voyager 1 je nejvzdálenějším předmětem, jaký kdy lidé vyrobili.",
   "img": "temata/nahledy/sondy-voyager.jpg",
@@ -271,7 +270,7 @@
   "slug": "galaxie",
   "ico": "🌌",
   "group": "Galaxie",
-  "kap": 8,
+  "kap": 7,
   "title": "Mléčná dráha: naše galaxie a místo Slunce v ní",
   "perex": "Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.",
   "img": "temata/nahledy/galaxie.jpg",
@@ -308,7 +307,7 @@
   "slug": "vesmir",
   "ico": "🔭",
   "group": "Vesmír",
-  "kap": 9,
+  "kap": 8,
   "title": "Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru",
   "perex": "Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.",
   "img": "temata/nahledy/vesmir.jpg",
@@ -336,7 +335,7 @@
   "slug": "pocatek",
   "ico": "💥",
   "group": "Počátek",
-  "kap": 10,
+  "kap": 9,
   "title": "Velký třesk: jak vznikl vesmír a jak to víme",
   "perex": "Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 200 milionech let první hvězdy.",
   "img": "temata/nahledy/pocatek.jpg",

@@ -1,6 +1,6 @@
 // Příběh kapitoly 7, Okraj soustavy. Krok = { view, text, run, keep }.
 export default {
-  slug: 'okraj-soustavy', ico: '🧊', group: 'Okraj soustavy', kap: 7, thumb: 0, title: 'Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager',
+  slug: 'okraj-soustavy', ico: '🧊', group: 'Slunce a planety', thumb: 0, title: 'Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager',
   perex: 'Za drahou Neptunu Sluneční soustava nekončí. Začíná tam Kuiperův pás, prstenec ledových těles, do kterého patří i Pluto. Ještě dál doletěly sondy Voyager, které už opustily bublinu slunečního větru.',
   sections: [
     { h: 'Kuiperův pás a Pluto', p: [
@@ -14,7 +14,7 @@ export default {
       'Malá ledová tělesa v pásu se mohla spojit do planety. Zabránil tomu Neptun, jeho gravitace celou oblast příliš rozvířila. Všechna hmota Kuiperova pásu dohromady má nejvýš asi desetinu hmotnosti Země. Původně jí tam bylo nejspíš tolik jako v sedmi až deseti Zemích. Podle jedné dobře podložené teorie se většina ztratila, když se měnily dráhy čtyř obřích planet.' ] },
   ],
   steps: [
-    { view: 'soustava', run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'V téhle kapitole jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce, Země je skoro u něj.' },
+    { view: 'soustava', run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce, Země je skoro u něj.' },
     { view: 'soustava', keep: true, run: a => a.tap('Kuiperův pás'), text: 'Za drahou Neptunu začíná Kuiperův pás, prstenec ledových těles. Jeho hlavní část leží 30 až 50krát dál od Slunce než Země.' },
     { view: 'soustava', run: a => a.tap('Pluto, trpasličí planeta'), text: 'Patří do něj i Pluto. Od roku 2006 se řadí mezi trpasličí planety.' },
     { view: 'soustava', run: a => a.tap('New Horizons'), text: 'Sonda New Horizons proletěla kolem Pluta 14. července 2015 a poslala první podrobné snímky jeho povrchu.' },

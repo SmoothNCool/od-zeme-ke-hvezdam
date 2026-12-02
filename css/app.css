@@ -525,3 +525,7 @@ select.pill option{color:#10131c;background:#fff}
 #clanek .jdi:hover{text-decoration:underline}
 @media (max-width:700px){#clanek{top:calc(8px + env(safe-area-inset-top,0px));bottom:8px;width:auto;margin:0 8px;max-height:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px 30px;font-size:16px}}
 #clanek .hero img{max-height:62vh;object-fit:contain;background:#000}
+#clanek{padding-right:clamp(64px,7vw,84px)}
+#clanek #clanekX{margin-right:calc(-1 * clamp(52px,6vw,66px))}
+@media (max-width:700px){#clanek{padding-right:62px}#clanek #clanekX{margin-right:-52px}}
+#clanek{overflow-x:hidden}

@@ -91,7 +91,7 @@ try {
   await go('zeme'); await sleep(400);
   const shown = sel => ev(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e => !e.hidden).map(e => e.textContent)`);
   check('mimo oblohu nejsou čáry ani jména souhvězdí', !(await ev('__t.linesOn')) && (await shown('.lbl.sky')).length === 0 && (await shown('.lbl.star')).length === 0);
-  check('kapitola Domov má pohledy Mapa světa, Den a noc a Roční období', await ev("['mapa', 'zeme', 'rok'].every(v => document.querySelector('#sub-' + v)) && !document.querySelector('#sub-mesic')"));
+  check('kapitola Domov má záložky Mapa světa a Roční období, Den a noc je vrstva mapy', await ev("['mapa', 'rok'].every(v => document.querySelector('#sub-' + v)) && !document.querySelector('#sub-zeme') && !document.querySelector('#sub-mesic')"));
   await ev("document.querySelector('#layB').click()");
   check('panel vrstev nabízí vrstvy Země', (await ev("[...document.querySelectorAll('#lays label')].map(l => l.textContent.trim())")).join('|') === 'Popisky|Oblačnost|Vesmírná stanice|Roční období');
   check('bez nastavení není u červené tečky jmenovka', !(await shown('.lbl.home')).length);
@@ -327,7 +327,7 @@ try {
 
   section('Kuiperův pás, komety, meteory, podmenu');
   await go('soustava'); await sleep(600);
-  check('podmenu soustavy', (await ev("[...document.querySelectorAll('#sub .dyn')].map(b => b.textContent)")).join('|') === 'Planety|Skutečné velikosti|Cesta do vesmíru');
+  check('podmenu soustavy', (await ev("[...document.querySelectorAll('#sub .dyn')].map(b => b.textContent)")).join('|') === 'Planety|Skutečné velikosti|Okraj soustavy|Cesta do vesmíru');
   await ev("[...document.querySelectorAll('#sub .dyn')].find(b => b.textContent === 'Skutečné velikosti').click()"); check('skutečné velikosti z horního menu', await title() === 'Skutečné velikosti');
   await ev("[...document.querySelectorAll('#sub .dyn')].find(b => b.textContent === 'Planety').click()"); check('zpět na planety', await title() === 'Sluneční soustava');
   await ev("[...document.querySelectorAll('#sub .dyn')].find(b => b.textContent === 'Cesta do vesmíru').click()"); check('cesta do vesmíru z horního menu', await ev("!document.querySelector('#journey').hidden")); await ev("document.querySelector('#journey .jx').click()");
@@ -353,7 +353,7 @@ try {
     check('Měsíc jde táhnout po dráze', Math.abs(phi1 - phi0) > .3 && Math.abs(nx - 900) < 60 && !(await ev('playing')) && await ev('controls.enabled') && (await ev('camera.position.toArray()')).every((v, k) => Math.abs(v - cam0[k]) < .3), [await ev('playing'), await ev('controls.enabled'), await ev('camera.position.toArray().join()'), cam0.join()].join(' ') + ' ' + phi0.toFixed(2) + ' → ' + phi1.toFixed(2) + ', Měsíc na x=' + Math.round(nx));
     await ev("document.querySelector('#now').click(); playing = true; syncPlay()");
   }
-  await go('zeme'); check('Země má zase pohledy na Zemi v podmenu', await ev("!document.querySelector('#sub').hidden && !document.querySelector('#sub-zeme').hidden"));
+  await go('zeme'); check('zeměkoule patří do kapitoly Domov a má její záložky', await ev("!document.querySelector('#sub').hidden && !document.querySelector('#sub-mapa').hidden && kapI === 0 && !orbG.visible"));
 
   section('Ovládání');
   await go('zeme'); await sleep(500);
@@ -375,7 +375,7 @@ try {
   await ev("document.querySelector('#kap-pod-povrchem').click()"); await until("!tr && __t.level === 'rez'", 12000); await sleep(600);
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečný poměr vrstev').click()"); check('skutečný poměr vrstev smrští kůru a atmosféru', await until('cutK === 1 && Math.abs(cutMapR(5.8) - 4.809) < .001 && Math.abs(cutMapR(1.2) - .92) < .001', 6000));
   await ev("document.querySelector('#close').click()"); check('zavření vrátí roztaženou výseč', await until('cutK === 0 && !cutReal', 6000));
-  await ev("document.querySelector('#kap-okraj-soustavy').click()"); await until("!tr && distK === 1", 14000);
+  await ev("document.querySelector('#kap-slunce-a-planety').click(); (function w() { if (tr) return setTimeout(w, 150); setEdge(true); })()"); await until("!tr && distK === 1", 14000);
   await ev("[...document.querySelectorAll('#chipsB button')].find(b => b.textContent === 'Pošli paprsek světla').click()"); check('paprsek světla letí od Slunce a počítá čas', await until("beam.visible && /Paprsek letí ze Slunce už [0-9]/.test(document.querySelector('#txt').textContent)", 9000)); await ev("document.querySelector('#close').click()");
   await ev("document.querySelector('#kap-galaxie').click()"); await until("!tr && __t.level === 'galaxie'", 12000); await sleep(600);
   check('ťuknutí na objekt galaxie k němu přiletí a označí ho', await tapLabel('Krabí mlhovina') && await until("spotObj && !document.querySelector('#spot').hidden && controls.target.length() > 5", 6000)); await ev("document.querySelector('#close').click()"); check('zavření karty vrátí celkový pohled', await until('!spotObj && controls.target.length() < 1', 6000));
@@ -438,15 +438,15 @@ try {
 
   section('Úvod, prohlídka a adresa')
   await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
-  check('bez odkazu na pohled se ukáže atlas výpravy s deseti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 10"));
+  check('bez odkazu na pohled se ukáže atlas výpravy s devíti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 9"));
   await shot('43-uvod');
   await ev("document.querySelectorAll('#intro nav a')[4].click()");
   check('karta v atlasu otevře kapitolu a adresa ji drží', await until("__t.level === 'mesic' && location.hash === '#mesic' && document.querySelector('#intro').hidden && document.querySelector('#levels [aria-current]').id === 'kap-mesic'", 9000));
-  await sleep(1300); await ev("document.querySelector('#kap-okraj-soustavy').click()");
-  check('krok v liště přepne kapitolu, Okraj soustavy ukáže skutečné vzdálenosti', await until("__t.level === 'soustava' && location.hash === '#okraj-soustavy' && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
-  check('Okraj soustavy nemá podmenu planet a nabízí svůj příběh', await ev("document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
+  await sleep(1300); await ev("location.hash = '#okraj-soustavy'"); // stará adresa zrušené kapitoly otevře Planety v režimu Okraj soustavy
+  check('stará adresa Okraje soustavy otevře Planety se skutečnými vzdálenostmi', await until("__t.level === 'soustava' && location.hash === '#slunce-a-planety' && KAP.length === 9 && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
+  check('Okraj soustavy je režim v podmenu planet a nabízí průvodce', await ev("!document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
   await ev("document.querySelector('#brand').click()");
-  check('tlačítko Úvod otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Okraj soustavy' && document.querySelector('#intro nav a.now b').textContent === 'Okraj soustavy'"));
+  check('tlačítko Úvod otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Slunce a planety' && document.querySelector('#intro nav a.now b').textContent === 'Slunce a planety'"));
   await ev("document.querySelector('#introTour').click()");
   check('prohlídka běží a má titulek', await until("document.querySelector('#intro').hidden && document.body.classList.contains('tour') && !document.querySelector('#tour').hidden && document.querySelector('#tourT').textContent.length > 20", 6000));
   check('prohlídka je téma s vlastní adresou', await ev('location.pathname') === '/temata/od-zeme-ke-hvezdam/');

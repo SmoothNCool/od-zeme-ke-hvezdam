@@ -71,7 +71,7 @@ console.assert(Math.abs(4800 / EXO_COUNT - .74) < .01 && Math.abs(1204 / EXO_COU
 
 /* ---------- podmenu pro soustavu a galaxii: témata, která by se jinak v kartě ztratila ---------- */
 const SUBS = {
-  soustava: [['Planety', () => { unfocus(); info = null; card(baseCard()); $('#back').hidden = true; }], ['Kuiperův pás', () => { quitModes(); showInfo(INFO.Kuiper); }], ['Cesta do vesmíru', () => openJourney()]],
+  soustava: [['Planety', () => { setEdge(false); unfocus(); info = null; card(baseCard()); $('#back').hidden = true; }], ['Okraj soustavy', () => { quitModes(); setEdge(true); }], ['Kuiperův pás', () => { quitModes(); showInfo(INFO.Kuiper); }], ['Cesta do vesmíru', () => openJourney()]],
   galaxie: [['Mléčná dráha', () => { info = null; card(L); $('#back').hidden = true; }], ['Exoplanety', showExo]],
 };
 function subMenu() {
@@ -104,7 +104,10 @@ label('Kuiperův pás', kuiperMark, .3, () => inS() && !sizes && !!lay.kuiper, (
 /* ---------- kapitola Okraj soustavy: vzdálenosti od Slunce ve správném měřítku (1 au = DIST_U jednotek); Slunce a planety zůstávají zvětšené ---------- */
 const DIST_U = .4, AU9 = [.387, .723, 1, 1.524, 5.203, 9.537, 19.19, 30.07, 39.48], PROBE_AU = [172, 144, 66], HELIO_R = 120 * DIST_U;
 let distK = 0, distWas = -1;
-const inDist = () => KAP[kapI].slug === 'okraj-soustavy' && L.id === 'soustava' && !sizes && !game;
+// Okraj soustavy: režim kapitoly Slunce a planety se vzdálenostmi ve skutečném měřítku
+let edge = false;
+const inDist = () => edge && L.id === 'soustava' && !sizes && !game;
+function setEdge(on) { if (edge === on) return; edge = on; unfocus(); info = null; card(baseCard()); $('#back').hidden = true; acts(); flyTo = on ? { pos: presetK(2.1), target: V() } : home0(); }
 planets.forEach((p, i) => p.df = AU9[i] * DIST_U / p.R);
 const distFar = () => distK > .5 && camera.position.distanceTo(controls.target) > 60; // z dálky se vnitřek soustavy slije, jmenovky drobností by se jen kupily
 // hranice bubliny slunečního větru; ve skutečnosti to není přesná koule
@@ -287,10 +290,10 @@ function eraText(sec) {
 console.assert(eraText(eraTime(.26)) === '380 tis. let' && eraText(eraTime(1)) === '13,8 mld. let' && eraText(eraTime(.12)) === '3 min', 'eraTime: zastávky cesty časem');
 const eraCard = i => ({ name: ERA[i][2], txt: ERA[i][3], note: ERA[i][4], facts: ERA[i][5], chipsTitle: 'Cesta časem', chips: ERA.map(e => [e[2], () => { eraRun = false; eraTo = e[0]; }]) });
 // žhavá mlha raného vesmíru a reliktní záření: koule kolem scény, hot = jednolitá záře, white = bílý žár počátku, b = jas
-const cmbU = { hot: { value: 0 }, white: { value: 0 }, b: { value: 1 } };
+const cmbU = { hot: { value: 0 }, white: { value: 0 }, b: { value: 1 }, t: { value: 0 } }; // t = čas: žhavá mlha se převaluje, ať je vidět, že scéna běží
 const cmb = new THREE.Mesh(new THREE.SphereGeometry(2600, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: cmbU,
   vertexShader: 'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader: 'uniform float hot,white,b;varying vec3 vD;float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 p=vD*11.0;float v=n(p)*0.55+n(p*2.1)*0.33+n(p*4.3)*0.12;v=smoothstep(0.3,0.7,v);vec3 base=mix(vec3(1.0,0.5,0.13),vec3(1.0,0.95,0.84),white);vec3 mot=vec3(1.0,0.46,0.1)*(0.3+1.05*v);vec3 c=mix(mot,base,hot)*b*mix(vec3(0.9,0.2,0.08),vec3(1.0),b);gl_FragColor=vec4(c,1.0);}' }));
+  fragmentShader: 'uniform float hot,white,b,t;varying vec3 vD;float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 p=vD*11.0+vec3(0.0,t*0.5,t*0.3);float v=n(p)*0.55+n(p*2.1)*0.33+n(p*4.3)*0.12;v=smoothstep(0.3,0.7,v);vec3 base=mix(vec3(1.0,0.5,0.13),vec3(1.0,0.95,0.84),white);vec3 mot=vec3(1.0,0.46,0.1)*(0.3+1.05*v);vec3 c=mix(mot,base,hot)*b*mix(vec3(0.9,0.2,0.08),vec3(1.0),b);gl_FragColor=vec4(c,1.0);}' }));
 cmb.renderOrder = -1; cmb.visible = false; gU.add(cmb);
 // galaxie pavučiny: na začátku rovnoměrně rozptýlená hmota (p0), která se časem stáhne do vláken (g); f = jaká část bodů už svítí
 const webU = { uG: { value: 1 }, uF: { value: 1 } }, eraGal = [];
@@ -313,10 +316,11 @@ function applyEra() {
   let i = ERA.length - 1; while (i && ERA[i][0] > p + .004) i--;
   if (i !== eraI) { eraI = i; if (!info) { card(eraCard(i)); acts(); } }
 }
+// celá cesta časem trvá necelou minutu; bílý žár prvních okamžiků jen pár vteřin, jinak to vypadá, že se nic neděje
 function stepEra(dt) {
-  if (!inEra() || tr) return;
+  if (!inEra() || tr) return; cmbU.t.value += dt;
   if (eraTo !== null) { const d = eraTo - era, st = dt * .22; if (Math.abs(d) <= st) { era = eraTo; eraTo = null; } else era += Math.sign(d) * st; applyEra(); }
-  else if (eraRun && playing) { era = Math.min(1, era + dt / 75); if (era >= 1) eraRun = false; applyEra(); }
+  else if (eraRun && playing) { era = Math.min(1, era + dt / (era < .12 ? 14 : 42)); if (era >= 1) eraRun = false; applyEra(); }
 }
 // začátek cesty časem: skok na velký třesk a přehrávání až po dnešek
 function eraStart() { era = 0; eraTo = null; eraRun = true; playing = true; syncPlay(); applyEra(); }

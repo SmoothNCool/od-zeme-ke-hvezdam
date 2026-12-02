@@ -3,13 +3,12 @@
 // hlavní menu = kapitoly výpravy od domova na okraj vesmíru a k jeho počátku; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
-  { slug: 'domov', name: 'Domov', far: 'Tady výprava začíná', views: ['mapa', 'zeme', 'rok'], tabs: ['Mapa světa', 'Den a noc', 'Roční období'] },
+  { slug: 'domov', name: 'Domov', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa', 'Roční období'] }, // zeměkoule se dnem a nocí zůstává jako pohled pro průvodce, záložku nemá: den a noc je vrstva mapy
   { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', far: '6 371 km do středu Země, 100 km k hranici vesmíru', short: 'Pod povrchem', views: ['rez'] },
   { slug: 'obloha', name: 'Obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'obezna-draha', name: 'Oběžná dráha', far: '400 km nad domovem', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
   { slug: 'mesic', name: 'Měsíc', far: '384 400 km od domova', views: ['mesic'] },
-  { slug: 'slunce-a-planety', name: 'Slunce a planety', far: '150 milionů km ke Slunci', short: 'Planety', views: ['soustava'] },
-  { slug: 'okraj-soustavy', name: 'Okraj soustavy', far: 'Přes 25 miliard km od domova', views: ['soustava'], subs: false, card: () => EDGE_CARD, enter: () => { flyTo = { pos: presetK(2.1), target: V() }; } },
+  { slug: 'slunce-a-planety', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
   { slug: 'galaxie', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
   { slug: 'pocatek', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
@@ -39,7 +38,7 @@ KAP.forEach((k, i) => {
   b.innerHTML = '<i>' + (i + 1) + '</i><span>' + (k.short || k.name) + '</span>';
   b.onclick = () => goKap(i); $('#levels').append(b); // ťuknutí na aktuální krok vrátí výchozí pohled kapitoly, atlas otevírá tlačítko Úvod
 });
-KAP[0].views.forEach((v, j) => $('#sub').append(Object.assign(pill(KAP[0].tabs[j], () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })));
+KAP[0].tabs.forEach((t, j) => { const v = KAP[0].views[j]; $('#sub').append(Object.assign(pill(t, () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })); });
 function goKap(i, push = true) {
   if (tr) return;
   leaveTopicPage(); closeIntro(); closeAll(); const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
@@ -52,6 +51,7 @@ function goKap(i, push = true) {
 // volá setLevel: kapitola podle pohledu, zvýraznění kroků a zapamatování pro „Pokračovat“
 function syncKap() {
   if (!KAP[kapI].views.includes(L.id)) kapI = KAP.findIndex(k => k.views.includes(L.id));
+  if (L.id !== 'soustava') edge = false;
   document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', seen.k.includes(KAP[j].slug)); });
   if (typeof applyEra === 'function') { if (!inEra()) { era = 1; eraRun = false; eraTo = null; } eraI = -1; applyEra(); }
   if (typeof orbSync === 'function') orbSync();

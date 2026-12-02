@@ -86,7 +86,7 @@ function routeTopics(push) {
 }
 // místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
 // na telefonu je u planet jmenovek moc, místa kapitoly tam nabízí tlačítko v kartě
-const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && !(W <= 700 && L.id === 'soustava'), () => openTopic(slug), 'misto');
+const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && !(W <= 700 && L.id === 'soustava') && !(inEra() && era < .95), () => openTopic(slug), 'misto'); // v raném vesmíru cesty časem dnešní místa ještě nejsou
 // místa kolem Měsíce sedí na jeho dráze tam, kde se úkaz děje: zatmění Slunce mezi Zemí a Sluncem, zatmění Měsíce ve stínu za Zemí, čtvrť z boku
 const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0, z); gE.add(o); moonMarks.push([o, o.position.clone()]); return o; };
 misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');

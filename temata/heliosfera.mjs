@@ -1,6 +1,6 @@
 // Místo: heliosféra. Krok = { view, text, run, keep }.
 export default {
-  slug: 'heliosfera', ico: '🫧', group: 'Okraj soustavy', thumb: 1, title: 'Heliosféra: bublina slunečního větru a kde končí',
+  slug: 'heliosfera', ico: '🫧', group: 'Slunce a planety', thumb: 1, title: 'Heliosféra: bublina slunečního větru a kde končí',
   perex: 'Heliosféra je obří bublina, kterou kolem Slunce a planet vytváří sluneční vítr. Její vnější okraj se jmenuje heliopauza a sonda Voyager 1 ho překročila asi 122 au od Slunce. Sluneční soustava ale sahá mnohem dál, až k Oortovu oblaku.',
   sections: [
     { h: 'Sluneční vítr vytváří bublinu', p: [
