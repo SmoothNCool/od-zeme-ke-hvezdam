@@ -10,6 +10,9 @@ export default {
       'Uran s 51 118 km a Neptun se 49 528 km jsou asi čtyřikrát širší než Země.' ] },
     { h: 'A vedle nich Slunce', p: [
       'Slunce je asi stodevětkrát širší než Země. Do jeho objemu by se vešlo zhruba 1,3 milionu Zemí.' ] },
+    { h: 'Dva měsíce jsou větší než planeta Merkur', p: [
+      'Největším měsícem Sluneční soustavy je Ganymed, který obíhá kolem Jupiteru. Napříč měří asi 5 260 km. Je tedy větší než planeta Merkur se svými 4 879 km a větší než trpasličí planeta Pluto.',
+      'Druhý největší měsíc je Titan, který obíhá kolem Saturnu. Napříč měří asi 5 150 km a Ganymed je větší jen o 2 procenta. I Titan je větší než Merkur. Proti našemu Měsíci je skoro o polovinu širší. Vedle Slunce jsou ale malé i největší planety. Slunce je asi desetkrát širší než Jupiter.' ] },
   ],
   steps: [
     { view: 'soustava', text: 'V modelu jsou planety zvětšené, jinak by nebyly vidět. Jak velké jsou doopravdy jedna vedle druhé?' },
@@ -24,5 +27,7 @@ export default {
     ['Planetary Fact Sheet Notes (NASA NSSDC)', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html'],
     ['Sun: Facts (NASA)', 'https://science.nasa.gov/sun/facts/'],
     ['Sun Fact Sheet (NASA NSSDC)', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html'],
+    ['Ganymede: Facts (NASA)', 'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/'],
+    ['Titan: Facts (NASA)', 'https://science.nasa.gov/saturn/moons/titan/facts/'],
   ],
 };

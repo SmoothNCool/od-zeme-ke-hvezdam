@@ -12,6 +12,9 @@ export default {
     { h: 'Co zjistil dalekohled Jamese Webba', p: [
       'Světlo nejstarších galaxií se cestou k nám rozpínáním vesmíru natáhlo do infračervené oblasti. Proto je Webb postavený na pozorování infračerveného světla.',
       'V lednu 2026 NASA oznámila, že Webb potvrdil vzdálenost galaxie MoM-z14. Vidíme ji tak, jak vypadala asi 280 milionů let po velkém třesku. Podle vědců, kteří ji zkoumali, je takových jasných raných galaxií asi stokrát víc, než teorie před startem Webbu předpovídaly.' ] },
+    { h: 'Jak první hvězdy ukončily temný věk', p: [
+      'Když se první hvězdy rozsvítily, temný věk skončil. Hvězdy vyzařovaly silné ultrafialové světlo. To rozbíjelo atomy vodíku, které vyplňovaly vesmír, na elektrony a protony. Tomuhle období se říká epocha reionizace. Trvalo do doby, kdy byl vesmír starý asi miliardu let.',
+      'Kdy přesně první hvězdy vznikly a kdy reionizace začala, vědci nevědí. Reionizace je ale jeden z mála nepřímých způsobů, jak nejstarší hvězdy zkoumat. Hubbleův dalekohled dohlédl do doby asi 500 milionů let po velkém třesku. Galaxie z té doby jsou kompaktnější a mají méně zřetelnou stavbu než galaxie v našem okolí.' ] },
   ],
   steps: [
     { view: 'vesmir', run: a => { a.near(1.9); a.era(.26); }, text: 'Asi 380 000 let po velkém třesku vesmír zprůhledněl. Rozletělo se jím nejstarší světlo, kterému říkáme reliktní záření.' },

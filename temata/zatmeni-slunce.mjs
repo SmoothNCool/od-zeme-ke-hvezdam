@@ -12,6 +12,9 @@ export default {
       'Při úplném zatmění Měsíc zakryje celý sluneční kotouč a je vidět koróna, vnější atmosféra Slunce. Při prstencovém zatmění je Měsíc od Země dál, vypadá menší a kolem něj zůstane zářící prstenec. Při částečném zatmění Měsíc zakryje jen část Slunce.' ] },
     { h: 'Jak zatmění bezpečně pozorovat', p: [
       'Do Slunce se nikdy nedívej bez speciálních brýlí pro pozorování zatmění. Běžné sluneční brýle nestačí. Jedinou výjimkou je krátká chvíle úplného zatmění, kdy je Slunce zakryté celé.' ] },
+    { h: 'Jak úzký je pruh, kde je zatmění úplné', p: [
+      'Úplné zatmění uvidí jen lidé v úzkém pruhu, kudy projde nejtmavší část měsíčního stínu. Ten pruh může být široký i méně než 80 km. Polostín, ve kterém je zatmění jen částečné, může být široký 1 600 km i víc. Stín Měsíce přeběhne přes Zemi za čtyři až pět hodin.',
+      'Během úplného zatmění se obloha setmí jako za svítání nebo za soumraku. Zatmění může nastat jen ve dvou obdobích roku, kdy jsou Slunce, Měsíc a Země v jedné řadě. Každé takové období trvá asi 35 dní. Další přijde necelého půl roku po tom předchozím.' ] },
   ],
   steps: [
     { view: 'mesic', run: a => a.ecl('sun'), text: 'Měsíc se dostal přesně mezi Slunce a Zemi. Jeho stín dopadá na zemský povrch a tam, kam dopadne, nastává zatmění Slunce.' },

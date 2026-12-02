@@ -3,6 +3,11 @@ export default {
   slug: 'od-zeme-ke-hvezdam', ico: '🚀', group: 'Slunce a planety', thumb: 7, title: 'Od Země ke hvězdám: prohlídka Sluneční soustavy a vesmíru',
   perex: 'Průlet od Země kolem Slunce a všech osmi planet až k Mléčné dráze a vzdáleným galaxiím. Planety jsou v modelu tam, kde se právě teď opravdu nacházejí.',
   stepsTitle: 'Zastávky prohlídky',
+  sections: [
+    { h: 'Jak daleko doletěla sonda Voyager 1', p: [
+      'Až za planety opravdu doletěla sonda Voyager 1. Odstartovala 5. září 1977. V březnu 1979 proletěla kolem Jupiteru a v listopadu 1980 kolem Saturnu. V únoru 1998 předstihla sondu Pioneer 10 a stala se nejvzdálenějším předmětem, jaký lidé vyrobili.',
+      'V srpnu 2012 vstoupila do mezihvězdného prostoru, tedy do prostoru mezi hvězdami. Od Slunce se vzdaluje rychlostí asi 17 km za sekundu. V listopadu 2026 byla od Země tak daleko, že k ní rádiový signál letěl celý den. Nejbližší hvězda, červený trpaslík Proxima Centauri, je přitom od Slunce 4,24 světelného roku. Světlo k ní letí přes čtyři roky.' ] },
+  ],
   steps: [
     { view: 'zeme', run: a => a.dayside(), text: 'Tohle je Země, jak vypadá právě teď. Na jedné straně je den, na druhé svítí města do noci.' },
     { view: 'soustava', text: 'Kolem Slunce obíhá osm planet. Proletíme je jednu po druhé, od nejbližší po nejvzdálenější.' },
@@ -32,5 +37,6 @@ export default {
     ['Planetary Fact Sheet (NASA NSSDC)', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/'],
     ['What is the Universe? (NASA)', 'https://science.nasa.gov/exoplanets/what-is-the-universe/'],
     ['COSMOS Field MoM-z14 Galaxy (NASA, Webb)', 'https://science.nasa.gov/asset/webb/cosmos-field-mom-z14-galaxy-nircam-image/'],
+    ['Voyager 1 (NASA)', 'https://science.nasa.gov/mission/voyager/voyager-1/'],
   ],
 };

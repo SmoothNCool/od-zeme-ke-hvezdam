@@ -9,6 +9,9 @@ export default {
     { h: 'Kam doletěly sondy Voyager', p: [
       'Sondy Voyager 1 a Voyager 2 odstartovaly v roce 1977. Voyager 1 v srpnu 2012 jako první lidský výtvor opustil heliosféru, bublinu, kterou kolem Slunce vyfukuje sluneční vítr, a vstoupil do mezihvězdného prostoru. Voyager 2 ho následoval v listopadu 2018.',
       'Sluneční soustavu jako celek ale neopustily. Daleko za Kuiperovým pásem astronomové předpokládají Oortův oblak, obrovskou zásobárnu ledových těles. K jejímu vnitřnímu okraji doletí Voyager 1 asi za 300 let.' ] },
+    { h: 'Proč z Kuiperova pásu nevznikla další planeta', p: [
+      'Pluto bylo objeveno v roce 1930 a stalo se prvním nalezeným tělesem Kuiperova pásu. Další tělesa začali astronomové objevovat až na začátku devadesátých let. Pás nese jméno astronoma Gerarda Kuipera, který o tělesech za Plutem napsal v roce 1951 vědecký článek.',
+      'Malá ledová tělesa v pásu se mohla spojit do planety. Zabránil tomu Neptun, jeho gravitace celou oblast příliš rozvířila. Všechna hmota Kuiperova pásu dohromady má nejvýš asi desetinu hmotnosti Země. Původně jí tam bylo nejspíš tolik jako v sedmi až deseti Zemích. Podle jedné dobře podložené teorie se většina ztratila, když se měnily dráhy čtyř obřích planet.' ] },
   ],
   steps: [
     { view: 'soustava', run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'V téhle kapitole jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce, Země je skoro u něj.' },

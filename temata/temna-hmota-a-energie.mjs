@@ -12,6 +12,9 @@ export default {
     { h: 'Temná energie a zrychlené rozpínání', p: [
       'Vědci dřív čekali, že gravitace bude rozpínání vesmíru postupně brzdit. V roce 1998 ale dva týmy astronomů pozorovaly vzdálené supernovy a zjistily opak. Rozpínání se zrychluje. Vedoucí týmů Adam Riess, Saul Perlmutter a Brian Schmidt za to v roce 2011 dostali Nobelovu cenu za fyziku.',
       'Příčině zrychlování se říká temná energie. Co to je, vědci nevědí. Nevědí ani, z čeho je temná hmota. Navrhli několik druhů částic, které by ji mohly tvořit, ale podle NASA se žádnou z nich nepodařilo potvrdit.' ] },
+    { h: 'Srážka kup galaxií, která temnou hmotu prozradila', p: [
+      'Asi 3,8 miliardy světelných let od Země se srazily dvě velké kupy galaxií. Vznikla z nich kupa, které se říká Střela. Vědci ji zkoumali v roce 2006. Horký plyn z běžné hmoty v ní zachytila rentgenová observatoř Chandra. Gravitační čočka ale ukázala, že většina hmoty kupy je rozložená jinak než tento plyn.',
+      'Podle vědců je tou hmotou nejspíš temná hmota. NASA řadí Střelu mezi nejzřetelnější přímé doklady temné hmoty. Na temnou hmotu a temnou energii se zaměřuje i dalekohled Euclid Evropské kosmické agentury. Odstartoval 1. července 2023 a jeho úkolem je vytvořit trojrozměrnou mapu vesmíru.' ] },
   ],
   steps: [
     { view: 'vesmir', run: a => a.near(1.6), text: 'Tohle je dnešní vesmír. Všechno, co v něm svítí, je běžná hmota a ta tvoří jen asi 5 % vesmíru.' },
@@ -26,5 +29,6 @@ export default {
     ['Dark Matter (NASA)', 'https://science.nasa.gov/dark-matter/'],
     ['Dark Energy (NASA)', 'https://science.nasa.gov/dark-energy/'],
     ['Planck reveals an almost perfect Universe (ESA)', 'https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_reveals_an_almost_perfect_Universe'],
+    ['Euclid (NASA)', 'https://science.nasa.gov/mission/euclid/'],
   ],
 };

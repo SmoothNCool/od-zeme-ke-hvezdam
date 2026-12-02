@@ -24,7 +24,7 @@ PROBES.forEach(([name, lon, lat, cardO]) => {
 
 /* ---------- časová osa dobývání vesmíru ---------- */
 const HISTORY = [
-  ['1957', 'Sputnik 1', 'První umělá družice Země. Kovová koule s anténami obletěla Zemi za 96 minut a vysílala pípání, které chytali radioamatéři po celém světě.', '4. října 1957', 'Sputnik 1'],
+  ['1957', 'Sputnik 1', 'První umělá družice Země. Kovová koule s anténami obletěla Zemi zhruba za hodinu a půl a vysílala pípání, které chytali radioamatéři po celém světě.', '4. října 1957', 'Sputnik 1'],
   ['1957', 'Lajka', 'Fenka Lajka byla prvním živým tvorem na oběžné dráze. Start přežila, ale po několika hodinách zemřela, protože se kabina přehřála. S jejím návratem se nepočítalo.', '3. listopadu 1957', 'Lajka'],
   ['1961', 'Jurij Gagarin', 'První člověk ve vesmíru. V lodi Vostok 1 jednou obletěl Zemi, let trval 108 minut.', '12. dubna 1961', 'Jurij Gagarin'],
   ['1963', 'Valentina Těreškovová', 'První žena ve vesmíru. Za necelé tři dny obletěla Zemi 48krát.', '16. června 1963', 'Valentina Těreškovová'],

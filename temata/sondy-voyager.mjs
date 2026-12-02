@@ -11,6 +11,9 @@ export default {
       'Sluneční soustavu jako celek ale sondy neopustily. K vnitřnímu okraji Oortova oblaku doletí Voyager 1 asi za 300 let.' ] },
     { h: 'Zlatá deska', p: [
       'Každá ze sond nese pozlacenou měděnou desku se zvuky a obrázky ze Země. Jsou na ní pozdravy v 55 jazycích, hudba různých kultur a zvuky přírody. Je to vzkaz pro případ, že by sondu jednou někdo našel.' ] },
+    { h: 'Počítač slabší než mobil a cesta k dalším hvězdám', p: [
+      'Počítače sond Voyager zvládnou asi 8 000 instrukcí za sekundu. Chytrý telefon z roku 2013 jich zvládl přes 14 miliard. Elektřinu sondám dodávají generátory, které mění teplo z rozpadu plutonia na proud. Každý rok dají o 4 watty méně. Tým proto musel přístroje a topení na sondách jedno po druhém vypínat.',
+      'Voyager 1 se každý rok vzdálí od Slunce asi o 3,5násobek vzdálenosti Země od Slunce. Dne 14. února 1990 otočil kamery zpátky ke Slunci a pořídil první „portrét“ Sluneční soustavy zvenčí. V roce 40 272 proletí 1,7 světelného roku od nenápadné hvězdy v souhvězdí Malého medvěda.' ] },
   ],
   steps: [
     { view: 'soustava', run: a => a.tap('Voyager 1'), text: 'Sondy Voyager 1 a 2 odstartovaly v roce 1977. V modelu stojí hned za Kuiperovým pásem, ve skutečnosti jsou mnohem dál.' },

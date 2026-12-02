@@ -10,6 +10,9 @@ export default {
       'Slunce leží asi 26 000 světelných let od středu galaxie. Kolem středu obíhá a jeden oběh mu trvá zhruba 230 milionů let.' ] },
     { h: 'Co je uprostřed', p: [
       'Ve středu Mléčné dráhy je obří černá díra Sagittarius A*. Je asi čtyřmilionkrát hmotnější než Slunce.' ] },
+    { h: 'Srazí se Mléčná dráha s galaxií v Andromedě?', p: [
+      'Mléčná dráha patří do skupiny více než 50 galaxií, které se říká Místní skupina. Nejbližší velkou sousední galaxií je galaxie v Andromedě, vzdálená asi 2,5 milionu světelných let. K Mléčné dráze se přibližuje.',
+      'V roce 2012 astronomové z měření Hubbleova dalekohledu vyvodili, že se obě galaxie asi za 4 miliardy let srazí. Studie z roku 2025, která použila data dalekohledů Hubble a Gaia, ukázala, že to jisté není. Vědci spočítali 100 000 možných průběhů příštích 10 miliard let. Šance, že ke srážce v té době dojde, vyšla asi poloviční. Ani při srážce by do sebe hvězdy nenarazily, jsou od sebe příliš daleko.' ] },
   ],
   steps: [
     { view: 'galaxie', text: 'Mléčná dráha je spirální galaxie s příčkou, široká asi 100 000 světelných let. Zvenku ji nikdo nevyfotil, model ukazuje, jak si ji astronomové složili z měření.' },
@@ -26,5 +29,7 @@ export default {
     ['Sun: Facts (NASA)', 'https://science.nasa.gov/sun/facts/'],
     ['Beyond Our Solar System (NASA)', 'https://science.nasa.gov/resource/beyond-our-solar-system-poster-version-f/'],
     ['Hubble\'s Sharpest View of the Orion Nebula (NASA)', 'https://science.nasa.gov/asset/hubble/hubbles-sharpest-view-of-the-orion-nebula/'],
+    ['NASA\'s Hubble Shows Milky Way is Destined for Head-On Collision (NASA)', 'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/'],
+    ['Apocalypse When? Hubble Casts Doubt on Certainty of Galactic Collision (NASA)', 'https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/'],
   ],
 };

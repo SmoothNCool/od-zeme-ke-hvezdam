@@ -12,6 +12,9 @@ export default {
     { h: 'Proč loď nespadne a proč má raketa stupně', p: [
       'Ve výšce Mezinárodní vesmírné stanice má zemská přitažlivost asi 90 procent síly, kterou má na povrchu. Stanice proto neustále padá k Zemi. Letí ale rychlostí asi 28 000 km/h, takže se křivka jejího pádu shoduje se zakřivením Země. Padá kolem planety a na zem nedopadne.',
       'Raketa má stupně, aby nemusela vézt nahoru vyhořelé motory a prázdné nádrže. Horní stupně jsou díky tomu účinnější.' ] },
+    { h: 'Jak velká a silná je raketa SLS', p: [
+      'Raketa SLS, která vynesla lodě Artemis I a Artemis II, měří asi 98 metrů. Je vyšší než socha Svobody. S plnými nádržemi váží asi 2 600 tun. V centrálním stupni je asi 2,8 milionu litrů silně zchlazeného kapalného vodíku a kyslíku.',
+      'Centrální stupeň pohánějí čtyři motory RS-25. Nejvíc ale na začátku zabírají dva pomocné motory na tuhé palivo. Během prvních dvou minut letu dávají přes 75 % tahu celé rakety. Největší tah rakety SLS je o 15 % větší, než měla raketa Saturn V. K Měsíci tahle verze rakety dopraví náklad těžší než 27 tun.' ] },
   ],
   steps: [
     { view: 'rez', run: a => a.rocket(0), text: 'Raketa SLS mise Artemis II stojí na rampě na Floridě. Odstartovala 1. dubna 2026. Vrstvy atmosféry v modelu nejsou v měřítku.' },
@@ -30,5 +33,6 @@ export default {
     ['Types of orbits (ESA)', 'https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits'],
     ['Two Stage Balloon Rocket (NASA Glenn)', 'https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/balloon_staging.html'],
     ['X-15 Hypersonic Rocket Plane (NASA History)', 'https://www.nasa.gov/history/65-years-ago-first-factory-rollout-of-the-x-15-hypersonic-rocket-plane/'],
+    ['Space Launch System (NASA)', 'https://www.nasa.gov/reference/space-launch-system/'],
   ],
 };

@@ -13,6 +13,9 @@ export default {
       'Úplná fáze může trvat nejvýš asi 1 hodinu 47 minut. Zatmění Měsíce je vidět odevšad, kde je Měsíc zrovna nad obzorem, a dívat se na něj je bezpečné i bez jakékoli ochrany očí.' ] },
     { h: 'Kdy bude zatmění Měsíce vidět z Česka', p: [
       'Nejbližší úplné zatmění Měsíce dobře viditelné z Česka nastane 31. prosince 2028 večer. Úplné zatmění 26. června 2029 od nás uvidíme jen zčásti, protože Měsíc brzy po začátku úplné fáze zapadne. Další celé úplné zatmění bude z Česka vidět v noci z 20. na 21. prosince 2029.' ] },
+    { h: 'Proč je každé zatmění jinak tmavé', p: [
+      'Barva a jas Měsíce se při různých zatměních hodně liší. Astronomové je hodnotí Danjonovou stupnicí, která má pět stupňů od 0 do 4. Nula znamená velmi tmavé zatmění, při kterém je Měsíc skoro neviditelný. Čtyřka znamená velmi jasné zatmění s měděně červenou nebo oranžovou barvou.',
+      'Záleží na tom, kolik oblaků a prachu je zrovna v zemské atmosféře. Po velkých sopečných erupcích bývají úplná zatmění neobvykle tmavá. Stalo se to po výbuchu sopky Agung v roce 1963, El Chichón v roce 1982 a Pinatubo v roce 1991. Při zatmění 9. prosince 1992, rok a půl po výbuchu Pinatuba, byl Měsíc tak tmavý, že byl pouhým okem špatně vidět.' ] },
   ],
   steps: [
     { view: 'zeme', text: 'Měsíc sám nesvítí, jen odráží sluneční světlo. Při úplňku stojí na opačné straně Země než Slunce.' },

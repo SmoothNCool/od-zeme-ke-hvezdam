@@ -10,6 +10,9 @@ export default {
     { h: 'Mezinárodní vesmírná stanice na obloze', p: [
       'Mezinárodní vesmírná stanice patří k nejjasnějším objektům na noční obloze. NASA ji uvádí jako třetí nejjasnější objekt na obloze. Je vidět pouhým okem jako velmi jasný bod, který se rychle pohybuje po obloze.',
       'Kdy přeletí nad tvým místem, ukáže služba NASA Spot the Station.' ] },
+    { h: 'Proč stanice není vidět každý večer', p: [
+      'Stanici uvidíš jen tehdy, když ti letí nad hlavou a zároveň na ni svítí Slunce. Ve dne vidět není, protože na denní obloze není dost jasná. Nejlépe se pozoruje za soumraku, za svítání nebo v noci. Příležitostí bývá podle místa od jedné za měsíc po několik za týden.',
+      'Někdy stanice zhasne uprostřed oblohy a k obzoru už ji doletět neuvidíš. Vletěla totiž do stínu Země a Slunce na ni přestalo svítit. Jindy se naopak ze stínu vynoří a objeví se až vysoko na obloze. Při takových přeletech je vidět jen krátce.' ] },
   ],
   steps: [
     { view: 'obloha', run: a => a.night(), text: 'Po setmění bývají na obloze vidět světelné tečky, které pomalu plují mezi hvězdami. Jsou to družice.' },

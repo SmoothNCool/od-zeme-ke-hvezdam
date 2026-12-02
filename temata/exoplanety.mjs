@@ -12,6 +12,9 @@ export default {
     { h: 'Nejbližší exoplaneta a obyvatelná zóna', p: [
       'Nejbližší známá exoplaneta obíhá hvězdu Proxima Centauri, asi 4 světelné roky od nás.',
       'Astronomy zvlášť zajímají planety v obyvatelné zóně. Tak se říká vzdálenosti od hvězdy, ve které by na povrchu planety mohla být kapalná voda.' ] },
+    { h: 'Jaké druhy exoplanet astronomové našli', p: [
+      'Astronomové dělí exoplanety do čtyř skupin. Plynní obři jsou velcí jako Saturn nebo Jupiter, nebo i mnohem větší. Planety neptunského typu se velikostí podobají Neptunu nebo Uranu. Kamenné planety jsou velké jako Země nebo menší.',
+      'Čtvrtou skupinou jsou superzemě. Mají dvakrát až desetkrát větší hmotnost než Země a jsou menší než Neptun. Žádná taková planeta ve Sluneční soustavě není. Mezi prvními objevenými exoplanetami byli takzvaní horcí Jupiteři. Jsou to plynní obři, kteří obíhají tak blízko své hvězdy, že jejich teplota stoupá do tisíců stupňů.' ] },
   ],
   steps: [
     { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Kolem Slunce obíhá osm planet. Planety ale mají i jiné hvězdy. Říká se jim exoplanety.' },
@@ -28,5 +31,6 @@ export default {
     ['How We Find and Characterize Exoplanets (NASA)', 'https://science.nasa.gov/exoplanets/how-we-find-and-characterize/'],
     ['The Habitable Zone (NASA)', 'https://science.nasa.gov/exoplanets/habitable-zone/'],
     ['NASA Exoplanet Archive', 'https://exoplanetarchive.ipac.caltech.edu/'],
+    ['Exoplanet Types (NASA)', 'https://science.nasa.gov/exoplanets/planet-types/'],
   ],
 };

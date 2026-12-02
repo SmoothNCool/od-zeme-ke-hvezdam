@@ -13,6 +13,9 @@ export default {
       'Nejsilnější zaznamenané zemětřesení mělo magnitudu 9,5. Zasáhlo Chile 22. května 1960.' ] },
     { h: 'Kde se Země třese nejčastěji', p: [
       'Nejvíc silných zemětřesení je kolem Tichého oceánu, v pásu, kterému se říká Ohnivý kruh. Podle USGS tam vzniká asi 81 % největších zemětřesení.' ] },
+    { h: 'Zemětřesení se nedá předpovědět', p: [
+      'Podle USGS vědci neumějí velké zemětřesení předpovědět a nečekají, že se to v dohledné době naučí. Skutečná předpověď by musela určit tři věci: datum a čas, místo a magnitudu. Kdo tvrdí, že to dokáže, obvykle některý z těch údajů vynechá, nebo mluví tak obecně, že se nějaké zemětřesení vždycky najde.',
+      'Vědci umějí něco jiného. Dokážou spočítat pravděpodobnost, že určitou oblast během daného počtu let zasáhne silné zemětřesení. USGS se proto soustředí na dlouhodobé snižování rizik a na bezpečnější stavby. Většině zemětřesení navíc nepředchází žádné varovné znamení.' ] },
   ],
   steps: [
     { view: 'rez', text: 'Kůra a nejsvrchnější plášť tvoří pevnou slupku Země. Není z jednoho kusu, je rozlámaná na desky.' },
@@ -30,5 +33,6 @@ export default {
     ['Earthquake Magnitude, Energy Release, and Shaking Intensity (USGS)', 'https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity'],
     ['M 9.5 1960 Great Chilean Earthquake (USGS)', 'https://earthquake.usgs.gov/earthquakes/eventpage/official19600522191120_30/executive'],
     ['Where do earthquakes occur? (USGS)', 'https://www.usgs.gov/faqs/where-do-earthquakes-occur'],
+    ['Can you predict earthquakes? (USGS)', 'https://www.usgs.gov/faqs/can-you-predict-earthquakes'],
   ],
 };

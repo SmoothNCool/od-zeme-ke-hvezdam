@@ -13,6 +13,9 @@ export default {
     { h: 'Proč se na stanici všechno vznáší', p: [
       'Není to tím, že by tam nebyla gravitace. Ve výšce stanice má gravitace stále asi 90 % síly, jakou má na povrchu Země.',
       'Stanice i posádka ale neustále padají kolem Země. Letí tak rychle, že Zemi pořád míjejí. Při volném pádu nic netlačí lidi ani věci k podlaze, a tak se vznášejí.' ] },
+    { h: 'Jak posádka na stanici bydlí', p: [
+      'Na stanici žije obvykle sedm lidí, při střídání posádek i víc. Obytný prostor má 388 metrů krychlových. Je v něm šest kajut na spaní, toalety, tělocvična a vyhlídkové okno s výhledem do všech stran. Ke stanici může být připojeno až osm kosmických lodí najednou. Loď k ní po startu ze Země doletí nejrychleji asi za čtyři hodiny.',
+      'Astronauti cvičí aspoň dvě hodiny denně. Voda se na stanici čistí a používá znovu, takže se jí ze Země musí vozit o 65 % méně. Elektřinu vyrábí osm hlavních slunečních panelů s výkonem 75 až 90 kilowattů. Stanici provozuje pět kosmických agentur z 15 zemí.' ] },
   ],
   steps: [
     { view: 'zeme', run: a => { a.kap('obezna-draha'); a.near(3.4); }, text: 'Kolem Země obíhají družice v různých výškách. Většina létá nízko, navigační družice asi 20 000 km vysoko a nejdál jsou družice, které visí pořád nad stejným místem.' },

@@ -10,6 +10,9 @@ export default {
     { h: 'Kde sopky leží', p: [
       'Většina sopek leží na hranicích litosférických desek. Tam, kde se jedna deska podsouvá pod druhou, se hornina v hloubce taví a magma stoupá k povrchu.',
       'Mnoho z nich leží kolem Tichého oceánu, v pásu zvaném Ohnivý kruh. Je to sopečně i seismicky nejaktivnější oblast světa. Některé sopky, třeba havajské, ale leží uprostřed desky nad takzvanou horkou skvrnou.' ] },
+    { h: 'Velká erupce umí ochladit celou planetu', p: [
+      'Sopky ovlivňují počasí i podnebí. Při výbuchu filipínské sopky Pinatubo v roce 1991 se jemný popel a plyny dostaly až do stratosféry a vytvořily mrak, který obletěl celou Zemi. Oxid siřičitý se v něm spojil s vodou na kapičky kyseliny sírové. Ty zastínily část slunečního světla a některé oblasti se ochladily až o 0,5 °C.',
+      'Ještě silnější byl výbuch indonéské sopky Tambora v roce 1815, nejmohutnější erupce v zaznamenané historii. Teploty na Zemi po něm klesly až o 3 °C. Rok 1816 se v částech Evropy a v Severní Americe zapsal jako „rok bez léta“.' ] },
   ],
   steps: [
     { view: 'mapa', run: a => a.lay('sopky'), text: 'Trojúhelníky jsou sopky, které soptily v posledních zhruba 12 000 letech. Údaje jsou z programu Global Volcanism Program Smithsonova institutu.' },
@@ -25,5 +28,6 @@ export default {
     ['Global Volcanism Program (Smithsonian Institution)', 'https://volcano.si.edu/gvp_about.cfm'],
     ['What is the "Ring of Fire"? (USGS)', 'https://www.usgs.gov/faqs/what-ring-fire'],
     ['This Dynamic Earth: Understanding plate motions (USGS)', 'https://pubs.usgs.gov/gip/dynamic/understanding.html'],
+    ['Do volcanoes affect weather? (USGS)', 'https://www.usgs.gov/faqs/do-volcanoes-affect-weather'],
   ],
 };

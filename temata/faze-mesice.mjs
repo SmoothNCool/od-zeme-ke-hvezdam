@@ -12,6 +12,9 @@ export default {
     { h: 'Jak dlouho trvá jeden koloběh', p: [
       'Od novu k dalšímu novu uběhne asi 29 a půl dne. Samotný oběh kolem Země přitom Měsíci trvá jen asi 27 dní. Země se totiž mezitím posune po své dráze kolem Slunce, takže Měsíc musí popojet o kus dál, aby se dostal do stejné polohy vůči Slunci.',
       'Měsíc se kolem své osy otočí za stejnou dobu, za jakou oběhne Zemi. Proto k nám má obrácenou pořád stejnou stranu.' ] },
+    { h: 'Kdy Měsíc vychází a proč svítí i jeho tmavá část', p: [
+      'Měsíc v každé fázi vychází v jinou dobu. Úplněk vychází kolem západu Slunce a zapadá kolem jeho východu. První čtvrť vychází kolem poledne a zapadá kolem půlnoci. Poslední čtvrť vychází kolem půlnoci a zapadá kolem poledne. Měsíc proto často uvidíš i ve dne, jen je bledý a nevýrazný.',
+      'Když je Měsíc úzký srpek, bývá slabě vidět i jeho tmavá část. Sluneční světlo se totiž odráží od Země a dopadá na Měsíc. Při pohledu z Měsíce je v tu dobu Země skoro v úplňku, a tak na něj odráží dost světla. Tomuto slabému světlu se říká popelavý svit.' ] },
   ],
   steps: [
     { view: 'mesic', run: a => { a.speed(5); a.near(.5); }, text: 'Měsíc obíhá kolem Země. Slunce svítí vždy na jeho polovinu, tu obrácenou ke Slunci.' },

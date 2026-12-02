@@ -14,6 +14,9 @@ export default {
       'Ze Slunce také neustále proudí nabité částice, sluneční vítr. Když zasáhnou magnetické pole Země, mohou vyvolat polární záři.' ] },
     { h: 'Jak je Slunce staré', p: [
       'Slunce vzniklo asi před 4,6 miliardy let. Je zhruba v polovině svého života.' ] },
+    { h: 'Jak se Slunce otáčí a jak dlouho putuje energie z jádra', p: [
+      'Slunce se otáčí kolem své osy, ale ne všude stejně rychle. Na rovníku se otočí jednou za 25 pozemských dní, u pólů jednou za 36 dní.',
+      'Energie z jádra se dostává ven velmi pomalu. K horní hranici vrstvy, které se říká konvektivní zóna, jí to trvá asi 170 000 let. Nad povrchem má Slunce ještě vnější atmosféru, korónu. Ta má až 2 miliony °C, je tedy mnohem žhavější než povrch pod ní. Proč je koróna tak horká, patří k největším záhadám Slunce.' ] },
   ],
   steps: [
     { view: 'soustava', run: a => a.tap('Slunce'), text: 'Slunce je hvězda. Tvoří 99,8 % hmoty celé Sluneční soustavy a je asi stodevětkrát širší než Země.' },

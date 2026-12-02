@@ -11,6 +11,9 @@ export default {
       'Mezinárodní astronomická unie zatím uznala pět trpasličích planet: Ceres, Pluto, Haumeu, Makemake a Eris.' ] },
     { h: 'Jak je Sluneční soustava stará', p: [
       'Sluneční soustava vznikla asi před 4,6 miliardy let z hustého oblaku mezihvězdného plynu a prachu.' ] },
+    { h: 'Kde je Sluneční soustava v Mléčné dráze', p: [
+      'Sluneční soustava leží v galaxii, které říkáme Mléčná dráha. Je to spirální galaxie s příčkou a má dvě hlavní a dvě menší ramena. Slunce najdeš v malém neúplném rameni, kterému se říká rameno Orionu.',
+      'Ani Slunce nestojí na místě. I s planetami obíhá kolem středu galaxie rychlostí přes 700 000 km/h. Jeden oběh mu přesto trvá asi 230 milionů let. Nejbližší sousední hvězdou je červený trpaslík Proxima Centauri. Od Slunce je 4,24 světelného roku daleko. O něco dál, 4,37 světelného roku, jsou dvě hvězdy podobné Slunci, Alfa Centauri A a B.' ] },
   ],
   steps: [
     { view: 'soustava', text: 'Kolem Slunce obíhá osm planet. Vzdálenosti ani velikosti tu nejsou v měřítku, jinak by planety nebyly vidět.' },

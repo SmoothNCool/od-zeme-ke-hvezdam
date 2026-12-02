@@ -17,6 +17,9 @@ export default {
     { h: 'Jak to všechno víme', p: [
       'Galaxie se od sebe vzdalují, vesmír se tedy rozpíná. Reliktní záření je pozůstatek horkého počátku. A zastoupení vodíku a helia ve vesmíru odpovídá tomu, co teorie velkého třesku předpovídá.',
       'Co bylo před velkým třeskem, věda zatím neví.' ] },
+    { h: 'Kdo na velký třesk přišel', p: [
+      'Teorii velkého třesku navrhl podle CERN v roce 1927 Georges Lemaître. Podle něj se vesmír prudce rozepnul z nesmírně hustého a horkého stavu a rozpíná se dál. V roce 1929 zjistil Edwin Hubble, že čím je galaxie dál, tím větší má rudý posuv. Znamenalo to, že se vzdálené galaxie od nás vzdalují.',
+      'Z toho plyne, že kdysi musely být galaxie těsně u sebe. V chladnoucím raném vesmíru se nejdřív objevily kvarky a elektrony, základní stavební kameny hmoty. O několik miliontin sekundy později se kvarky spojily do protonů a neutronů. Z kvarků a elektronů jsme složení i my.' ] },
   ],
   steps: [
     { view: 'vesmir', run: a => { a.near(1.9); a.era(1); }, text: 'Když se díváme daleko do vesmíru, díváme se do minulosti. Světlo ze vzdálených galaxií k nám letělo miliardy let.' },

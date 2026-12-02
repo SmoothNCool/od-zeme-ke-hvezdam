@@ -12,6 +12,9 @@ export default {
     { h: 'Kdy je polární záře vidět z Česka', p: [
       'Polární záře se běžně drží v oválu kolem magnetických pólů, nejčastěji zhruba mezi 60. a 75. stupněm zeměpisné šířky. Při silné geomagnetické bouři se ovál rozšíří k rovníku a záře je vidět i u nás, většinou nízko nad severním obzorem.',
       'Výjimečně silná byla v noci z 10. na 11. května 2024, při nejsilnější geomagnetické bouři od roku 2003. Tehdy záře svítila vysoko na obloze i nad Českem. Slunce je nejaktivnější zhruba jednou za 11 let.' ] },
+    { h: 'Polární záře svítí i na jiných planetách', p: [
+      'Polární záře není jen pozemský jev. Může vzniknout na planetách a měsících, které mají atmosféru. Obvykle svítí tam, kde se magnetické pole planety setkává s její atmosférou. Polární záři na noční straně Jupiteru zachytila v roce 1979 sonda Voyager 1.',
+      'Záři na Zemi vědci zkoumají přístroji na zemi, z balonů, z družic a taky ze sondážních raket, které měří přímo při průletu oblohou. Astronauti na Mezinárodní vesmírné stanici nad polárními zářemi pravidelně přelétají a někdy letí přímo skrz ně. Pomoct můžeš i ty. V projektu NASA Aurorasaurus lidé hlásí, kde polární záři viděli.' ] },
   ],
   steps: [
     { view: 'soustava', run: a => a.tap('Slunce'), text: 'Všechno začíná na Slunci. Do všech stran z něj neustále proudí nabité částice, sluneční vítr.' },

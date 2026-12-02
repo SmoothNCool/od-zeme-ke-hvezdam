@@ -12,6 +12,9 @@ export default {
     { h: 'Co je za hranicí', p: [
       'Za heliopauzou začíná mezihvězdný prostor. Sondy Voyager v něm měřily magnetické pole, částice a vlny v plazmatu.',
       'Sluneční soustava tam ale nekončí. Mnohem dál leží Oortův oblak, obal z ledových těles kolem celé soustavy. Vědci jeho existenci předpokládají. Vnitřní okraj má být 2 000 až 5 000 au od Slunce, vnější 10 000 až 100 000 au. Voyager 1 do něj vstoupí asi za 300 let.' ] },
+    { h: 'Jak se dá okraj heliosféry zmapovat od Země', p: [
+      'Sluneční vítr doletí asi třikrát dál, než je Pluto. Hranici heliosféry přesto jde zkoumat i z oběžné dráhy kolem Země. NASA k tomu 19. října 2008 vypustila družici IBEX. Je velká asi jako pneumatika autobusu. Místo světla zachytává atomy s vysokou energií, které vznikají na samém okraji Sluneční soustavy.',
+      'Cesta k Zemi trvá těmto atomům jeden měsíc až 11 let. IBEX z nich složil první mapu celé oblohy, která hranici heliosféry ukazuje. Vědce na ní překvapil jasný klikatý pruh, jehož původ neznali.' ] },
   ],
   steps: [
     { view: 'soustava', run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Planety se tísní u Slunce, sluneční vítr ale letí mnohem dál.' },
@@ -26,5 +29,6 @@ export default {
     ['Heliosphere (NASA)', 'https://science.nasa.gov/heliophysics/focus-areas/heliosphere/'],
     ['Sun: Facts (NASA)', 'https://science.nasa.gov/sun/facts/'],
     ['Oort Cloud: Facts (NASA)', 'https://science.nasa.gov/solar-system/oort-cloud/facts/'],
+    ['IBEX (NASA)', 'https://science.nasa.gov/mission/ibex/'],
   ],
 };

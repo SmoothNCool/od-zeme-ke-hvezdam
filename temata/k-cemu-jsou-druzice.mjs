@@ -12,6 +12,9 @@ export default {
     { h: 'Geostacionární dráha: družice nad jedním místem', p: [
       'Čím výš družice obíhá, tím pomaleji letí. Ve výšce 35 786 km nad rovníkem jí jeden oběh trvá 23 hodin, 56 minut a 4 sekundy, stejně dlouho jako jedno otočení Země. Ze Země to vypadá, že družice stojí nad jedním místem.',
       'Taková družice vidí stále stejnou část povrchu. Hodí se proto pro sledování počasí a pro přenos telefonních hovorů, televize a rádia. Tři rovnoměrně rozmístěné družice pokryjí téměř celou Zemi.' ] },
+    { h: 'Odpor vzduchu a dráha synchronní se Sluncem', p: [
+      'I na nízké dráze zbývá trochu vzduchu. Družice se o něj brzdí a pomalu klesá. Kdyby se nic nedělo, sestupovala by stále níž a rychleji, až by shořela v atmosféře nebo spadla na zem. Proto musí občas zapnout motory a vrátit se výš. Při klidném Slunci to stačí asi čtyřikrát za rok. Když je Slunce hodně aktivní, může to být nutné každé dva až tři týdny.',
+      'Některé družice létají po dráze, které se říká synchronní se Sluncem. Rovník přelétají pokaždé ve stejný místní čas. Družice Terra například přelétá rovník nad Brazílií vždy asi v půl jedenácté dopoledne. Snímky stejného místa z různých let pak mají podobné osvětlení a dají se dobře porovnávat.' ] },
   ],
   steps: [
     { view: 'zeme', run: a => { a.kap('obezna-draha'); a.near(3.4); }, text: 'Kolem Země obíhají družice v různých výškách. Dráhy jsou v modelu ve správném měřítku. Družice jsou zvětšené a je jich mnohem méně než ve skutečnosti.' },

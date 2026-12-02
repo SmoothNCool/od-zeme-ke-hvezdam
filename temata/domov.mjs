@@ -11,6 +11,9 @@ export default {
       'Země oběhne Slunce za 365 a čtvrt dne. Její osa je přitom nakloněná o 23,4 stupně a míří pořád stejným směrem, proto se během roku střídají roční období.' ] },
     { h: 'Modrá planeta', p: [
       'Asi 71 % povrchu Země pokrývá oceán. Vzduch tvoří ze 78 % dusík a z 21 % kyslík.' ] },
+    { h: 'Magnetické pole Země a Měsíc jako pomocník', p: [
+      'Země má magnetické pole. Vzniká díky rychlému otáčení planety a roztavenému železu a niklu v jejím jádru. Díky němu střelka kompasu ukazuje k severu. Částice slunečního větru, které se v poli zachytí, se nad magnetickými póly srážejí s molekulami vzduchu. Ty se rozzáří a vznikne polární záře.',
+      'Magnetické pole se umí i přepólovat. Podle záznamu v horninách se to stává průměrně asi jednou za 300 000 let, ale velmi nepravidelně. Pokud víme, životu na Zemi to neškodí. Zemi pomáhá také Měsíc. Tlumí kolísání zemské osy a podnebí se díky tomu po tisíce let mění méně.' ] },
   ],
   steps: [
     { view: 'zeme', text: 'Tohle je domov. Země je třetí planeta od Slunce a jediné místo ve vesmíru, o kterém víme, že na něm je život.' },

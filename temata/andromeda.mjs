@@ -11,6 +11,9 @@ export default {
       'Je to jeden z nejvzdálenějších objektů, které lze vidět bez dalekohledu.' ] },
     { h: 'Srazí se Andromeda s Mléčnou dráhou?', p: [
       'Andromeda se k Mléčné dráze přibližuje. Dlouho se zdálo, že se obě galaxie za několik miliard let srazí. Novější výpočty z měření dalekohledů Hubble a Gaia ale ukazují, že srážka jistá není. Šance, že k ní během příštích 10 miliard let dojde, je asi poloviční.' ] },
+    { h: 'Kdo Andromedu zapsal první a jak ji vyfotil Hubble', p: [
+      'Nejstarší známou zprávu o Andromedě obsahuje Kniha stálic z roku 964. Napsal ji perský astronom Abd ar-Rahmán as-Súfí. Kdo galaxii objevil, se říct nedá, protože je na obloze snadno vidět. Je šestkrát širší než Měsíc v úplňku.',
+      'Hubbleův dalekohled složil z jejích snímků obří mozaiku. Vznikala přes deset let a dalekohled při tom oběhl Zemi víc než tisíckrát. Obraz má nejméně 2,5 miliardy pixelů a je na něm vidět asi 200 milionů jednotlivých hvězd. I to je jen zlomek všech hvězd, které Andromeda má.' ] },
   ],
   steps: [
     { view: 'vesmir', text: 'Mléčná dráha není ve vesmíru sama. Kolem ní je více než padesát dalších galaxií, většinou malých, a jedna velká sousedka.' },

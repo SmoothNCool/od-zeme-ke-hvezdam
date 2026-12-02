@@ -12,6 +12,9 @@ export default {
     { h: 'Obří černá díra uprostřed Mléčné dráhy a první snímky', p: [
       'Většina velkých galaxií má ve středu obří černou díru. Ta v Mléčné dráze se jmenuje Sagittarius A*, má hmotnost asi 4 milionů Sluncí a leží asi 27 000 světelných let od Země.',
       'První snímek černé díry zveřejnili vědci 10. dubna 2019. Ukazuje tmavý stín a jasný prstenec kolem černé díry v galaxii M87. Galaxie je 55 milionů světelných let daleko a její černá díra má hmotnost 6,5 miliardy Sluncí. Snímek Sagittaria A* následoval 12. května 2022. Oba pořídil Event Horizon Telescope, který propojil osm radioteleskopů po celé Zemi.' ] },
+    { h: 'Černá díra není vesmírný vysavač', p: [
+      'Černé díry okolní hmotu nenasávají. Z dostatečné dálky působí jejich gravitace stejně jako gravitace jiného tělesa se stejnou hmotností. Kdyby Slunce nahradila černá díra se stejnou hmotností, ve Sluneční soustavě by se hodně ochladilo, ale planety by zůstaly na svých drahách.',
+      'Jinak je to těsně u černé díry. Hmotu, která se dostane příliš blízko, gravitace v jednom směru stlačuje a ve druhém natahuje. Hmota pak připomíná nudli. Vědci tomu opravdu říkají špagetifikace. Hmotná tělesa, která se pohybují se zrychlením, navíc rozvlní prostoročas. Těmto vlnám se říká gravitační vlny a některé z nich umějí vědci zachytit detektory.' ] },
   ],
   steps: [
     { view: 'galaxie', text: 'Tohle je model Mléčné dráhy. Vědci odhadují, že se v ní skrývá až 100 milionů černých děr. V modelu žádnou neuvidíš, černé díry nesvítí.' },

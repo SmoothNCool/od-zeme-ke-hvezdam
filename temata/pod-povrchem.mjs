@@ -11,6 +11,9 @@ export default {
       'Nejníž je troposféra, sahá průměrně do výšky asi 12 km a odehrává se v ní skoro všechno počasí. Nad ní je stratosféra do výšky asi 50 km s ozonovou vrstvou, která pohlcuje ultrafialové záření ze Slunce.',
       'V mezosféře, do výšky asi 85 km, shoří většina meteorů. V termosféře, do výšky asi 600 km, svítí polární záře a obíhá tu Mezinárodní vesmírná stanice. Nejvýš je exosféra, která postupně přechází do vesmíru.',
       'Hranice vrstev nejsou ostré a zdroje je uvádějí mírně odlišně.' ] },
+    { h: 'Jak víme, co je uvnitř Země', p: [
+      'Střed Země leží asi 6 400 km pod našima nohama. Nitro Země známe jen z nepřímých důkazů. Vědci zkoumají horniny a minerály, seismické vlny, teplo proudící z nitra, zemskou tíži a magnetické pole. Zemi také porovnávají s jinými planetami, s meteority, se Sluncem a s dalšími hvězdami.',
+      'Hodně prozradily seismické vlny. Dva jejich druhy se chovají odlišně. Vlny, kterým se říká P, procházejí pevnou i tekutou látkou. Vlny, kterým se říká S, tekutinou neprojdou. Právě pozorováním seismických vln vědci zjistili, že vnější jádro Země je tekuté.' ] },
   ],
   steps: [
     { view: 'rez', text: 'Tohle je řez Zemí od středu až na okraj atmosféry. Výseč není v měřítku, kůra a vzduch by jinak nebyly vidět.' },
@@ -25,5 +28,7 @@ export default {
     ['Facts About Earth (NASA)', 'https://science.nasa.gov/earth/facts/'],
     ['Earth\'s Atmosphere: A Multi-layered Cake (NASA)', 'https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/'],
     ['Layers of the Atmosphere (NOAA)', 'https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere'],
+    ['The Interior of the Earth (USGS, přehled publikace)', 'https://www.usgs.gov/publications/interior-earth'],
+    ['P-wave and S-wave paths through the earth (USGS)', 'https://www.usgs.gov/media/images/p-wave-and-s-wave-paths-through-earth'],
   ],
 };

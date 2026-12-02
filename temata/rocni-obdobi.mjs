@@ -11,6 +11,9 @@ export default {
       'Dráha Země kolem Slunce je skoro kruhová. Slunci je Země nejblíž začátkem ledna, kdy je na severní polokouli zima, a nejdál začátkem července.' ] },
     { h: 'Slunovraty a rovnodennosti', p: [
       'Při letním slunovratu kolem 21. června je severní polokoule ke Slunci přikloněná nejvíc a den je u nás nejdelší. Při zimním slunovratu kolem 21. prosince je den nejkratší. Při jarní a podzimní rovnodennosti, kolem 20. března a kolem 23. září, jsou den a noc přibližně stejně dlouhé.' ] },
+    { h: 'Proč meteorologům začíná jaro už 1. března', p: [
+      'Roční období se počítají dvěma způsoby. Astronomická období se řídí polohou Země vůči Slunci. Meteorologická období vycházejí z ročního chodu teplot a drží se celých měsíců. Na severní polokouli je jaro od března do května, léto od června do srpna, podzim od září do listopadu a zima od prosince do února.',
+      'Meteorologům to usnadňuje práci. Období jsou podobně dlouhá a sezonní statistiky se dají snadno spočítat z měsíčních. Astronomická období trvají 89 až 93 dní, protože dráha Země kolem Slunce není přesný kruh, ale mírně protáhlá elipsa. Data slunovratů a rovnodenností se navíc mírně posouvají. Země totiž oběhne Slunce za 365,24 dne a kalendář to dorovnává přestupným dnem.' ] },
   ],
   steps: [
     { view: 'rok', run: a => { a.speed(7); a.near(.8); }, text: 'Země oběhne Slunce jednou za rok. Její osa je skloněná asi o 23,4 stupně a míří pořád stejným směrem.' },
@@ -26,5 +29,6 @@ export default {
     ['What Causes the Seasons? (NOAA National Weather Service)', 'https://www.weather.gov/fsd/season'],
     ['Embracing the Equinox (NASA)', 'https://science.nasa.gov/solar-system/skywatching/night-sky-network/embracing-the-equinox/'],
     ['Earth Fact Sheet (NASA NSSDC)', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
+    ['Meteorological Versus Astronomical Seasons (NOAA NCEI)', 'https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons'],
   ],
 };

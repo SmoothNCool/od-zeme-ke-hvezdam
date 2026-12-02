@@ -10,6 +10,9 @@ export default {
       'Galaxie nejsou ve vesmíru rozmístěné rovnoměrně. Tvoří vlákna a kupy, mezi kterými jsou obrovské skoro prázdné oblasti. Téhle stavbě se říká kosmická pavučina.' ] },
     { h: 'Jak je vesmír starý', p: [
       'Vesmír je starý asi 13,8 miliardy let. Od svého vzniku se rozpíná.' ] },
+    { h: 'Jak velké jsou skupiny, kupy a stěny galaxií', p: [
+      'Skupiny galaxií, jako je naše Místní skupina, mívají obvykle nejvýš 100 galaxií. Kupy galaxií jsou mnohem větší a mají stovky až tisíce galaxií. Například kupa galaxií ve Vlasech Bereniky jich má přes 1 000 a měří přes 20 milionů světelných let. Místní skupina leží na okraji nadkupy, která se jmenuje Laniakea.',
+      'Nejspíš největší známé stavby ve vesmíru jsou stěny galaxií. Nejznámější z nich, Sloanova velká zeď, je dlouhá asi 1,4 miliardy světelných let. Ani prostor mezi galaxiemi není úplně prázdný. Vyplňuje ho velmi řídký plyn horký miliony stupňů. V objemu asi 28 litrů je v něm jen asi jeden atom.' ] },
   ],
   steps: [
     { view: 'vesmir', text: 'Mléčná dráha patří do Místní skupiny, více než padesáti galaxií, které drží pohromadě gravitace.' },

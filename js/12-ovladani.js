@@ -184,8 +184,8 @@ const MONTH_IN = ['v lednu', 'v únoru', 'v březnu', 'v dubnu', 'v květnu', 'v
 function constInfo(c) {
   const raH = ((c.ra / 15) % 24 + 24) % 24, month = MONTH_IN[((Math.round(raH / 2 - 2.08) % 12) + 12) % 12]; // měsíc, kdy je souhvězdí večer nejvýš
   const when = c.dec < -45 ? 'z Česka není vidět nikdy' : c.dec > 50 ? 'u nás celý rok' : c.dec < -25 ? 'jen nízko nad obzorem, večer ' + month : 'večer nejlíp ' + month;
-  const known = INFO[FAMOUS[c.id]];
-  return { name: c.cz, txt: known ? known.txt : 'Jedno z 88 souhvězdí, na která je rozdělená celá obloha. Lidé si z hvězd odjakživa skládali obrázky, aby se na obloze vyznali.', note: '', facts: [['Latinsky', c.la], ['Kdy je vidět', when]], wiki: { s: 'souhvězdí ' + c.cz, name: c.cz, word: 'souhvězdí', km: Infinity, avoid: /znamení|astrolog|zvěrokruh/i } };
+  const known = INFO[FAMOUS[c.id]], x = (window.SOUHVEZDI || {})[c.id];
+  return { name: c.cz, txt: x ? x.txt : known ? known.txt : 'Jedno z 88 souhvězdí, na která je rozdělená celá obloha. Lidé si z hvězd odjakživa skládali obrázky, aby se na obloze vyznali.', note: '', facts: [...(x ? [['Nejjasnější hvězda', x.star]] : []), ['Kdy je vidět', when], ...(x && x.fact ? [x.fact] : []), ['Latinsky', c.la]], wiki: { s: 'souhvězdí ' + c.cz, name: c.cz, word: 'souhvězdí', km: Infinity, avoid: /znamení|astrolog|zvěrokruh/i } };
 }
 constMarks.forEach(c => label(c.cz, c.mark, 0, () => L.id === 'obloha' && lay.jmenaS && up(c.mark), () => showInfo(constInfo(c)), 'sky'));
 starMarks.forEach(st => label(st.name, st.mark, 0, () => L.id === 'obloha' && lay.hvezdy && up(st.mark), st.name === 'Polárka' ? tip('Polárka') : null, 'star'));

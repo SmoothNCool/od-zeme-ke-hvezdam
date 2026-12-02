@@ -12,6 +12,9 @@ export default {
       'Perseidy vrcholí kolem 12. až 13. srpna. Za ideálních podmínek jich je vidět až kolem 100 za hodinu a do atmosféry vlétají rychlostí 59 km za sekundu. Jejich mateřským tělesem je kometa 109P/Swift–Tuttle.',
       'Geminidy vrcholí kolem 13. až 14. prosince a s až 150 meteory za hodinu patří k nejsilnějším rojům roku. Nepocházejí z komety, ale z planetky 3200 Phaethon.',
       'Leonidy vrcholí kolem 17. až 18. listopadu. Bývají slabé, ale s rychlostí 71 km za sekundu patří k nejrychlejším. Jejich mateřským tělesem je kometa 55P/Tempel–Tuttle.' ] },
+    { h: 'Meteory padají každou noc, i mimo roje', p: [
+      'Kvůli padající hvězdě nemusíš čekat na roj. Za každé jasné noci bývá vidět několik meteorů za hodinu. Vědci odhadují, že na Zemi každý den dopadne asi 44 tun meteoritického materiálu. Některé meteory jsou jasnější než Venuše. Těm se říká bolidy.',
+      'Z původního tělesa obvykle doletí až na zem méně než 5 %. Meteority se nejsnáz hledají v pouštích, kde tmavý kámen na písku vynikne, a na ledových pláních Antarktidy. Většina nalezených meteoritů pochází z rozbitých planetek, některé ale z Měsíce nebo z Marsu.' ] },
   ],
   steps: [
     { view: 'soustava', text: 'Komety za sebou podél své dráhy nechávají proud prachu.' },

@@ -11,6 +11,9 @@ export default {
       'Během roku se noční obloha mění, protože Země obíhá kolem Slunce a její noční strana míří pokaždé jinam.' ] },
     { h: 'Planety viditelné pouhým okem', p: [
       'Bez dalekohledu je na obloze vidět pět planet: Merkur, Venuše, Mars, Jupiter a Saturn.' ] },
+    { h: 'Proč se hvězdy třpytí a planety ne', p: [
+      'Hvězdy na obloze se třpytí, jako by měnily jas. Ve skutečnosti většina z nich svítí stálým světlem. Třpyt způsobuje vzduch nad námi. Pohyb vzduchu v atmosféře světlo hvězdy cestou k zemi trochu ohýbá, takže část k nám dorazí přímo a část se odchýlí. Hvězdy nízko nad obzorem se třpytí víc, protože se na ně díváme přes silnější vrstvu atmosféry.',
+      'Podle toho poznáš planetu. Hvězdy se třpytí, planety obvykle svítí klidně. Hvězdy jsou tak daleko, že je vidíme jen jako body. Planety jsou nám mnohem blíž a v triedru nebo dalekohledu vypadají jako malé kotoučky. Jejich světlo proto vzduch tolik nerozechvěje.' ] },
   ],
   steps: [
     { view: 'obloha', run: a => a.night(), text: 'Takhle vypadá obloha nad Českem dnes v noci. Hvězdy jsou na ní i ve dne, jen je přesvítí Slunce.' },
@@ -24,5 +27,7 @@ export default {
     ['What Are Constellations? (NASA Space Place)', 'https://spaceplace.nasa.gov/constellations/en/'],
     ['What is the North Star and How Do You Find It? (NASA)', 'https://science.nasa.gov/solar-system/skywatching/night-sky-network/what-is-the-north-star-and-how-do-you-find-it/'],
     ['Skywatching (NASA)', 'https://science.nasa.gov/skywatching/'],
+    ['Why do stars twinkle? (NASA StarChild)', 'https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question26.html'],
+    ['What\'s Up: June 2024 Skywatching Tips from NASA (NASA)', 'https://science.nasa.gov/solar-system/skywatching/whats-up-june-2024-skywatching-tips-from-nasa/'],
   ],
 };

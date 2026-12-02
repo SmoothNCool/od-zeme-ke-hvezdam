@@ -12,6 +12,9 @@ export default {
     { h: 'Proč modely nejsou v měřítku', p: [
       'Slunce má průměr asi 1,4 milionu km a je asi stokrát širší než Země. Země od něj přitom obíhá asi 150 milionů km daleko. Planety jsou proti vzdálenostem mezi nimi nepatrné.',
       'Model, který by ukázal vzdálenosti i velikosti ve stejném měřítku, by byl skoro prázdný a planety by v něm nebyly vidět. Běžné modely proto planety zvětšují a kreslí je blízko sebe.' ] },
+    { h: 'Jak dlouho letí světlo k Měsíci a ke hvězdám', p: [
+      'Velké vzdálenosti si můžeš představit podle toho, jak dlouho je letí světlo. Světlo uletí asi 300 000 km za sekundu. Cestu ze Země na Měsíc a zpátky zvládne asi za 3 sekundy. Ze Slunce k Merkuru letí asi 3 minuty. Za hodinu uletí asi miliardu km, tedy asi jedenapůlkrát dál, než je Jupiter od Slunce.',
+      'Vzdálenosti ke hvězdám se udávají ve světelných rocích. Světelný rok je vzdálenost, kterou světlo uletí za rok, a odpovídá asi 63 000 au. Nejbližší hvězda, červený trpaslík Proxima Centauri, je asi 4,2 světelného roku daleko. To je asi 265 000 au. Neptun přitom obíhá jen 30 au od Slunce.' ] },
   ],
   steps: [
     { view: 'soustava', run: a => a.kap('slunce-a-planety'), text: 'Tohle je běžný model Sluneční soustavy. Planety jsou zvětšené a blízko sebe, vzdálenosti ani velikosti tu nejsou v měřítku.' },
@@ -29,5 +32,6 @@ export default {
     ['Saturn: Facts (NASA)', 'https://science.nasa.gov/saturn/facts/'],
     ['Neptune: Facts (NASA)', 'https://science.nasa.gov/neptune/neptune-facts/'],
     ['Kuiper Belt: Facts (NASA)', 'https://science.nasa.gov/solar-system/kuiper-belt/facts/'],
+    ['Basics of Space Flight: The Solar System (NASA)', 'https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/'],
   ],
 };

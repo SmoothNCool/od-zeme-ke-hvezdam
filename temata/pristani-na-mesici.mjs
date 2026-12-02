@@ -11,6 +11,9 @@ export default {
       'Astronauti přivezli na Zemi 382 kilogramů měsíčních hornin a půdy. Vědci je zkoumají dodnes.' ] },
     { h: 'Od té doby', p: [
       'Od prosince 1972 žádný člověk na Měsíci nestál.' ] },
+    { h: 'Jak dlouho byli první lidé na Měsíci', p: [
+      'Armstrong a Aldrin strávili na Měsíci 21 hodin a 36 minut. Armstrong vystoupil z modulu skoro čtyři hodiny po přistání. Vycházka po povrchu trvala něco přes dvě a půl hodiny a astronauti se při ní vzdálili nejvýš asi 90 metrů od modulu. Před odletem si v modulu odpočinuli a sedm hodin spali.',
+      'Na Měsíci po posádce zůstaly pamětní medaile a křemíkový kotouček se vzkazy ze 73 zemí. Armstrongův první krok sledovalo v televizi asi 650 milionů lidí. Apollo 11 se vrátilo 24. července 1969, tedy osm dní po startu. Kabina s astronauty dosedla na hladinu Tichého oceánu nedaleko záchranné lodi USS Hornet.' ] },
   ],
   steps: [
     { view: 'mesic', run: a => a.tap('Měsíc'), text: 'Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11.' },

@@ -12,7 +12,7 @@ for t in topics:
     steps = [
         {"w": 960, "h": 540, "wait": 1500},
         {"ev": "document.querySelector('#clanekGo').click(); 1", "wait": 2500},
-        {"ev": f"tour.paused = true; tourStep({t.get('thumb', 0)}); document.querySelector('#tour').style.visibility = 'hidden'; 1", "wait": 9000, "shot": "nahled"},
+        {"ev": f"tour.paused = true; tourStep({t.get('thumb', 0)}); document.querySelector('#tour').style.visibility = 'hidden'; document.querySelector('#labels').style.visibility = 'hidden'; document.querySelector('#spot').style.visibility = 'hidden'; 1", "wait": 9000, "shot": "nahled"},
     ]
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f: json.dump(steps, f)
     subprocess.run(['node', 'testy/snimek.mjs', f.name, f"temata/{t['slug']}/"], env={**os.environ, 'GPU': '1'}, check=True, stdout=subprocess.DEVNULL)

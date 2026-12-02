@@ -12,6 +12,9 @@ export default {
     { h: 'Odkud komety přilétají', p: [
       'Komety s krátkou dobou oběhu, do 200 let, přicházejí většinou z Kuiperova pásu za drahou Neptunu. Komety, kterým oběh trvá déle než 200 let, často tisíce i miliony let, přilétají většinou z mnohem vzdálenějšího Oortova oblaku.',
       'Nejznámější je Halleyova kometa. Ke Slunci se vrací přibližně jednou za 76 let, patří tedy mezi krátkoperiodické. Vědci se ale domnívají, že původně přišla z Oortova oblaku. Naposledy byla u Slunce v roce 1986, příště se vrátí v roce 2061.' ] },
+    { h: 'Co zjistily sondy, které ke kometám doletěly', p: [
+      'Sonda Stardust v lednu 2004 proletěla asi 240 km od jádra komety Wild 2. Nasbírala částice z komety a v roce 2006 je dopravila na Zemi. Vědci v nich našli minerály, které vznikly blízko Slunce nebo jiných hvězd. Materiál z vnitřní části soustavy se tedy zřejmě dostal až tam, kde komety vznikaly.',
+      'Mise Deep Impact v červenci 2005 poslala do cesty kometě Tempel 1 projektil. Srážka vyhodila zpod povrchu spoustu jemného prachu a druhá část sondy všechno sledovala. Vědcům to pomohlo určit, z čeho jádro uvnitř je a jakou má stavbu. Komety možná kdysi přinesly na mladou Zemi vodu a organické látky, stavební kameny života.' ] },
   ],
   steps: [
     { view: 'soustava', text: 'Daleko za planetami obíhají miliardy ledových těles. Občas se některé vydá na cestu ke Slunci a stane se z něj kometa.' },
@@ -28,5 +31,6 @@ export default {
     ['Kuiper Belt and Oort Cloud in context (ESA)', 'https://www.esa.int/ESA_Multimedia/Images/2014/12/Kuiper_Belt_and_Oort_Cloud_in_context'],
     ['1P/Halley (NASA)', 'https://science.nasa.gov/solar-system/comets/1p-halley/'],
     ['Oort Cloud: Facts (NASA)', 'https://science.nasa.gov/solar-system/oort-cloud/facts/'],
+    ['Deep Impact (EPOXI) (NASA)', 'https://science.nasa.gov/mission/deep-impact-epoxi/'],
   ],
 };

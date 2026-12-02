@@ -11,6 +11,9 @@ export default {
     { h: 'Co z něj astronomové vyčetli', p: [
       'Záření je skoro dokonale rovnoměrné, ale ne úplně. Družice COBE, WMAP a Planck v něm změřily nepatrné rozdíly teploty. Jsou to stopy míst, kde byla hmota v raném vesmíru o trochu hustší. Z nich později vyrostly galaxie a kupy galaxií.',
       'Z měření reliktního záření pochází i dnešní odhad stáří vesmíru, asi 13,8 miliardy let.' ] },
+    { h: 'Jak horký byl vesmír, když se záření uvolnilo', p: [
+      'Když se reliktní záření uvolnilo, měl vesmír teplotu asi 3 000 kelvinů, tedy asi 2 700 °C. Předtím byl neprůhledný, podobně jako když stojíš v mlze. Rozpínáním vesmíru se vlnová délka tohoto světla natáhla asi na 1 milimetr. To odpovídá mikrovlnám.',
+      'Rozdíly teploty v reliktním záření jsou nepatrné, asi jedna stotisícina. Přístroje, které je měří, proto musí být nesmírně citlivé. Evropská družice Planck odstartovala v roce 2009, aby reliktní záření prozkoumala podrobněji než kdokoli před ní. Její detektory rozlišily rozdíly teploty o několik miliontin stupně.' ] },
   ],
   steps: [
     { view: 'vesmir', run: a => { a.near(1.9); a.era(.3); }, text: 'Ze všech směrů oblohy k nám přichází slabé mikrovlnné záření. Je to nejstarší světlo, jaké můžeme pozorovat.' },

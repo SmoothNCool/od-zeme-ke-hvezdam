@@ -12,6 +12,9 @@ export default {
     { h: 'Není nejjasnější a nebude polárkou navždy', p: [
       'Polárka není nejjasnější hvězdou noční oblohy. Tou je Sirius.',
       'Zemská osa se navíc velmi pomalu stáčí jako osa roztočené káči, jedno otočení jí trvá asi 26 000 let. Za tisíce let proto bude sever ukazovat jiná hvězda. Asi za 12 000 let to bude jasná Vega.' ] },
+    { h: 'Polárka jsou ve skutečnosti tři hvězdy', p: [
+      'Polárka vypadá jako jedna hvězda, ale je to soustava tří hvězd. Jednoho průvodce snadno ukáže i malý dalekohled. Druhý je tak blízko hlavní hvězdy, že ho poprvé vyfotografoval až Hubbleův vesmírný dalekohled. Soustava je od nás asi 430 světelných let daleko.',
+      'Hlavní hvězda patří mezi cefeidy, tedy hvězdy, které pravidelně mění jasnost. Ze všech cefeid je k nám Polárka nejblíž. Podle změn jasnosti cefeid astronomové měří vzdálenosti galaxií. Na jižní polokouli žádná jasná hvězda jih neukazuje. Směr se tam hledá třeba podle souhvězdí Jižního kříže.' ] },
   ],
   steps: [
     { view: 'obloha', run: a => { a.night(); a.north(); }, text: 'Během noci hvězdy krouží po obloze. Jedna ale zůstává skoro na místě.' },
@@ -23,5 +26,6 @@ export default {
   sources: [
     ['What is the North Star and How Do You Find It? (NASA)', 'https://science.nasa.gov/solar-system/skywatching/night-sky-network/what-is-the-north-star-and-how-do-you-find-it/'],
     ['Skywatching FAQ (NASA)', 'https://science.nasa.gov/skywatching/faq/'],
+    ['There\'s More to the North Star Than Meets the Eye (NASA)', 'https://science.nasa.gov/missions/hubble/theres-more-to-the-north-star-than-meets-the-eye/'],
   ],
 };
