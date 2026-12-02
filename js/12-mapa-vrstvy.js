@@ -13,7 +13,7 @@ const overlay = new THREE.Mesh(new THREE.SphereGeometry(1.00085, 160, 100), new 
   fragmentShader: 'uniform vec3 sunDir;uniform float night,climate,dens,tz;uniform sampler2D densT,nightT,tzT;varying vec2 vUv;varying vec3 vN;' +
     'vec3 band(float a){return a<23.44?vec3(.91,.36,.25):a<40.0?vec3(.95,.66,.25):a<60.0?vec3(.42,.75,.42):a<66.56?vec3(.35,.66,.84):vec3(.9,.94,.98);}' +
     'void main(){vec3 c=vec3(0.0);float ca=0.0;float lat=degrees(asin(clamp(vN.y,-1.0,1.0)));' +
-    'if(climate>0.5){c=band(abs(lat));ca=0.5;}' +
+    'if(climate>0.5){c=band(abs(lat));ca=0.88;}' +
     'if(dens>0.5){vec4 d=texture2D(densT,vUv);c=mix(c,d.rgb,d.a);ca=max(ca,d.a);}' +
     'if(tz>0.5){vec4 d=texture2D(tzT,vUv);c=mix(c,d.rgb,d.a);ca=max(ca,d.a);}' +
     'float k=0.0;if(night>0.5)k=1.0-smoothstep(-0.1,0.08,dot(vN,sunDir));float an=k*0.55;vec3 lights=texture2D(nightT,vUv).rgb*k*1.3;' +
@@ -65,7 +65,7 @@ function loadZones() {
   if (tzWait) return tzWait;
   return tzWait = getJson('data/pasma.json').then(list => {
     tzData = list;
-    const W2 = 4096, H2 = 2048, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d'); g.globalAlpha = .72;
+    const W2 = 4096, H2 = 2048, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d'); g.globalAlpha = .9;
     const lines = [];
     const tzBest = new Map();
     for (const [z, , marks] of list) for (const [la, lo] of marks) { const b = tzBest.get(z); if (!b || Math.abs(la) < Math.abs(b[0])) tzBest.set(z, [la, lo]); }

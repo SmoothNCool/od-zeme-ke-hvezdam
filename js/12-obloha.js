@@ -47,7 +47,7 @@ const SKY_FX = {
 let skyFx = null;
 const fxOn = key => !!(info && info.fx === key && L.id === 'obloha');
 function startFx(key) {
-  const f = SKY_FX[key], t = f.when(); if (t) simMs = t; skySlow(); caught = 0;
+  const f = SKY_FX[key], t = f.when(); if (t) simMs = t; skySlow(); caught = 0; catchEnd = performance.now() + CATCH_MS;
   const ev = key === 'zatmeni' && ECLIPSES.moon.find(e => e[0] > simMs);
   showInfo(Object.assign({ fx: key, tiles: fxTiles(key), chipsTitle: 'Další úkazy' }, f, ev ? { note: 'Tohle zatmění doopravdy nastane ' + fmtD.format(ev[0]) + ': ' + ev[1] + '. ' + f.note } : {}));
   setTimeout(() => { // po přepnutí času se natočí obloha, teprve pak jde zamířit pohled
@@ -162,7 +162,7 @@ function stepSkyFx(dt) {
   const ev = fxOn('zatmeni') && ECLIPSES.moon.find(e => Math.abs(e[0] - simMs) < 3 * 36e5), k = ev ? 1 - THREE.MathUtils.smoothstep(Math.abs(ev[0] - simMs) / 6e4, 30, 80) : 0;
   moonSky.material.color.copy(MOON_COL).lerp(MOON_RED, k); moonSky.material.opacity = .22 - k * .08; // jen slabá záře kolem, kotouč s fází je moonDisc
   $('#catch').hidden = !(info && SKY_FX[info.fx] && SKY_FX[info.fx].radiant && L.id === 'obloha');
-  if (!$('#catch').hidden) $('#catch').textContent = 'Chyceno meteorů: ' + caught + (bestCatch ? ' · rekord ' + bestCatch : '') + ' · ťukni na padající hvězdu';
+  if (!$('#catch').hidden) { const left = Math.ceil((catchEnd - performance.now()) / 1000), tx = left > 0 ? 'Chyceno meteorů: ' + caught + ' · zbývá ' + left + ' s · ťukni na padající hvězdu' : 'Konec kola: chyceno ' + caught + (bestCatch ? ', rekord ' + bestCatch : '') + ' · ťukni sem a hraj znovu'; if ($('#catch').textContent !== tx) $('#catch').textContent = tx; $('#catch').classList.toggle('over', left <= 0); }
   const f = info && SKY_FX[info.fx];
   if (f && f.radiant && L.id === 'obloha') stepShower(dt, f);
   cometSky.visible = fxOn('kometa') && sunAlt < rad(-4); if (cometSky.visible) stepCometSky();
@@ -176,10 +176,12 @@ const findList2 = findList;
 findList = () => { if (findFixed) return findFixed; findList2(); for (const k in SKY_FX) findFixed.push({ text: SKY_FX[k].name, kind: 'úkaz na obloze', n: norm(SKY_FX[k].name), run: () => goThen(lv('obloha'), () => startFx(k)) }); return findFixed; };
 
 /* ---------- hra: chytej meteory ---------- */
+const CATCH_MS = 60000; let catchEnd = 0;
 let caught = 0, bestCatch = 0; try { bestCatch = +localStorage.getItem('meteory') || 0; } catch (e) { /* bez úložiště bez rekordu */ }
-const catchEl = document.createElement('div'); catchEl.id = 'catch'; catchEl.hidden = true; document.body.append(catchEl);
+const catchEl = document.createElement('button'); catchEl.id = 'catch'; catchEl.hidden = true; document.body.append(catchEl);
+catchEl.onclick = () => { if (performance.now() > catchEnd) { caught = 0; catchEnd = performance.now() + CATCH_MS; } };
 renderer.domElement.addEventListener('pointerup', e => {
-  if (L.id !== 'obloha' || !meteors.children.length) return;
+  if (L.id !== 'obloha' || !meteors.children.length || performance.now() > catchEnd) return;
   for (const m of meteors.children) {
     const u = m.userData; if (u.t > MET_FLY + MET_FADE) continue;
     // stačí ťuknout kamkoli na jeho stopu, meteor je rychlý

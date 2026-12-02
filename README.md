@@ -89,6 +89,7 @@ Spustí aplikaci v headless Chromu, projde všechny pohledy a režimy na počít
 - Data zatmění 2027–2030: NASA, Fred Espenak, Eclipses 2021–2030.
 - Hvězdy a čáry souhvězdí: [d3-celestial](https://github.com/ofrohn/d3-celestial), licence BSD-3-Clause.
 - Hranice států, řeky a jezera: [Natural Earth](https://www.naturalearthdata.com/) přes world-atlas, volné dílo. Údaje o státech: [Wikidata](https://www.wikidata.org/), CC0. Vlajky: [Twemoji](https://github.com/twitter/twemoji), CC BY 4.0.
+- Toky českých řek (Vltava, Morava, Ohře, Sázava, Berounka, Dyje): © přispěvatelé [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, staženo přes Overpass API skriptem `nastroje/cesko.py`. Přehrady Lipno, Orlík a Nové Mlýny: Natural Earth. Výšky českých vrcholů: Wikidata.
 - Menší města: [GeoNames](https://www.geonames.org/), CC BY 4.0.
 - Měny, jazyky, předvolby a domény států: [mledoze/countries](https://github.com/mledoze/countries), ODbL. Naděje dožití, index lidského rozvoje, nejvyšší hory a české názvy: Wikidata.
 - Úvody článků a obrázky: [česká Wikipedie](https://cs.wikipedia.org/), CC BY-SA, načítají se za běhu a odkazují na celý článek.

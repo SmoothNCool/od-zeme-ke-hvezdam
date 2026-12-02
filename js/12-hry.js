@@ -45,11 +45,12 @@ function drawJourney() {
   if (jSel >= 0) showStop(jSel); else jEl.querySelector('.jd').innerHTML = '<p class="jh">Ťukni na zastávku na cestě. U každé se dozvíš, co se stalo, a když správně odpovíš na otázku, získáš hvězdičku.</p>';
 }
 function pickStop(i) { jSel = i; drawJourney(); const g = jEl.querySelector(`.jn[data-i="${i}"]`); if (g) g.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+const jHint = new Set(); // zastávky, kde už padla špatná odpověď: text se ukáže jako nápověda
 function showStop(i) {
   const [year, name, txt, date, wiki] = HISTORY[i], [, zone, q] = JOURNEY[i], dEl = jEl.querySelector('.jd');
   const opts = [q[1], q[2], q[3]].sort((a, b) => (a + i).localeCompare(b + i, 'cs')); // pořadí pevné, ale správná odpověď není vždy první
   dEl.innerHTML = '<div class="jt"><figure hidden><img alt=""></figure><div><h3></h3><p class="jm"></p><p class="jtx"></p></div></div><div class="jq"><strong></strong><div class="jo"></div><p class="jr" aria-live="polite"></p></div>';
-  dEl.querySelector('h3').textContent = name; dEl.querySelector('.jm').textContent = date + ' · ' + ZONES[zone]; dEl.querySelector('.jtx').textContent = txt;
+  dEl.querySelector('h3').textContent = name; dEl.querySelector('.jm').textContent = date + ' · ' + ZONES[zone]; dEl.querySelector('.jtx').textContent = jStars.has(i) || jHint.has(i) ? txt : 'Nejdřív zkus odpovědět. Co se tehdy stalo, se dozvíš hned po odpovědi.';
   dEl.querySelector('.jq strong').textContent = jStars.has(i) ? '⭐ Hvězdička je tvoje. ' + q[0] : q[0];
   dEl.querySelector('.jo').append(...opts.map(o => { const b = pill(o, () => answerStop(i, o, b)); return b; }));
   wikiGet({ t: wiki }).then(w => { if (jSel !== i || !w || !w.img) return; const im = dEl.querySelector('img'); im.onload = () => { if (jSel === i) dEl.querySelector('figure').hidden = false; }; im.src = w.img; }).catch(() => {});
@@ -57,11 +58,13 @@ function showStop(i) {
 function answerStop(i, o, b) {
   const right = o === JOURNEY[i][2][1], r = jEl.querySelector('.jr');
   jEl.querySelectorAll('.jo .pill').forEach(x => { x.disabled = true; if (x.textContent === JOURNEY[i][2][1]) x.classList.add('right'); });
-  if (!right) { b.classList.add('wrong'); r.textContent = 'Vedle. Správně je: ' + JOURNEY[i][2][1] + '. Zkus jinou zastávku a pak se sem vrať.'; setTimeout(() => { if (jSel === i) showStop(i); }, 2500); return; }
+  if (!right) { b.classList.add('wrong'); jHint.add(i); r.textContent = 'Vedle. Přečti si, jak to bylo, a zkus to znovu.'; setTimeout(() => { if (jSel === i) showStop(i); }, 1500); return; }
   const before = jStars.size; jStars.add(i); saveStars();
-  const b2 = BADGES.find(x => x[0] === jStars.size && x[0] > before);
-  r.textContent = (b2 ? 'Správně! Získáváš odznak ' + b2[1] + ' ' + b2[2] + '.' : 'Správně! Máš hvězdičku.') + (jStars.size === HISTORY.length ? ' Máš všechny hvězdičky, prošel jsi celé dobývání vesmíru.' : '');
-  setTimeout(() => { if (jSel === i) { const nx = HISTORY.findIndex((e, k) => !jStars.has(k) && k > i); if (nx >= 0) pickStop(nx); else drawJourney(); } }, jStars.size === HISTORY.length ? 4000 : 1600);
+  const b2 = BADGES.find(x => x[0] === jStars.size && x[0] > before), nx = HISTORY.findIndex((e, k) => !jStars.has(k) && k > i);
+  const msg = (b2 ? 'Správně! Získáváš odznak ' + b2[1] + ' ' + b2[2] + '.' : 'Správně! Máš hvězdičku.') + (jStars.size === HISTORY.length ? ' Máš všechny hvězdičky, prošel jsi celé dobývání vesmíru.' : '');
+  drawJourney(); // překreslí osu s novou hvězdičkou a ukáže text zastávky
+  const r2 = jEl.querySelector('.jr'); r2.textContent = msg; jEl.querySelectorAll('.jo .pill').forEach(x => { x.disabled = true; if (x.textContent === JOURNEY[i][2][1]) x.classList.add('right'); });
+  if (nx >= 0) r2.after(Object.assign(pill('Další zastávka →', () => pickStop(nx)), { id: 'jNext' }));
 }
 function openJourney(i) { closeFind(); jSel = i >= 0 ? i : -1; jEl.hidden = false; document.body.classList.add('jopen'); drawJourney(); if (i >= 0) pickStop(i); }
 function closeJourney() { jEl.hidden = true; document.body.classList.remove('jopen'); }

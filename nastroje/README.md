@@ -18,6 +18,8 @@ python staty_encyklopedie.py     # měny, jazyky, vrcholy, naděje dožití… -
 python desky.py                  # hranice tektonických desek -> ../data/desky.json
 ```
 
+Domácí zeměpis doplňuje `python cesko.py` přímo do `../data/geo.json` (české řeky z OpenStreetMap, přehrady, pohoří a vrcholy). Jde pustit opakovaně, položky se nezdvojí. Po novém sestavení mapy ho pustit znovu.
+
 Po `mapa_2_vrstvy.py` vždy pustit `python oprava_krym.py`: Natural Earth kreslí Krym jako součást Ruska, podle mezinárodně uznaných hranic patří Ukrajině.
 
 ```

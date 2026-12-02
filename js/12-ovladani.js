@@ -157,7 +157,16 @@ const tip = key => () => showInfo(INFO[key]);
 label('Vesmírná stanice teď', iss, .05, () => L.group === gE && lay.iss && !!issNow && front(iss, earth), () => showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })));
 const MOON_F = Object.assign({ holder: moon, r: .27, moons: [] }, INFO.Mesic); // přílet k Měsíci jako k planetě
 label('Měsíc', moon, .27, () => L.group === gE && moonPivot.visible && focus !== MOON_F, () => setFocus(MOON_F));
-SEASONS.forEach((s, i) => label(s[0].toUpperCase() + s.slice(1), seasonMarks[i], 0, () => L.id === 'rok'));
+// roční doba je i tlačítko: skočí na den, kdy začíná, a zastaví čas, aby šel prohlédnout náklon osy
+const SEASON_INFO = [['Letní slunovrat', 'kolem 21. června', [5, 21], 'Severní polokoule je nejvíc přikloněná ke Slunci. Světlo na ni dopadá strmě, den je nejdelší v roce a začíná léto.', 'zima'],
+  ['Podzimní rovnodennost', 'kolem 23. září', [8, 23], 'Slunce svítí přímo nad rovník. Den a noc jsou skoro stejně dlouhé a začíná podzim.', 'jaro'],
+  ['Zimní slunovrat', 'kolem 21. prosince', [11, 21], 'Severní polokoule je od Slunce odkloněná. Světlo na ni dopadá šikmo, den je nejkratší v roce a začíná zima.', 'léto'],
+  ['Jarní rovnodennost', 'kolem 20. března', [2, 20], 'Slunce svítí přímo nad rovník. Den a noc jsou skoro stejně dlouhé a začíná jaro.', 'podzim']];
+function goSeason(i) {
+  const [name, when, [m, d], txt, south] = SEASON_INFO[i]; simMs = Date.UTC(new Date(simMs).getUTCFullYear(), m, d, 11); playing = false; syncPlay();
+  showInfo({ name, txt, note: 'Čas stojí. Pusť ho tlačítkem dole a sleduj, jak Země obíhá a den se prodlužuje nebo krátí.', facts: [['Kdy', when], ['Den u nás trvá', 'asi ' + dayLen()], ['Na jižní polokouli začíná', south]], onClose: () => { playing = !reduced; syncPlay(); } });
+}
+SEASONS.forEach((s, i) => label(s[0].toUpperCase() + s.slice(1), seasonMarks[i], 0, () => L.id === 'rok', () => goSeason(i)));
 label('Slunce', sunMesh, 3, () => inS() && !sizes, () => setFocus(SUN));
 planets.forEach(p => {
   label(p.dwarf ? p.name + ', trpasličí planeta' : p.name, p.holder, p.r, () => inS() && focus !== p && !(distFar() ? p.name !== 'Neptun' : distK > .5 && p.R < 15 && p.name !== 'Země'), () => setFocus(p), p.dwarf && 'dwarf');
@@ -167,7 +176,7 @@ label('Kometa', comet.holder, .5, () => inS() && !sizes && focus !== comet && co
 label('Pás asteroidů', beltMark, .3, () => inS() && !sizes && lay.pas && distK < .5, tip('Pas'));
 label('Tady je naše Slunce', ourSun, 1, () => L.id === 'galaxie', () => { showInfo(INFO.NaseSlunce); spot(ourSun, 26); }, 'home');
 label('Naše galaxie', ourGalaxy, .4, () => L.id === 'vesmir' && eraOk(), () => { showInfo(INFO.NaseGalaxie); spot(ourGalaxy, 70); }, 'home');
-layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible && !(cutK > .5 && CUT_THIN.has(key)), tip(key), 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
+layerMarks.forEach(([name, o, key, side]) => { label(name, o, 0, () => L.id === 'rez' && o.parent.visible && !(cutK > .5 && CUT_THIN.has(key)), () => { showInfo(INFO[key]); spotObj = o.userData.mid || null; }, 'cut'); labels[labels.length - 1].align = () => cutAlign(side); });
 compass.forEach(([name, o]) => label(name, o, 0, () => L.id === 'obloha', null, 'home'));
 // souhvězdí a hvězdy mají jmenovky jen na obloze, a to ty nad obzorem
 const FAMOUS = { UMa: 'Velký vůz', Ori: 'Orion', Cas: 'Kasiopeja' }, up = o => o.getWorldPosition(v).y > 60;

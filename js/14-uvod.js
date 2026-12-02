@@ -37,7 +37,7 @@ const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(
 // co smí kroky témat v aplikaci dělat
 // režimy, které krok průvodce zapnul, se s dalším krokem a na konci zase vypnou
 const tourLays = []; let tourFx = false, tourSpeed = false;
-function tourClean() { rocketOff(); if (tourSpeed) { tourSpeed = false; $('#speed').value = L.id === 'mapa' ? 0 : L.def || 3; } if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
+function tourClean() { rocketOff(); if (cutReal) toggleCutReal(); if (tourSpeed) { tourSpeed = false; $('#speed').value = L.id === 'mapa' ? 0 : L.def || 3; } if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
 const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => { tourFx = true; startFx(key); },
   // cesta časem v kapitole Počátek: doletí na zastávku (0 = velký třesk, 1 = dnes)
   // přepne kapitolu, když jich jeden pohled sdílí víc (dráhy družic, skutečné vzdálenosti, cesta časem)
@@ -48,6 +48,8 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   // natočí pohled na Zemi tak, aby byla vidět hranice dne a noci
   // na obloze se otočí k severu a zvedne pohled k Polárce
   north: () => { camera.position.set(0, -.077, .064); },
+  // výseč Země ve skutečném poměru vrstev
+  cut: () => { if (!cutReal) toggleCutReal(); },
   dayside: () => { flyTo = { pos: V(2.2, 1.1, 4).setLength(preset().length()), target: V() }; },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
   near: k => { flyTo = null; const t = controls.target, d = THREE.MathUtils.clamp((focus ? camera.position.distanceTo(t) : preset().length()) * k, controls.minDistance * 1.1, L.max * .9); camera.position.sub(t).setLength(d).add(t); } };

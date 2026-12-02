@@ -128,6 +128,7 @@ function acts() {
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
   if ((!info || info.name === KAP[kapI].home) && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill('▶ Průvodce kapitolou', () => openTopic(KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
+  if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Místa tady', () => openCatalog()));
   if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true; // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));

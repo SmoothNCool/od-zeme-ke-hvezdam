@@ -16,7 +16,7 @@ export default {
     { view: 'rez', text: 'Tohle je řez Zemí od středu až na okraj atmosféry. Výseč není v měřítku, kůra a vzduch by jinak nebyly vidět.' },
     { view: 'rez', run: a => a.tap('Vnitřní jádro\npoloměr asi 1 221 km'), text: 'Uprostřed je pevné jádro ze železa a niklu. Je v něm až 5 400 °C.' },
     { view: 'rez', run: a => a.tap('Plášť\nasi 2 900 km silný'), text: 'Nejvíc místa zabírá plášť, silný asi 2 900 km. Je to horká a vazká hornina.' },
-    { view: 'rez', run: a => a.tap('Kůra\n5 km pod oceány, 30 km pod pevninou'), text: 'Kůra, po které chodíme, je proti tomu tenká slupka. Pod oceány má jen asi 5 km, pod pevninou průměrně 30 km.' },
+    { view: 'rez', run: a => a.cut(), text: 'Kůra, po které chodíme, je proti tomu tenká slupka. Pod oceány má jen asi 5 km, pod pevninou průměrně 30 km.' },
     { view: 'rez', run: a => a.tap('Troposféra\n0 až 12 km'), text: 'Nad hlavou máme vzduch. V nejnižší vrstvě, troposféře, se odehrává skoro všechno počasí.' },
     { view: 'rez', run: a => a.tap('Termosféra\n85 až 600 km'), text: 'Vysoko v termosféře svítí polární záře a obíhá tu Mezinárodní vesmírná stanice.' },
   ],

@@ -198,6 +198,8 @@ function stepMoonFar(dt) {
 const CUT_REAL = [[0, 0], [1.2, .92], [2.6, 2.63], [4.2, 4.777], [4.8, 4.8], [5.8, 4.809], [6.8, 4.838], [7.7, 4.864], [8.8, 5.252], [10, 6.31]];
 let cutReal = false, cutK = 0;
 const cutMapR = r => { let i = 1; while (i < CUT_REAL.length - 1 && r > CUT_REAL[i][0]) i++; const [a, ra] = CUT_REAL[i - 1], [b, rb] = CUT_REAL[i]; return r + (ra + (rb - ra) * (r - a) / (b - a) - r) * cutK; };
+// střed každé vrstvy na ose výseče: tam se po ťuknutí na vrstvu ukáže kroužek
+layerMarks.forEach(([, o]) => { o.userData.mid = new THREE.Object3D(); o.userData.mid.position.copy(cutAt(o.position.length(), 0)); o.parent.add(o.userData.mid); });
 const cutParts = []; // [objekt nebo geometrie, původní souřadnice]
 cutG.traverse(o => {
   if (o === rocket || o === rocketTrail || o === cutG || o === airG || o === airClouds) return;

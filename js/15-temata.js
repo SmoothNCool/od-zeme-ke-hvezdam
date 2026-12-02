@@ -80,7 +80,8 @@ function routeTopics(push) {
   if (m[1]) openTopic(m[1], false, push); else openCatalog(push);
 }
 // místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
-const misto = (text, slug, obj, r, show) => label(text, obj, r, show, () => openTopic(slug), 'misto');
+// na telefonu je u planet jmenovek moc, místa kapitoly tam nabízí tlačítko v kartě
+const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && !(W <= 700 && L.id === 'soustava'), () => openTopic(slug), 'misto');
 // místa kolem Měsíce sedí na jeho dráze tam, kde se úkaz děje: zatmění Slunce mezi Zemí a Sluncem, zatmění Měsíce ve stínu za Zemí, čtvrť z boku
 const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0, z); gE.add(o); moonMarks.push([o, o.position.clone()]); return o; };
 misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');
@@ -128,6 +129,7 @@ findList = () => { const l = findListT(); findTopics(); return l; };
 addEventListener('popstate', () => routeTopics(false));
 $('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
 $('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };
+[['topicsB', 'Místa'], ['findB', 'Hledat'], ['layB', 'Vrstvy'], ['setB', 'Nastavení'], ['gamesB', 'Hry'], ['zin', 'Blíž'], ['zout', 'Dál']].forEach(([id, t]) => { if ($('#' + id)) $('#' + id).dataset.cap = t; });
 $('#brand').onclick = e => { e.preventDefault(); closeCatalog(false); closeTopic(); openIntro(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !tour) { if (!topicsEl.hidden) closeCatalog(); else if (topic) closeTopic(); } });
 routeTopics(false);
