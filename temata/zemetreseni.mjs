@@ -19,7 +19,7 @@ export default {
   ],
   steps: [
     { view: 'rez', text: 'Kůra a nejsvrchnější plášť tvoří pevnou slupku Země. Není z jednoho kusu, je rozlámaná na desky.' },
-    { view: 'mapa', run: a => a.quakes(), text: 'Oranžové čáry jsou hranice desek. Tečky jsou zemětřesení s magnitudou aspoň 4,5 za posledních 30 dní podle USGS.' },
+    { view: 'mapa', run: a => { a.quakes(); a.look(15, -160, 3.3); }, text: 'Oranžové čáry jsou hranice desek. Tečky jsou zemětřesení s magnitudou aspoň 4,5 za posledních 30 dní podle USGS.' },
     { view: 'mapa', keep: true, text: 'Desky se pohybují o několik centimetrů za rok. Na jejich hranicích se hromadí napětí, a když se náhle uvolní, zem se zatřese.' },
     { view: 'mapa', keep: true, text: 'Každý stupeň magnitudy navíc znamená asi dvaatřicetkrát víc energie. Nejsilnější zaznamenané zemětřesení mělo magnitudu 9,5 a zasáhlo Chile v roce 1960.' },
   ],

@@ -18,8 +18,8 @@ export default {
   steps: [
     { view: 'obloha', run: a => a.night(), text: 'Takhle vypadá obloha nad Českem dnes v noci. Hvězdy jsou na ní i ve dne, jen je přesvítí Slunce.' },
     { view: 'obloha', keep: true, text: 'Astronomové oblohu rozdělili na 88 souhvězdí. Jsou to obrazce při pohledu ze Země, hvězdy jednoho souhvězdí k sobě ve vesmíru většinou nepatří.' },
-    { view: 'obloha', keep: true, run: a => a.speed(3), text: 'Během noci se obloha otáčí kolem Polárky. Ve skutečnosti se otáčí Země pod námi.' },
-    { view: 'obloha', keep: true, text: 'Pouhým okem je na obloze vidět i pět planet: Merkur, Venuše, Mars, Jupiter a Saturn.' },
+    { view: 'obloha', keep: true, run: a => { a.north(); a.speed(3); }, text: 'Během noci se obloha otáčí kolem Polárky. Ve skutečnosti se otáčí Země pod námi.' },
+    { view: 'obloha', run: a => a.night(), text: 'Pouhým okem je na obloze vidět i pět planet: Merkur, Venuše, Mars, Jupiter a Saturn.' },
   ],
   facts: [['Souhvězdí', '88 na celé obloze'], ['Střed otáčení severní oblohy', 'u Polárky'], ['Planety viditelné okem', 'Merkur, Venuše, Mars, Jupiter, Saturn']],
   sources: [

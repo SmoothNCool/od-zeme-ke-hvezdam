@@ -27,7 +27,7 @@ function layPanel() { // zaškrtávátka pro právě otevřený pohled; Popisky 
     if (mapMode === 'staty') top.push(themeSelect());
     else { const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = tiltOn; c.id = 'tilt3d'; c.onchange = () => set3d(c.checked); l.append(c, ' 3D terén'); top.push(l); if (tiltOn) { const r = document.createElement('div'); r.className = 'seg'; r.append(pill('↺ Otočit', () => turn3d(-1)), pill('Otočit ↻', () => turn3d(1))); top.push(r); } }
   }
-  $('#laysB').replaceChildren(...top, ...(LAY_VIEWS[L.id] || []).map(([key, name]) => {
+  $('#laysB').replaceChildren(...top, ...(LAY_VIEWS[L.id] || []).filter(([key]) => !(key === 'rok' && (L.id === 'mesic' || inOrb()))).map(([key, name]) => { // roční období mají vlastní pohled, u drah družic a Měsíce jen matou
     const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!lay[key]; c.dataset.lay = key;
     c.onchange = () => setLay(key, c.checked); l.append(c, ' ' + name); return l;
   }));

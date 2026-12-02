@@ -19,7 +19,7 @@ export default {
   steps: [
     { view: 'soustava', run: a => a.kap('slunce-a-planety'), text: 'Tohle je běžný model Sluneční soustavy. Planety jsou zvětšené a blízko sebe, vzdálenosti ani velikosti tu nejsou v měřítku.' },
     { view: 'soustava', keep: true, run: a => a.tap('Země'), text: 'Země obíhá asi 150 milionů km od Slunce. Téhle vzdálenosti se říká astronomická jednotka, zkráceně au. Světlo ji uletí asi za 8 minut.' },
-    { view: 'soustava', keep: true, run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Slunce a planety jsou ale zvětšené, jinak by nebyly vidět.' },
+    { view: 'soustava', run: a => { a.kap('okraj-soustavy'); a.near(2.1); }, text: 'Tady jsou vzdálenosti od Slunce ve správném měřítku. Slunce a planety jsou ale zvětšené, jinak by nebyly vidět.' },
     { view: 'soustava', keep: true, run: a => a.near(.28), text: 'Vnitřní planety jsou natěsnané u Slunce, Mars obíhá jen 1,5 au daleko. Jupiter je 5,2 au od Slunce a Saturn 9,5 au.' },
     { view: 'soustava', keep: true, run: a => a.tap('Neptun'), text: 'Neptun obíhá 30 au od Slunce, tedy asi 4,5 miliardy km. Světlo ze Slunce k němu letí 4 hodiny.' },
   ],

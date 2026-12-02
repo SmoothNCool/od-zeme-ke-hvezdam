@@ -19,8 +19,8 @@ export default {
   ],
   steps: [
     { view: 'zeme', run: a => { a.kap('obezna-draha'); a.near(3.4); }, text: 'Kolem Země obíhají družice v různých výškách. Většina létá nízko, navigační družice asi 20 000 km vysoko a nejdál jsou družice, které visí pořád nad stejným místem.' },
-    { view: 'zeme', keep: true, run: a => a.near(.3), text: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. V modelu letí dál od Země, než doopravdy je, jinak by nebyla vidět.' },
-    { view: 'zeme', keep: true, run: a => a.iss(), text: 'Letí rychlostí 28 000 km/h. Zemi obletí asi za 90 minut, posádka tak vidí 16 východů Slunce denně.' },
+    { view: 'zeme', keep: true, still: true, run: a => a.iss(), text: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. V modelu letí dál od Země, než doopravdy je, jinak by nebyla vidět.' },
+    { view: 'zeme', keep: true, still: true, text: 'Letí rychlostí 28 000 km/h. Zemi obletí asi za 90 minut, posádka tak vidí 16 východů Slunce denně.' },
     { view: 'zeme', keep: true, text: 'Gravitace tu má stále asi 90 % síly jako na zemi. Stanice i posádka ale neustále padají kolem Země, a proto se v ní všechno vznáší.' },
     { view: 'zeme', keep: true, text: 'Lidé na stanici žijí bez přestávky od listopadu 2000.' },
   ],

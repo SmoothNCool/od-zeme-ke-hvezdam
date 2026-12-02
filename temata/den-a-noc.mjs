@@ -14,9 +14,9 @@ export default {
       'Soumrak má tři stupně. Občanský soumrak večer končí, když je střed Slunce 6 stupňů pod obzorem. Do té doby často není potřeba umělé světlo a jsou vidět jen nejjasnější hvězdy a planety. Námořní soumrak končí při 12 stupních a do té chvíle je ještě vidět obzor. Astronomický soumrak končí při 18 stupních. Teprve potom mohou astronomové pozorovat i slabé mlhoviny a galaxie.' ] },
   ],
   steps: [
-    { view: 'zeme', run: a => a.speed(3), text: 'Slunce svítí vždy jen na polovinu Země. Na osvětlené polovině je den, na odvrácené noc a svítí tam města.' },
-    { view: 'zeme', keep: true, text: 'Země se otáčí od západu k východu. Proto se nám zdá, že Slunce vychází na východě a zapadá na západě.' },
-    { view: 'zeme', keep: true, text: 'Zemská osa je nakloněná o 23,4 stupně. Proto jsou u nás dny v létě dlouhé a v zimě krátké.' },
+    { view: 'zeme', still: true, run: a => { a.dayside(); a.speed(3); }, text: 'Slunce svítí vždy jen na polovinu Země. Na osvětlené polovině je den, na odvrácené noc a svítí tam města.' },
+    { view: 'zeme', keep: true, still: true, text: 'Země se otáčí od západu k východu. Proto se nám zdá, že Slunce vychází na východě a zapadá na západě.' },
+    { view: 'zeme', keep: true, still: true, text: 'Zemská osa je nakloněná o 23,4 stupně. Proto jsou u nás dny v létě dlouhé a v zimě krátké.' },
   ],
   facts: [['Směr otáčení', 'od západu k východu'], ['Osvětlená část Země', 'vždy polovina'], ['Sklon osy', '23,4°'], ['Den na rovníku', 'celý rok zhruba 12 hodin']],
   sources: [

@@ -203,9 +203,9 @@ function setFocus(p) {
 }
 function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; controls.minDistance = L.min; $('#back').hidden = true; }
 // na telefonu se karta po ťuknutí na jmenovku rozbalí, na širším displeji zůstává bublina a číst se dá tlačítkem Víc
-function showInfo(o) { info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(!!o.onClose); } // karta režimu (skutečný poměr, vzdálenost, paprsek) zůstává sbalená, jinak by zakryla to, co ukazuje
+function showInfo(o) { const wasOpen = info && info.wasMin; if (o.open && $('#card').classList.contains('min')) { o.wasMin = true; setMin(false); } else if (wasOpen && !o.open) setMin(true); info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(!!o.onClose); } // karta režimu (skutečný poměr, vzdálenost, paprsek) zůstává sbalená, jinak by zakryla to, co ukazuje
 const goBack = () => {
-  if (info) { if (info.fx) simMs = Date.now(); const was = info; info = null; if (was.onClose) was.onClose(); unspot(true); mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
+  if (info) { if (info.fx) simMs = Date.now(); const was = info; info = null; if (was.wasMin) { was.wasMin = false; setMin(true); } if (was.onClose) was.onClose(); unspot(true); mapSelect(null); card(focus || baseCard()); acts(); $('#back').hidden = !focus; return; } // z informace zpět k planetě, u které stojíme
   if (focus && focus.parent) return setFocus(focus.parent); // od měsíce zpět k jeho planetě
   unfocus(); flyTo = overview(); card(baseCard());
 };

@@ -1,11 +1,15 @@
 // Hlavní smyčka a start. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 let last = performance.now(), lastDraw = 0, lastSig = [];
+let noTime = false;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   untilt(); // náklon 3D pohledu z minulého snímku pryč, ovládání počítá s kamerou mířící na střed Země
   const rate = ecl ? 17280 : RATES[$('#speed').value];
-  if (playing && !tr) { simMs += dt * 1000 * rate; simT += dt * Math.min(4, rate / RATES[L.def || 3]); } // simT pohání jen ozdobné otáčení
+  // kde čas nic neukazuje (výseč Země, planety v řadě, mapa bez dne a noci, pásem a stanice), lišta času se schová a čas stojí
+  const notime = L.id === 'rez' || sizes || L.id === 'mapa' && !(lay.noc || lay.pasma || lay.issNow); if (notime !== noTime) document.body.classList.toggle('notime', noTime = notime);
+  if (playing && !tr && !notime) { simMs += dt * 1000 * rate; simT += dt * Math.min(4, rate / RATES[L.def || 3]); } // simT pohání jen ozdobné otáčení
+  if (ecl && eclAt && simMs >= eclAt) { simMs = eclAt; eclAt = 0; playing = false; syncPlay(); }
   days = (simMs - Y0) / 864e5; // dny od začátku roku 2026 v UTC
   // otočení za tento snímek podle skutečné periody; nad pár otáček za vteřinu by z tělesa byla šmouha, proto strop
   const dDays = playing && !tr ? dt * rate / 86400 : 0, turn = (T, cap = 2) => THREE.MathUtils.clamp(dDays / T, -cap * dt, cap * dt) * TAU;
@@ -58,6 +62,7 @@ function frame(now) {
     sunSky.position.copy(eclDir(lamS)).multiplyScalar(2300); moonSky.position.copy(eclDir(lamS + phi)).multiplyScalar(2300);
     for (const [i, sp] of skyPlanets) sp.position.copy(skyDirAt(i, simMs)).multiplyScalar(2300);
     sunAlt = Math.asin(eclDir(lamS).dot(zen));
+    for (const [, sp] of skyPlanets) sp.visible = sunAlt < rad(-2); // ve dne planety přesvítí Slunce stejně jako hvězdy
     controls.minPolarAngle = Math.PI / 2 + rad(Math.max(0, camera.fov / 2 - 7)); // kamera se dívá ze středu ven, takže výš = větší polární úhel
   } else sky.rotation.set(0, L.group === gE ? -(Math.PI / 2 + ya) : L.id === 'rok' ? Math.PI / 2 : 0, 0); // v pohledu na Zemi je Slunce pořád vpravo, takže se za rok otočí hvězdy
   if (L.id !== 'obloha') controls.minPolarAngle = 0;
@@ -104,6 +109,7 @@ function frame(now) {
       const dv = controls.target.clone().multiplyScalar(-Math.min(1, dt * 3)); controls.target.add(dv); camera.position.add(dv);
       if (focus || controls.target.length() < .05) recenter = false;
     }
+    if (controls.autoRotate) controls.autoRotateSpeed = .5 * Math.min(4, dt * 60); // knihovna otáčí o pevný úhel na snímek, na rychlém monitoru by se scéna točila dvakrát rychleji
     controls.update();
     // oddálení až na doraz pokračuje do většího světa, přiblížení na doraz do menšího
     if (!flyTo && !zoomTo && !L.noChain && !quiz) { // oddálení na doraz nesmí ukončit rozehraný kvíz

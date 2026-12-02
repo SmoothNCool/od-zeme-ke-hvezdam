@@ -269,5 +269,5 @@ function showRecord([t, what, lat, lon]) {
 }
 function showRecords() {
   if (mapMode !== 'priroda') pickMode('priroda');
-  showInfo({ name: 'Rekordy Země', txt: 'Místa, která jsou na naší planetě v něčem nej. Vyber si a přeletíme tam.', note: '', facts: [], chips: recordChips(), chipsTitle: 'Kam to bude' });
+  showInfo({ name: 'Rekordy Země', txt: 'Místa, která jsou na naší planetě v něčem nej. Vyber si a přeletíme tam.', note: '', facts: [], chips: recordChips(), chipsTitle: 'Kam to bude', open: true });
 }

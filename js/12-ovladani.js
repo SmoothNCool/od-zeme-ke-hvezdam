@@ -41,7 +41,7 @@ KAP.forEach((k, i) => {
 KAP[0].tabs.forEach((t, j) => { const v = KAP[0].views[j]; $('#sub').append(Object.assign(pill(t, () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })); });
 function goKap(i, push = true) {
   if (tr) return;
-  leaveTopicPage(); closeIntro(); closeAll(); const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
   if (push && (i !== from || !location.hash) && !document.body.dataset.tema) history.pushState(null, '', '#' + k.slug); // tlačítko zpět v prohlížeči se vrací po kapitolách
   if (k.slug === 'pocatek' && !reduced) era = 0; // přílet rovnou do žáru počátku, ne do dnešního vesmíru
   if (LV[v] === L) { setLevel(v, true); flyTo = home0(); } else go(v);
@@ -191,7 +191,7 @@ constMarks.forEach(c => label(c.cz, c.mark, 0, () => L.id === 'obloha' && lay.jm
 starMarks.forEach(st => label(st.name, st.mark, 0, () => L.id === 'obloha' && lay.hvezdy && up(st.mark), st.name === 'Polárka' ? tip('Polárka') : null, 'star'));
 label('Slunce', sunSky, 0, () => L.id === 'obloha' && up(sunSky));
 label('Měsíc', moonSky, 0, () => L.id === 'obloha' && up(moonSky), tip('Mesic'));
-skyPlanets.forEach(([i, sp]) => label(planets[i].name, sp, 0, () => L.id === 'obloha' && up(sp)));
+skyPlanets.forEach(([i, sp]) => label(planets[i].name, sp, 0, () => L.id === 'obloha' && sp.visible && up(sp)));
 
 let W = 1, H = 1;
 function project(obj) { // -> wp = pozice na obrazovce v px a vzdálenost, vrací false, když je za kamerou
@@ -295,7 +295,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
 }, true); // dřív než ovládání kamery, aby se scéna při tažení neotáčela
 renderer.domElement.addEventListener('pointermove', e => { if (moonDrag) moonPull(e); });
 for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, () => { if (moonDrag) { moonDrag = false; controls.enabled = true; } });
-label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !moonDragged && !focus && !ecl, null, 'reg');
+label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !moonDragged && !focus && !ecl && !tour, null, 'reg');
 
 renderer.domElement.addEventListener('dblclick', e => {
   if (tr || focus || L.id === 'obloha' || L.id === 'mapa') return;
@@ -311,5 +311,5 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   // střed scény se nehýbe podle toho, co je zrovna otevřené; posouvá ho jen článek tématu
   const intro = document.body.matches('.intro'), side = 0;
   // při prohlídce je dole titulek, scéna jde na střed; v úvodu je scéna nahoře za nadpisem, karty kapitol jsou pod ní
-  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? -H * .06 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
+  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? H * .1 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();

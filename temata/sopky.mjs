@@ -17,7 +17,7 @@ export default {
   steps: [
     { view: 'mapa', run: a => a.lay('sopky'), text: 'Trojúhelníky jsou sopky, které soptily v posledních zhruba 12 000 letech. Údaje jsou z programu Global Volcanism Program Smithsonova institutu.' },
     { view: 'mapa', keep: true, text: 'Na Zemi je asi 1 350 sopek, které mohou být činné. Zhruba 500 z nich soptilo v historické době.' },
-    { view: 'mapa', keep: true, text: 'Většina leží na hranicích litosférických desek, mnoho z nich kolem Tichého oceánu v takzvaném Ohnivém kruhu.' },
+    { view: 'mapa', keep: true, run: a => a.look(15, -160, 3.3), text: 'Většina leží na hranicích litosférických desek, mnoho z nich kolem Tichého oceánu v takzvaném Ohnivém kruhu.' },
     { view: 'mapa', keep: true, text: 'Roztavené hornině pod povrchem se říká magma. Když vyteče ven, je z ní láva.' },
   ],
   facts: [['Potenciálně činných sopek', 'asi 1 350'], ['Soptilo v historické době', 'asi 500'], ['Nejaktivnější oblast', 'Ohnivý kruh kolem Tichého oceánu'], ['Pod povrchem', 'magma'], ['Na povrchu', 'láva']],

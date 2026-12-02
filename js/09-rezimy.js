@@ -31,13 +31,14 @@ for (const k in ECLIPSES) for (const [t] of ECLIPSES[k]) { // každé datum mus�
   const off = Math.abs(((moonPhi(t) - (k === 'sun' ? 0 : Math.PI)) / TAU + 1.5) % 1 - .5) * TAU;
   console.assert(off < .25, 'zatmění mimo nov/úplněk', k, new Date(t).toISOString(), off);
 }
+let eclAt = 0; // okamžik maxima zatmění: tam se čas sám zastaví, ať jde stín v klidu prohlédnout
 function eclipse(kind) {
   if (ecl === kind) return endEclipse();
   moonFar = false; // zatmění se předvádí v modelu s Měsícem blízko
   const list = ECLIPSES[kind], ev = list.find(e => e[0] > simMs + 864e5) || list[0], half = kind === 'sun' ? 0 : .5;
   const syzygy = NEW0 + (Math.round((ev[0] - NEW0) / SYN - half) + half) * SYN; // nov nebo úplněk modelu nejbližší skutečnému zatmění
   ecl = kind; playing = true; syncPlay(); earth.material.uniforms.ecl.value = kind === 'sun' ? 1 : 0; moon.material.color.set(0xffffff);
-  simMs = syzygy - (kind === 'sun' ? .3 : .45) / TAU * SYN;
+  simMs = syzygy - (kind === 'sun' ? .3 : .45) / TAU * SYN; eclAt = syzygy;
   flyTo = kind === 'sun' ? { pos: V(10, 3, 7), target: V() } : { pos: V(-4, 4, 13), target: V(-2.5) };
   const real = 'Tohle zatmění doopravdy nastane ' + fmtD.format(ev[0]) + ': ' + ev[1] + '. Zatmění je vzácné, většinou Měsíc proletí kousek nad stínem nebo pod ním.';
   card(kind === 'sun'
@@ -45,7 +46,7 @@ function eclipse(kind) {
     : { name: 'Zatmění Měsíce', txt: 'Země se dostala přesně mezi Slunce a Měsíc. Měsíc se schoval do stínu Země, potemní a zčervená.', note: real });
   acts();
 }
-function endEclipse() { ecl = null; earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff); flyTo = home0(); card(L); acts(); }
+function endEclipse() { ecl = null; eclAt = 0; simMs = Date.now(); playing = !reduced; syncPlay(); earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff); flyTo = home0(); card(L); acts(); }
 
 /* ---------- fáze Měsíce, jak ji vidíme ze Země ---------- */
 const PHASES = [[.25, 'Nov'], [Math.PI/2 - .2, 'Dorůstající srpek'], [Math.PI/2 + .2, 'První čtvrť'], [Math.PI - .25, 'Dorůstá'], [Math.PI + .25, 'Úplněk'],

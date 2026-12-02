@@ -16,9 +16,9 @@ export default {
       'Magnetické pole se umí i přepólovat. Podle záznamu v horninách se to stává průměrně asi jednou za 300 000 let, ale velmi nepravidelně. Pokud víme, životu na Zemi to neškodí. Zemi pomáhá také Měsíc. Tlumí kolísání zemské osy a podnebí se díky tomu po tisíce let mění méně.' ] },
   ],
   steps: [
-    { view: 'zeme', text: 'Tohle je domov. Země je třetí planeta od Slunce a jediné místo ve vesmíru, o kterém víme, že na něm je život.' },
-    { view: 'zeme', keep: true, run: a => a.speed(3), text: 'Kolem své osy se otočí zhruba jednou za 24 hodin. Na straně přivrácené ke Slunci je den, na odvrácené svítí do noci města.' },
-    { view: 'rok', run: a => a.speed(6), text: 'Země oběhne Slunce za 365 a čtvrt dne. Její osa je nakloněná o 23,4 stupně, a proto se střídají roční období.' },
+    { view: 'zeme', still: true, run: a => a.dayside(), text: 'Tohle je domov. Země je třetí planeta od Slunce a jediné místo ve vesmíru, o kterém víme, že na něm je život.' },
+    { view: 'zeme', keep: true, still: true, run: a => a.speed(3), text: 'Kolem své osy se otočí zhruba jednou za 24 hodin. Na straně přivrácené ke Slunci je den, na odvrácené svítí do noci města.' },
+    { view: 'rok', run: a => a.speed(5), text: 'Země oběhne Slunce za 365 a čtvrt dne. Její osa je nakloněná o 23,4 stupně, a proto se střídají roční období.' },
     { view: 'mapa', text: 'Asi 71 % povrchu pokrývá oceán. Až průvodce skončí, ťukni si na mapě na kterýkoli stát, město, horu nebo moře.' },
   ],
   facts: [['Pořadí od Slunce', 'třetí planeta'], ['Průměr na rovníku', '12 756 km'], ['Vzdálenost od Slunce', 'průměrně asi 150 milionů km'], ['Oběh kolem Slunce', '365 a čtvrt dne'], ['Sklon osy', '23,4°'], ['Oceán', 'asi 71 % povrchu']],

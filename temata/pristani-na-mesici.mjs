@@ -16,10 +16,10 @@ export default {
       'Na Měsíci po posádce zůstaly pamětní medaile a křemíkový kotouček se vzkazy ze 73 zemí. Armstrongův první krok sledovalo v televizi asi 650 milionů lidí. Apollo 11 se vrátilo 24. července 1969, tedy osm dní po startu. Kabina s astronauty dosedla na hladinu Tichého oceánu nedaleko záchranné lodi USS Hornet.' ] },
   ],
   steps: [
-    { view: 'mesic', run: a => a.tap('Měsíc'), text: 'Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11.' },
-    { view: 'mesic', keep: true, text: 'Třetí člen posádky, Michael Collins, na ně čekal na oběžné dráze kolem Měsíce.' },
-    { view: 'mesic', keep: true, text: 'Do prosince 1972 přistálo na Měsíci šest výprav. Po povrchu chodilo dvanáct lidí a přivezli 382 kilogramů hornin.' },
-    { view: 'mesic', keep: true, text: 'Od té doby žádný člověk na Měsíci nestál.' },
+    { view: 'mesic', still: true, run: a => a.moon(), text: 'Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11.' },
+    { view: 'mesic', keep: true, still: true, text: 'Třetí člen posádky, Michael Collins, na ně čekal na oběžné dráze kolem Měsíce.' },
+    { view: 'mesic', keep: true, still: true, text: 'Do prosince 1972 přistálo na Měsíci šest výprav. Po povrchu chodilo dvanáct lidí a přivezli 382 kilogramů hornin.' },
+    { view: 'mesic', keep: true, still: true, text: 'Od té doby žádný člověk na Měsíci nestál.' },
   ],
   facts: [['První přistání', '20. července 1969, Apollo 11'], ['První lidé na Měsíci', 'Neil Armstrong a Buzz Aldrin'], ['Přistání s posádkou', '6, v letech 1969 až 1972'], ['Lidí na povrchu', '12'], ['Poslední výprava', 'Apollo 17, prosinec 1972'], ['Přivezené vzorky', '382 kg']],
   sources: [

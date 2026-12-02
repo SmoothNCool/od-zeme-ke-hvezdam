@@ -17,10 +17,10 @@ export default {
       'Během úplného zatmění se obloha setmí jako za svítání nebo za soumraku. Zatmění může nastat jen ve dvou obdobích roku, kdy jsou Slunce, Měsíc a Země v jedné řadě. Každé takové období trvá asi 35 dní. Další přijde necelého půl roku po tom předchozím.' ] },
   ],
   steps: [
-    { view: 'mesic', run: a => a.ecl('sun'), text: 'Měsíc se dostal přesně mezi Slunce a Zemi. Jeho stín dopadá na zemský povrch a tam, kam dopadne, nastává zatmění Slunce.' },
-    { view: 'mesic', keep: true, text: 'Slunce je asi čtyřsetkrát širší než Měsíc, ale taky asi čtyřsetkrát dál. Na obloze jsou proto skoro stejně velké a Měsíc dokáže Slunce zakrýt celé.' },
-    { view: 'mesic', keep: true, text: 'Zatmění není při každém novu. Dráha Měsíce je skloněná asi o 5 stupňů, takže jeho stín Zemi většinou mine.' },
-    { view: 'mesic', keep: true, text: 'Do Slunce se nikdy nedívej bez speciálních brýlí pro pozorování zatmění. Běžné sluneční brýle nestačí.' },
+    { view: 'mesic', still: true, run: a => a.ecl('sun'), text: 'Měsíc se dostal přesně mezi Slunce a Zemi. Jeho stín dopadá na zemský povrch a tam, kam dopadne, nastává zatmění Slunce.' },
+    { view: 'mesic', keep: true, still: true, text: 'Slunce je asi čtyřsetkrát širší než Měsíc, ale taky asi čtyřsetkrát dál. Na obloze jsou proto skoro stejně velké a Měsíc dokáže Slunce zakrýt celé.' },
+    { view: 'mesic', keep: true, still: true, text: 'Zatmění není při každém novu. Dráha Měsíce je skloněná asi o 5 stupňů, takže jeho stín Zemi většinou mine.' },
+    { view: 'mesic', keep: true, still: true, text: 'Do Slunce se nikdy nedívej bez speciálních brýlí pro pozorování zatmění. Běžné sluneční brýle nestačí.' },
   ],
   facts: [['Kdy může nastat', 'jen při novu'], ['Sklon dráhy Měsíce', 'asi 5°'], ['Slunce proti Měsíci', 'asi 400krát širší a 400krát dál'], ['Druhy', 'úplné, prstencové, částečné'], ['Co je vidět při úplném', 'sluneční koróna']],
   sources: [

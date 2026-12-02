@@ -58,7 +58,7 @@ const FX_ICO = { perseidy: '☄️', geminidy: '🌠', leonidy: '🦁', kometa: 
 const fxWhen = k => { const f = SKY_FX[k]; if (!f.radiant && k !== 'zatmeni') return { kometa: 'ukázka jasné komety', polarni: 'ukázka, u nás vzácně', druzice: 'každý večer po setmění' }[k]; const t = f.when(); return t ? 'nejbližší: ' + fmtD.format(t) : ''; };
 const fxTiles = skip => Object.keys(SKY_FX).filter(k => k !== skip).map(k => [FX_ICO[k], SKY_FX[k].name, fxWhen(k), () => startFx(k)]);
 const fxChips = () => [];
-const showSkyFx = () => showInfo({ name: 'Úkazy na obloze', txt: 'Vyber úkaz. Model přepne čas na noc, kdy je vidět, a natočí pohled tam, kam se dívat. Padající hvězdy jde chytat ťuknutím.', note: 'Čas běží pomalu, 1 s = 1 minuta. Tlačítkem Teď dole se vrátíš do skutečného okamžiku.', facts: [], tiles: fxTiles(), chipsTitle: 'Úkazy' });
+const showSkyFx = () => showInfo({ open: true, name: 'Úkazy na obloze', txt: 'Vyber úkaz. Model přepne čas na noc, kdy je vidět, a natočí pohled tam, kam se dívat. Padající hvězdy jde chytat ťuknutím.', note: 'Čas běží pomalu, 1 s = 1 minuta. Tlačítkem Teď dole se vrátíš do skutečného okamžiku.', facts: [], tiles: fxTiles(), chipsTitle: 'Úkazy' });
 function skyActs(a) {
   const night = sunAlt < rad(-6);
   a.append(pill('Dnes večer', showTonight));
@@ -231,6 +231,5 @@ function showTonight() {
   showInfo({ name: 'Dnes večer na obloze', txt: (seen.length ? 'Pouhým okem ' + (seen.length > 1 ? 'jsou vidět planety ' : 'je vidět planeta ') + listCz(seen.map(x => x.name)) + '.' : 'Žádná planeta dnes v noci pouhým okem vidět není.') + ' Planeta na rozdíl od hvězd svítí klidně a nebliká. Ťukni na ni a model ti ukáže, kdy a kam se dívat.',
     note: 'Počítá se pro místo ' + (homeName || 'střed Česka') + ', změníš ho v Nastavení. Polohy jsou z modelu s přesností na pár stupňů a nepočítají s počasím. Uran a Neptun bez dalekohledu vidět nejsou.',
     facts: [['Setmí se', 'kolem ' + hm(n.t0)].filter(() => n.t0 > simMs + 6e5), ['Rozední se', 'kolem ' + hm(n.t1)], ['Měsíc', n.moon.phase.toLowerCase() + ', osvětleno ' + n.moon.lit + ' %' + (moonOk ? '' : ', v noci není vidět')], hid.length ? ['Dnes není vidět', listCz(hid)] : [], ['Nejbližší roj', SKY_FX[roj].name + ', maximum ' + (kd(roj) > 1 ? 'za ' + kd(roj) + ' dní' : 'právě teď')]].filter(f => f.length),
-    tiles: seen.concat(moonOk ? [n.moon] : []).sort((a, b) => a.t - b.t).map(x => [x === n.moon ? '🌙' : '🪐', x.name, x.when + ', ' + x.where, look(x)]).concat([[FX_ICO[roj], SKY_FX[roj].name, fxWhen(roj), () => startFx(roj)]]), chipsTitle: 'Kam se dívat' });
-  setMin(false); // dlaždice jsou obsah karty, sbalené by nebyly vidět
+    tiles: seen.concat(moonOk ? [n.moon] : []).sort((a, b) => a.t - b.t).map(x => [x === n.moon ? '🌙' : '🪐', x.name, x.when + ', ' + x.where, look(x)]).concat([[FX_ICO[roj], SKY_FX[roj].name, fxWhen(roj), () => startFx(roj)]]), chipsTitle: 'Kam se dívat', open: true }); // dlaždice jsou obsah karty, sbalené by nebyly vidět
 }

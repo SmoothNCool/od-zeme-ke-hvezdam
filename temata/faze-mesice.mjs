@@ -17,9 +17,9 @@ export default {
       'Když je Měsíc úzký srpek, bývá slabě vidět i jeho tmavá část. Sluneční světlo se totiž odráží od Země a dopadá na Měsíc. Při pohledu z Měsíce je v tu dobu Země skoro v úplňku, a tak na něj odráží dost světla. Tomuto slabému světlu se říká popelavý svit.' ] },
   ],
   steps: [
-    { view: 'mesic', run: a => { a.speed(5); a.near(.5); }, text: 'Měsíc obíhá kolem Země. Slunce svítí vždy na jeho polovinu, tu obrácenou ke Slunci.' },
-    { view: 'mesic', keep: true, text: 'Ze Země vidíme z té osvětlené poloviny pokaždé jinou část. Když je Měsíc mezi námi a Sluncem, je nov. Když je na opačné straně, je úplněk.' },
-    { view: 'mesic', keep: true, text: 'Od novu k novu uběhne asi 29 a půl dne. Stín Země s fázemi nesouvisí, ten na Měsíc dopadne jen při zatmění.' },
+    { view: 'mesic', still: true, run: a => a.speed(4), text: 'Měsíc obíhá kolem Země. Slunce svítí vždy na jeho polovinu, tu obrácenou ke Slunci.' },
+    { view: 'mesic', keep: true, still: true, text: 'Ze Země vidíme z té osvětlené poloviny pokaždé jinou část. Když je Měsíc mezi námi a Sluncem, je nov. Když je na opačné straně, je úplněk.' },
+    { view: 'mesic', keep: true, still: true, text: 'Od novu k novu uběhne asi 29 a půl dne. Stín Země s fázemi nesouvisí, ten na Měsíc dopadne jen při zatmění.' },
   ],
   facts: [['Od novu k novu', 'asi 29 a půl dne'], ['Oběh kolem Země', 'asi 27 dní'], ['Osvětlená část', 'vždy polovina Měsíce'], ['K Zemi obrácená', 'stále stejná strana']],
   sources: [

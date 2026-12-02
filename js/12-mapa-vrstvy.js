@@ -214,15 +214,16 @@ const MAP_LAY_CARDS = {
 };
 function mapLayCard(key) {
   const c = MAP_LAY_CARDS[key](); c.layer = key;
-  showInfo(c);
+  showInfo(c); if (W <= 700) setMin(true); // na telefonu by rozbalená karta zakryla vrstvu, kterou právě zapnula
   if (c.legend) { // legenda vrstvy pod nadpisem karty, stejně jako u barevné mapy
     const lg = $('#legend'); lg.replaceChildren(); const h = document.createElement('strong'); h.textContent = c.name; lg.append(h);
     for (const [col, text] of c.legend) { const r = document.createElement('span'), sw = document.createElement('i'); sw.style.background = col; r.append(sw, text); lg.append(r); }
     lg.hidden = false;
   }
 }
-const setLay0 = setLay;
+const setLay0 = setLay, FILLS = ['pasma', 'podnebi', 'lide'];
 setLay = (key, on) => { // stávající přepínání vrstev doplněné o vrstvy mapy
+  if (on && FILLS.includes(key)) for (const k of FILLS) if (k !== key && lay[k]) setLay0(k, 0); // plošné vrstvy se navzájem zakrývají, svítí vždy jen jedna
   setLay0(key, on);
   if (!(key in MAP_LAY_CARDS) || L.id !== 'mapa') return;
   if (key === 'lide' && on && !ovU.densT.value) loader.load(SITE + 'data/hustota.png', t => { t.magFilter = THREE.NearestFilter; ovU.densT.value = t; });
@@ -240,10 +241,10 @@ function stepMapLayers(now) { // volá hlavní smyčka v pohledu na mapu
   ovU.night.value = lay.noc; ovU.climate.value = lay.podnebi && ovU.climT.value ? 1 : 0; ovU.dens.value = lay.lide && ovU.densT.value ? 1 : 0; ovU.tz.value = lay.pasma && ovU.tzT.value ? 1 : 0;
   overlay.visible = !!(lay.noc || lay.podnebi || lay.lide || lay.pasma);
   if (lay.proudy) stepCurrents(dt);
-  const [la, lo] = subSolar(simMs); ovU.sunDir.value.copy(latLon(la, lo)); sunDot.position.copy(ovU.sunDir.value).multiplyScalar(1.002); sunDot.visible = !!lay.noc;
+  const [la, lo] = subSolar(simMs); ovU.sunDir.value.copy(latLon(la, lo)); sunDot.position.copy(ovU.sunDir.value).multiplyScalar(1.002); sunDot.visible = !!lay.noc && front0(sunDot); // bez hloubkového testu by tečka z odvrácené strany prosvítala skrz Zemi
   tzG.visible = !!lay.pasma; if (lay.pasma) stepZones();
   curG.visible = !!lay.proudy;
-  issDot.visible = !!lay.issNow && !!issNow; if (lay.issNow) pollIss(now);
+  issDot.visible = !!lay.issNow && !!issNow && front0(issDot); if (lay.issNow) pollIss(now);
 }
 
 // ISS v pohledu na Zemi: místo věčného kroužení skutečná poloha nad tím místem, kde právě je

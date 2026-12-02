@@ -16,10 +16,10 @@ export default {
       'Meteorologům to usnadňuje práci. Období jsou podobně dlouhá a sezonní statistiky se dají snadno spočítat z měsíčních. Astronomická období trvají 89 až 93 dní, protože dráha Země kolem Slunce není přesný kruh, ale mírně protáhlá elipsa. Data slunovratů a rovnodenností se navíc mírně posouvají. Země totiž oběhne Slunce za 365,24 dne a kalendář to dorovnává přestupným dnem.' ] },
   ],
   steps: [
-    { view: 'rok', run: a => { a.speed(7); a.near(.8); }, text: 'Země oběhne Slunce jednou za rok. Její osa je skloněná asi o 23,4 stupně a míří pořád stejným směrem.' },
-    { view: 'rok', keep: true, text: 'Když je ke Slunci přikloněná severní polokoule, dopadá na ni světlo strměji a den je delší. Je u nás léto.' },
-    { view: 'rok', keep: true, text: 'O půl roku později je přikloněná jižní polokoule. U nás je zima a na jihu léto.' },
-    { view: 'rok', keep: true, text: 'Vzdálenost od Slunce za to nemůže. Země je Slunci nejblíž začátkem ledna, kdy je u nás zima.' },
+    { view: 'rok', run: a => { a.speed(6); a.near(.8); }, text: 'Země oběhne Slunce jednou za rok. Její osa je skloněná asi o 23,4 stupně a míří pořád stejným směrem.' },
+    { view: 'rok', run: a => { a.near(.8); a.date(5, 21); }, text: 'Když je ke Slunci přikloněná severní polokoule, dopadá na ni světlo strměji a den je delší. Je u nás léto.' },
+    { view: 'rok', run: a => { a.near(.8); a.date(11, 21); }, text: 'O půl roku později je přikloněná jižní polokoule. U nás je zima a na jihu léto.' },
+    { view: 'rok', run: a => { a.near(.8); a.speed(6); }, text: 'Vzdálenost od Slunce za to nemůže. Země je Slunci nejblíž začátkem ledna, kdy je u nás zima.' },
   ],
   facts: [['Sklon zemské osy', 'asi 23,4 stupně'], ['Letní slunovrat', 'kolem 21. června'], ['Zimní slunovrat', 'kolem 21. prosince'], ['Země nejblíž Slunci', 'začátkem ledna']],
   sources: [

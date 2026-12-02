@@ -10,7 +10,7 @@ export default {
       'Když hvězdě víc než osmkrát hmotnější než Slunce dojde palivo, její jádro se zhroutí a hvězda vybuchne jako supernova. Z jádra zbude neutronová hvězda, nebo černá díra. Černá díra vznikne, pokud měla hvězda asi dvacetkrát větší hmotnost než Slunce nebo víc.',
       'Krabí mlhovina je pozůstatek supernovy z roku 1054. V jejím středu zůstala neutronová hvězda, ne černá díra.' ] },
     { h: 'Obří černá díra uprostřed Mléčné dráhy a první snímky', p: [
-      'Většina velkých galaxií má ve středu obří černou díru. Ta v Mléčné dráze se jmenuje Sagittarius A*, má hmotnost asi 4 milionů Sluncí a leží asi 27 000 světelných let od Země.',
+      'Většina velkých galaxií má ve středu obří černou díru. Ta v Mléčné dráze se jmenuje Sagittarius A*, má hmotnost asi 4 miliony Sluncí a leží asi 27 000 světelných let od Země.',
       'První snímek černé díry zveřejnili vědci 10. dubna 2019. Ukazuje tmavý stín a jasný prstenec kolem černé díry v galaxii M87. Galaxie je 55 milionů světelných let daleko a její černá díra má hmotnost 6,5 miliardy Sluncí. Snímek Sagittaria A* následoval 12. května 2022. Oba pořídil Event Horizon Telescope, který propojil osm radioteleskopů po celé Zemi.' ] },
     { h: 'Černá díra není vesmírný vysavač', p: [
       'Černé díry okolní hmotu nenasávají. Z dostatečné dálky působí jejich gravitace stejně jako gravitace jiného tělesa se stejnou hmotností. Kdyby Slunce nahradila černá díra se stejnou hmotností, ve Sluneční soustavě by se hodně ochladilo, ale planety by zůstaly na svých drahách.',
@@ -19,9 +19,9 @@ export default {
   steps: [
     { view: 'galaxie', text: 'Tohle je model Mléčné dráhy. Vědci odhadují, že se v ní skrývá až 100 milionů černých děr. V modelu žádnou neuvidíš, černé díry nesvítí.' },
     { view: 'galaxie', run: a => a.tap('Krabí mlhovina'), text: 'Hmotná hvězda končí výbuchem supernovy. Po supernově v Krabí mlhovině zbyla neutronová hvězda. Z hvězd asi dvacetkrát hmotnějších než Slunce vznikne černá díra.' },
-    { view: 'galaxie', run: a => a.tap('Střed galaxie'), text: 'Uprostřed Mléčné dráhy leží obří černá díra Sagittarius A*. Má hmotnost asi 4 milionů Sluncí a od Země je asi 27 000 světelných let.' },
+    { view: 'galaxie', run: a => a.tap('Střed galaxie'), text: 'Uprostřed Mléčné dráhy leží obří černá díra Sagittarius A*. Má hmotnost asi 4 miliony Sluncí a od Země je asi 27 000 světelných let.' },
     { view: 'galaxie', keep: true, text: 'Černá díra sama je úplně tmavá. Vědci o ní vědí díky hvězdám, které kolem středu galaxie obíhají, a díky svítícímu plynu v jejím okolí.' },
-    { view: 'galaxie', keep: true, text: 'Snímek z roku 2022 ukazuje tmavý stín a kolem něj jasný prstenec. Střed galaxie v modelu je jen ilustrační, takhle podrobně ho nezobrazuje.' },
+    { view: 'galaxie', keep: true, text: 'Na snímku z roku 2022, který najdeš v článku, je tmavý stín a kolem něj jasný prstenec. Střed galaxie v modelu je jen ilustrační, takhle podrobně ho nezobrazuje.' },
   ],
   facts: [['Vznik černé díry', 'z hvězd asi 20krát hmotnějších než Slunce a víc'], ['Sagittarius A*', 'asi 4 miliony hmotností Slunce'], ['Vzdálenost Sagittaria A*', 'asi 27 000 světelných let'], ['První snímek černé díry', 'M87*, 10. dubna 2019'], ['Snímek Sagittaria A*', '12. května 2022'], ['Černá díra v M87', '6,5 miliardy hmotností Slunce, 55 milionů světelných let']],
   sources: [

@@ -219,7 +219,7 @@ function drawMapLabels(placed, on) {
     const minDot = Math.cos(Math.min(Math.PI / 2, reach * 1.25 + .02));
     for (const m of mapPool) {
       if (m.maxD <= cd || next.length >= 140) break; // seřazeno od nejdřív viditelných, dál už není nic
-      if (m.mode && !lay[m.mode] || m.dir.dot(camDir) < minDot) continue; // mode = vrstva, ke které jmenovka patří
+      if (m.mode && !lay[m.mode] || m.dir.dot(camDir) < Math.max(minDot, 1 / cd + .04)) continue; // za obzorem zeměkoule jmenovka není, jinak by se lepila na její okraj // mode = vrstva, ke které jmenovka patří
       // h = výška vrcholu v metrech; ve 3D se jmenovka zvedne stejně jako terén
       wp.copy(m.dir).multiplyScalar(1.0008 * surfK + (m.h ? m.h * lift.value / 6371000 : 0)).project(camera);
       const x = (wp.x + 1) / 2 * W, y = (1 - wp.y) / 2 * H;

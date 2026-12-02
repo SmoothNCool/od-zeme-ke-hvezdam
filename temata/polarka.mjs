@@ -20,7 +20,7 @@ export default {
     { view: 'obloha', run: a => { a.night(); a.north(); }, text: 'Během noci hvězdy krouží po obloze. Jedna ale zůstává skoro na místě.' },
     { view: 'obloha', keep: true, run: a => { a.north(); a.tap('Polárka'); }, text: 'Je to Polárka. Leží téměř přesně nad severním pólem Země, a proto ukazuje sever.' },
     { view: 'obloha', keep: true, run: a => a.speed(3), text: 'Ostatní hvězdy kolem ní zdánlivě krouží, protože se Země otáčí kolem své osy.' },
-    { view: 'obloha', keep: true, text: 'Polárku najdeš podle Velkého vozu. Dvě hvězdy na zadní straně vozu míří přímo k ní. Nejjasnější hvězdou oblohy ale není, tou je Sirius.' },
+    { view: 'obloha', run: a => { a.night(); a.north(); }, text: 'Polárku najdeš podle Velkého vozu. Dvě hvězdy na zadní straně vozu míří přímo k ní. Nejjasnější hvězdou oblohy ale není, tou je Sirius.' },
   ],
   facts: [['Co ukazuje', 'sever'], ['Souhvězdí', 'Malá medvědice'], ['Jak ji najít', 'podle dvou zadních hvězd Velkého vozu'], ['Nejjasnější hvězda noční oblohy', 'Sirius, ne Polárka'], ['Stáčení zemské osy', 'jedno otočení asi za 26 000 let']],
   sources: [

@@ -18,8 +18,8 @@ export default {
       'Záleží na tom, kolik oblaků a prachu je zrovna v zemské atmosféře. Po velkých sopečných erupcích bývají úplná zatmění neobvykle tmavá. Stalo se to po výbuchu sopky Agung v roce 1963, El Chichón v roce 1982 a Pinatubo v roce 1991. Při zatmění 9. prosince 1992, rok a půl po výbuchu Pinatuba, byl Měsíc tak tmavý, že byl pouhým okem špatně vidět.' ] },
   ],
   steps: [
-    { view: 'zeme', text: 'Měsíc sám nesvítí, jen odráží sluneční světlo. Při úplňku stojí na opačné straně Země než Slunce.' },
-    { view: 'zeme', text: 'Většinou stín Země mine, protože jeho dráha je skloněná asi o 5 stupňů. Jen občas se úplněk trefí přesně do stínu.' },
+    { view: 'mesic', still: true, text: 'Měsíc sám nesvítí, jen odráží sluneční světlo. Při úplňku stojí na opačné straně Země než Slunce.' },
+    { view: 'mesic', keep: true, still: true, text: 'Většinou Měsíc stín Země mine, protože jeho dráha je skloněná asi o 5 stupňů. Jen občas se úplněk trefí přesně do stínu.' },
     { view: 'obloha', run: a => a.fx('zatmeni'), text: 'Pak Měsíc potemní a zčervená. Model právě přeskočil na nejbližší úplné zatmění.' },
     { view: 'obloha', keep: true, text: 'Červené světlo na něj ohýbá zemská atmosféra. Je to stejná barva jako při západu Slunce a dívat se můžeš bez ochrany očí.' },
   ],

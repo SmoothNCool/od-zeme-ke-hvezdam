@@ -529,3 +529,6 @@ select.pill option{color:#10131c;background:#fff}
 #clanek #clanekX{margin-right:calc(-1 * clamp(52px,6vw,66px))}
 @media (max-width:700px){#clanek{padding-right:62px}#clanek #clanekX{margin-right:-52px}}
 #clanek{overflow-x:hidden}
+/* čas jen tam, kde něco ukazuje; hodiny jsou v liště, v kartě se neopakují */
+body.notime #play,body.notime #speedL,body.notime #now,body.notime #when2{display:none}
+#card #clock{display:none!important}
