@@ -413,6 +413,7 @@ try {
   console.log('  info  soustava při 4× pomalejším procesoru: ' + await fps() + ' snímků za sekundu');
 
   check('pohled mapa na telefonu', await go('mapa') === 'mapa' && await until('__t.buildMs > 0', 30000));
+  await ev('window.gc && gc()'); await sleep(1500); // dočasná pole ze stavby mapy (asi 80 MB) úklid někdy uvolní až napodruhé
   console.log('  info  mapa při 4× pomalejším procesoru: ' + await fps() + ' snímků za sekundu, stavba mapy ' + await ev('__t.buildMs') + ' ms, paměť JavaScriptu po úklidu ' + Math.round(await ev('(window.gc && gc(), performance.memory ? performance.memory.usedJSHeapSize / 1048576 : 0)')) + ' MB');
   check('mapa na telefonu se vejde do 150 MB paměti JavaScriptu', await ev('(window.gc && gc(), performance.memory ? performance.memory.usedJSHeapSize / 1048576 : 0)') < 150);
   await ev("__t.quizStart('vlajka')"); await sleep(600);
@@ -485,6 +486,14 @@ try {
   await ev("document.querySelector('#kap-galaxie').click()"); check('krok v liště zavře stránku místa a přeletí do kapitoly', await until("__t.level === 'galaxie' && location.pathname === '/' && location.hash === '#galaxie' && document.querySelector('#clanek').hidden", 9000)); await sleep(1300);
   check('na širokém displeji je hlavní navigace se jménem, Tématy a Hrami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && getComputedStyle(document.querySelector('#navTopics')).display !== 'none' && getComputedStyle(document.querySelector('#topicsB')).display === 'none'"));
   await ev("document.querySelector('#navGames').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
+
+  section('Článek místa');
+  await ev("openTopic('cerne-diry')"); await until("document.querySelector('#clanek .hero img')", 8000);
+  { const r = await ev("(() => { const e = document.querySelector('#clanek'), b = e.getBoundingClientRect(), i = e.querySelector('.hero img'); return [b.left, innerWidth - b.right, i.getAttribute('src'), e.querySelector('.hero figcaption').textContent.includes('CC BY 4.0'), e.querySelectorAll('.jdi').length]; })()");
+    check('článek je okno uprostřed se skutečným snímkem a licencí', Math.abs(r[0] - r[1]) < 20 && r[0] > 100 && r[2] === '/temata/foto/cerne-diry.jpg' && r[3] && r[4] >= 3, r.join(' '));
+    check('snímek se načetl', await until("document.querySelector('#clanek .hero img').naturalWidth > 100", 8000)); }
+  await ev("document.querySelectorAll('#clanek .jdi')[2].click()"); check('krok z článku spustí průvodce na tom místě', await until("tour && tour.n === 2", 6000));
+  await ev('endTour(); closeTopic()'); await sleep(500);
 
   section('Konzole');
   check('žádné chyby ani varování v konzoli', errors.length === 0, errors.slice(0, 5).join(' | '));
