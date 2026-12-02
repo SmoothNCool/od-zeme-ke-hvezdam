@@ -7,6 +7,7 @@ function openIntro(back = true) {
   document.querySelectorAll('#intro nav a').forEach((a, j) => a.classList.toggle('seen', seen.k.includes(KAP[j].slug)));
   $('#introSeen').textContent = seen.k.length || seen.t.length ? 'Navštíveno: ' + seen.k.length + ' z ' + KAP.length + ' kapitol' + (seen.t.length ? ', míst a průvodců ' + seen.t.length : '') + '.' : '';
   document.querySelectorAll('#intro nav a').forEach((a, j) => { a.classList.toggle('now', j === now); a.dataset.now = back ? 'Jsi tady' : 'Naposledy'; });
+  const sky = tonight(); $('#introSky').hidden = !sky; if (sky) $('#introSky').textContent = 'Dnes večer na obloze: ' + tonightLine(sky) + ' →';
   document.body.classList.add('intro'); $('#intro').hidden = false; $('#intro').scrollTop = 0; controls.autoRotate = true; controls.autoRotateSpeed = .5; resize();
 }
 function closeIntro() {
@@ -17,6 +18,7 @@ $('#introGo').onclick = () => introTo < 0 ? closeIntro() : goKap(introTo);
 document.querySelectorAll('#intro nav a').forEach((a, i) => a.onclick = e => { e.preventDefault(); if (i === kapI && introTo < 0) closeIntro(); else goKap(i); });
 $('#introTour').onclick = () => { closeIntro(); openTopic('od-zeme-ke-hvezdam', true); };
 $('#introTopics').onclick = e => { e.preventDefault(); closeIntro(); openCatalog(); };
+$('#introSky').onclick = () => { goKap(KAP.findIndex(k => k.slug === 'obloha')); const w = setInterval(() => { if (L.id === 'obloha' && !tr) { clearInterval(w); showTonight(); } }, 200); };
 $('#introGames').onclick = () => { closeIntro(); $('#gamesB').click(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && introTo < 0) closeIntro(); });
 if (location.hash || location.pathname.includes('/temata/')) $('#intro').hidden = true; else openIntro(false);

@@ -84,13 +84,15 @@ const planets = [
   gS.add(holder);
   // řada vedle sebe pro skutečné velikosti: 1 Země = 0,5 jednotky
   const half = p.real * .5 * (ringed ? 2.3 : 1); rowX += half + 3; const row = V(rowX); rowX += half;
-  Object.assign(p, { rot: [58.6, -243, .9973, 1.026, .414, .444, -.718, .671, -6.39][i], /* doba otočení kolem osy ve dnech */ a0: rad([252.25, 181.98, 100.46, 355.45, 34.4, 49.94, 313.23, 304.88, 238.93][i]), /* střední délka v J2000, ať planety stojí tam, kde doopravdy jsou */ holder, mesh, moons, row, k: p.real * .5 / p.r });
+  Object.assign(p, { rot: [58.6, -243, .9973, 1.026, .414, .444, -.718, .671, -6.39][i], /* doba otočení kolem osy ve dnech */ a0: rad([252.25, 181.98, 100.46, 355.45, 34.4, 49.94, 313.23, 304.88, 238.93][i]), /* střední délka v J2000, ať planety stojí tam, kde doopravdy jsou */ n: rad([149472.674, 58517.815, 35999.372, 19140.303, 3034.746, 1222.494, 428.482, 218.459, 145.208][i]) / 36525, /* střední denní pohyb (JPL, stupně za století): zaokrouhlená doba oběhu T by Venuši za 25 let posunula o 20° */ holder, mesh, moons, row, k: p.real * .5 / p.r });
   pickable(holder, p, Math.max(p.r * 1.5, 1.7)); return p;
 });
 // skutečné tvary a sklony drah (J2000): výstřednost, sklon k ekliptice, délka výstupného uzlu, délka přísluní ve stupních
 const ELEMENTS = [[.2056, 7, 48.33, 77.46], [.0068, 3.39, 76.68, 131.53], [.0167, 0, 0, 102.95], [.0934, 1.85, 49.56, 336.04], [.0484, 1.3, 100.47, 14.73],
   [.0539, 2.49, 113.66, 92.6], [.0473, .77, 74.02, 170.95], [.0086, 1.77, 131.78, 44.96], [.2488, 17.14, 110.3, 224.07]];
 // bod dráhy pro excentrickou anomálii E: elipsa v rovině dráhy, pak natočení přísluní, sklon a uzel
+// j = dny od J2000; střední anomálie = střední délka − délka přísluní
+const planQ = (p, j) => orbitPos(p, kepler((((p.a0 - p.peri + j * (p.n || TAU / p.T)) / TAU % 1) + 1) % 1 * TAU, p.e));
 function orbitPos(p, E) { return V(p.R * (Math.cos(E) - p.e), 0, -p.R * Math.sqrt(1 - p.e * p.e) * Math.sin(E)).applyMatrix4(p.M); }
 planets.forEach((p, i) => {
   const [e, inc, node, peri] = ELEMENTS[i], rot = (axis, deg) => new THREE.Matrix4()['makeRotation' + axis](rad(deg));

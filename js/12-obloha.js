@@ -61,6 +61,7 @@ const fxChips = () => [];
 const showSkyFx = () => showInfo({ name: 'Úkazy na obloze', txt: 'Vyber úkaz. Model přepne čas na noc, kdy je vidět, a natočí pohled tam, kam se dívat. Padající hvězdy jde chytat ťuknutím.', note: 'Čas běží pomalu, 1 s = 1 minuta. Tlačítkem Teď dole se vrátíš do skutečného okamžiku.', facts: [], tiles: fxTiles(), chipsTitle: 'Úkazy' });
 function skyActs(a) {
   const night = sunAlt < rad(-6);
+  a.append(pill('Dnes večer', showTonight));
   a.append(pill('Noc', () => { goNight(); setTimeout(acts, 250); }, night), pill('Den', () => { goDay(); setTimeout(acts, 250); }, sunAlt > 0), pill('Úkazy na obloze', showSkyFx));
 }
 
@@ -194,3 +195,42 @@ renderer.domElement.addEventListener('pointerup', e => {
     }
   }
 });
+
+/* ---------- Dnes večer na obloze ---------- */
+// Co je z výchozího místa vidět nejbližší noc. Polohy jsou z modelu s přesností na pár stupňů, proto jen část noci a světová strana, žádné časy východů a západů.
+const SIDES = ['na severu', 'na severovýchodě', 'na východě', 'na jihovýchodě', 'na jihu', 'na jihozápadě', 'na západě', 'na severozápadě'];
+// směr od Země k planetě: polohy na skutečných eliptických drahách, převedené z měřítka modelu na astronomické jednotky
+const skyDirAt = (i, ms) => { const j = (ms - J2000) / 864e5, au = k => planQ(planets[k], j).multiplyScalar(AU[k] / planets[k].R); return au(i).sub(au(2)).normalize(); };
+const moonDirAt = ms => eclDir(sunLamAt(ms) + moonPhi(ms));
+function tonight(from = Date.now()) {
+  const dark = t => sunAltAt(t) < rad(-6); let t0 = dark(from) ? from : findTime(dark, from); if (!t0) return null; // v létě za polárním kruhem se nesetmí
+  let t1 = (findTime(t => !dark(t), t0) || t0 + 30 * 36e5) - 6e5;
+  while (t0 > from && dark(t0 - 6e4)) t0 -= 6e4; while (dark(t1 + 6e4) && t1 < t0 + 30 * 36e5) t1 += 6e4; // hledání jde po deseti minutách, konce noci se dotáhnou na minutu
+  const scan = (name, dirAt) => {
+    let a = 0, b = 0, top = 0, tTop = 0;
+    for (let t = t0; t <= t1; t += 6e5) { const alt = Math.asin(dirAt(t).dot(zenithAt(t))); if (alt < rad(8)) continue; if (!a) a = t; b = t; if (alt > top) { top = alt; tTop = t; } }
+    if (!a) return { name };
+    const start = a - t0 < 24e5, end = t1 - b < 24e5, long = b - a > 3 * 36e5;
+    const when = start && end ? 'celou noc' : start ? (long ? 'večer a v první půlce noci' : 'večer po setmění') : end ? (long ? 've druhé půlce noci a ráno' : 'ráno před svítáním') : 'uprostřed noci';
+    const t = start && end || !start && !end ? tTop : start ? Math.min(b, a + 45 * 6e4) : Math.max(a, b - 45 * 6e4); // kdy se dívat
+    const d = dirAt(t), zen = zenithAt(t), n = eqToScene(0, 90).addScaledVector(zen, -eqToScene(0, 90).dot(zen)).normalize(), alt = Math.asin(d.dot(zen));
+    const az = (Math.atan2(d.dot(n.clone().cross(zen)), d.dot(n)) / TAU * 8 + 8.5) % 8 | 0;
+    return { name, when, t, dirAt, where: SIDES[az] + (alt < rad(18) ? ', nízko nad obzorem' : alt > rad(50) ? ', vysoko' : '') };
+  };
+  const phi = moonPhi(t0), lit = Math.round((1 - Math.cos(phi)) * 50);
+  return { t0, t1, planets: skyPlanets.map(([i]) => scan(planets[i].name, t => skyDirAt(i, t))), moon: Object.assign(scan('Měsíc', moonDirAt), { lit, phase: PHASES.find(p => phi <= p[0])[1] }) };
+}
+const listCz = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' a ' + a[a.length - 1];
+const tonightLine = n => { const p = n.planets.filter(x => x.when).map(x => x.name), m = n.moon.when && n.moon.lit > 3 ? ['Měsíc'] : []; return p.length + m.length ? listCz(p.concat(m)) : 'jen hvězdy, planety jsou u Slunce nebo pod obzorem'; };
+function showTonight() {
+  simMs = Date.now(); const n = tonight(simMs), kd = k => Math.round((SKY_FX[k].when() - simMs) / 864e5);
+  const roj = ['perseidy', 'geminidy', 'leonidy'].sort((a, b) => kd(a) - kd(b))[0], hm = t => { const d = new Date(Math.round(t / 3e5) * 3e5); return fmtDT.format(d).split(' ').pop(); };
+  if (!n) return showInfo({ name: 'Dnes večer na obloze', txt: 'V tomhle místě se teď přes noc nesetmí, Slunce zůstává nad obzorem nebo těsně pod ním. Planety ani hvězdy vidět nejsou.', facts: [] });
+  const look = x => () => { simMs = x.t; skySlow(); if (W <= 700) setMin(true); setTimeout(acts, 250); setTimeout(() => lookSky(x.dirAt(x.t).applyQuaternion(sky.quaternion)), 60); };
+  const seen = n.planets.filter(x => x.when), hid = n.planets.filter(x => !x.when).map(x => x.name), moonOk = n.moon.when && n.moon.lit > 3;
+  showInfo({ name: 'Dnes večer na obloze', txt: (seen.length ? 'Pouhým okem ' + (seen.length > 1 ? 'jsou vidět planety ' : 'je vidět planeta ') + listCz(seen.map(x => x.name)) + '.' : 'Žádná planeta dnes v noci pouhým okem vidět není.') + ' Planeta na rozdíl od hvězd svítí klidně a nebliká. Ťukni na ni a model ti ukáže, kdy a kam se dívat.',
+    note: 'Počítá se pro místo ' + (homeName || 'střed Česka') + ', změníš ho v Nastavení. Polohy jsou z modelu s přesností na pár stupňů a nepočítají s počasím. Uran a Neptun bez dalekohledu vidět nejsou.',
+    facts: [['Setmí se', 'kolem ' + hm(n.t0)].filter(() => n.t0 > simMs + 6e5), ['Rozední se', 'kolem ' + hm(n.t1)], ['Měsíc', n.moon.phase.toLowerCase() + ', osvětleno ' + n.moon.lit + ' %' + (moonOk ? '' : ', v noci není vidět')], hid.length ? ['Dnes není vidět', listCz(hid)] : [], ['Nejbližší roj', SKY_FX[roj].name + ', maximum ' + (kd(roj) > 1 ? 'za ' + kd(roj) + ' dní' : 'právě teď')]].filter(f => f.length),
+    tiles: seen.concat(moonOk ? [n.moon] : []).sort((a, b) => a.t - b.t).map(x => [x === n.moon ? '🌙' : '🪐', x.name, x.when + ', ' + x.where, look(x)]).concat([[FX_ICO[roj], SKY_FX[roj].name, fxWhen(roj), () => startFx(roj)]]), chipsTitle: 'Kam se dívat' });
+  setMin(false); // dlaždice jsou obsah karty, sbalené by nebyly vidět
+}

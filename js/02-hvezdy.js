@@ -47,6 +47,6 @@ const skyPlanets = [[0, 0xcfc5b8, 55], [1, 0xfff4d0, 110], [3, 0xff7a50, 65], [4
 const eclDir = lam => V(Math.cos(lam), 0, -Math.sin(lam)); // směr k bodu ekliptiky s délkou lam
 // zenit nad středem Česka v daném okamžiku: místní hvězdný čas = Greenwichský + zeměpisná délka
 const zenithAt = ms => eqToScene((18.697374558 + 24.06570982441908 * (ms - Date.UTC(2000, 0, 1, 12)) / 864e5 + HOME[1] / 15) % 24, HOME[0]);
-const sunLamAt = ms => Math.PI / 2 + ((ms - Date.UTC(2026, 0, 1)) / 864e5 - 171.35) / 365.2422 * TAU; // délka Slunce, 90° o letním slunovratu
+const sunLamAt = ms => { const d = (ms - Date.UTC(2000, 0, 1, 12)) / 864e5, M = rad(357.53 + .9856003 * d); return rad(280.46 + .9856474 * d + 1.915 * Math.sin(M) + .02 * Math.sin(2 * M)); }; // ekliptikální délka Slunce (Astronomical Almanac, přesnost setiny stupně), 90° o letním slunovratu
 console.assert(Math.abs(Math.asin(zenithAt(Date.now()).dot(eqToScene(2.53, 89.26))) - rad(HOME[0])) < rad(1.5), 'Polárka má být nad obzorem tolik stupňů, kolik je zeměpisná šířka');
 console.assert(Math.abs(Math.asin(zenithAt(Date.UTC(2026, 5, 21, 10, 58)).dot(eclDir(sunLamAt(Date.UTC(2026, 5, 21, 10, 58))))) - rad(90 - HOME[0] + 23.44)) < rad(2), 'výška Slunce v poledne o letním slunovratu');

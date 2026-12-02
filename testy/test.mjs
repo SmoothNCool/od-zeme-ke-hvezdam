@@ -143,6 +143,20 @@ try {
   check('kolečko zužuje zorné pole a nepřepíná pohled', await ev('__t.fov') < fov0 && await ev('__t.level') === 'obloha', fov0 + ' → ' + (await ev('__t.fov')).toFixed(1));
   check('hlásí den, soumrak nebo noc', /^U nás je (den|soumrak|noc)$/.test(await ev("document.querySelector('#dn').textContent")));
 
+  section('Dnes večer na obloze');
+  await go('obloha');
+  // výšky nad obzorem ve středu Česka podle astropy (vestavěné efemeridy): hlídá dráhové prvky a střední pohyb planet
+  for (const [name, i, ms, alt] of [['Venuše 2. 12. 2026 ráno', 1, Date.UTC(2026, 11, 2, 4), 10.7], ['Mars 2. 12. 2026 ráno', 3, Date.UTC(2026, 11, 2, 4), 52.3], ['Jupiter 2. 12. 2026 ráno', 4, Date.UTC(2026, 11, 2, 4), 53.5], ['Venuše 5. 1. 2028 večer', 1, Date.UTC(2028, 0, 5, 17), 9.9], ['Saturn 5. 1. 2028 večer', 5, Date.UTC(2028, 0, 5, 17), 45.9]]) {
+    const a = await ev(`__t.skyAlt(${i}, ${ms})`); check('výška planety: ' + name, Math.abs(a - alt) < 1.5, a.toFixed(1) + '° proti ' + alt + '°');
+  }
+  const tn = await ev("(() => { const n = __t.tonight(Date.UTC(2026, 11, 2, 11)); return n.planets.map(p => p.name + ':' + (p.when || '-')).join('|'); })()");
+  check('noc 2. 12. 2026: Saturn večer, Venuše ráno, Merkur není vidět', tn.includes('Saturn:večer') && tn.includes('Venuše:ráno') && tn.includes('Merkur:-'), tn);
+  await ev('__t.showTonight()'); await sleep(500);
+  const tiles = await ev("document.querySelectorAll('#chipsB .tile').length"); check('karta Dnes večer má dlaždice a je rozbalená', tiles >= 1 && await ev("!document.querySelector('#card').classList.contains('min')"), tiles + ' dlaždic');
+  await ev("document.querySelector('#chipsB .tile').click()"); await sleep(900);
+  check('dlaždice přepne čas do noci', await ev('__t.sunAlt') < -0.1, (await ev('__t.sunAlt')).toFixed(2));
+  await ev("document.querySelector('#now').click(); setMin(true); goBack()"); await sleep(300); // karta zpět sbalená, ať nezakrývá jmenovky dalším kontrolám
+
   section('Úkazy na obloze');
   await go('obloha'); await ev('__t.goNight()'); await sleep(800);
   check('Noc přepne na tmu', await ev('__t.sunAlt') < -0.1, (await ev('__t.sunAlt')).toFixed(2));
