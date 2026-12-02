@@ -97,7 +97,20 @@ function buildVector() {
 let building = false, buildMs = 0;
 // výběr na mapě: obrys vybraného státu nebo špendlík na vybraném místě
 let selLine = null, selPin = null;
+// Česko položené na vybraný stát: obrys ve skutečné velikosti, ať je rozdíl rozlohy vidět
+let czLine = null;
+function czOff() { if (czLine) { gM.remove(czLine); czLine.geometry.dispose(); czLine.material.dispose(); fatMats.splice(fatMats.indexOf(czLine.material), 1); czLine = null; } }
+function toggleCz(i) {
+  if (czLine) { czOff(); return acts(); }
+  // body Česka se vyjádří v soustavě východ, sever, nahoru ve středu Česka a postaví znovu ve stejné soustavě ve středu druhého státu: tvar, velikost i sever zůstanou
+  const cz = GEO.c.findIndex(c => c[0] === 'Česko'), fr = ([lon, lat]) => { const up = latLon(lat, lon), e = V(0, 1, 0).cross(up).normalize(); return [e, up.clone().cross(e), up]; };
+  const A = fr(GEO.c[cz][8]), B = fr(GEO.c[i][8]), out = [], pt = (ring, j) => { const p = latLon(ring[j + 1], ring[j]); return V().addScaledVector(B[0], p.dot(A[0])).addScaledVector(B[1], p.dot(A[1])).addScaledVector(B[2], p.dot(A[2])).multiplyScalar(1.002); };
+  for (const poly of geoShapes[cz]) for (const ring of poly) for (let k = 2; k < ring.length; k += 2) { const a = pt(ring, k - 2), b = pt(ring, k); out.push(a.x, a.y, a.z, b.x, b.y, b.z); }
+  czLine = fat(out, 3); czLine.material.color.set(0x5fe0ff); gM.add(czLine);
+  mapFly(GEO.c[i][8][1], GEO.c[i][8][0], Math.max(countryDist(i), countryDist(cz))); acts();
+}
 function mapSelect(sel) { // {c: index státu} | {lat, lon} | null
+  czOff();
   if (selLine) { gM.remove(selLine); selLine.geometry.dispose(); selLine.material.dispose(); fatMats.splice(fatMats.indexOf(selLine.material), 1); selLine = null; }
   if (selPin) selPin.visible = false;
   if (!sel) return;

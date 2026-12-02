@@ -62,6 +62,7 @@ try {
     if (s.w) await send('Emulation.setDeviceMetricsOverride', { width: s.w, height: s.h, deviceScaleFactor: s.dpr || 1, mobile: !!s.mobile });
     if (s.go) await go(s.go);
     if (s.ev) console.log(JSON.stringify(await ev(s.ev)));
+    if (s.drag) { const [x0, y0, x1, y1] = s.drag === 'moon' ? [...await ev('__t.moonAt'), ...s.to] : s.drag; await mouse('mousePressed', x0, y0); for (let i = 1; i <= 12; i++) { await mouse('mouseMoved', x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12); await sleep(30); } await mouse('mouseReleased', x1, y1); } // tah myší: [x0, y0, x1, y1] nebo 'moon' a to: [x, y]
     if (s.wait) await sleep(s.wait);
     if (s.shot) await shot(s.shot);
   }

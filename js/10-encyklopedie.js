@@ -74,7 +74,7 @@ function countryCard(i) {
   add('Na silnici se jezdí', s.jizda); add('Telefonní předvolba', s.tel); add('Internetová doména', s.tld);
   add('Členství', s.clen && s.clen.join(', ')); add('Postavení', s.zavisle && 'závislé území nebo stát bez plného uznání');
   const nb = [...(neighbors[i] || [])].filter(j => GEO.c[j][3] > 0).sort((a, b) => GEO.c[a][0].localeCompare(GEO.c[b][0], 'cs'));
-  return { name, txt: (s.zavisle ? 'Území' : 'Stát') + (cont ? ', ' + cont : '') + (cap ? ', hlavní město ' + cap.split(' / ')[0] : '') + '.', note: s.rok ? 'Počet obyvatel je z roku ' + s.rok + '. Údaje: Wikidata a seznam států mledoze/countries.' : '',
+  return { name, ctry: i, txt: (s.zavisle ? 'Území' : 'Stát') + (cont ? ', ' + cont : '') + (cap ? ', hlavní město ' + cap.split(' / ')[0] : '') + '.', note: s.rok ? 'Počet obyvatel je z roku ' + s.rok + '. Údaje: Wikidata a seznam států mledoze/countries.' : '',
     facts, flag, wiki: s.w && { t: s.w, noImg: true }, // obrázkem článku o státu bývá vlajka, ta už na kartě je
     chips: nb.map(j => [GEO.c[j][0], () => showCountry(j, true)]), chipsTitle: 'Sousedé' };
 }

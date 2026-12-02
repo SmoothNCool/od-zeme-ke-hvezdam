@@ -211,6 +211,9 @@ try {
   console.log('  info  článek z Wikipedie ' + (wiki ? 'se načetl: ' + (await ev("document.querySelector('#wikiT').textContent")).slice(0, 70) : 'se nenačetl (bez připojení je to v pořádku)'));
   await ev("[...document.querySelectorAll('#chipsB button')].find(b => b.textContent === 'Rakousko').click()"); await sleep(300);
   check('ťuknutí na souseda otevře jeho kartu', await title() === 'Rakousko');
+  await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Polož sem Česko').click()"); await sleep(300);
+  check('Polož sem Česko nakreslí obrys a změna výběru ho smaže', await ev('__t.czLine') && (await ev("showCountry(GEO.c.findIndex(c => c[0] === 'Česko'))"), !(await ev('__t.czLine'))) && !(await ev("[...document.querySelectorAll('#acts button')].some(b => b.textContent === 'Polož sem Česko')")));
+  await ev("showCountry(GEO.c.findIndex(c => c[0] === 'Rakousko'))");
   await ev("document.querySelector('#back').click()");
   check('Zpět zruší výběr', await title() === 'Mapa světa' && !(await ev('__t.selected')));
   await ev("[...document.querySelectorAll('.lbl')].find(e => e.textContent === 'Evropa').click()"); check('karta světadílu', await title() === 'Evropa' && await ev("document.querySelectorAll('#chipsB button').length") > 5, await title());
@@ -343,6 +346,13 @@ try {
   await ev("document.querySelector('#kap-vesmir').click()"); check('mimo Počátek je vesmír dnešní a posuvník času schovaný', await until("document.querySelector('#eraL').hidden && webU.uG.value === 1 && document.querySelector('#ttl').textContent === 'Vesmír'", 4000));
   await ev("document.querySelector('#kap-obezna-draha').click()"); check('kapitola Oběžná dráha: dráhy družic, vlastní karta a Měsíc schovaný', await until("!tr && [...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent.startsWith('Geostac')) && __t.level === 'zeme' && orbG.visible && !moonPivot.visible && document.querySelector('#ttl').textContent === 'Oběžná dráha' && !!document.querySelector('#pribeh')", 9000) && await tapLabel('Geostacionární dráha, 35 786 km') && await title() === 'Geostacionární dráha');
   await ev("document.querySelector('#kap-mesic').click()"); check('v kapitole Měsíc je Měsíc zpátky a dráhy družic pryč', await until("!tr && __t.level === 'mesic' && !orbG.visible && moonPivot.visible", 6000));
+  { // tažení Měsícem: tah myší posune Měsíc po dráze, zastaví čas a kamerou nepohne
+    await sleep(3000); const [mx, my] = await ev('__t.moonAt'), phi0 = await ev('__t.phi'), cam0 = await ev('camera.position.toArray()');
+    await mouse('mousePressed', mx, my); for (let i = 1; i <= 10; i++) { await mouse('mouseMoved', mx + (900 - mx) * i / 10, my + (330 - my) * i / 10); await sleep(30); } await mouse('mouseReleased', 900, 330); await sleep(400);
+    const [nx] = await ev('__t.moonAt'), phi1 = await ev('__t.phi');
+    check('Měsíc jde táhnout po dráze', Math.abs(phi1 - phi0) > .3 && Math.abs(nx - 900) < 60 && !(await ev('playing')) && await ev('controls.enabled') && (await ev('camera.position.toArray()')).every((v, k) => Math.abs(v - cam0[k]) < .3), [await ev('playing'), await ev('controls.enabled'), await ev('camera.position.toArray().join()'), cam0.join()].join(' ') + ' ' + phi0.toFixed(2) + ' → ' + phi1.toFixed(2) + ', Měsíc na x=' + Math.round(nx));
+    await ev("document.querySelector('#now').click(); playing = true; syncPlay()");
+  }
   await go('zeme'); check('Země má zase pohledy na Zemi v podmenu', await ev("!document.querySelector('#sub').hidden && !document.querySelector('#sub-zeme').hidden"));
 
   section('Ovládání');

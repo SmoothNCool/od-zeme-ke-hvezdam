@@ -277,6 +277,26 @@ renderer.domElement.addEventListener('pointerup', e => {
   }
 });
 
+/* ---------- tažení Měsícem po dráze ---------- */
+// V kapitole Měsíc jde Měsíc chytit a táhnout kolem Země: čas se posouvá tak, aby Měsíc stál pod prstem, a fáze v kartě se mění hned.
+let moonDrag = false, moonDragged = false;
+const moonPlane = new THREE.Plane(), moonHit = V();
+function moonPull(e) { // úhel na dráze pod ukazatelem; nov je směrem ke Slunci (+X)
+  ray.setFromCamera({ x: e.clientX / W * 2 - 1, y: 1 - e.clientY / H * 2 }, camera);
+  moonPlane.setFromNormalAndCoplanarPoint(V(0, 1, 0).transformDirection(gE.matrixWorld), gE.getWorldPosition(V()));
+  if (!ray.ray.intersectPlane(moonPlane, moonHit)) return; // pohled přesně z boku: dráha je čára
+  gE.worldToLocal(moonHit); const d = ((Math.atan2(-moonHit.z, moonHit.x) - moonPhi(simMs)) % TAU + TAU + Math.PI) % TAU - Math.PI; // kratší cestou
+  simMs += d / TAU * SYN; $('#when').value = '';
+}
+renderer.domElement.addEventListener('pointerdown', e => {
+  if (L.id !== 'mesic' || tr || ecl || focus || !moonPivot.visible) return;
+  const p = moon.getWorldPosition(V()).project(camera); if (p.z > 1 || Math.hypot((p.x + 1) / 2 * W - e.clientX, (1 - p.y) / 2 * H - e.clientY) > 34) return;
+  moonDrag = moonDragged = true; controls.enabled = false; playing = false; syncPlay(); renderer.domElement.setPointerCapture(e.pointerId);
+}, true); // dřív než ovládání kamery, aby se scéna při tažení neotáčela
+renderer.domElement.addEventListener('pointermove', e => { if (moonDrag) moonPull(e); });
+for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, () => { if (moonDrag) { moonDrag = false; controls.enabled = true; } });
+label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !moonDragged && !focus && !ecl, null, 'reg');
+
 renderer.domElement.addEventListener('dblclick', e => {
   if (tr || focus || L.id === 'obloha' || L.id === 'mapa') return;
   ray.setFromCamera({ x: e.clientX / W * 2 - 1, y: 1 - e.clientY / H * 2 }, camera);
