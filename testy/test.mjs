@@ -401,6 +401,7 @@ try {
   await touch('touchStart', [[195, ty]]); for (let k = 1; k <= 8; k++) { await touch('touchMove', [[195 + k * 15, ty]]); await sleep(16); } await touch('touchEnd', []); await sleep(400);
   check('tažení prstem otáčí pohledem', await ev('camera.position.toArray().join()') !== pos0);
   { // jmenovky na dotykovém displeji dotyk propouštějí (tažení přes ně otáčí), ťuknutí na ně ale funguje
+    await until("!tr && [...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent === 'Saturn')", 8000); await sleep(400); // dotyk během přeletu se záměrně ignoruje
     const pt = await ev("(() => { const e = [...document.querySelectorAll('.lbl')].find(e => !e.hidden && e.textContent === 'Saturn'), r = e && e.getBoundingClientRect(); return r ? [r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(e).pointerEvents] : null; })()");
     if (pt) { await touch('touchStart', [[pt[0], pt[1]]]); await touch('touchEnd', []); }
     check('ťuknutí prstem na jmenovku přiletí k planetě', !!pt && pt[2] === 'none' && await until("__t.focus === 'Saturn'", 3000), JSON.stringify(pt)); await ev("document.querySelector('#close').click()"); await sleep(1500);
