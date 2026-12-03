@@ -1,6 +1,6 @@
 // Místo: sopky. Krok = { view, text, run, keep }.
 export default {
-  slug: 'sopky', ico: '🌋', group: 'Pod povrchem a nad hlavou', thumb: 1, title: 'Sopky: kde na Zemi jsou a proč soptí',
+  slug: 'sopky', ico: '🌋', group: 'Pod povrchem', thumb: 1, title: 'Sopky: kde na Zemi jsou a proč soptí',
   perex: 'Sopka je místo, kde se roztavená hornina z hlubin dostává na povrch. Na Zemi je asi 1 350 sopek, které mohou být činné, a většina z nich leží na hranicích litosférických desek, mnoho kolem Tichého oceánu.',
   sections: [
     { h: 'Magma a láva', p: [

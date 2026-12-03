@@ -9,6 +9,7 @@ function frame(now) {
   // kde čas nic neukazuje (výseč Země, planety v řadě, mapa bez dne a noci, pásem a stanice), lišta času se schová a čas stojí
   const notime = L.id === 'rez' || sizes || L.id === 'mapa' && !(lay.noc || lay.pasma || lay.issNow); if (notime !== noTime) document.body.classList.toggle('notime', noTime = notime);
   if (playing && !tr && !notime) { simMs += dt * 1000 * rate; simT += dt * Math.min(4, rate / RATES[L.def || 3]); } // simT pohání jen ozdobné otáčení
+  syncLift();
   if (ecl && eclAt && simMs >= eclAt) { simMs = eclAt; eclAt = 0; playing = false; syncPlay(); }
   days = (simMs - Y0) / 864e5; // dny od začátku roku 2026 v UTC
   // otočení za tento snímek podle skutečné periody; nad pár otáček za vteřinu by z tělesa byla šmouha, proto strop

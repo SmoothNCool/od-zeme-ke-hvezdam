@@ -1,6 +1,6 @@
 // Příběh kapitoly 5, Měsíc. Krok = { view, text, run, keep }.
 export default {
-  slug: 'mesic', ico: '🌙', group: 'Měsíc', kap: 5, thumb: 0, title: 'Měsíc: nejbližší soused Země',
+  slug: 'mesic', ico: '🌙', group: 'Měsíc', kap: 6, thumb: 0, title: 'Měsíc: nejbližší soused Země',
   perex: 'Měsíc je jediná přirozená družice Země a jediné cizí těleso, na kterém stáli lidé. Je od nás průměrně 384 400 km daleko a k Zemi má obrácenou stále stejnou stranu.',
   sections: [
     { h: 'Jak je Měsíc daleko a jak je velký', p: [

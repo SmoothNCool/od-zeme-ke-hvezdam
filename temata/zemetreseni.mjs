@@ -1,6 +1,6 @@
 // Místo: zemětřesení a litosférické desky. Krok = { view, text, run, keep }.
 export default {
-  slug: 'zemetreseni', ico: '🌐', group: 'Pod povrchem a nad hlavou', thumb: 1, title: 'Zemětřesení a litosférické desky: proč se Země třese',
+  slug: 'zemetreseni', ico: '🌐', group: 'Pod povrchem', thumb: 1, title: 'Zemětřesení a litosférické desky: proč se Země třese',
   perex: 'Pevný povrch Země je rozlámaný na desky, které se velmi pomalu pohybují. Tam, kde se desky stýkají, se hromadí napětí. Když se náhle uvolní, zem se zatřese.',
   sections: [
     { h: 'Co jsou litosférické desky', p: [

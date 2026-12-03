@@ -532,3 +532,36 @@ select.pill option{color:#10131c;background:#fff}
 /* čas jen tam, kde něco ukazuje; hodiny jsou v liště, v kartě se neopakují */
 body.notime #play,body.notime #speedL,body.notime #now,body.notime #when2{display:none}
 #card #clock{display:none!important}
+/* výtah: obrázek zastávky přes celou obrazovku, velký údaj hloubky nebo výšky, výškoměr se zastávkami */
+#vytah{position:fixed;inset:0;overflow:hidden;background:#02060c;touch-action:none}
+#vytah[hidden]{display:none}
+#vytah img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .7s,filter .7s}
+#vytah img.on{opacity:1;transform:none;filter:none}
+#vytah img.above{transform:translateY(-9%);filter:blur(10px)}
+#vytah img.below{transform:translateY(9%);filter:blur(10px)}
+#vyShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,6,12,.6),rgba(2,6,12,0) 40%,rgba(2,6,12,0) 62%,rgba(2,6,12,.66)),linear-gradient(rgba(2,6,12,.5),rgba(2,6,12,0) 22%)}
+#vyHud{position:absolute;left:18px;top:calc(104px + env(safe-area-inset-top,0px));text-shadow:0 0 14px #02060c,0 0 5px #02060c}
+#vyHud b{display:block;font:700 clamp(30px,4.2vw,50px)/1 var(--display);letter-spacing:-.02em}
+#vyHud span{display:block;margin-top:6px;font:600 13.5px var(--data);color:var(--sun);text-transform:uppercase;letter-spacing:.04em;max-width:46ch}
+#vyAlt{position:absolute;right:78px;top:calc(64px + env(safe-area-inset-top,0px));bottom:74px;display:flex;flex-direction:column;justify-content:space-between;padding-left:14px;border-left:5px solid rgba(60,220,255,.35);border-radius:3px}
+#vyAlt button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;color:#dcebf3;font:700 12.5px var(--body);text-shadow:0 0 6px #02060c,0 0 3px #02060c;cursor:pointer;text-align:left;position:relative}
+#vyAlt button::before{content:"";position:absolute;left:-17px;width:11px;height:2px;background:#9fc3d3}
+#vyAlt em{font:600 11px var(--data);font-style:normal;color:#9fc3d3;min-width:74px}
+#vyAlt button:hover span{color:var(--sun)}
+#vyAlt button.now span{background:var(--sun);color:var(--sun-ink);padding:4px 9px;border-radius:8px;font:700 13.5px var(--display);text-shadow:none}
+#vyAlt button.now em{color:var(--sun)}#vyAlt button.now::before{background:var(--sun);width:15px;height:3px;left:-19px}
+body.lift #labels,body.lift #sunHint,body.lift #spot{display:none}
+body.lift #zin,body.lift #zout,body.lift #center{display:none}
+body.tour #vyAlt{display:none}
+@media (max-width:700px){
+  #vyHud{top:calc(56px + env(safe-area-inset-top,0px));left:14px}
+  #vyAlt{right:8px;top:calc(60px + env(safe-area-inset-top,0px));bottom:calc(var(--dockH,140px) + 70px);padding-left:8px;border-left-width:3px}
+  #vyAlt button span,#vyAlt em{display:none}#vyAlt button{width:14px;height:14px}#vyAlt button::before{left:-10px;width:14px}
+  #vyAlt button.now span{display:block;position:absolute;right:22px;white-space:nowrap;font-size:12px}
+}
+#vyNext{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+body.lift #pribeh{background:var(--chip);color:var(--ink);border-color:var(--line)}
+@media (max-width:700px){#vyHud{top:calc(96px + env(safe-area-inset-top,0px))}#vyAlt{top:calc(100px + env(safe-area-inset-top,0px))}body.notime #ctl{display:none}}
+@media (max-width:700px){body.lift #card.min #txt{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.4;margin:2px 0 8px}}
+#vyAlt em{min-width:96px}
+body.lift #card.min #txt{-webkit-line-clamp:7}

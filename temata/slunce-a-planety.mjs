@@ -1,6 +1,6 @@
 // Příběh kapitoly 6, Slunce a planety. Krok = { view, text, run, keep }.
 export default {
-  slug: 'slunce-a-planety', ico: '☀️', group: 'Slunce a planety', kap: 6, thumb: 0, title: 'Sluneční soustava: Slunce a osm planet',
+  slug: 'slunce-a-planety', ico: '☀️', group: 'Slunce a planety', kap: 7, thumb: 0, title: 'Sluneční soustava: Slunce a osm planet',
   perex: 'Sluneční soustavu tvoří jedna hvězda, osm planet, trpasličí planety, stovky měsíců a nespočet menších těles. Čtyři vnitřní planety jsou kamenné, čtyři vnější jsou obři z plynu a ledu.',
   sections: [
     { h: 'Slunce uprostřed', p: [

@@ -40,12 +40,14 @@ const tourTap = text => { const e = [...document.querySelectorAll('.lbl')].find(
 // co smí kroky témat v aplikaci dělat
 // režimy, které krok průvodce zapnul, se s dalším krokem a na konci zase vypnou
 const tourLays = []; let tourFx = false, tourSpeed = false, tourStop = false;
-function tourClean() { rocketOff(); if (tourStop) { tourStop = false; playing = !reduced; syncPlay(); } if (cutReal) toggleCutReal(); if (tourSpeed) { tourSpeed = false; $('#speed').value = L.id === 'mapa' ? 0 : L.def || 3; } if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
+function tourClean() { rocketOff(); liftTour = false; if (tourStop) { tourStop = false; playing = !reduced; syncPlay(); } if (cutReal) toggleCutReal(); if (tourSpeed) { tourSpeed = false; $('#speed').value = L.id === 'mapa' ? 0 : L.def || 3; } if (tourFx) { tourFx = false; simMs = Date.now(); } if (ecl) endEclipse(); if (sizes) toggleSizes(); if (quakesOn) toggleQuakes(); while (tourLays.length) setLay(tourLays.pop(), 0); }
 const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes: () => { if (!sizes) toggleSizes(); }, exo: () => showExo(), quakes: () => { if (!quakesOn) toggleQuakes(); }, lay: k => { if (!lay[k]) { tourLays.push(k); setLay(k, 1); } }, iss: () => issNow && tourTap('Vesmírná stanice teď'), night: () => goNight(), fx: key => { tourFx = true; startFx(key); },
   // cesta časem v kapitole Počátek: doletí na zastávku (0 = velký třesk, 1 = dnes)
   // přepne kapitolu, když jich jeden pohled sdílí víc (dráhy družic, skutečné vzdálenosti, cesta časem)
   // start rakety ve výseči atmosféry: výška v km, orbit = na dráze letí do strany
   rocket: (km, orbit) => rocketFly(km, orbit),
+  // výtah zastaví na zastávce (d… = Pod povrchem, u… = Nad hlavou)
+  lift: id => { liftTour = true; TEMA_API.kap(id[0] === 'd' ? 'pod-povrchem' : 'nad-hlavou'); syncLift(); liftGo(liftStops().findIndex(s => s.id === id)); },
   // zastaví čas na daném dni letošního roku (měsíc od nuly), třeba na slunovratu
   date: (m, d) => { tourStop = true; simMs = Date.UTC(new Date(simMs).getUTCFullYear(), m, d, 11); playing = false; syncPlay(); },
   // natočí mapu na místo (zeměpisná šířka, délka, odstup)
@@ -88,8 +90,8 @@ function tourRun() {
 }
 // ask = po posledním kroku nabídnout, co dál (znovu, článek, zpět do výpravy)
 function tourAsk() { clearTimeout(tour.timer); clearInterval(tour.wait); controls.autoRotate = false; $('#tourT').textContent = 'To je konec průvodce.'; $('#tour').classList.add('done'); $('#tourOn').focus(); }
-function startTour(steps, onEnd, ask, n0 = 0) { if (tour) return; edge = false; tour = { steps, onEnd, ask, from: kapI, off: simMs - Date.now(), speed: $('#speed').value }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(n0); }
-function endTour() { edge = false;
+function startTour(steps, onEnd, ask, n0 = 0) { if (tour) return; edge = false; liftTour = false; tour = { steps, onEnd, ask, from: kapI, off: simMs - Date.now(), speed: $('#speed').value }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(n0); }
+function endTour() { edge = false; liftTour = false;
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); const done = tour.onEnd, t0 = tour; tour = null;
   controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done'); resize(); tourClean(); closeAll();
   simMs = Date.now() + t0.off; $('#speed').value = t0.speed; // čas a jeho rychlost se vrátí tam, kde byly před průvodcem

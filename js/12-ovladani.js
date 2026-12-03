@@ -4,8 +4,9 @@
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
   { slug: 'domov', name: 'Domov', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa', 'Roční období'] }, // zeměkoule se dnem a nocí zůstává jako pohled pro průvodce, záložku nemá: den a noc je vrstva mapy
-  { slug: 'pod-povrchem', name: 'Pod povrchem a nad hlavou', far: '6 371 km do středu Země, 100 km k hranici vesmíru', short: 'Pod povrchem', views: ['rez'] },
+  { slug: 'pod-povrchem', name: 'Pod povrchem', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'obloha', name: 'Obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
+  { slug: 'nad-hlavou', name: 'Nad hlavou', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'obezna-draha', name: 'Oběžná dráha', far: '400 km nad domovem', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
   { slug: 'mesic', name: 'Měsíc', far: '384 400 km od domova', views: ['mesic'] },
   { slug: 'slunce-a-planety', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
@@ -41,7 +42,7 @@ KAP.forEach((k, i) => {
 KAP[0].tabs.forEach((t, j) => { const v = KAP[0].views[j]; $('#sub').append(Object.assign(pill(t, () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })); });
 function goKap(i, push = true) {
   if (tr) return;
-  leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); liftOff = false; const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
   if (push && (i !== from || !location.hash) && !document.body.dataset.tema) history.pushState(null, '', '#' + k.slug); // tlačítko zpět v prohlížeči se vrací po kapitolách
   if (k.slug === 'pocatek' && !reduced) era = 0; // přílet rovnou do žáru počátku, ne do dnešního vesmíru
   if (LV[v] === L) { setLevel(v, true); flyTo = home0(); } else go(v);

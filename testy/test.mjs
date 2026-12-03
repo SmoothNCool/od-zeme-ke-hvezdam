@@ -101,7 +101,7 @@ try {
   check('vypnutí vrstvy vrátí kartu i rychlost', await title() === 'Země a Měsíc' && (await shown('.lbl.sky')).length === 0 && await ev("document.querySelector('#speed').value") === '2');
   await ev("document.querySelector('#lays [data-lay=iss]').click()"); await sleep(300);
   check('vypnutá vesmírná stanice nemá jmenovku', !(await shown('.lbl')).includes('Vesmírná stanice')); await ev("__t.setLay('iss', 1)");
-  await go('rez'); await sleep(600);
+  await go('rez'); await ev('liftOff = true, syncLift()'); await sleep(600); // kapitola začíná výtahem, tyhle kontroly patří celému řezu Zemí
   const airNames = await shown('.lbl');
   check('průřez ukazuje vrstvy atmosféry', ['Troposféra', 'Stratosféra', 'Mezosféra', 'Termosféra', 'Exosféra'].every(n => airNames.some(t => t.startsWith(n + '\n'))), airNames.join(', ')); await shot('22-atmosfera');
   await tapLabel('Stratosféra\n12 až 50 km'); check('karta vrstvy atmosféry', await title() === 'Stratosféra' && await ev("document.querySelectorAll('#facts > div').length") === 3);
@@ -365,14 +365,14 @@ try {
 
   section('Rám výpravy a scény v měřítku');
   await ev("document.querySelector('#kap-mesic').click()"); check('přílet do kapitoly ukáže titulek se vzdáleností od domova', await until("!tr && !document.querySelector('#arrive').hidden && document.querySelector('#arrive b').textContent === 'Měsíc' && document.querySelector('#arrive span').textContent === '384 400 km od domova'", 12000));
-  check('karta má nadtitulek kapitoly a tlačítko Další', await ev("document.querySelector('#kick').textContent === 'Kapitola 5 · Měsíc' && document.querySelector('#dalsi').textContent.startsWith('Další: ')"));
+  check('karta má nadtitulek kapitoly a tlačítko Další', await ev("document.querySelector('#kick').textContent === 'Kapitola 6 · Měsíc' && document.querySelector('#dalsi').textContent.startsWith('Další: ')"));
   const hist0 = await ev('history.length'); await ev("document.querySelector('#dalsi').click()"); await until("!tr && __t.level === 'soustava'", 12000);
   check('změna kapitoly je krok v historii prohlížeče', await ev('history.length') === hist0 + 1 && await ev('location.hash') === '#slunce-a-planety');
   await ev('history.back()'); check('zpět v prohlížeči vrátí předchozí kapitolu', await until("!tr && __t.level === 'mesic' && location.hash === '#mesic'", 12000));
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečná vzdálenost').click()"); check('skutečná vzdálenost Měsíce: Měsíc se odsune na 60 poloměrů Země', await until('moon.position.x > 59 && moonRing.scale.x > 11.9', 9000) && await title() === 'Skutečná vzdálenost Měsíce');
   await ev("document.querySelector('#close').click()"); check('zavření karty vrátí Měsíc do modelu', await until('!moonFar && moon.position.x < 5.2', 9000));
   await tapLabel('Měsíc'); check('k Měsíci jde přiletět', await until("__t.focus === 'Měsíc' && __t.dist < 4", 6000)); await ev("document.querySelector('#close').click()"); await sleep(1200);
-  await ev("document.querySelector('#kap-pod-povrchem').click()"); await until("!tr && __t.level === 'rez'", 12000); await sleep(600);
+  await ev("document.querySelector('#kap-pod-povrchem').click()"); await until("!tr && __t.level === 'rez'", 12000); await ev('liftOff = true, syncLift()'); await sleep(600);
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečný poměr vrstev').click()"); check('skutečný poměr vrstev smrští kůru a atmosféru', await until('cutK === 1 && Math.abs(cutMapR(5.8) - 4.809) < .001 && Math.abs(cutMapR(1.2) - .92) < .001', 6000));
   await ev("document.querySelector('#close').click()"); check('zavření vrátí roztaženou výseč', await until('cutK === 0 && !cutReal', 6000));
   await ev("document.querySelector('#kap-slunce-a-planety').click(); (function w() { if (tr) return setTimeout(w, 150); setEdge(true); })()"); await until("!tr && distK === 1", 14000);
@@ -438,12 +438,12 @@ try {
 
   section('Úvod, prohlídka a adresa')
   await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
-  check('bez odkazu na pohled se ukáže atlas výpravy s devíti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 9"));
+  check('bez odkazu na pohled se ukáže atlas výpravy s deseti kapitolami', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && document.querySelectorAll('#intro nav a[href^=\"temata/\"]').length === 10"));
   await shot('43-uvod');
-  await ev("document.querySelectorAll('#intro nav a')[4].click()");
+  await ev("document.querySelectorAll('#intro nav a')[5].click()");
   check('karta v atlasu otevře kapitolu a adresa ji drží', await until("__t.level === 'mesic' && location.hash === '#mesic' && document.querySelector('#intro').hidden && document.querySelector('#levels [aria-current]').id === 'kap-mesic'", 9000));
   await sleep(1300); await ev("location.hash = '#okraj-soustavy'"); // stará adresa zrušené kapitoly otevře Planety v režimu Okraj soustavy
-  check('stará adresa Okraje soustavy otevře Planety se skutečnými vzdálenostmi', await until("__t.level === 'soustava' && location.hash === '#slunce-a-planety' && KAP.length === 9 && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
+  check('stará adresa Okraje soustavy otevře Planety se skutečnými vzdálenostmi', await until("__t.level === 'soustava' && location.hash === '#slunce-a-planety' && KAP.length === 10 && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
   check('Okraj soustavy je režim v podmenu planet a nabízí průvodce', await ev("!document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
   await ev("document.querySelector('#brand').click()");
   check('tlačítko Úvod otevře atlas s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Slunce a planety' && document.querySelector('#intro nav a.now b').textContent === 'Slunce a planety'"));
@@ -486,6 +486,21 @@ try {
   await ev("document.querySelector('#kap-galaxie').click()"); check('krok v liště zavře stránku místa a přeletí do kapitoly', await until("__t.level === 'galaxie' && location.pathname === '/' && location.hash === '#galaxie' && document.querySelector('#clanek').hidden", 9000)); await sleep(1300);
   check('na širokém displeji je hlavní navigace se jménem, Tématy a Hrami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && getComputedStyle(document.querySelector('#navTopics')).display !== 'none' && getComputedStyle(document.querySelector('#topicsB')).display === 'none'"));
   await ev("document.querySelector('#navGames').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
+
+  section('Výtah: Pod povrchem a Nad hlavou');
+  await ev("document.querySelector('#kap-pod-povrchem').click()"); check('kapitola Pod povrchem začíná výtahem na povrchu', await until("!tr && inLift() && !document.querySelector('#vytah').hidden && vy.dir === 'dolu' && vy.i === 0 && document.querySelector('#vyA').naturalWidth > 500", 12000));
+  await ev("document.querySelector('#vyNext').click()"); await sleep(1500);
+  check('tlačítko Hlouběji sjede o zastávku a vymění obrázek, údaj i kartu', await ev("vy.i === 1 && document.querySelector('#ttl').textContent === VYTAH.dolu[1].name && document.querySelector('#vyHud b').textContent === VYTAH.dolu[1].at && document.querySelector('#' + vy.top).getAttribute('src').endsWith('d1.jpg') && document.querySelector('#kick').textContent.includes('zastávka 2 z ' + VYTAH.dolu.length)"));
+  await ev("document.querySelector('#vyAlt button[data-i=\"6\"]').click()"); await sleep(1500);
+  check('výškoměr skočí na zastávku', await ev("vy.i === 6 && document.querySelector('#vyAlt button.now').dataset.i === '6'"));
+  check('každá zastávka má obrázek a text', await ev("Promise.all([...VYTAH.dolu, ...VYTAH.nahoru].map(s => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 500 && s.txt.length > 40 && s.facts.length > 0); i.onerror = () => r(false); i.src = 'tex/vytah/' + s.id + '.jpg'; }))).then(a => a.every(Boolean))"));
+  await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Co se kde těží').click()"); await sleep(400);
+  check('karta Co se kde těží', await title() === await ev('VYTAH.tezba.name') && await ev("document.querySelectorAll('#facts dt').length") >= 6, await title());
+  await ev('goBack()'); await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Celý řez Zemí').click()"); await sleep(600);
+  check('Celý řez Zemí schová výtah a nabídne cestu zpět', await ev("document.querySelector('#vytah').hidden && [...document.querySelectorAll('#acts button')].some(b => b.textContent === '← Zpět do výtahu')"));
+  await ev("document.querySelector('#kap-nad-hlavou').click()"); check('kapitola Nad hlavou jede nahoru a má vlastní adresu', await until("!tr && inLift() && vy.dir === 'nahoru' && vy.i === 0 && location.hash === '#nad-hlavou' && document.querySelector('#vyAlt button').dataset.i === String(VYTAH.nahoru.length - 1)", 12000));
+  await ev("openTopic('nad-hlavou', true)"); check('průvodce Nad hlavou jede výtahem', await until("tour && inLift() && vy.dir === 'nahoru'", 9000)); await ev('tourStep(3)'); await sleep(1200); check('krok průvodce zastaví na své zastávce', await ev('vy.i > 0'));
+  await ev('endTour(); closeTopic()'); await sleep(500);
 
   section('Článek místa');
   await ev("openTopic('cerne-diry')"); await until("document.querySelector('#clanek .hero img')", 8000);
