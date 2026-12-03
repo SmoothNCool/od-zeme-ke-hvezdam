@@ -61,5 +61,10 @@ export default {
     ['Deepest open pit mine (Guinness World Records)', 'https://www.guinnessworldrecords.com/world-records/383096-deepest-open-pit-mine'],
     ['De Beers Venetia Underground Project celebrates first production (Mining Indaba)', 'https://miningindaba.com/articles/De-Beers-US2-2-billion-Venetia-Underground-Project-celebrates-first-production'],
     ['Finální studie proveditelnosti těžby lithia na Cínovci (ČEZ, tisková zpráva)', 'https://www.cez.cz/cs/pro-media/tiskove-zpravy/finalni-studie-proveditelnosti-je-hotova.-potvrdila-ze-projekt-tezby-a-zpracovani-lithia-je-realizovatelny.-do-konce-roku-bude-podana-eia-230492'],
+    ['Ground Water (USGS, General Interest Publication)', 'https://pubs.usgs.gov/gip/gw/gw_a.html'],
+    ['How Ground Water Occurs (USGS, General Interest Publication)', 'https://pubs.usgs.gov/gip/gw/how_a.html'],
+    ['Where is Earth\'s Water?, tabulka rozdělení vody na Zemi (USGS)', 'https://www.usgs.gov/water-science-school/science/where-earths-water'],
+    ['The Water Cycle, tabulka rozdělení vody na Zemi podle Gleicka 1996 (NASA Earth Observatory)', 'https://science.nasa.gov/earth/earth-observatory/the-water-cycle/'],
+    ['Geologická encyklopedie, heslo voda, definice zvodně (Česká geologická služba)', 'https://app.geology.cz/encyklopedie/term.pl?voda'],
   ],
 };

@@ -112,6 +112,15 @@
   "thumb": 0
  },
  {
+  "slug": "kolobeh-vody",
+  "ico": "💧",
+  "group": "Nad hlavou",
+  "title": "Koloběh vody: cesta kapky z moře do mraků a zpátky",
+  "perex": "Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.",
+  "img": "temata/nahledy/kolobeh-vody.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "start-rakety",
   "ico": "🚀",
   "group": "Nad hlavou",

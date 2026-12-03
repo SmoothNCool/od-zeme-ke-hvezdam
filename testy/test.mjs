@@ -500,6 +500,13 @@ try {
   await ev('goBack()'); await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Celý řez Zemí').click()"); await sleep(600);
   check('Celý řez Zemí schová výtah a nabídne cestu zpět', await ev("document.querySelector('#vytah').hidden && [...document.querySelectorAll('#acts button')].some(b => b.textContent === '← Zpět do výtahu')"));
   await ev("document.querySelector('#kap-nad-hlavou').click()"); check('kapitola Nad hlavou jede nahoru a má vlastní adresu', await until("!tr && inLift() && vy.dir === 'nahoru' && vy.i === 0 && location.hash === '#nad-hlavou' && document.querySelector('#vyAlt button').dataset.i === String(VYTAH.nahoru.length - 1)", 12000));
+  await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Druhy mraků').click()"); await sleep(400);
+  check('karta Druhy mraků má deset druhů a zastávky u mraků', await title() === 'Druhy mraků' && await ev("document.querySelectorAll('#facts dt').length") === 10 && await ev("document.querySelectorAll('#chipsB button').length") === 4, await title());
+  await ev('goBack()');
+  await ev("openTopic('kolobeh-vody', true)"); check('průvodce Koloběh vody začíná na mapě', await until("tour && __t.level === 'mapa'", 9000));
+  await ev('tourStep(3)'); check('koloběh vody: bouřkový mrak ve výtahu nahoru', await until("inLift() && vy.dir === 'nahoru' && liftStops()[vy.i].id === 'uc4'", 9000));
+  await ev('tourStep(6)'); check('koloběh vody: podzemní voda ve výtahu dolů', await until("inLift() && vy.dir === 'dolu' && liftStops()[vy.i].id === 'dw'", 9000));
+  await ev('endTour(); closeTopic()'); await sleep(500); await ev("document.querySelector('#kap-nad-hlavou').click()"); await until("!tr && inLift() && vy.dir === 'nahoru'", 9000);
   await ev("openTopic('nad-hlavou', true)"); check('průvodce Nad hlavou jede výtahem', await until("tour && inLift() && vy.dir === 'nahoru'", 9000)); await ev('tourStep(3)'); await sleep(1200); check('krok průvodce zastaví na své zastávce', await ev('vy.i > 0'));
   await ev('endTour(); closeTopic()'); await sleep(500);
 

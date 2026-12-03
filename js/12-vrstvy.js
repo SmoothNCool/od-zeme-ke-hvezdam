@@ -120,7 +120,7 @@ const orbMark = (key, parent, x, y, z) => { const o = new THREE.Object3D(); o.po
   const g = [], R = ORB_R(35786); for (let i = 0; i < 36; i++) g.push(Math.cos(i / 36 * TAU) * R, 0, Math.sin(i / 36 * TAU) * R);
   geoG.add(orbDot(g, 0xffd27a, .38)); orbG.add(ring(R, 0x8a6a2a));
   // tři družice mají čáru k místu na rovníku, nad kterým visí; čára se točí se Zemí, takže je vidět, že družice nad tím místem zůstává
-  for (const i of [3, 15, 27]) { const a = i / 36 * TAU, c = Math.cos(a), sn = Math.sin(a); geoG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(c, 0, sn), V(c * R, 0, sn * R)]), new THREE.LineBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .7 })), orbDot([c * R, 0, sn * R], 0xfff2c4, .7)); } orbMark('geo', orbG, -R * .72, 0, -R * .72);
+  for (const i of [3, 15, 27]) { const a = i / 36 * TAU, c = Math.cos(a), sn = Math.sin(a); geoG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(c, 0, sn), V(c * R, 0, sn * R)]), new THREE.LineBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .7 })), orbDot([c * R, 0, sn * R], 0xfff2c4, .7)); } orbMark('geo', orbG, R * .5, 0, -R * .87);
   // navigační družice GPS: šest drah skloněných o 55°, v modelu na každé čtyři družice, oběh za půl dne
   for (let k = 0; k < 6; k++) {
     const node = new THREE.Group(), inc = new THREE.Group(), piv = new THREE.Group(), R2 = ORB_R(20200), p = [];
