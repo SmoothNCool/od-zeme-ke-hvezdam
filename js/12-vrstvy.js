@@ -162,7 +162,7 @@ if (window.DRUZICE) {
   const D = DRUZICE, by = id => SATS.find(s => s.id === id);
   if (D.prehled) { ORBIT_CARD.txt = D.prehled.txt; ORBIT_CARD.facts = D.prehled.facts.concat(ORBIT_CARD.facts); }
   if (by('gps')) Object.assign(ORB_INFO.nav, { txt: by('gps').txt, facts: by('gps').facts });
-  ORBIT_CARD.note = 'Dráhy jsou ve správném měřítku k Zemi, družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Přibliž si Zemi a uvidíš jména družic na nízkých drahách. Měsíc je ve stejném měřítku devětkrát dál než vnější kroužek: oddal si pohled, nebo ťukni na Ukázat Měsíc.';
+  ORBIT_CARD.note = 'Dráhy jsou ve správném měřítku k Zemi, družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Přibliž si Zemi a uvidíš jména družic na nízkých drahách. Měsíc je tu jen kulisa: ve stejném měřítku by byl devětkrát dál než vnější kroužek.';
   ORBIT_CARD.chips = [['Vesmírná stanice', orbIss], ...SATS.filter(s => s.id !== 'iss' && s.id !== 'gps').map(s => [s.name, () => showInfo(satCard(s))]), ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])])].concat(D.smeti ? [[D.smeti.title, () => showInfo({ name: D.smeti.title, txt: D.smeti.txt, facts: D.smeti.facts, note: 'Smetí model neukazuje.' })]] : [], [['Jak se sem raketa dostane', () => openTopic('start-rakety')]]);
 }
 // co která barva a čára ve scéně znamená
@@ -171,9 +171,7 @@ const ORB_LEGEND = [['#bfe4ff', 'drobné tečky u Země: družice na nízkých d
 const inOrb = () => KAP[kapI].slug === 'obezna-draha' && L.id === 'zeme';
 // v kapitole Oběžná dráha jsou vidět dráhy družic a Měsíc se schová, v měřítku drah by byl daleko mimo záběr
 function orbSync() { const on = inOrb(); home.visible = KAP[kapI].slug === 'domov'; // červená tečka domova patří jen do kapitoly Domov
-  iss.scale.setScalar(on ? 2.6 : 1); orbG.visible = geoG.visible = on; $('#moonView').hidden = L.group !== gE || on;
-  // Měsíc tu je ve skutečné vzdálenosti jako všechno ostatní, proto jde pohled oddálit mnohem dál než jinde u Země
-  const z = LV.find(l => l.id === 'zeme'); z.max = on ? 175 : 30; if (L === z) controls.maxDistance = z.max; }
+  iss.scale.setScalar(on ? 2.6 : 1); orbG.visible = geoG.visible = on; moonRing.visible = !on; $('#moonView').hidden = L.group !== gE || on; }
 function stepOrb(turn) { if (orbG.visible) for (const [g, T] of orbTurn) g.rotation.y += turn(T, 1.2); }
 
 /* ---------- start rakety ve výseči atmosféry: raketa stoupá po ose výseče do zadané výšky, na oběžné dráze letí do strany ---------- */
@@ -204,16 +202,17 @@ function stepRocket(dt) {
 }
 
 /* ---------- skutečná vzdálenost Měsíce: model má Měsíc blízko, tlačítko ho odsune na 30 průměrů Země ---------- */
-const MOON_REAL = 60.3 / MOON_D, moonMarks = []; let moonFar = false, moonK = 0;
+const MOON_ORB = (13 / MOON_D - 1) / (60.3 / MOON_D - 1), MOON_REAL = 60.3 / MOON_D, moonMarks = []; let moonFar = false, moonK = 0;
 const MOON_FAR_CARD = { name: 'Skutečná vzdálenost Měsíce', txt: 'Takhle daleko je Měsíc doopravdy. Mezi Zemi a Měsíc by se vešlo třicet Zemí vedle sebe. I světlu trvá cesta přes sekundu.', note: 'Velikost Země a Měsíce i jejich vzdálenost jsou teď ve stejném měřítku.', facts: [['Průměrná vzdálenost', '384 400 km'], ['Světlo ji uletí', 'asi za 1,3 sekundy'], ['Raketou (Apollo)', '3 dny']], onClose: () => { if (moonFar) toggleMoonFar(); } };
 function toggleMoonFar() {
   if (ecl) endEclipse(); unfocus(); moonFar = !moonFar;
   if (moonFar) { showInfo(MOON_FAR_CARD); flyTo = { pos: V(0, 55, 150), target: V() }; } else { if (info === MOON_FAR_CARD) { info = null; card(baseCard()); $('#back').hidden = true; } flyTo = home0(); acts(); }
 }
 function stepMoonFar(dt) {
-  const to = moonFar && L.id === 'mesic' || inOrb() ? 1 : 0; if (moonK === to) return;
+  // u drah družic je Měsíc jen kulisa kus za vnějším kroužkem; ve skutečném měřítku by byl devětkrát dál a skoro neviditelný
+  const to = moonFar && L.id === 'mesic' ? 1 : inOrb() ? MOON_ORB : 0; if (moonK === to) return;
   moonK += (to - moonK) * Math.min(1, dt * 1.4); if (Math.abs(to - moonK) < .002) moonK = to;
-  const f = 1 + (MOON_REAL - 1) * moonK; farSun.visible = moonK < .1; moon.position.x = MOON_D * f; moonRing.scale.setScalar(f); moonMarks.forEach(([o, p]) => o.position.copy(p).multiplyScalar(f));
+  const f = 1 + (MOON_REAL - 1) * moonK; farSun.visible = moonK < .2; moon.position.x = MOON_D * f; moonRing.scale.setScalar(f); moonMarks.forEach(([o, p]) => o.position.copy(p).multiplyScalar(f));
 }
 
 /* ---------- skutečný poměr vrstev Země: výseč je roztažená, tlačítko ji smrští na skutečné tloušťky ---------- */

@@ -21,7 +21,7 @@ function frame(now) {
   // ve 12:00 UTC míří ke Slunci nultý poledník; při čase po dnech a rychlejším by Země jen náhodně poskakovala, proto se ukazuje vždy v poledne našeho času
   earth.rotation.y = ((playing && !ecl && rate >= 86400 || moonDrag ? 11 / 24 : days % 1) - .5) * TAU - lean; stepSeasons();
   const phi = moonPhi(simMs);
-  moonPivot.rotation.y = phi; issPivot.rotation.y += turn(1 / 15.5, 1); stepOrb(turn); // stanice obletí Zemi 15,5krát za den
+  moonPivot.rotation.y = inOrb() ? .8 : phi; issPivot.rotation.y += turn(1 / 15.5, 1); stepOrb(turn); // stanice obletí Zemi 15,5krát za den
   moon.getWorldPosition(moonW);
   if (ecl === 'moon') {
     const s = moonW.x < 0 ? 1 - THREE.MathUtils.smoothstep(Math.hypot(moonW.y, moonW.z), .7, 1.25) : 0;

@@ -134,7 +134,7 @@ function acts() {
   if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
-  if (inOrb() && !info) { legendShow('Co je co', ORB_LEGEND); a.append(pill('Ukázat Měsíc', () => { flyTo = { pos: V(0, 55, 150), target: V() }; })); } // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
+  if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   if (L.id === 'obloha') skyActs(a);
   if (L.id === 'soustava' && game) a.append(...(game.over ? [pill('Další kolo', () => { game = { stars: 0, n: 0, first: 0 }; ask(); acts(); })] : []), pill('Konec hry', toggleGame, true));
