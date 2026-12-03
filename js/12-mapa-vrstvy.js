@@ -182,7 +182,7 @@ function loadVolcanoes() {
 const issDot = points([0, 0, 0], new THREE.PointsMaterial({ size: 26, sizeAttenuation: false, transparent: true, depthTest: false, map: canvasTex((cx, s) => { cx.fillStyle = '#fff'; cx.fillRect(s * .42, s * .3, s * .16, s * .4); cx.fillStyle = '#4f86ff'; cx.fillRect(s * .1, s * .4, s * .3, s * .2); cx.fillRect(s * .6, s * .4, s * .3, s * .2); }, 64) }));
 issDot.visible = false; gM.add(issDot);
 let issNow = null, issTimer = 0, issBusy = false;
-label('Vesmírná stanice teď', issDot, 0, () => L.id === 'mapa' && !!lay.issNow && !!issNow && front0(issDot), () => showInfo(issCard(true)), 'home');
+label('Vesmírná stanice', issDot, 0, () => L.id === 'mapa' && !!lay.issNow && !!issNow && front0(issDot), () => showInfo(issCard(true)), 'home');
 function issCard(fly) {
   if (fly && issNow) mapFly(issNow.latitude, issNow.longitude, 1.9);
   if (!issNow) return { name: 'Vesmírná stanice teď', txt: 'Zjišťuji, kde stanice právě je…', note: '', facts: [] };
@@ -212,14 +212,15 @@ const MAP_LAY_CARDS = {
     chips: volc.slice(0, 10).map(v => [v[0], () => { mapSelect({ lat: v[1], lon: v[2] }); showInfo(volcCard(v)); mapFly(v[1], v[2], 1.25); }]), chipsTitle: 'Soptily naposledy' }) : ({ name: 'Sopky', txt: 'Stahuji seznam sopek…', note: '', facts: [] }),
   issNow: () => issCard(true),
 };
+function legendShow(name, items) {
+  const lg = $('#legend'); lg.replaceChildren(); const h = document.createElement('strong'); h.textContent = name; lg.append(h);
+  for (const [col, text] of items) { const r = document.createElement('span'), sw = document.createElement('i'); sw.style.background = col; r.append(sw, text); lg.append(r); }
+  lg.hidden = false;
+}
 function mapLayCard(key) {
   const c = MAP_LAY_CARDS[key](); c.layer = key;
   showInfo(c); if (W <= 700) setMin(true); // na telefonu by rozbalená karta zakryla vrstvu, kterou právě zapnula
-  if (c.legend) { // legenda vrstvy pod nadpisem karty, stejně jako u barevné mapy
-    const lg = $('#legend'); lg.replaceChildren(); const h = document.createElement('strong'); h.textContent = c.name; lg.append(h);
-    for (const [col, text] of c.legend) { const r = document.createElement('span'), sw = document.createElement('i'); sw.style.background = col; r.append(sw, text); lg.append(r); }
-    lg.hidden = false;
-  }
+  if (c.legend) legendShow(c.name, c.legend); // legenda vrstvy pod nadpisem karty, stejně jako u barevné mapy
 }
 const setLay0 = setLay, FILLS = ['pasma', 'podnebi', 'lide'];
 setLay = (key, on) => { // stávající přepínání vrstev doplněné o vrstvy mapy

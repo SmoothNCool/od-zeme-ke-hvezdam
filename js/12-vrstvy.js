@@ -146,11 +146,34 @@ const orbIss = () => { flyTo = home0(); showInfo(Object.assign(issCard(false), {
 const ORBIT_CARD = { name: 'Oběžná dráha', txt: 'Kolem Země obíhá přes 15 000 fungujících družic. Většina létá nízko, do 2 000 km nad zemí, stejně jako vesmírná stanice. Navigační družice obíhají ve výšce kolem 20 000 km. Nejdál z nich je kroužek družic, které visí pořád nad stejným místem na Zemi.',
   note: 'Dráhy jsou ve správném měřítku k Zemi. Družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Měsíc tu chybí schválně: byl by devětkrát dál než vnější kroužek.',
   facts: [['Vesmírná stanice', 'asi 400 km nad zemí'], ['Navigační družice GPS', 'asi 20 200 km'], ['Geostacionární dráha', '35 786 km'], ['Měsíc', '384 400 km']],
-  chipsTitle: 'Co tu najdeš', chips: [['Vesmírná stanice teď', orbIss], ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])]), ['Jak se sem raketa dostane', () => openTopic('start-rakety')]] };
-[['leo', 'Nízké dráhy, do 2 000 km'], ['nav', 'Navigační družice, 20 200 km'], ['geo', 'Geostacionární dráha, 35 786 km']].forEach(([k, t]) => label(t, orbMarks[k], 0, () => orbG.visible, () => showInfo(ORB_INFO[k]), 'sky'));
+  chipsTitle: 'Co tu najdeš', chips: [['Vesmírná stanice', orbIss], ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])]), ['Jak se sem raketa dostane', () => openTopic('start-rakety')]] };
+// pojmenované družice (data/druzice.js, ověřené údaje): každá má dráhu ve skutečné výšce a sklonu a tečku, která obíhá skutečnou dobou; geostacionární visí nad svým poledníkem
+const SAT_COL = { 'lidé': 0xff8a5c, 'věda': 0xc9a6ff, 'internet': 0x7fd0ff, 'pozorování Země': 0x9be37a, 'navigace': 0x8ff0c8, 'počasí': 0xffd27a, 'televize': 0xffb0d8 };
+const SATS = window.DRUZICE && DRUZICE.druzice || [];
+const satCard = s => ({ name: s.title, txt: s.txt, facts: s.facts, sat: s.id, note: s.geo != null ? 'Družice je zvětšená. Visí nad rovníkem na ' + String(Math.abs(s.geo)).replace('.', ',') + '° ' + (s.geo < 0 ? 'západní' : 'východní') + ' délky a točí se spolu se Zemí.' : 'Dráha je ve správné výšce a sklonu, družice je zvětšená. Kde přesně na dráze právě je, model neukazuje.' });
+SATS.forEach((s, k) => {
+  if (s.id === 'iss' || s.id === 'gps') return; // stanice a dráhy GPS už ve scéně jsou
+  const col = SAT_COL[s.kind] || 0xffffff, mark = new THREE.Object3D();
+  if (s.geo != null) { mark.position.copy(latLon(0, s.geo)).multiplyScalar(ORB_R(35786)); geoG.add(mark, orbDot(mark.position.toArray(), col, .9), new THREE.Line(new THREE.BufferGeometry().setFromPoints([latLon(0, s.geo), mark.position]), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .7 }))); }
+  else { const node = new THREE.Group(), inc = new THREE.Group(), piv = new THREE.Group(), R = ORB_R(s.km); node.rotation.y = k * 1.3; inc.rotation.x = rad(s.inc); node.add(inc); inc.add(ring(R, col), piv); orbG.add(node); mark.position.set(R, 0, 0); piv.rotation.y = k * 2.1; piv.add(mark, orbDot([R, 0, 0], col, s.km < 2000 ? .16 : .5)); orbTurn.push([piv, s.min / 1440]); }
+  label(s.name, mark, 0, () => orbG.visible && camD < 40 && (s.km > 2000 || camD < 6), () => showInfo(satCard(s)), 'sky'); // jména družic těsně u Země až po přiblížení, jinak by se slila
+});
+if (window.DRUZICE) {
+  const D = DRUZICE, by = id => SATS.find(s => s.id === id);
+  if (D.prehled) { ORBIT_CARD.txt = D.prehled.txt; ORBIT_CARD.facts = D.prehled.facts.concat(ORBIT_CARD.facts); }
+  if (by('gps')) Object.assign(ORB_INFO.nav, { txt: by('gps').txt, facts: by('gps').facts });
+  ORBIT_CARD.note = 'Dráhy jsou ve správném měřítku k Zemi, družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Přibliž si Zemi a uvidíš jména družic na nízkých drahách. Měsíc je ve stejném měřítku devětkrát dál než vnější kroužek: oddal si pohled, nebo ťukni na Ukázat Měsíc.';
+  ORBIT_CARD.chips = [['Vesmírná stanice', orbIss], ...SATS.filter(s => s.id !== 'iss' && s.id !== 'gps').map(s => [s.name, () => showInfo(satCard(s))]), ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])])].concat(D.smeti ? [[D.smeti.title, () => showInfo({ name: D.smeti.title, txt: D.smeti.txt, facts: D.smeti.facts, note: 'Smetí model neukazuje.' })]] : [], [['Jak se sem raketa dostane', () => openTopic('start-rakety')]]);
+}
+// co která barva a čára ve scéně znamená
+const ORB_LEGEND = [['#bfe4ff', 'drobné tečky u Země: družice na nízkých drahách'], ['#8ff0c8', 'zelené kruhy: dráhy navigačních družic'], ['#ffd27a', 'zlatý kruh: geostacionární dráha, družice visí nad jedním místem'], ['#ff8a5c', 'stanice s lidmi'], ['#c9a6ff', 'vědecké družice'], ['#7fd0ff', 'internet'], ['#9be37a', 'pozorování Země'], ['#ffb0d8', 'televize']];
+[['leo', 'Nízké dráhy, do 2 000 km'], ['nav', 'Navigační družice, 20 200 km'], ['geo', 'Geostacionární dráha, 35 786 km']].forEach(([k, t]) => label(t, orbMarks[k], 0, () => orbG.visible && camD < 40, () => showInfo(ORB_INFO[k]), 'sky')); // z dálky u Měsíce by se jmenovky drah slily do hromádky
 const inOrb = () => KAP[kapI].slug === 'obezna-draha' && L.id === 'zeme';
 // v kapitole Oběžná dráha jsou vidět dráhy družic a Měsíc se schová, v měřítku drah by byl daleko mimo záběr
-function orbSync() { const on = inOrb(); iss.scale.setScalar(on ? 2.6 : 1); orbG.visible = geoG.visible = on; moonPivot.visible = moonRing.visible = !on; $('#moonView').hidden = L.group !== gE || on; }
+function orbSync() { const on = inOrb(); home.visible = KAP[kapI].slug === 'domov'; // červená tečka domova patří jen do kapitoly Domov
+  iss.scale.setScalar(on ? 2.6 : 1); orbG.visible = geoG.visible = on; $('#moonView').hidden = L.group !== gE || on;
+  // Měsíc tu je ve skutečné vzdálenosti jako všechno ostatní, proto jde pohled oddálit mnohem dál než jinde u Země
+  const z = LV.find(l => l.id === 'zeme'); z.max = on ? 175 : 30; if (L === z) controls.maxDistance = z.max; }
 function stepOrb(turn) { if (orbG.visible) for (const [g, T] of orbTurn) g.rotation.y += turn(T, 1.2); }
 
 /* ---------- start rakety ve výseči atmosféry: raketa stoupá po ose výseče do zadané výšky, na oběžné dráze letí do strany ---------- */
@@ -188,7 +211,7 @@ function toggleMoonFar() {
   if (moonFar) { showInfo(MOON_FAR_CARD); flyTo = { pos: V(0, 55, 150), target: V() }; } else { if (info === MOON_FAR_CARD) { info = null; card(baseCard()); $('#back').hidden = true; } flyTo = home0(); acts(); }
 }
 function stepMoonFar(dt) {
-  const to = moonFar && L.id === 'mesic' ? 1 : 0; if (moonK === to) return;
+  const to = moonFar && L.id === 'mesic' || inOrb() ? 1 : 0; if (moonK === to) return;
   moonK += (to - moonK) * Math.min(1, dt * 1.4); if (Math.abs(to - moonK) < .002) moonK = to;
   const f = 1 + (MOON_REAL - 1) * moonK; farSun.visible = moonK < .1; moon.position.x = MOON_D * f; moonRing.scale.setScalar(f); moonMarks.forEach(([o, p]) => o.position.copy(p).multiplyScalar(f));
 }

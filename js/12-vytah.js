@@ -45,12 +45,14 @@ function liftActs(a) { // tlačítka karty ve výtahu
   const d = vy.dir === 'dolu', last = liftStops().length - 1;
   if (vy.i < last) a.append(Object.assign(pill(d ? '▼ Hlouběji' : '▲ Výš', () => liftGo(vy.i + 1)), { id: 'vyNext' }));
   if (vy.i > 0) a.append(pill(d ? '▲ Výš' : '▼ Níž', () => liftGo(vy.i - 1)));
-  if (d && VYTAH.tezba) a.append(pill('Co se kde těží', showTezba));
+  if (d && VYTAH.tezba) a.append(pill('Co se kde těží', () => showPrehled(VYTAH.tezba, s => s.tezi, 'Zastávky s těžbou')));
+  if (!d && VYTAH.mraky) a.append(pill('Druhy mraků', () => showPrehled(VYTAH.mraky, s => s.id === 'u2' || s.id.startsWith('uc'), 'Zastávky u mraků')));
   a.append(pill('Celý řez Zemí', () => { liftOff = true; syncLift(); }));
 }
-function showTezba() {
-  const t = VYTAH.tezba, stops = liftStops();
-  showInfo({ name: t.name, txt: t.txt, note: '', facts: t.items, open: true, chips: stops.map((s, i) => [s, i]).filter(([s]) => s.tezi).map(([s, i]) => [s.stop, () => { goBack(); liftGo(i); }]), chipsTitle: 'Zastávky s těžbou' });
+// přehledová karta kapitoly: seznam položek a skok na zastávky, kterých se týká
+function showPrehled(t, pick, chipsTitle) {
+  const stops = liftStops();
+  showInfo({ name: t.name, txt: t.txt, note: '', facts: t.items, open: true, chips: stops.map((s, i) => [s, i]).filter(([s]) => pick(s)).map(([s, i]) => [s.stop, () => { goBack(); liftGo(i); }]), chipsTitle });
 }
 // kolečko, šipky a tah prstem jedou o zastávku
 let liftWheel = 0;
