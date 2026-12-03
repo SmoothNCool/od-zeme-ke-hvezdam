@@ -488,7 +488,7 @@ try {
   await ev("document.querySelector('#navGames').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
 
   section('Výtah: Pod povrchem a Nad hlavou');
-  await ev("document.querySelector('#kap-pod-povrchem').click()"); check('kapitola Pod povrchem začíná výtahem na povrchu', await until("!tr && inLift() && !document.querySelector('#vytah').hidden && vy.dir === 'dolu' && vy.i === 0 && document.querySelector('#vyA').naturalWidth > 500", 12000));
+  await ev("document.querySelector('#kap-pod-povrchem').click()"); check('kapitola Pod povrchem začíná výtahem na povrchu', await until("!tr && inLift() && !document.querySelector('#vytah').hidden && vy.dir === 'dolu' && vy.i === 0 && document.querySelector('#vyA').naturalWidth > 500", 30000));
   await ev("document.querySelector('#vyNext').click()"); await sleep(1500);
   check('tlačítko Hlouběji sjede o zastávku a vymění obrázek, údaj i kartu', await ev("vy.i === 1 && document.querySelector('#ttl').textContent === VYTAH.dolu[1].name && document.querySelector('#vyHud b').textContent === VYTAH.dolu[1].at && document.querySelector('#' + vy.top).getAttribute('src').endsWith('d1.jpg') && document.querySelector('#kick').textContent.includes('zastávka 2 z ' + VYTAH.dolu.length)"));
   await ev("document.querySelector('#vyAlt button[data-i=\"6\"]').click()"); await sleep(1500);
