@@ -35,7 +35,7 @@ let eclAt = 0; // okamžik maxima zatmění: tam se čas sám zastaví, ať jde 
 function eclipse(kind) {
   if (ecl === kind) return endEclipse();
   moonFar = false; // zatmění se předvádí v modelu s Měsícem blízko
-  const list = ECLIPSES[kind], ev = list.find(e => e[0] > simMs + 864e5) || list[0], half = kind === 'sun' ? 0 : .5;
+  const list = ECLIPSES[kind], ev = list.find(e => e[0] > simMs + 864e5 && (kind === 'sun' || e[1].startsWith('úplné'))) || list[0], half = kind === 'sun' ? 0 : .5;
   const syzygy = NEW0 + (Math.round((ev[0] - NEW0) / SYN - half) + half) * SYN; // nov nebo úplněk modelu nejbližší skutečnému zatmění
   ecl = kind; playing = true; syncPlay(); earth.material.uniforms.ecl.value = kind === 'sun' ? 1 : 0; moon.material.color.set(0xffffff);
   simMs = syzygy - (kind === 'sun' ? .3 : .45) / TAU * SYN; eclAt = syzygy;
@@ -51,15 +51,15 @@ function endEclipse() { ecl = null; eclAt = 0; simMs = Date.now(); playing = !re
 /* ---------- fáze Měsíce, jak ji vidíme ze Země ---------- */
 const PHASES = [[.25, 'Nov'], [Math.PI/2 - .2, 'Dorůstající srpek'], [Math.PI/2 + .2, 'První čtvrť'], [Math.PI - .25, 'Dorůstá'], [Math.PI + .25, 'Úplněk'],
   [Math.PI*1.5 - .2, 'Couvá'], [Math.PI*1.5 + .2, 'Poslední čtvrť'], [TAU - .25, 'Couvající srpek'], [TAU, 'Nov']];
-let phaseDrawn = -1;
-function drawPhase(phi) {
-  if (Math.abs(phi - phaseDrawn) < .02) return; phaseDrawn = phi;
-  const g = $('#phase').getContext('2d'), c = 64, R = 58, dark = '#1b2136', lit = '#f2efe4', cos = Math.cos(phi);
+let phaseDrawn = -1, phaseRed = 0;
+function drawPhase(phi, red = 0) { // red = jak hluboko je Měsíc ve stínu Země
+  if (Math.abs(phi - phaseDrawn) < .02 && Math.abs(red - phaseRed) < .04) return; phaseDrawn = phi; phaseRed = red;
+  const g = $('#phase').getContext('2d'), c = 64, R = 58, dark = '#1b2136', lit = `rgb(${242 * (1 - .5 * red) | 0},${239 * (1 - .85 * red) | 0},${228 * (1 - .9 * red) | 0})`, cos = Math.cos(phi);
   g.clearRect(0, 0, 128, 128);
   g.fillStyle = dark; g.beginPath(); g.arc(c, c, R, 0, TAU); g.fill();
   g.fillStyle = lit; g.beginPath(); g.arc(c, c, R, -Math.PI/2, Math.PI/2, phi > Math.PI); g.fill(); // dorůstá = svítí pravá půlka
   g.fillStyle = cos < 0 ? lit : dark; g.beginPath(); g.ellipse(c, c, Math.abs(cos) * R, R, 0, 0, TAU); g.fill();
-  $('#phaseName').textContent = PHASES.find(p => phi <= p[0])[1];
+  $('#phaseName').textContent = red > .5 ? 'Zatmělý úplněk' : PHASES.find(p => phi <= p[0])[1];
 }
 
 /* ---------- skutečné velikosti, světlo, hra ---------- */

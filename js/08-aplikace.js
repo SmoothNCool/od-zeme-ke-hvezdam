@@ -14,8 +14,8 @@ const LV = [
     txt: 'Řez Zemí od středu až na okraj atmosféry. Uprostřed je jádro ze železa a niklu, vnitřní pevné a vnější tekuté. Nad ním je horký plášť, který se pomalu přelévá a hýbe kontinenty, a tenká kůra, po které chodíme. Nad povrchem je pět vrstev atmosféry. Ťukni na vrstvu a dozvíš se víc.',
     note: 'Výseč není v měřítku. Kůra a atmosféra by ve skutečném poměru nebyly vidět, proto jsou roztažené. Skutečné hloubky a výšky jsou na jmenovkách. Tažením se posouváš, kolečkem přibližuješ. Tak hluboko se nikdo nedostal, nejhlubší vrt měří 12 km. O nitru víme hlavně z toho, jak jím procházejí vlny zemětřesení.' },
   { id: 'mapa', ico: '🌍', name: 'Mapa světa', group: gM, cam: latLon(47, 15).multiplyScalar(3.1).toArray(), min: 1.02, max: 9, def: 1, anchor: gM,
-    txt: 'Podrobná mapa světa na zeměkouli. Ťukni na stát, město, horu nebo moře a otevře se karta s údaji a článkem z Wikipedie. Státy jdou obarvit podle počtu obyvatel, naděje dožití a dalších údajů. Zeměpis si vyzkoušíš v kvízu.',
-    note: 'Čím víc se přiblížíš, tím víc jmen se objeví. Velké bílé tečky jsou hlavní města, čárkované čáry uvnitř států hranice krajů a regionů, modré čáry řeky. Lupa vpravo hledá ve 30 000 jménech. Přírodní mapa jde přiblížit až na desítky metrů, satelitní snímky a stínovaný reliéf se stahují po kouscích.' },
+    txt: 'Podrobná mapa světa na zeměkouli. Ťukni na stát, město, horu nebo moře a otevře se karta s údaji a článkem z Wikipedie. Ve vrstvách vpravo přepneš podklad na státy a obarvíš je podle počtu obyvatel, naděje dožití a dalších údajů. Zeměpis si vyzkoušíš v kvízu.',
+    note: 'Čím víc se přiblížíš, tím víc jmen se objeví. Modré čáry jsou řeky. Města (velké bílé tečky jsou hlavní města) a hranice krajů zapneš ve vrstvách vpravo. Lupa vpravo hledá ve 30 000 jménech. Přírodní mapa jde přiblížit až na desítky metrů, satelitní snímky a stínovaný reliéf se stahují po kouscích.' },
   { id: 'obloha', ico: '🌍', name: 'Obloha', group: gO, cam: [0, -.031, -.095], min: .1, max: .1, def: 2, anchor: gO, noChain: true,
     txt: 'Obloha nad Českem v čase, který si nastavíš. Hvězdy jsou na ní i ve dne, jen je přesvítí Slunce. Během noci se obloha otáčí kolem Polárky, protože se otáčí Země. A během roku se mění, protože noční strana Země míří při oběhu kolem Slunce pokaždé jinam.',
     note: 'Tažením se rozhlížíš, kolečkem přibližuješ. Zkus čas 1 s = 1 den a sleduj, jak se noční obloha za rok promění. Ťukni na souhvězdí a dozvíš se, kdy je vidět.' },
@@ -136,6 +136,8 @@ function acts() {
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
+  const story = info ? null : ecl === 'sun' ? 'zatmeni-slunce' : ecl === 'moon' ? 'zatmeni-mesice' : sizes ? 'skutecne-velikosti' : inDist() ? 'skutecne-vzdalenosti' : L.id === 'rok' ? 'rocni-obdobi' : null; // režim má svou stránku; bod ve scéně by tu zdvojoval tlačítko režimu
+  if (story && !tour && !game) a.append(pill('Přečíst víc ▸', () => openTopic(story)));
   if (L.id === 'obloha') skyActs(a);
   if (L.id === 'soustava' && game) a.append(...(game.over ? [pill('Další kolo', () => { game = { stars: 0, n: 0, first: 0 }; ask(); acts(); })] : []), pill('Konec hry', toggleGame, true));
   if (L.id === 'mesic' && !ecl) a.append(pill('Skutečná vzdálenost', toggleMoonFar, moonFar));
@@ -163,7 +165,7 @@ function setLevel(i, keepCam) {
   card(baseCard()); acts(); layPanel(); if (synth) synth.cancel();
 }
 const home0 = () => ({ pos: preset(), target: V() });
-const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu.' };
+const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu. Měsíce jsou ve stejném měřítku jako planety, ty nejmenší proto nejsou vidět.' };
 // kapitola, která sdílí pohled s jinou, může mít vlastní základní kartu
 const baseCard = () => sizes ? SIZES_CARD : inDist() ? EDGE_CARD : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
 function overview() { // celkový pohled: soustava shora, nebo celá řada planet vedle sebe

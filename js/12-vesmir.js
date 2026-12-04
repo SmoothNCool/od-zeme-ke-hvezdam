@@ -18,7 +18,7 @@ PROBES.forEach(([name, lon, lat, cardO]) => {
   o.position.set(Math.cos(b) * Math.cos(l) * probeR, Math.sin(b) * probeR, -Math.cos(b) * Math.sin(l) * probeR); gOrb.add(o);
   const path = new THREE.Line(new THREE.BufferGeometry().setFromPoints([o.position.clone().multiplyScalar(.15), o.position.clone()]), new THREE.LineDashedMaterial({ color: 0x8d9bd6, dashSize: .8, gapSize: .6, transparent: true, opacity: .6 }));
   path.computeLineDistances(); gOrb.add(path); o.userData.path = path;
-  cardO.obj = o; label(name, o, .35, () => inS() && !sizes && !!lay.sondy && (W > 700 || kapI === 6), () => cardAt(cardO, 18)); // na telefonu jen v kapitole Okraj soustavy, jinak je jmenovek moc
+  cardO.obj = o; label(name, o, .35, () => inS() && !sizes && !!lay.sondy && (W > 700 || edge), () => cardAt(cardO, 18)); // na telefonu jen v kapitole Okraj soustavy, jinak je jmenovek moc
   PROBES.objs = (PROBES.objs || []).concat(o, path);
 });
 
@@ -208,6 +208,7 @@ applyLay();
 /* ---------- Mléčná dráha: skutečné objekty na svých místech; 1 jednotka modelu = 1 000 světelných let, Slunce je 26 až 27 000 ly od středu ---------- */
 // poloha z galaktických souřadnic: délka l (0° = směr ke středu galaxie), šířka b, vzdálenost od Slunce v ly
 const galAt = (l, b, ly) => V(-Math.cos(rad(l)) * Math.cos(rad(b)), Math.sin(rad(b)), -Math.sin(rad(l)) * Math.cos(rad(b))).multiplyScalar(ly / 1000).add(ourSun.position);
+const galNear = () => camera.position.distanceTo(ourSun.getWorldPosition(v)) < 45; // mlhoviny do 10 000 světelných let se zdálky slévají se Sluncem, jména dostanou až zblízka
 const GAL_OBJ = [
   ['Střed galaxie', 0, 0, 26000, 0xffd27a, 0, { name: 'Střed Mléčné dráhy', txt: 'Uprostřed galaxie je obří černá díra Sagittarius A*. Je čtyři milionykrát těžší než Slunce. Kolem ní je nejhustší shluk hvězd v celé galaxii. Ze Země ho vidíme v souhvězdí Střelce, ale zakrývá ho prach, proto ho astronomové pozorují hlavně v rádiovém a infračerveném světle.', facts: [['Daleko od Slunce', 'asi 26 000 světelných let'], ['Černá díra', 'Sagittarius A*, 4 miliony Sluncí'], ['První snímek Sgr A*', '2022, dalekohled EHT']], wiki: { t: 'Sagittarius A*' } }],
   ['Mlhovina v Orionu', 209, -19.4, 1344, 0xff7fae, 1.6, { name: 'Mlhovina v Orionu', txt: 'Nejbližší velká porodnice hvězd. Za jasné zimní noci je vidět i pouhým okem jako mlhavá hvězdička pod Orionovým pásem. Rodí se v ní tisíce nových hvězd.', facts: [['Daleko od Slunce', 'asi 1 300 až 1 500 světelných let'], ['Kdy je vidět', 'u nás v zimě, v souhvězdí Orion']], wiki: { t: 'Velká mlhovina v Orionu' } }],
@@ -219,10 +220,10 @@ const GAL_OBJ = [
 ];
 for (const [name, l, b, ly, color, size, cardO] of GAL_OBJ) {
   const o = size ? glow(color, size) : new THREE.Object3D(); o.position.copy(l || b || ly < 25000 ? galAt(l, b, ly) : V()); gG.add(o);
-  cardO.obj = o; label(name, o, size ? .6 : 2, () => L.id === 'galaxie', () => cardAt(cardO, 26), 'sky');
+  cardO.obj = o; label(name, o, size ? .6 : 6, () => L.id === 'galaxie' && (ly > 10000 || galNear()), () => cardAt(cardO, 26), 'sky'); // jmenovka středu stojí nad jasným jádrem, na něm není čitelná
 }
 // kroužek kolem Slunce: do 3 000 světelných let leží asi 80 % známých exoplanet (NASA Exoplanet Archive, listopad 2026)
-const exoRing = ring(3, 0x8ff0c8); exoRing.material.opacity = .9; exoRing.position.copy(ourSun.position); gG.add(exoRing);
+const exoRing = ring(3, 0x8ff0c8); exoRing.material.opacity = .9; exoRing.position.copy(ourSun.position); gG.add(exoRing); const exoOn = () => !!info && (info.name === 'Exoplanety' || info === INFO.NaseSlunce);
 // na kartě galaxie tlačítka ke všem objektům a k exoplanetám
 LV[lv('galaxie')].chips = [['Exoplanety', () => showExo()], ...GAL_OBJ.map(o => [o[0], () => cardAt(o[6], 26)])]; LV[lv('galaxie')].chipsTitle = 'Co v galaxii najdeš';
 Object.assign(INFO.NaseSlunce, { txt: 'Slunce leží v menším rameni galaxie, kterému se říká Orionovo rameno, asi 26 000 světelných let od středu. Kolem středu galaxie oběhne jednou za zhruba 230 milionů let.', note: 'Zelený kroužek ukazuje 3 000 světelných let kolem Slunce. Leží v něm asi čtyři z pěti známých exoplanet.', facts: [['Rameno', 'Orionovo rameno'], ['Daleko od středu', 'asi 26 000 světelných let'], ['Jeden oběh kolem středu', 'asi 230 milionů let']],
@@ -266,10 +267,10 @@ SUBS.galaxie = null; SUBS.vesmir = [['Místní skupina', () => { flyTo = home0()
 // zastávka = [poloha na posuvníku, čas od velkého třesku v sekundách, název, text, poznámka, údaje]; vzhled scény je ilustrační, časy a údaje mají zdroje u příběhu kapitoly
 const ERA_Y = 31557600, ERA = [
   [0, 0, 'Velký třesk', 'Před asi 13,8 miliardy let byl celý vesmír nesmírně horký a hustý. Nebyl to výbuch do prázdného prostoru. Začal se rozpínat prostor sám.', 'Co bylo před velkým třeskem, věda zatím neví.', [['Kdy', 'před asi 13,8 miliardy let']]],
-  [.12, 180, 'První minuty', 'Vesmír se rozpíná a chladne. Během prvních minut se z protonů a neutronů poskládala jádra nejlehčích prvků, hlavně vodíku a helia.', 'Vesmír je v té době žhavá neprůhledná mlha, světlo v ní nemůže volně letět.', [['Vznikla', 'jádra vodíku a helia'], ['Skoro všechny těžší prvky', 'vzniknou až ve hvězdách']]],
+  [.12, 180, 'První minuty', 'Vesmír se rozpíná a chladne. Během prvních minut se z protonů a neutronů poskládala jádra nejlehčích prvků, hlavně vodíku a helia.', 'Potom zůstane vesmír ještě stovky tisíc let žhavou neprůhlednou mlhou, světlo v ní nemůže volně letět.', [['Vznikla', 'jádra vodíku a helia'], ['Skoro všechny těžší prvky', 'vzniknou až ve hvězdách']]],
   [.26, 38e4 * ERA_Y, 'Vesmír zprůhledněl', 'Asi po 380 000 letech vesmír zchladl natolik, že vznikly první atomy. Světlo se uvolnilo a letí vesmírem dodnes. Říkáme mu reliktní záření.', 'Skvrny znázorňují nepatrné rozdíly v teplotě záření, v modelu jsou silně zvýrazněné. Z hustších míst později vyrostly galaxie.', [['Kdy', 'asi 380 000 let po velkém třesku'], ['Teplota záření dnes', 'asi 2,7 K'], ['Objev', '1964, Arno Penzias a Robert Wilson']]],
   [.4, 2e7 * ERA_Y, 'Temný věk', 'Ve vesmíru zatím nesvítí žádná hvězda. Je plný vodíku a helia a gravitace plyn pomalu stahuje do hustších oblaků.', 'Záře z počátku vesmíru mezitím zeslábla a pro oči by zmizela.', [['Hvězdy', 'ještě žádné'], ['Skončil', 'když se rozsvítily první hvězdy']]],
-  [.52, 2e8 * ERA_Y, 'První hvězdy', 'Asi 200 milionů let po velkém třesku se začaly rozsvěcet první hvězdy. Přesně to zatím nevíme. V jejich nitru začaly vznikat těžší prvky, třeba uhlík a kyslík.', '', [['Kdy', 'asi 200 milionů let po velkém třesku'], ['Uhlík, kyslík, železo', 'vznikly až ve hvězdách']]],
+  [.52, 2e8 * ERA_Y, 'První hvězdy', 'Asi 150 až 200 milionů let po velkém třesku se začaly rozsvěcet první hvězdy. Přesně to zatím nevíme. V jejich nitru začaly vznikat těžší prvky, třeba uhlík a kyslík.', '', [['Kdy', 'asi 150 až 200 milionů let po velkém třesku'], ['Uhlík, kyslík, železo', 'vznikly až ve hvězdách']]],
   [.66, 5e8 * ERA_Y, 'První galaxie', 'Hvězdy se shlukují do galaxií. Galaxie se postupně řadí do vláken a kup, kterým říkáme kosmická pavučina.', 'Tvar pavučiny je v modelu ilustrační.', [['Nejstarší pozorované galaxie', 'z doby necelých 300 milionů let po velkém třesku'], ['Pozoroval je', 'dalekohled Jamese Webba']]],
   [.84, 9.2e9 * ERA_Y, 'Slunce a Země', 'Asi 9 miliard let po velkém třesku vzniklo v jedné z galaxií Slunce a kolem něj planety. Vesmír byl tou dobou ve dvou třetinách svého dnešního věku.', '', [['Slunce', 'před asi 4,6 miliardy let'], ['Země', 'před asi 4,5 miliardy let']]],
   [1, 13.8e9 * ERA_Y, 'Dnešní vesmír', 'Vesmír je starý asi 13,8 miliardy let a rozpíná se dál, čím dál rychleji. V pozorovatelném vesmíru jsou nejméně stovky miliard galaxií.', 'Hvězdy, planety i my jsme z běžné hmoty. Temnou hmotu a temnou energii nevidíme, známe je jen z toho, jak působí na své okolí.', [['Stáří', 'asi 13,8 miliardy let'], ['Běžná hmota', 'asi 5 %'], ['Temná hmota', 'asi 27 %'], ['Temná energie', 'asi 68 %']]],

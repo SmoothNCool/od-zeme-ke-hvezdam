@@ -73,13 +73,14 @@ const planets = [
     rg.onBeforeRender = () => { holder.getWorldPosition(rg.material.uniforms.c.value); sunMesh.getWorldPosition(rg.material.uniforms.sun.value); rg.material.uniforms.r.value = p.r * holder.getWorldScale(V()).x; };
     rg.rotation.x = -Math.PI / 2; tg.add(rg);
   }
+  const MOON_KM = { 'Měsíc': 1737.4, Phobos: 11.08, Deimos: 6.2, Io: 1821.49, Europa: 1560.8, Ganymed: 2631.2, Callisto: 2410.3, Titan: 2574.76, Titania: 788.9, Triton: 1352.6, Charon: 606 };
   const moons = p.moons.map(([mn, color], j) => {
     const pivot = new THREE.Group(), mr = Math.max(.07, p.r * .14);
     const m = new THREE.Mesh(new THREE.SphereGeometry(mr, 24, 16), new THREE.MeshLambertMaterial({ map: mn === 'Měsíc' ? moonT : (BODY_TEX[mn] || (() => craters(hex(color))))() }));
     m.position.x = p.r * (ringed ? 2.8 : 1.9) + j * p.r * .5; pivot.add(m); tg.add(pivot);
     pivot.rotation.y = j * 2.1;
     // xs: v řadě skutečných velikostí obíhají měsíce těsně u planety, jinak by zvětšená dráha zasahovala do sousedních planet
-    return { name: mn, pivot, mesh: m, r: mr, T: MOON_DAYS[mn], x0: m.position.x, xs: p.r * ((ringed ? 2.5 : 1.15) + j * .07) };
+    return { name: mn, pivot, mesh: m, r: mr, T: MOON_DAYS[mn], x0: m.position.x, ks: MOON_KM[mn] / 6371 / p.real * p.r / mr, xs: p.r * ((ringed ? 2.5 : 1.15) + j * .07) };
   });
   gS.add(holder);
   // řada vedle sebe pro skutečné velikosti: 1 Země = 0,5 jednotky

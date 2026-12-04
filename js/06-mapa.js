@@ -116,8 +116,9 @@ function toggleCz(i) {
   czLine = fat(out, 3); czLine.material.color.set(0x5fe0ff); gM.add(czLine);
   mapFly(GEO.c[i][8][1], GEO.c[i][8][0], Math.max(countryDist(i), countryDist(cz))); acts();
 }
-function mapSelect(sel) { // {c: index státu} | {lat, lon} | null
-  czOff();
+let selName = '', selEl = null; // jméno vybraného místa: ukáže se u kroužku, i když na jeho jmenovku při tomhle přiblížení ještě nedošlo
+function mapSelect(sel) { // {c: index státu} | {lat, lon, name} | null
+  czOff(); selName = sel && sel.name || '';
   if (selLine) { gM.remove(selLine); selLine.geometry.dispose(); selLine.material.dispose(); fatMats.splice(fatMats.indexOf(selLine.material), 1); selLine = null; }
   if (selPin) selPin.visible = false;
   if (!sel) return;
@@ -181,7 +182,7 @@ const mapPool = [], POINT_KINDS = new Set(['město', 'hlavní město', 'hora', '
 const mapLabel = (text, lat, lon, maxD, cls, mode, click, kind, sub) => mapPool.push({ text, lat, lon, dir: latLon(lat, lon), maxD, cls, mode, click, kind, sub, el: null, w: 0, stamp: -1 });
 const byRank = (rank, steps) => { for (const [r, d] of steps) if (rank <= r) return d; return steps[steps.length - 1][1]; };
 // místo na mapě (město, hora, moře…): karta s fakty, článek z Wikipedie se hledá podle jména a ověřuje polohou (km = jak daleko smí článek ležet)
-const place = (name, kind, facts, lat, lon, km, sub) => () => { mapSelect({ lat, lon }); showInfo({ name, txt: name + (sub ? ', ' + kind + ', ' + sub + '.' : ', ' + kind + '.'), note: '', facts: facts.filter(f => f[1]), wiki: { s: name + ' ' + (sub || kind), name, lat, lon, km, word: kind.slice(0, 4) } }); };
+const place = (name, kind, facts, lat, lon, km, sub) => () => { mapSelect({ lat, lon, name }); showInfo({ name, txt: name + (sub ? ', ' + kind + ', ' + sub + '.' : ', ' + kind + '.'), note: '', facts: facts.filter(f => f[1]), wiki: { s: name + ' ' + (sub || kind), name, lat, lon, km, word: kind.slice(0, 4) } }); };
 const CONTS = [['Evropa', 52, 22], ['Asie', 48, 95], ['Afrika', 5, 20], ['Severní Amerika', 47, -102], ['Jižní Amerika', -12, -58], ['Austrálie', -25, 134], ['Antarktida', -82, 20]];
 let neighbors = []; // sousedé každého státu: ti, se kterými sdílí úsek hranice
 function initMapData() { // spustí se jednou, až se stáhnou data mapy: rozbalí tvary a zaregistruje jmenovky
@@ -237,6 +238,9 @@ function drawMapLabels(placed, on) {
   }
   for (const m of mapShown) if (m.stamp !== stamp) m.el.hidden = true;
   mapShown = next;
+  const sel = on && L.id === 'mapa' && !quiz && selName && selPin && selPin.visible && !next.some(m => m.text === selName) && selPin.position.dot(camera.position) > 1;
+  if (sel && !selEl) { selEl = document.createElement('span'); selEl.className = 'lbl cap'; $('#labels').append(selEl); }
+  if (selEl) { selEl.hidden = !sel; if (sel) { wp.copy(selPin.position).project(camera); selEl.textContent = selName; selEl.style.transform = `translate(${(wp.x + 1) / 2 * W + 18}px,${(1 - wp.y) / 2 * H}px) translate(0,-50%)`; } }
 }
 // po odchodu z mapy se její popisky ze stránky odstraní; tisíce skrytých prvků by zpomalovaly každý snímek i v jiných pohledech
 function dropMapLabels() { for (const m of mapPool) if (m.el) { m.el.remove(); m.el = null; m.w = 0; } mapShown = []; }

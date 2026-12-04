@@ -112,5 +112,5 @@ function finale() {
     { view: 'zeme', run: a => { a.kap('domov'); a.dayside(); }, text: 'Jsme doma. Všechno, co jsme na výpravě viděli, je pořád tam nahoře nad námi.' },
   ], () => { try { localStorage.setItem('kap', kapLast = 'domov'); } catch (e) { /* nevadí */ } openIntro(false); $('#introSeen').textContent = 'Výprava je u konce a jsi zpátky doma. ' + $('#introSeen').textContent; });
 }
-addEventListener('keydown', e => { if (tour && e.key === 'Escape') endTour(); });
+addEventListener('keydown', e => { if (tour && e.key === 'Escape') { e.stopImmediatePropagation(); endTour(); } }, true); // průvodce si Esc vezme první, jinak by stejný stisk zavřel i článek pod ním
 $('#boot').remove(); // všechny skripty doběhly a scéna se kreslí

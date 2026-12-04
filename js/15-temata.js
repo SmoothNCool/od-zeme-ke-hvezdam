@@ -90,12 +90,8 @@ const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && 
 // místa kolem Měsíce sedí na jeho dráze tam, kde se úkaz děje: zatmění Slunce mezi Zemí a Sluncem, zatmění Měsíce ve stínu za Zemí, čtvrť z boku
 const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0, z); gE.add(o); moonMarks.push([o, o.position.clone()]); return o; };
 misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');
-misto('Zatmění Měsíce', 'zatmeni-mesice', mistoAt(-MOON_D, 0), 0, () => L.id === 'mesic' && !ecl);
-misto('Roční období', 'rocni-obdobi', yEarth, 2.5, () => L.id === 'rok');
-misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && kapI === 5);
-misto('Zatmění Slunce', 'zatmeni-slunce', mistoAt(MOON_D, 0), 0, () => L.id === 'mesic' && !ecl);
-misto('Skutečné velikosti planet', 'skutecne-velikosti', planets[4].holder, planets[4].r, () => inS() && !sizes && !focus && kapI === 5);
-misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && kapI === 6 && comet.holder.visible && !distFar());
+misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && !edge);
+misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && edge && comet.holder.visible && !distFar());
 misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
 const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45)); cutG.add(mistoCut);
 misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez' && cutK < .5);
@@ -107,18 +103,17 @@ misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);
 misto('Družice na obloze', 'druzice', orbMarks.leo, 0, () => orbG.visible);
 misto('Galaxie v Andromedě', 'andromeda', LOCAL[2][3].obj, .36, () => L.id === 'vesmir' && kapI === 8);
 misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, .4, () => L.id === 'vesmir' && kapI === 9 && era > .2 && era < .5);
-misto('Slunce, naše hvězda', 'slunce', sunMesh, 3, () => inS() && !sizes && kapI === 5);
-misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && kapI === 6 && !!lay.sondy);
+SUN.chips = [['Slunce, naše hvězda', () => openTopic('slunce')]]; SUN.chipsTitle = 'Přečíst víc'; // u Slunce už bod místa je (Prohlídka soustavy), stránka o Slunci se nabízí v jeho kartě
+misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && edge && !!lay.sondy);
 misto('Přistání na Měsíci', 'pristani-na-mesici', moon, .27, () => L.id === 'mesic');
-misto('Dějiny letů do vesmíru', 'dejiny-letu', iss, .05, () => L.id === 'zeme' && kapI === 3);
+misto('Dějiny letů do vesmíru', 'dejiny-letu', iss, .05, () => inOrb());
 misto('Polárka', 'polarka', starMarks.find(st => st.name === 'Polárka').mark, 0, () => L.id === 'obloha');
 const mistoOrion = new THREE.Object3D(); { const g = GAL_OBJ.find(g => g[0] === 'Mlhovina v Orionu'); mistoOrion.position.copy(galAt(g[1], g[2], g[3])); gG.add(mistoOrion); }
-misto('Život hvězd', 'zivot-hvezd', mistoOrion, .6, () => L.id === 'galaxie');
+misto('Život hvězd', 'zivot-hvezd', mistoOrion, .6, () => L.id === 'galaxie' && galNear());
 const mistoIn = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
 misto('K čemu jsou družice', 'k-cemu-jsou-druzice', mistoIn(orbG, ORB_R(35786) * .72, 0, -ORB_R(35786) * .72), 0, () => orbG.visible);
 misto('Heliosféra', 'heliosfera', mistoIn(helio, HELIO_R * .7, 0, -HELIO_R * .7), 0, () => inS() && helio.visible);
-misto('Skutečné vzdálenosti', 'skutecne-vzdalenosti', planets[7].holder, planets[7].r, () => inS() && !sizes && !focus && kapI === 5);
-misto('Černé díry', 'cerne-diry', mistoIn(gG, 0, 0, 0), 2, () => L.id === 'galaxie');
+misto('Černé díry', 'cerne-diry', mistoIn(gG, 0, 0, 0), 6, () => L.id === 'galaxie');
 misto('Temná hmota a temná energie', 'temna-hmota-a-energie', mistoIn(gU, -170, 30, 60), 0, () => L.id === 'vesmir' && kapI === 8);
 misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, .4, () => L.id === 'vesmir' && kapI === 9 && era > .5 && era < .75);
 // hledání zná i místa, průvodce a kapitoly; k názvu přidává slova, pod kterými je lidé hledají

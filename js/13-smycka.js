@@ -23,12 +23,13 @@ function frame(now) {
   const phi = moonPhi(simMs);
   moonPivot.rotation.y = inOrb() ? .8 : phi; issPivot.rotation.y += turn(1 / 15.5, 1); stepOrb(turn); // stanice obletí Zemi 15,5krát za den
   moon.getWorldPosition(moonW);
+  let eclS = 0;
   if (ecl === 'moon') {
     const s = moonW.x < 0 ? 1 - THREE.MathUtils.smoothstep(Math.hypot(moonW.y, moonW.z), .7, 1.25) : 0;
-    moon.material.color.setRGB(1 - .5 * s, 1 - .85 * s, 1 - .9 * s);
+    moon.material.color.setRGB(1 - .5 * s, 1 - .85 * s, 1 - .9 * s); eclS = s;
   }
   if (ecl && (ecl === 'sun' ? phi > .3 && phi < Math.PI : phi > Math.PI + .45)) endEclipse();
-  if (L.group === gE) drawPhase(phi);
+  if (L.group === gE) drawPhase(phi, eclS);
 
   // roční období: úhel 0 = letní slunovrat (172. den roku)
   yHolder.position.set(Math.cos(ya) * Y_R, 0, -Math.sin(ya) * Y_R);
@@ -44,12 +45,12 @@ function frame(now) {
     p.holder.position.copy(q).multiplyScalar(1 + (p.df - 1) * distK).lerp(p.row, sz);
     p.holder.scale.setScalar((1 + (p.k - 1) * sz) * (1 - .95 * distK));
     p.mesh.rotation.y += turn(p.rot);
-    for (const m of p.moons) { m.pivot.rotation.y += turn(m.T, 1.5); m.mesh.position.x = m.x0 + (m.xs - m.x0) * sz; }
+    for (const m of p.moons) { m.pivot.rotation.y += turn(m.T, 1.5); m.mesh.position.x = m.x0 + (m.xs - m.x0) * sz; m.mesh.scale.setScalar(1 + (m.ks - 1) * sz); }
   }
   sunMesh.rotation.y = simT * .05; sunMesh.position.x = SUN_X * sz; sunMesh.scale.setScalar((1 + (SUN_BIG - 1) * sz) * (1 - .975 * distK));
   gOrb.visible = sz < .05; belt.rotation.y = days / 1600 * TAU;
   stepComet(playing && !tr ? dt : 0); stepMeteors(dt, now);
-  gG.rotation.y = simT * .02; gU.rotation.y = simT * .01; stepEra(dt);
+  exoRing.visible = exoOn(); gG.rotation.y = simT * .02; gU.rotation.y = simT * .01; stepEra(dt);
   if (L.id === 'rez') { layoutCut(); stepCut(dt); stepRocket(dt); }
   stepMoonFar(dt); stepBeam(dt);
   if (L.group === gE) stepEarthIss(now);
