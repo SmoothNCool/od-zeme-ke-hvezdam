@@ -33,12 +33,12 @@ async function openCatalog(push = true) {
   topicsEl.replaceChildren(h, x, g); topicsEl.hidden = false; topicsEl.scrollTop = 0;
   // místa jsou seřazená po kapitolách, začne se u té rozdělané
   const mine = [...g.querySelectorAll('h3')].find(e => e.textContent === KAP[kapI].name); if (mine && kapI) mine.scrollIntoView();
-  holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Místa k objevení · Od Země ke hvězdám';
+  holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Místa k objevení · Živý vesmír';
 }
 function closeCatalog(restore = true) { if (topicsEl.hidden) return; topicsEl.hidden = true; if (restore) leaveTopics(); }
 // odchod ze stránky místa nebo katalogu do aplikace (volá i přepnutí kapitoly)
-function leaveTopicPage() { if (!document.body.dataset.tema) return; closeCatalog(false); closeTopic(false); holdUrl(false); setTopicUrl(ROOT, true); document.title = 'Od Země ke hvězdám'; }
-function leaveTopics() { holdUrl(false); setTopicUrl(ROOT + kapHash(), true); document.title = 'Od Země ke hvězdám'; }
+function leaveTopicPage() { if (!document.body.dataset.tema) return; closeCatalog(false); closeTopic(false); holdUrl(false); setTopicUrl(ROOT, true); document.title = 'Živý vesmír'; }
+function leaveTopics() { holdUrl(false); setTopicUrl(ROOT + kapHash(), true); document.title = 'Živý vesmír'; }
 
 // načtení modulu tématu; kliknutí na „Spustit průvodce“ na něj počká (na stránce pro vyhledávače je tlačítko v HTML dřív, než modul dorazí)
 let topicP = Promise.resolve();
@@ -50,7 +50,7 @@ async function loadTopic(slug, el) {
   topic = mod.default;
   // na stránce vygenerované pro vyhledávače už článek je, jinak se vykreslí ze stejné šablony
   if (el.dataset.slug !== slug) { el.innerHTML = tpl.clanek(topic); el.dataset.slug = slug; }
-  document.title = topic.title + ' · Od Země ke hvězdám';
+  document.title = topic.title + ' · Živý vesmír';
 }
 async function openTopic(slug, autostart, push = true) {
   closeCatalog(false); if (tour) endTour();

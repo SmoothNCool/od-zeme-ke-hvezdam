@@ -31,9 +31,11 @@ const starMats = [[1.5, 11], [3, 7], [4.2, 4.5], [9, 2.6]].map(([maxMag, size], 
   m.userData.base = size; sky.add(points(flat, m)); return m;
 });
 const lineMat = new THREE.LineBasicMaterial({ color: 0x8fb0ff, transparent: true, opacity: .3 });
+// čáry vybraného souhvězdí zvlášť a jasně, ostatní kolem něj zeslábnou
+const CON_SEG = {}, conHi = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xeaf1ff, transparent: true })); conHi.visible = false; conHi.frustumCulled = false; sky.add(conHi);
 {
   const seg = [];
-  for (const c of SKY.cons) for (const ln of c[4]) for (let i = 1; i < ln.length; i++) seg.push(skyPos(...ln[i - 1]), skyPos(...ln[i]));
+  for (const c of SKY.cons) { const own = CON_SEG[c[0]] = []; for (const ln of c[4]) for (let i = 1; i < ln.length; i++) own.push(skyPos(...ln[i - 1]), skyPos(...ln[i])); seg.push(...own); }
   sky.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), lineMat));
 }
 const skyMark = q => { const o = new THREE.Object3D(); o.position.copy(q); sky.add(o); return o; };

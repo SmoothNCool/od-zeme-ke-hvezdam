@@ -7,7 +7,7 @@ import { clanek, esc } from '../temata/sablona.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://vesmir.pages.dev'; // po koupi domény změnit tady a v index.html
-const SITE = 'Od Země ke hvězdám';
+const SITE = 'Živý vesmír';
 const tpl = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 // nahradí právě jeden výskyt, jinak skončí chybou: šablona se změnila a generátor by tiše psal nesmysly

@@ -565,3 +565,11 @@ body.lift #pribeh{background:var(--chip);color:var(--ink);border-color:var(--lin
 @media (max-width:700px){body.lift #card.min #txt{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.4;margin:2px 0 8px}}
 #vyAlt em{min-width:96px}
 body.lift #card.min #txt{-webkit-line-clamp:7}
+/* zavírací křížky: menší; v katalogu míst drží nahoře i při posunu */
+.jx,#clanekX{width:34px;height:34px;font-size:15px}
+#topics .jx{display:block;position:sticky;z-index:2;top:0;right:auto;margin:0 calc(8px - max(18px,5vw)) -34px auto;background:#0a1622}
+@media (max-width:700px){#topics .jx{margin-bottom:-38px}}
+@media (max-width:700px){.jx,#clanekX{width:38px;height:38px}}
+/* vybrané souhvězdí: jeho jméno jasně, ostatní slabě */
+body.conSel .lbl.sky{opacity:.4}body.conSel .lbl.sky.on{opacity:1;color:#fff}
+#topics{overflow-x:hidden}

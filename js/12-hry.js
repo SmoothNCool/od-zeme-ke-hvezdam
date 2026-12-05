@@ -88,6 +88,9 @@ panels.gamesB = '#games';
 for (const id in panels) $('#' + id).onclick = () => { for (const k in panels) { const open = k === id && $(panels[k]).hidden; $(panels[k]).hidden = !open; $('#' + k).setAttribute('aria-expanded', open); if (open && innerWidth <= 700) setMin(true); } };
 
 /* ---------- podmenu soustavy: skutečné velikosti a cesta do vesmíru místo Kuiperova pásu ---------- */
+// obloha: úkazy a přehledy jsou vidět rovnou v podmenu, ne až za tlačítkem v kartě
+SUBS.obloha = [['Obloha', () => { info = null; card(baseCard()); acts(); $('#back').hidden = true; }], ['Dnes večer', showTonight], ['Souhvězdí', showCons], ['Během roku', showSkyYear],
+  ['Meteorické roje', () => startFx(['perseidy', 'geminidy', 'leonidy'].sort((a, b) => SKY_FX[a].when() - SKY_FX[b].when())[0])], ['Kometa', () => startFx('kometa')], ['Polární záře', () => startFx('polarni')], ['Zatmění Měsíce', () => startFx('zatmeni')], ['Družice', () => startFx('druzice')]];
 SUBS.soustava = [['Planety', () => { if (sizes) toggleSizes(); setEdge(false); unfocus(); info = null; card(baseCard()); $('#back').hidden = true; }], ['Skutečné velikosti', () => { setEdge(false); if (!sizes) toggleSizes(); }], ['Okraj soustavy', () => { if (sizes) toggleSizes(); setEdge(true); }], ['Cesta do vesmíru', () => openJourney()]];
 const findList3 = findList;
 findList = () => { if (findFixed) return findFixed; findList3(); for (const f of findFixed) if (f.kind && f.kind.startsWith('dobývání vesmíru')) { const i = HISTORY.findIndex(e => e[1] === f.text); f.run = () => openJourney(i); } return findFixed; };

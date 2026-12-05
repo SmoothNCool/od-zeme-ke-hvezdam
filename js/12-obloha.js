@@ -61,8 +61,9 @@ const fxChips = () => [];
 const showSkyFx = () => showInfo({ open: true, name: 'Úkazy na obloze', txt: 'Vyber úkaz. Model přepne čas na noc, kdy je vidět, a natočí pohled tam, kam se dívat. Padající hvězdy jde chytat ťuknutím.', note: 'Čas běží pomalu, 1 s = 1 minuta. Tlačítkem Teď dole se vrátíš do skutečného okamžiku.', facts: [], tiles: fxTiles(), chipsTitle: 'Úkazy' });
 function skyActs(a) {
   const night = sunAlt < rad(-6);
-  a.append(pill('Dnes večer', showTonight));
-  a.append(pill('Noc', () => { goNight(); setTimeout(acts, 250); }, night), pill('Den', () => { goDay(); setTimeout(acts, 250); }, sunAlt > 0), pill('Úkazy na obloze', showSkyFx));
+  if (!info) document.querySelectorAll('#sub .dyn').forEach((b, k) => b.setAttribute('aria-pressed', k === 0)); // po zavření karty úkazu je zase vybraná obyčejná obloha
+  a.append(pill('Noc', () => { goNight(); setTimeout(acts, 250); }, night), pill('Den', () => { goDay(); setTimeout(acts, 250); }, sunAlt > 0));
+  if (!info) a.append(pill('Místo: ' + (homeName || 'střed Česka'), () => $('#setB').click()));
 }
 
 /* ---------- kreslení úkazů ---------- */
@@ -137,10 +138,27 @@ const aurora = new THREE.Mesh(new THREE.CylinderGeometry(1840, 1840, 1100, 96, 1
 }));
 aurora.position.y = 690; aurora.visible = false; gO.add(aurora);
 // družice: tečky po velkých kružnicích od obzoru k obzoru, občas vlak Starlinku
+// souhvězdí, která jsou právě dost vysoko nad obzorem a mají vlastní popis: výběr jedno zvýrazní a natočí k němu pohled
+function showCons() {
+  if (sunAlt > rad(-6)) goNight();
+  setTimeout(() => {
+    const list = constMarks.filter(c => (window.SOUHVEZDI || {})[c.id] && c.mark.getWorldPosition(V()).y > 340); // aspoň 8° nad obzorem
+    showInfo({ open: true, name: 'Souhvězdí', txt: 'Souhvězdí je obrazec, který si lidé poskládali z jasných hvězd, aby se na obloze vyznali. Vyber si jedno z těch, která jsou teď nad obzorem. Model ho zvýrazní a natočí se k němu.', note: 'Čáry mezi hvězdami na skutečné obloze nejsou, jsou jen pomůcka. Tvar si zapamatuj podle nejjasnějších hvězd.', facts: [],
+      chips: list.map(c => [c.cz, () => { showInfo(constInfo(c)); lookSky(c.mark.getWorldPosition(V()).normalize()); }]), chipsTitle: 'Teď nad obzorem' });
+  }, 80);
+}
+// obloha během roku: večer po setmění v polovině dubna, července, října a ledna
+const SKY_SEASONS = [['🌸', 'Jarní obloha', 'Lev, Panna a Pastýř', 3], ['☀️', 'Letní obloha', 'Labuť, Lyra a Orel', 6], ['🍂', 'Podzimní obloha', 'Pegas, Andromeda a Kasiopeja', 9], ['❄️', 'Zimní obloha', 'Orion, Býk a Blíženci', 0]];
+function skySeason(m) {
+  const from = new Date(new Date(simMs).getFullYear(), m, 15, 20).getTime(); simMs = findTime(t => sunAltAt(t) < rad(-12), from) || from + 3 * 36e5; skySlow();
+  setTimeout(() => lookSky(azAlt(180, 40)), 60);
+}
+const showSkyYear = () => showInfo({ open: true, name: 'Obloha během roku', txt: 'Hvězdy vycházejí každý den asi o čtyři minuty dřív. Za měsíc to dělá dvě hodiny a za rok se obloha otočí jednou dokola. Proto je večer v každém ročním období vidět jiná část oblohy.', note: 'Model přepne na večer po setmění uprostřed dubna, července, října nebo ledna a otočí pohled k jihu. Souhvězdí kolem Polárky u nás nezapadají a jsou vidět celý rok.',
+  facts: [['Hvězdný den', '23 hodin 56 minut'], ['Celý rok vidíme', 'souhvězdí kolem Polárky, třeba Velkou medvědici a Kasiopeju']], tiles: SKY_SEASONS.map(([ico, t, sub, m]) => [ico, t, sub, () => { skySeason(m); if (W <= 700) setMin(true); }]), chipsTitle: 'Vyber roční období' });
 const sats = []; let satWait = 2;
 const satMat = new THREE.PointsMaterial({ size: 4, sizeAttenuation: false, color: 0xf4f7ff, transparent: true });
 const issSkyMark = new THREE.Object3D(); gO.add(issSkyMark); let issSky = null;
-label('Vesmírná stanice', issSkyMark, 0, () => L.id === 'obloha' && !!issSky && issSkyMark.position.y > 60, () => showInfo(INFO.ISS), 'star');
+label('Vesmírná stanice', issSkyMark, 0, () => fxOn('druzice') && !!issSky && issSkyMark.position.y > 60, () => showInfo(INFO.ISS), 'star');
 const issMat = new THREE.PointsMaterial({ size: 8, sizeAttenuation: false, color: 0xfffbea, transparent: true });
 function newSat(train) {
   const A = azAlt(Math.random() * 360, 0), B = azAlt(Math.random() * 360, 25 + Math.random() * 60), w = B.addScaledVector(A, -B.dot(A)).normalize();
@@ -150,7 +168,7 @@ function newSat(train) {
 }
 function stepSats(dt) {
   const night = L.id === 'obloha' && sunAlt < rad(-6);
-  if (night) { satWait -= dt * (fxOn('druzice') ? 4 : 1); if (satWait <= 0) { satWait = 6 + Math.random() * 10; newSat(Math.random() < (fxOn('druzice') ? .35 : .12)); } }
+  if (night && fxOn('druzice')) { satWait -= dt * 4; if (satWait <= 0) { satWait = 6 + Math.random() * 10; newSat(Math.random() < .35); } } // náhodné přelety patří jen k úkazu Družice, jinde by tečka se jmenovkou vypadala jako skutečný přelet
   for (const s of [...sats]) {
     s.t += dt / s.dur; const pos = s.p.geometry.attributes.position;
     for (let k = 0; k < s.n; k++) { const th = Math.max(0, s.t - k * .012) * Math.PI, v = s.A.clone().multiplyScalar(Math.cos(th)).addScaledVector(s.w, Math.sin(th)).multiplyScalar(1880); pos.setXYZ(k, v.x, v.y, v.z); }

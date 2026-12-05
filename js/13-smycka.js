@@ -65,7 +65,7 @@ function frame(now) {
     for (const [i, sp] of skyPlanets) sp.position.copy(skyDirAt(i, simMs)).multiplyScalar(2300);
     sunAlt = Math.asin(eclDir(lamS).dot(zen));
     for (const [, sp] of skyPlanets) sp.visible = sunAlt < rad(-2); // ve dne planety přesvítí Slunce stejně jako hvězdy
-    controls.minPolarAngle = Math.PI / 2 + rad(Math.max(0, camera.fov / 2 - 7)); // kamera se dívá ze středu ven, takže výš = větší polární úhel
+    controls.minPolarAngle = Math.PI / 2 + rad(Math.max(0, camera.fov / 2 - 4)); // kamera se dívá ze středu ven, takže výš = větší polární úhel
   } else sky.rotation.set(0, L.group === gE ? -(Math.PI / 2 + ya) : L.id === 'rok' ? Math.PI / 2 : 0, 0); // v pohledu na Zemi je Slunce pořád vpravo, takže se za rok otočí hvězdy
   if (L.id !== 'obloha') controls.minPolarAngle = 0;
   camD = camera.position.length();
@@ -90,7 +90,7 @@ function frame(now) {
   renderer.setClearColor(dayK ? new THREE.Color(0x05070f).lerp(new THREE.Color(0x6fa8e6), dayK) : 0x000000);
   const inSky = L.id === 'obloha'; // na obloze jsou hvězdy i čáry výraznější než jako pozadí jinde
   milky.material.uniforms.k.value = 1 - dayK; milky.visible = !!milky.material.uniforms.map.value.image && L.id !== 'galaxie'; // až po načtení obrázku; na Galaxii se díváme zvenku, její pás za ní nepatří
-  starMats.forEach(mt => { mt.opacity = 1 - dayK; mt.size = mt.userData.base * (inSky ? 1.5 : .8); }); lineMat.opacity = (info && info.fx ? .3 : .75) * (1 - dayK); lineMat.visible = inSky && !!lay.souhvezdi; // čáry souhvězdí jen na obloze
+  starMats.forEach(mt => { mt.opacity = 1 - dayK; mt.size = mt.userData.base * (inSky ? 1.9 : .8); }); syncCon(); conHi.material.opacity = 1 - dayK; lineMat.opacity = (info && (info.fx || info.con) ? .16 : .3) * (1 - dayK); lineMat.visible = inSky && !!lay.souhvezdi; // čáry souhvězdí jen na obloze
   // při čase po dnech a rychlejším ukazuje Země vždy poledne, oblačnost proto stojí taky, jinak by se točila sama
   if (!(playing && !ecl && rate >= 86400)) cloudShift.value = (days * .03 % 1 + 1) % 1;
 

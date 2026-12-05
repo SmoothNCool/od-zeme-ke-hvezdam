@@ -186,9 +186,15 @@ function constInfo(c) {
   const raH = ((c.ra / 15) % 24 + 24) % 24, month = MONTH_IN[((Math.round(raH / 2 - 2.08) % 12) + 12) % 12]; // měsíc, kdy je souhvězdí večer nejvýš
   const when = c.dec < -45 ? 'z Česka není vidět nikdy' : c.dec > 50 ? 'u nás celý rok' : c.dec < -25 ? 'jen nízko nad obzorem, večer ' + month : 'večer nejlíp ' + month;
   const known = INFO[FAMOUS[c.id]], x = (window.SOUHVEZDI || {})[c.id];
-  return { name: c.cz, txt: x ? x.txt : known ? known.txt : 'Jedno z 88 souhvězdí, na která je rozdělená celá obloha. Lidé si z hvězd odjakživa skládali obrázky, aby se na obloze vyznali.', note: '', facts: [...(x ? [['Nejjasnější hvězda', x.star]] : []), ['Kdy je vidět', when], ...(x && x.fact ? [x.fact] : []), ['Latinsky', c.la]], wiki: { s: 'souhvězdí ' + c.cz, name: c.cz, word: 'souhvězdí', km: Infinity, avoid: /znamení|astrolog|zvěrokruh/i } };
+  return { con: c.id, chips: [['Další souhvězdí', showCons]], name: c.cz, txt: x ? x.txt : known ? known.txt : 'Jedno z 88 souhvězdí, na která je rozdělená celá obloha. Lidé si z hvězd odjakživa skládali obrázky, aby se na obloze vyznali.', note: '', facts: [...(x ? [['Nejjasnější hvězda', x.star]] : []), ['Kdy je vidět', when], ...(x && x.fact ? [x.fact] : []), ['Latinsky', c.la]], wiki: { s: 'souhvězdí ' + c.cz, name: c.cz, word: 'souhvězdí', km: Infinity, avoid: /znamení|astrolog|zvěrokruh/i } };
 }
-constMarks.forEach(c => label(c.cz, c.mark, 0, () => L.id === 'obloha' && lay.jmenaS && up(c.mark), () => showInfo(constInfo(c)), 'sky'));
+constMarks.forEach(c => { label(c.cz, c.mark, 0, () => L.id === 'obloha' && lay.jmenaS && up(c.mark), () => showInfo(constInfo(c)), 'sky'); c.el = labels[labels.length - 1].el; });
+let conOn = null;
+function syncCon() { // karta souhvězdí = jeho čáry jasně, jména ostatních slabě
+  const id = L.id === 'obloha' && info && info.con || null; if (id === conOn) return; conOn = id;
+  conHi.visible = !!id; if (id) conHi.geometry.setFromPoints(CON_SEG[id]);
+  document.body.classList.toggle('conSel', !!id); constMarks.forEach(c => c.el.classList.toggle('on', c.id === id));
+}
 starMarks.forEach(st => label(st.name, st.mark, 0, () => L.id === 'obloha' && lay.hvezdy && up(st.mark), st.name === 'Polárka' ? tip('Polárka') : null, 'star'));
 label('Slunce', sunSky, 0, () => L.id === 'obloha' && up(sunSky));
 label('Měsíc', moonSky, 0, () => L.id === 'obloha' && up(moonSky), tip('Mesic'));
@@ -311,6 +317,7 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
   // střed scény se nehýbe podle toho, co je zrovna otevřené; posouvá ho jen článek tématu
   const intro = document.body.matches('.intro'), side = 0;
+  // na obloze se scéna neposouvá, posun nahoru by jen přidával zem pod obzorem
   // při prohlídce je dole titulek, scéna jde na střed; v úvodu je scéna nahoře za nadpisem, karty kapitol jsou pod ní
-  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? H * .1 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
+  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? H * .1 : L.id === 'obloha' ? 0 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();
