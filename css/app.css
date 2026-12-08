@@ -1,11 +1,11 @@
 /* Rozvržení: 3D plátno přes celou obrazovku, nahoře přepínač zastávek, dole karta s povídáním a ovládání času. */
 :root{
   color-scheme:dark;
-  --space:#02060c; --panel:rgba(4,14,24,.88); --chip:rgba(60,220,255,.08); --line:rgba(60,220,255,.28);
-  --ink:#e9f7ff; --muted:#86a9ba; --sun:#3cdcff; --sun-ink:#00171f; --home:#ff5a4f;
-  --display:'Sora',system-ui,'Segoe UI',sans-serif;
-  --body:'Manrope',system-ui,'Segoe UI',sans-serif;
-  --data:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --space:#0a0c10; --panel:#12151c; --chip:#181c25; --line:#2f3440;
+  --ink:#f3ecdd; --muted:#a39a88; --sun:#e8b04a; --sun-ink:#1d1405; --home:#e2574c;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Source Sans 3',system-ui,'Segoe UI',sans-serif;
+  --data:'Source Sans 3',system-ui,'Segoe UI',sans-serif;
 }
 html,body{height:100%}
 [hidden]{display:none!important}
@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #dock{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;
   justify-content:space-between;pointer-events:none;padding-block:12px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#dock>*{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px)}
+#dock>*{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(10px)}
 #card{flex:1 1 300px;max-width:440px;max-height:min(62vh,calc(100vh - 190px));overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:#3a4775 transparent}
 #card::-webkit-scrollbar{width:6px}#card::-webkit-scrollbar-thumb{background:#3a4775;border-radius:3px}
 #head{position:sticky;top:-14px;z-index:1;background:linear-gradient(var(--panel) 80%,transparent);margin:-14px -18px 0;padding:14px 18px 4px}
@@ -43,18 +43,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #card.min #legend:not([hidden]){display:flex}
 #card.min.show #txt,#card.min.show #note{display:block}
 #card.min.show #acts{display:flex}
-#when{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+#when{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
 #pic{margin:0}
-#pic img{display:block;width:100%;aspect-ratio:16/8;max-height:150px;object-fit:cover;border-radius:12px}
+#pic img{display:block;width:100%;aspect-ratio:16/8;max-height:150px;object-fit:cover;border-radius:4px}
 #wiki{font-size:14px;color:#cfd6ee}
 #wikiT{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.tile{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;width:100%;background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.tile{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;width:100%;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
 .tile:hover,.tile:focus-visible{border-color:var(--sun)}
 .tile span{grid-row:span 2;font-size:24px;text-align:center}
 .tile b{font-family:var(--display);font-size:15.5px;font-weight:700}
 .tile small{color:var(--muted);font-size:12.5px;line-height:1.3}
 #chipsB.tiles{display:grid;grid-template-columns:1fr;gap:6px}
-#games{overflow-y:auto;position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 56px);top:50%;transform:translateY(-50%);z-index:4;width:min(300px,78vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(8px)}
+#games{overflow-y:auto;position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 56px);top:50%;transform:translateY(-50%);z-index:4;width:min(300px,78vw);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(8px)}
 #games strong{font-family:var(--display);font-size:16px}
 .gl{display:flex;flex-direction:column;gap:6px}
 body.bare #games{display:none}
@@ -73,12 +73,12 @@ select.pill{font-family:var(--display);color:var(--ink);max-width:100%}
 .pill.wrong{background:#c0483d;border-color:#c0483d;color:#fff;opacity:1}
 #flag.big{transform:scale(1.9);transform-origin:left center;margin-right:38px}
 #find{position:fixed;left:50%;top:calc(118px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(92vw,440px);z-index:5;
-  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(8px)}
-#q{font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(8px)}
+#q{font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%;box-sizing:border-box}
 #findNote{margin:0;font-size:13px;color:var(--muted)}
 #findNote:empty{display:none}
 #hits{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow-y:auto}
-#hits button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;font-weight:700}
+#hits button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;background:none;border:0;border-radius:4px;padding:9px 10px;font-weight:700}
 #hits button:hover,#hits button:focus-visible{background:var(--chip)}
 #hits small{color:var(--muted);font-weight:500;font-size:13px;text-align:right}
 body.bare #find{display:none}
@@ -111,7 +111,7 @@ body.bare #top,body.bare #dock{display:none}
 #full,#center{min-width:36px;height:36px;padding:0 12px;display:flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14.5px}
 #ctl label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
 #speed{width:150px;accent-color:var(--sun)}
-#lays,#sets{position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 56px);top:50%;transform:translateY(-50%);z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+#lays,#sets{position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 56px);top:50%;transform:translateY(-50%);z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:6px;
   padding:12px 14px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(8px);max-height:70vh;overflow-y:auto}
 #lays strong,#sets strong{font-family:var(--display);font-size:16px}
 #sets{width:min(290px,78vw)}
@@ -122,9 +122,9 @@ body.bare #top,body.bare #dock{display:none}
 #acts.quiz .pill{flex:1 1 40%}
 #sets #whenL,#homeBox{display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:13.5px;color:var(--ink)}
 #homeBox small{color:var(--muted);font-size:12px}
-#homeQ{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+#homeQ{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:7px 9px}
 #homeHits{display:flex;flex-direction:column}
-#homeHits button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;border-radius:8px;padding:7px 6px;font-weight:700}
+#homeHits button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;border-radius:4px;padding:7px 6px;font-weight:700}
 #homeHits button:hover,#homeHits button:focus-visible{background:var(--chip)}
 #homeHits small{font-weight:500}
 #homeOff{min-height:36px;font-size:14px}
@@ -180,7 +180,7 @@ body.bare #zoom{display:none}
   #levels .ico{font-size:18px}
   .pill{min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}
   #dock{gap:6px;padding-block:6px}
-  #card{max-width:none;min-width:0;flex-basis:100%;padding:8px 12px;gap:5px;border-radius:14px;max-height:52vh}
+  #card{max-width:none;min-width:0;flex-basis:100%;padding:8px 12px;gap:5px;border-radius:6px;max-height:52vh}
   #pic img{max-height:120px}
   #acts{min-width:0}
   .lbl{font-size:13px}
@@ -199,7 +199,7 @@ body.bare #zoom{display:none}
   #dn{font-size:15px}
   #acts{flex-wrap:nowrap;overflow-x:auto}
   #moonView canvas{width:40px!important;height:40px!important}
-  #ctl{flex:1;gap:8px;padding:6px 10px;border-radius:14px;justify-content:space-between}
+  #ctl{flex:1;gap:8px;padding:6px 10px;border-radius:6px;justify-content:space-between}
   #play{min-width:46px;min-height:46px;font-size:17px}
   #full,#center{width:44px;min-width:44px;padding:0;justify-content:center;height:44px;font-size:16px}
   #speed{width:84px}
@@ -214,18 +214,18 @@ body.bare #zoom{display:none}
 #journey h2{margin:0;font-family:var(--display);font-size:26px}
 #journey header p{margin:2px 0 0;color:var(--muted)}
 .jx{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:18px;flex:none}
-.jw{overflow-x:auto;overflow-y:hidden;flex:none;border-radius:16px;background:linear-gradient(#0b1230,#122046 70%,#1b3a2a);scrollbar-width:thin}
+.jw{overflow-x:auto;overflow-y:hidden;flex:none;border-radius:6px;background:linear-gradient(#0b1230,#122046 70%,#1b3a2a);scrollbar-width:thin}
 .jw svg{display:block}
 .jg{fill:#24502f}.jl{stroke:#ffffff14;stroke-dasharray:4 6}.jz{fill:#9ba7cb;font:600 12px var(--body)}
 .jp{fill:none;stroke:var(--sun);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
-.jn{cursor:pointer}.jn circle{fill:#1c2748;stroke:#6f7fb0;stroke-width:2}.jn.done circle{stroke:var(--sun);fill:rgba(60,220,255,.14)}.jn.sel circle{stroke:#fff;stroke-width:4}
+.jn{cursor:pointer}.jn circle{fill:#1c2748;stroke:#6f7fb0;stroke-width:2}.jn.done circle{stroke:var(--sun);fill:rgba(232,176,74,.14)}.jn.sel circle{stroke:#fff;stroke-width:4}
 .jn:focus-visible circle{stroke:var(--sun);stroke-width:4}.jn:hover circle{stroke:#fff}
 .ji{text-anchor:middle;font-size:24px}.jy{text-anchor:middle;fill:#dfe6ff;font:700 13px var(--body)}.js{font-size:15px}
 .jd{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-content:start}
 .jh{color:var(--muted);grid-column:1/-1}
-.jt{display:flex;gap:14px;align-items:flex-start}.jt figure{margin:0;flex:none;width:200px}.jt img{width:200px;height:140px;object-fit:cover;border-radius:12px;display:block}
+.jt{display:flex;gap:14px;align-items:flex-start}.jt figure{margin:0;flex:none;width:200px}.jt img{width:200px;height:140px;object-fit:cover;border-radius:4px;display:block}
 .jt h3{margin:0;font-family:var(--display);font-size:22px}.jm{margin:2px 0 6px;color:var(--sun);font-weight:700;font-size:14px}.jtx{margin:0;line-height:1.45}
-.jq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.jq{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .jq strong{font-family:var(--display);font-size:17px}.jo{display:flex;flex-direction:column;gap:6px}.jo .pill{text-align:left;font-size:15px}.jr{margin:0;min-height:1.4em}
 body.jopen #top,body.jopen #dock,body.jopen #zoom,body.jopen #labels{visibility:hidden}
 @media (max-width:700px){.jw svg{height:240px;width:auto}.jd{grid-template-columns:1fr}.jt{flex-direction:column}.jt figure,.jt img{width:100%}#journey h2{font-size:21px}}
@@ -236,7 +236,7 @@ body.jopen #top,body.jopen #dock,body.jopen #zoom,body.jopen #labels{visibility:
 #top,#dock,#zoom{transition:opacity .6s}
 body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro #sunHint,body.tour #top,body.tour #dock,body.tour #zoom,body.tour #sunHint{opacity:0;pointer-events:none}
 /* prohlídka: jen scéna a titulek dole */
-#tour{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;width:min(680px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 20px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
+#tour{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;width:min(680px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
 #tour[hidden]{display:none}
 #tourT{margin:0;font-size:clamp(17px,2.2vw,21px);line-height:1.45;text-wrap:pretty}
 #tour div{display:flex;gap:8px;align-items:center}
@@ -252,10 +252,10 @@ body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro 
 #topics h2{margin:0 0 16px;font-family:var(--display);font-size:30px}
 #topics .jx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,4vw)}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.tc{display:flex;flex-direction:column;gap:6px;padding:12px 12px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
+.tc{display:flex;flex-direction:column;gap:6px;padding:12px 12px 16px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
 .tc:hover,.tc:focus-visible{border-color:var(--sun)}
 .tc span{font-size:32px}
-.tc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#000}
+.tc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;background:#000}
 .tg h3{grid-column:1/-1;margin:14px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
 .tg h3:first-child{margin-top:0}
 .tc b{font-family:var(--display);font-size:18px;line-height:1.2}
@@ -276,20 +276,20 @@ body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro 
 #clanekGo{font-size:17px;min-height:48px;padding:0 24px;background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
 #clanekX{position:sticky;top:0;float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:18px}
 body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
-@media (max-width:700px){#clanek{top:auto;max-height:62vh;width:100vw;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;background:rgba(7,10,22,.96);padding:16px 18px 30px}}
+@media (max-width:700px){#clanek{top:auto;max-height:62vh;width:100vw;border-right:0;border-top:1px solid var(--line);border-radius:6px 18px 0 0;background:rgba(7,10,22,.96);padding:16px 18px 30px}}
 #topicsStatic{position:fixed;inset:0;z-index:22;overflow:auto;padding:24px max(18px,5vw);background:var(--space);line-height:1.6}
 #topicsStatic a{color:var(--sun)}
 /* vzhled od 29. 11.: tyrkysová na tmavé, střídmější tvary, čísla strojovým písmem */
-#card,#ctl,#tour{border-radius:14px}
-.pill,#levels button,#sub button{font-family:var(--body);font-weight:700;font-size:14.5px;border-radius:10px}
-#zoom button{border-radius:12px}
+#card,#ctl,#tour{border-radius:6px}
+.pill,#levels button,#sub button{font-family:var(--body);font-weight:700;font-size:14.5px;border-radius:4px}
+#zoom button{border-radius:4px}
 #levels .ico{display:none}
 #card h2{font-size:24px;letter-spacing:-.02em}
 #clanek h1{letter-spacing:-.03em;font-weight:700}
 #clock,#rate,#tourN{font-family:var(--data);font-weight:600}
 #facts dt,#clanek dt{font-size:11.5px}
 #dock>*,#tour,#clanek{backdrop-filter:blur(18px) saturate(1.3)}
-#card,#tour,#ctl{box-shadow:0 0 28px rgba(60,220,255,.07)}
+#card,#tour,#ctl{box-shadow:0 0 28px rgba(232,176,74,.07)}
 #head{background:none}
 /* hlavní navigace: jméno vlevo, sekce vpravo; na úzkém displeji je zastoupí ikony v pravém sloupci */
 #brand,#nav2{position:absolute;top:7px;display:none;align-items:center;gap:8px;min-height:40px}
@@ -307,15 +307,15 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #nav2 .pill{background:none;border:0;color:var(--muted);font-family:var(--display);font-weight:600;font-size:15.5px;min-height:54px}
 #nav2 .pill:hover{color:var(--ink)}
 /* druhá řada: souvislý přepínač na plném podkladu, aby byl čitelný i nad světlou scénou */
-#sub{width:fit-content;max-width:calc(100vw - 16px);margin:10px auto 0;padding:4px;gap:2px;background:rgba(3,10,18,.94);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(16px);flex-wrap:wrap}
+#sub{width:fit-content;max-width:calc(100vw - 16px);margin:10px auto 0;padding:4px;gap:2px;background:rgba(3,10,18,.94);border:1px solid var(--line);border-radius:4px;backdrop-filter:blur(16px);flex-wrap:wrap}
 #sub:empty{display:none}
-#sub button{background:none;border:0;border-radius:8px;min-height:34px;padding:0 13px;color:var(--muted);font-size:14px}
+#sub button{background:none;border:0;border-radius:4px;min-height:34px;padding:0 13px;color:var(--muted);font-size:14px}
 #sub button:hover{color:var(--ink)}
 #sub button[aria-pressed="true"]{background:var(--sun);color:var(--sun-ink)}
 @media (max-width:700px){#levels{min-height:48px;justify-content:space-around;padding:0 4px}#levels button{min-height:48px;padding:0 9px;font-size:15px}#sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sub::-webkit-scrollbar{display:none}#sub button{flex:none;min-height:36px;font-size:13px;padding:0 7px}}
 /* ---------- rozvržení od 30. 11.: scéna je vždy uprostřed, texty jsou oddělené ---------- */
 /* sbalená karta = bublina: název, krátký text a tlačítka; rozbalená = čtecí panel u pravého okraje */
-#more{width:auto;min-width:0;padding:0 12px;border-radius:10px;font-family:var(--body);font-weight:700;font-size:13.5px}
+#more{width:auto;min-width:0;padding:0 12px;border-radius:4px;font-family:var(--body);font-weight:700;font-size:13.5px}
 #brand::before{content:none}
 #brand{color:var(--sun)}
 @media (min-width:701px){
@@ -331,7 +331,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #zoom button:hover{border-color:var(--sun);color:var(--sun)}
 @media (max-width:700px){#sub{justify-content:flex-start}}
 /* jmenovky těles: menší a průsvitné, ať nezakrývají planety */
-.lbl{font-family:var(--body);font-weight:700;font-size:12.5px;padding:4px 9px;border-radius:8px;background:rgba(3,10,18,.6)}
+.lbl{font-family:var(--body);font-weight:700;font-size:12.5px;padding:4px 9px;border-radius:4px;background:rgba(3,10,18,.6)}
 .lbl.cut{font-size:12.5px}
 .lbl.cut::first-line{font-size:14px}
 /* filmové zrno a vinětace přes scénu, pod ovládáním */
@@ -362,7 +362,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #intro .pill{min-height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 #intro #introGo{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
 #intro nav{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(150px,1fr);gap:14px}
-#intro nav a{position:relative;overflow:hidden;min-height:150px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);text-decoration:none}
+#intro nav a{position:relative;overflow:hidden;min-height:150px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px;border:1px solid var(--line);background:#000;color:var(--ink);text-decoration:none}
 #intro nav img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 #intro nav a::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 30%,rgba(2,6,12,.92))}
 #intro nav a>:not(img){position:relative;z-index:2}
@@ -370,7 +370,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #intro nav b{margin:2px 0 3px;font-family:var(--display);font-size:19px;line-height:1.2}
 #intro nav span{font-size:13px;line-height:1.35;color:#a9c3d0}
 #intro nav a:hover,#intro nav a:focus-visible{border-color:var(--sun)}
-#intro nav a.now{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun),0 0 26px rgba(60,220,255,.35)}
+#intro nav a.now{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun),0 0 26px rgba(232,176,74,.35)}
 #intro nav a.now::before{content:attr(data-now);position:absolute;right:12px;top:12px;z-index:2;padding:3px 9px;border-radius:7px;background:var(--sun);color:var(--sun-ink);font:700 12px var(--body)}
 @media (max-width:900px){#intro nav{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){#intro nav{gap:10px;grid-auto-rows:auto}#intro nav a{min-height:112px;padding:10px 12px}#intro nav b{font-size:16px}#intro nav span{display:none}}
@@ -382,18 +382,18 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #levels button.done+button::before{background:var(--sun)}
 #levels i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--panel);font:600 12px/22px var(--data);text-align:center}
 #levels .done i,#levels button:hover i{border-color:var(--sun);color:var(--ink)}
-#levels span{display:none;height:30px;padding:0 12px;border-radius:9px;background:var(--sun);color:var(--sun-ink);font-weight:700;font-size:14.5px;line-height:30px;white-space:nowrap}
+#levels span{display:none;height:30px;padding:0 12px;border-radius:4px;background:var(--sun);color:var(--sun-ink);font-weight:700;font-size:14.5px;line-height:30px;white-space:nowrap}
 #levels [aria-current] i{display:none}
 #levels [aria-current] span{display:block}
 @media (max-width:700px){#levels{justify-content:flex-start;padding:0 8px}#levels button+button::before{width:8px}#levels i{width:24px;height:24px;line-height:20px}#levels span{padding:0 9px;font-size:13.5px}}
 /* místa k objevení: jmenovka s tečkou, otevře stránku místa */
 .lbl.misto{padding-left:25px;border-color:var(--sun);background:rgba(3,10,18,.85);color:var(--ink)}
-.lbl.misto::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(60,220,255,.22),0 0 10px var(--sun)}
+.lbl.misto::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(232,176,74,.22),0 0 10px var(--sun)}
 .lbl.misto:hover{background:var(--sun);color:var(--sun-ink)}
 #pribeh{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
 .tc em{font:600 11.5px var(--data);letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
 /* ---------- orientace: tlačítko Úvod vlevo a názvy kapitol v liště (na úzkém displeji jen čísla a název té aktuální) ---------- */
-#brand{display:flex;position:absolute;left:8px;top:7px;z-index:1;min-height:30px;height:30px;padding:0 10px 0 6px;gap:6px;align-items:center;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--sun);font:700 13.5px var(--body);letter-spacing:0;text-decoration:none}
+#brand{display:flex;position:absolute;left:8px;top:7px;z-index:1;min-height:30px;height:30px;padding:0 10px 0 6px;gap:6px;align-items:center;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--sun);font:700 13.5px var(--body);letter-spacing:0;text-decoration:none}
 #brand svg{width:22px;height:22px}
 #brand span{color:var(--ink)}
 #brand:hover{border-color:var(--sun)}
@@ -402,7 +402,7 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 #levels button+button{margin-left:14px}
 #levels button+button::before{position:absolute;left:-12px;top:50%;width:10px;height:2px;margin-top:-1px}
 #levels span{display:none;height:auto;padding:0;border-radius:0;background:none;color:inherit;font-weight:700;font-size:13.5px;line-height:1;white-space:nowrap}
-#levels [aria-current]{min-height:30px;height:30px;padding:0 11px 0 4px;border-radius:9px;background:var(--sun);color:var(--sun-ink)}
+#levels [aria-current]{min-height:30px;height:30px;padding:0 11px 0 4px;border-radius:4px;background:var(--sun);color:var(--sun-ink)}
 #levels [aria-current] i{display:block;border-color:transparent;background:none;color:inherit}
 #levels [aria-current] span{display:block}
 @media (min-width:1260px){
@@ -475,7 +475,7 @@ body.arriving #labels{opacity:0}
 /* kroužek kolem věci, o které mluví karta nebo průvodce */
 #spot{position:fixed;left:0;top:0;z-index:4;width:0;height:0;pointer-events:none}
 #spot[hidden]{display:none}
-#spot::before,#spot::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid var(--sun);box-shadow:0 0 14px rgba(60,220,255,.6);animation:spot 2s ease-out infinite}
+#spot::before,#spot::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid var(--sun);box-shadow:0 0 14px rgba(232,176,74,.6);animation:spot 2s ease-out infinite}
 #spot::after{animation-delay:1s}
 @keyframes spot{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){#spot::before{animation:none}#spot::after{display:none}}
@@ -500,21 +500,21 @@ body.shifted #card.min #clock:not(:empty){display:block}
   #levels button:not([aria-current]){min-width:34px;min-height:44px;justify-content:center}
 }
 #clanek .hero{margin:6px 0 14px}
-#clanek .hero img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+#clanek .hero img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line)}
 #clanek .hero figcaption{margin-top:4px;font-size:12.5px;color:var(--muted)}
 #introSky{background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:14px;color:#fff;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px;text-shadow:inherit}
 #introSky:hover,#introSky:focus-visible{color:var(--sun)}
 /* lišta času: datum a čas modelu, výchozí pohled mezi tlačítky přiblížení */
-#when2{font-family:var(--data);font-weight:600;font-size:14.5px;white-space:nowrap;padding:5px 9px;border-radius:9px;border:1px solid var(--line)}
+#when2{font-family:var(--data);font-weight:600;font-size:14.5px;white-space:nowrap;padding:5px 9px;border-radius:4px;border:1px solid var(--line)}
 #when2:empty{display:none}
 #when2.flash{animation:when2 1.6s}
 @keyframes when2{0%,45%{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}100%{background:none}}
-#zoom #center{width:46px;min-width:0;height:46px;padding:0;border-radius:12px;background:var(--panel);font:700 12px var(--display);gap:0}
+#zoom #center{width:46px;min-width:0;height:46px;padding:0;border-radius:4px;background:var(--panel);font:700 12px var(--display);gap:0}
 select.pill option{color:#10131c;background:#fff}
 @media (max-width:700px){#when2{font-size:12px;padding:4px 5px}#zoom #center{width:44px;height:50px;font-size:11px}}
 @media (max-width:700px){#zoom{gap:5px}#zoom button,#zoom #center{width:40px}}
 /* článek místa: okno uprostřed, okolí ztmavené, čtení je hlavní */
-#clanek{left:0;right:0;top:4vh;bottom:4vh;margin:0 auto;width:min(780px,94vw);padding:26px clamp(20px,5vw,56px) 44px;border:1px solid var(--line);border-radius:18px;background:#070a16;backdrop-filter:none;font-size:17px;line-height:1.6;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#clanek{left:0;right:0;top:4vh;bottom:4vh;margin:0 auto;width:min(780px,94vw);padding:26px clamp(20px,5vw,56px) 44px;border:1px solid var(--line);border-radius:6px;background:#070a16;backdrop-filter:none;font-size:17px;line-height:1.6;box-shadow:0 20px 80px rgba(0,0,0,.6)}
 #clanek::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(2,4,10,.78)}
 #clanek>*{position:relative}
 #clanek #clanekX{position:sticky;top:0;z-index:2}
@@ -523,7 +523,7 @@ select.pill option{color:#10131c;background:#fff}
 #clanek dl{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 #clanek .jdi{border:0;background:none;padding:0 2px;color:var(--sun);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 #clanek .jdi:hover{text-decoration:underline}
-@media (max-width:700px){#clanek{top:calc(8px + env(safe-area-inset-top,0px));bottom:8px;width:auto;margin:0 8px;max-height:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px 30px;font-size:16px}}
+@media (max-width:700px){#clanek{top:calc(8px + env(safe-area-inset-top,0px));bottom:8px;width:auto;margin:0 8px;max-height:none;border:1px solid var(--line);border-radius:6px;padding:16px 18px 30px;font-size:16px}}
 #clanek .hero img{max-height:62vh;object-fit:contain;background:#000}
 #clanek{padding-right:clamp(64px,7vw,84px)}
 #clanek #clanekX{margin-right:calc(-1 * clamp(52px,6vw,66px))}
@@ -543,12 +543,12 @@ body.notime #play,body.notime #speedL,body.notime #now,body.notime #when2{displa
 #vyHud{position:absolute;left:18px;top:calc(104px + env(safe-area-inset-top,0px));text-shadow:0 0 14px #02060c,0 0 5px #02060c}
 #vyHud b{display:block;font:700 clamp(30px,4.2vw,50px)/1 var(--display);letter-spacing:-.02em}
 #vyHud span{display:block;margin-top:6px;font:600 13.5px var(--data);color:var(--sun);text-transform:uppercase;letter-spacing:.04em;max-width:46ch}
-#vyAlt{position:absolute;right:78px;top:calc(64px + env(safe-area-inset-top,0px));bottom:74px;display:flex;flex-direction:column;justify-content:space-between;padding-left:14px;border-left:5px solid rgba(60,220,255,.35);border-radius:3px}
+#vyAlt{position:absolute;right:78px;top:calc(64px + env(safe-area-inset-top,0px));bottom:74px;display:flex;flex-direction:column;justify-content:space-between;padding-left:14px;border-left:5px solid rgba(232,176,74,.35);border-radius:3px}
 #vyAlt button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;color:#dcebf3;font:700 12.5px var(--body);text-shadow:0 0 6px #02060c,0 0 3px #02060c;cursor:pointer;text-align:left;position:relative}
 #vyAlt button::before{content:"";position:absolute;left:-17px;width:11px;height:2px;background:#9fc3d3}
 #vyAlt em{font:600 11px var(--data);font-style:normal;color:#9fc3d3;min-width:74px}
 #vyAlt button:hover span{color:var(--sun)}
-#vyAlt button.now span{background:var(--sun);color:var(--sun-ink);padding:4px 9px;border-radius:8px;font:700 13.5px var(--display);text-shadow:none}
+#vyAlt button.now span{background:var(--sun);color:var(--sun-ink);padding:4px 9px;border-radius:4px;font:700 13.5px var(--display);text-shadow:none}
 #vyAlt button.now em{color:var(--sun)}#vyAlt button.now::before{background:var(--sun);width:15px;height:3px;left:-19px}
 body.lift #labels,body.lift #sunHint,body.lift #spot{display:none}
 body.lift #zin,body.lift #zout,body.lift #center{display:none}
@@ -573,3 +573,16 @@ body.lift #card.min #txt{-webkit-line-clamp:7}
 /* vybrané souhvězdí: jeho jméno jasně, ostatní slabě */
 body.conSel .lbl.sky{opacity:.4}body.conSel .lbl.sky.on{opacity:1;color:#fff}
 #topics{overflow-x:hidden}
+/* ---------- Atlas: knižní vzhled (prosinec 2026). Patkové nadpisy, krémová a jantarová, plné plochy místo skla, jmenovky ve scéně jako text ---------- */
+h1,h2,h3,#card h2{font-weight:600;letter-spacing:0}
+#kick{font:700 12px var(--body);letter-spacing:.12em}
+#card,#time,#lays,#sets,#games,#find,#tour,#clanek>*,#levels,#sub{backdrop-filter:none}
+.pill{background:none}.pill:hover{border-color:var(--muted)}
+.lbl{font-family:var(--display);font-weight:500;font-size:14px;background:none;border:0;padding:0 2px 3px;text-shadow:0 0 6px #000,0 0 3px #000,0 0 2px #000}
+button.lbl:hover{color:var(--sun)}
+.lbl.home,.lbl.tz{padding:4px 9px;text-shadow:none;font-family:var(--body);font-weight:700;font-size:12.5px}.lbl.tz{border:1px solid #7d5fb8}
+.lbl.misto{padding:5px 11px 5px 25px;border:1px solid var(--sun);background:var(--panel);text-shadow:none;font-size:13.5px}
+.lbl.dwarf{font-style:italic}
+#sub{background:var(--panel);border:1px solid var(--line);gap:16px;padding:0 14px}
+#sub button{border-radius:0;padding:0;min-height:38px}#sub button[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:inset 0 -2px var(--sun)}
+body.intro #vytah{display:none}
