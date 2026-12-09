@@ -2,42 +2,16 @@
 // kořen webu: stránky témat mají <base href="/">
 const ROOT = new URL('.', document.baseURI).href;
 let topic = null, topicList = null;
-const topicsEl = Object.assign(document.createElement('div'), { id: 'topics', hidden: true });
-document.body.append(topicsEl);
 const clanekEl = () => $('#clanek') || document.body.appendChild(Object.assign(document.createElement('article'), { id: 'clanek', hidden: true }));
 const topicUrl = slug => ROOT + 'temata/' + (slug ? slug + '/' : '');
 function setTopicUrl(url, push) { if (location.href !== url) history[push ? 'pushState' : 'replaceState'](null, '', url); }
 // dokud je téma otevřené, drží adresu tématu; setLevel ji podle toho nepřepisuje
 const holdUrl = on => { if (on) document.body.dataset.tema = '1'; else delete document.body.dataset.tema; };
 
-async function openCatalog(push = true) {
-  closeTopic(false); closeAll();
-  if ($('#topicsStatic')) $('#topicsStatic').remove();
-  if (!topicList) try { topicList = await (await fetch(ROOT + 'temata/seznam.json')).json(); } catch (e) { topicList = []; }
-  const h = document.createElement('h2'), x = document.createElement('button'), g = document.createElement('div');
-  h.textContent = 'Místa k objevení'; x.className = 'jx'; x.textContent = '✕'; x.setAttribute('aria-label', 'Zavřít místa'); x.onclick = () => closeCatalog();
-  g.className = 'tg';
-  if (!topicList.length) g.textContent = 'Seznam témat se nepodařilo načíst. Zkus to prosím znovu.';
-  let group;
-  for (const t of topicList) {
-    if (t.group !== group) { group = t.group; const gh = document.createElement('h3'); gh.textContent = group || 'Další'; g.append(gh); }
-    const a = document.createElement('a'), b = document.createElement('b'), p = document.createElement('small');
-    a.href = topicUrl(t.slug); a.className = 'tc';
-    if (t.img) { const im = document.createElement('img'); im.src = ROOT + t.img; im.alt = ''; im.loading = 'lazy'; a.append(im); }
-    else { const i = document.createElement('span'); i.textContent = t.ico || '✦'; a.append(i); }
-    if (t.kap) { const k = document.createElement('em'); k.textContent = 'Průvodce kapitolou ' + t.kap; a.append(k); }
-    if (seen.t.includes(t.slug)) a.classList.add('seen');
-    b.textContent = t.title; p.textContent = t.perex; a.append(b, p);
-    a.onclick = e => { e.preventDefault(); openTopic(t.slug); }; g.append(a);
-  }
-  topicsEl.replaceChildren(h, x, g); topicsEl.hidden = false; topicsEl.scrollTop = 0;
-  // místa jsou seřazená po kapitolách, začne se u té rozdělané
-  const mine = [...g.querySelectorAll('h3')].find(e => e.textContent === KAP[kapI].name); if (mine && kapI) mine.scrollIntoView();
-  holdUrl(true); setTopicUrl(topicUrl(''), push); document.title = 'Místa k objevení · Živý vesmír';
-}
-function closeCatalog(restore = true) { if (topicsEl.hidden) return; topicsEl.hidden = true; if (restore) leaveTopics(); }
+// adresa /temata/ a odkaz „Místa“ v článku otevřou přehled: místa jsou v něm u svých kapitol
+function openCatalog() { closeTopic(); if ($('#topicsStatic')) $('#topicsStatic').remove(); openFind(); }
 // odchod ze stránky místa nebo katalogu do aplikace (volá i přepnutí kapitoly)
-function leaveTopicPage() { if (!document.body.dataset.tema) return; closeCatalog(false); closeTopic(false); holdUrl(false); setTopicUrl(ROOT, true); document.title = 'Živý vesmír'; }
+function leaveTopicPage() { if (!document.body.dataset.tema) return; closeTopic(false); holdUrl(false); setTopicUrl(ROOT, true); document.title = 'Živý vesmír'; }
 function leaveTopics() { holdUrl(false); setTopicUrl(ROOT + kapHash(), true); document.title = 'Živý vesmír'; }
 
 // načtení modulu tématu; kliknutí na „Spustit průvodce“ na něj počká (na stránce pro vyhledávače je tlačítko v HTML dřív, než modul dorazí)
@@ -53,7 +27,7 @@ async function loadTopic(slug, el) {
   document.title = topic.title + ' · Živý vesmír';
 }
 async function openTopic(slug, autostart, push = true) {
-  closeCatalog(false); if (tour) endTour();
+  if (tour) endTour();
   const el = clanekEl();
   closeAll(); el.hidden = false; holdUrl(true); setTopicUrl(topicUrl(slug), push); document.body.classList.add('tema'); resize();
   topicP = loadTopic(slug, el); await topicP; el.scrollTop = 0; if (topic) markSeen('t', slug);
@@ -81,8 +55,8 @@ function closeTopic(restore = true) {
 // adresa -> stav (načtení stránky, tlačítka zpět a vpřed)
 function routeTopics(push) {
   const m = location.pathname.match(/\/temata\/(?:([a-z0-9-]+)\/)?$/);
-  if (!m) { closeCatalog(false); closeTopic(false); holdUrl(false); return; }
-  if (m[1]) openTopic(m[1], false, push); else openCatalog(push);
+  if (!m) { closeTopic(false); holdUrl(false); return; }
+  if (m[1]) openTopic(m[1], false, push); else openCatalog();
 }
 // místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
 // na telefonu je u planet jmenovek moc, místa kapitoly tam nabízí tlačítko v kartě
@@ -119,7 +93,8 @@ misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, .4, () => L.id === 'vesmir' &
 // hledání zná i místa, průvodce a kapitoly; k názvu přidává slova, pod kterými je lidé hledají
 const TOPIC_WORDS = { 'cerne-diry': 'černá díra', pocatek: 'velký třesk vznik vesmíru big bang', 'temna-hmota-a-energie': 'temná energie', 'reliktni-zareni': 'kosmické mikrovlnné pozadí', 'k-cemu-jsou-druzice': 'gps satelit', 'start-rakety': 'raketa', 'obezna-draha': 'iss vesmírná stanice družice', heliosfera: 'sluneční vítr heliopauza', 'zivot-hvezd': 'supernova mlhovina hvězda', 'pristani-na-mesici': 'apollo armstrong', 'dejiny-letu': 'gagarin sputnik kosmonaut', 'sondy-voyager': 'voyager sonda', andromeda: 'andromeda galaxie', galaxie: 'mléčná dráha', 'zatmeni-slunce': 'zatmění slunce', 'faze-mesice': 'úplněk nov fáze', zemetreseni: 'tektonické desky', 'den-a-noc': 'den noc', 'rocni-obdobi': 'léto zima jaro podzim', 'skutecne-vzdalenosti': 'astronomická jednotka au vzdálenost' };
 const findListT = findList; let topicIdx = null;
-fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l; if (findFixed) findTopics(); }).catch(() => {});
+fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l; if (findFixed) findTopics(); if (!$('#find').hidden && prehledOpen >= 0) { const i = prehledOpen; prehledOpen = -1; kapOpen($('#prehled .pk'), i, true); } }) // rozbalená kapitola čekala na seznam článků
+ .catch(() => {});
 function findTopics() {
   if (!topicIdx || findFixed.topics) return; findFixed.topics = true;
   KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), n: norm(k.name), run: () => goKap(i) }));
@@ -127,9 +102,7 @@ function findTopics() {
 }
 findList = () => { const l = findListT(); findTopics(); return l; };
 addEventListener('popstate', () => routeTopics(false));
-$('#topicsB').onclick = () => topicsEl.hidden ? openCatalog() : closeCatalog();
-$('#navTopics').onclick = $('#topicsB').onclick; $('#navGames').onclick = e => { e.stopPropagation(); $('#gamesB').click(); };
-[['topicsB', 'Místa'], ['findB', 'Hledat'], ['layB', 'Vrstvy'], ['setB', 'Nastavení'], ['gamesB', 'Hry'], ['zin', 'Blíž'], ['center', 'Výchozí'], ['zout', 'Dál']].forEach(([id, t]) => { if ($('#' + id)) $('#' + id).dataset.cap = t; });
-$('#brand').onclick = e => { e.preventDefault(); closeCatalog(false); closeTopic(); openIntro(); };
-addEventListener('keydown', e => { if (e.key === 'Escape' && !tour) { if (!topicsEl.hidden) closeCatalog(); else if (topic) closeTopic(); } });
+[['layB', 'Vrstvy'], ['setB', 'Nastavení'], ['gamesB', 'Hry'], ['zin', 'Blíž'], ['center', 'Výchozí'], ['zout', 'Dál']].forEach(([id, t]) => { if ($('#' + id)) $('#' + id).dataset.cap = t; });
+$('#brand').onclick = e => { e.preventDefault(); closeTopic(); openIntro(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !tour && topic) closeTopic(); });
 routeTopics(false);

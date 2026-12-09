@@ -34,11 +34,7 @@ function arrive() {
 }
 // adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
 const kapHash = () => '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
-KAP.forEach((k, i) => {
-  const b = document.createElement('button'); b.id = 'kap-' + k.slug; b.title = 'Kapitola ' + (i + 1) + ': ' + k.name;
-  b.innerHTML = '<i>' + (i + 1) + '</i><span>' + (k.short || k.name) + '</span>';
-  b.onclick = () => goKap(i); $('#levels').append(b); // ťuknutí na aktuální krok vrátí výchozí pohled kapitoly, atlas otevírá tlačítko Úvod
-});
+$('#kdePrev').onclick = () => goKap(kapI - 1); $('#kdeNext').onclick = () => goKap(kapI + 1); $('#kdeNow').onclick = () => $('#find').hidden ? openFind() : closeFind();
 KAP[0].tabs.forEach((t, j) => { const v = KAP[0].views[j]; $('#sub').append(Object.assign(pill(t, () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })); });
 function goKap(i, push = true) {
   if (tr) return;
@@ -53,7 +49,7 @@ function goKap(i, push = true) {
 function syncKap() {
   if (!KAP[kapI].views.includes(L.id)) kapI = KAP.findIndex(k => k.views.includes(L.id));
   if (L.id !== 'soustava') edge = false;
-  document.querySelectorAll('#levels button').forEach((b, j) => { if (j === kapI) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } else b.removeAttribute('aria-current'); b.classList.toggle('done', seen.k.includes(KAP[j].slug)); });
+  $('#kdeNow').textContent = (kapI + 1) + ' · ' + (KAP[kapI].short || KAP[kapI].name); $('#kdePrev').disabled = !kapI; $('#kdeNext').disabled = kapI === KAP.length - 1;
   if (typeof applyEra === 'function') { if (!inEra()) { era = 1; eraRun = false; eraTo = null; } eraI = -1; applyEra(); }
   if (typeof orbSync === 'function') orbSync();
   if (!kapReady) return;
@@ -225,7 +221,7 @@ const underUi = (x0, y0, x1, y1) => uiRects.some(r => x1 > r.left && x0 < r.righ
 const dockObs = new ResizeObserver(() => { document.documentElement.style.setProperty('--dockH', $('#dock').offsetHeight + 'px'); resize(); }); dockObs.observe($('#dock')); // na telefonu stojí tlačítka nad kartou
 function drawLabels() {
   // měření polohy ovládání nutí prohlížeč přepočítat rozvržení stránky, proto jen párkrát za sekundu
-  if (performance.now() - uiRectsAt > 300) { uiRectsAt = performance.now(); uiRects = [...document.querySelectorAll('#levels button,#sub button,#zoom button,#dock>*,#lays,#sets,#games,#find,#tileCredit')].map(e => e.getBoundingClientRect()).filter(r => r.width); }
+  if (performance.now() - uiRectsAt > 300) { uiRectsAt = performance.now(); uiRects = [...document.querySelectorAll('#bar,#sub button,#zoom button,#dock>*,#lays,#sets,#games,#find,#tileCredit')].map(e => e.getBoundingClientRect()).filter(r => r.width); }
   const on = $('#names').checked && !tr, pxPerUnit = H / 2 / Math.tan(rad(camera.fov / 2));
   const placed = [];
   for (const l of labels) {

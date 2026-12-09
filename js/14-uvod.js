@@ -1,25 +1,18 @@
-// Titulní atlas výpravy: devět kapitol. Ukáže se při příchodu bez odkazu na konkrétní pohled a kdykoli z menu (ikona, aktuální krok).
+// Úvod: přehled kapitol (13-nabidka.js) otevřený nad živou scénou. Ukáže se při příchodu bez odkazu na konkrétní pohled a po ťuknutí na jméno webu.
 let introTo = -1; // kam vede hlavní tlačítko atlasu; -1 = jen zavřít a vrátit se do rozdělané kapitoly
 function openIntro(back = true) {
   closeAll(); const last = KAP.findIndex(k => k.slug === kapLast), now = back ? kapI : last;
   introTo = back ? -1 : Math.max(0, last);
   $('#introGo').textContent = back ? 'Zpět: ' + KAP[kapI].name : last > 0 ? 'Pokračovat: ' + KAP[last].name : 'Vyrazit na výpravu';
-  document.querySelectorAll('#intro nav a').forEach((a, j) => a.classList.toggle('seen', seen.k.includes(KAP[j].slug)));
   $('#introSeen').textContent = seen.k.length || seen.t.length ? 'Navštíveno: ' + seen.k.filter(s => KAP.some(k => k.slug === s)).length + ' z ' + KAP.length + ' kapitol' + (seen.t.length ? ', míst a průvodců ' + seen.t.length : '') + '.' : '';
-  document.querySelectorAll('#intro nav a').forEach((a, j) => { a.classList.toggle('now', j === now); a.dataset.now = back ? 'Jsi tady' : 'Naposledy'; });
-  const sky = tonight(); $('#introSky').hidden = !sky; if (sky) $('#introSky').textContent = 'Dnes večer na obloze: ' + tonightLine(sky) + ' →';
-  document.body.classList.add('intro'); $('#intro').hidden = false; $('#intro').scrollTop = 0; controls.autoRotate = true; controls.autoRotateSpeed = .5; resize();
+  document.body.classList.add('intro'); $('#intro').hidden = false; controls.autoRotate = true; controls.autoRotateSpeed = .5; resize();
+  $('#find').hidden = true; $('#find').classList.toggle('first', introTo >= 0); $('#q').value = ''; openFind(); // úvodní stránka je přehled otevřený nad živou scénou
 }
 function closeIntro() {
   if (!document.body.classList.contains('intro')) return;
-  document.body.classList.remove('intro'); $('#intro').hidden = true; controls.autoRotate = false; resize();
+  document.body.classList.remove('intro'); $('#intro').hidden = true; controls.autoRotate = false; resize(); closeFind();
 }
 $('#introGo').onclick = () => introTo < 0 ? closeIntro() : goKap(introTo);
-document.querySelectorAll('#intro nav a').forEach((a, i) => a.onclick = e => { e.preventDefault(); if (i === kapI && introTo < 0) closeIntro(); else goKap(i); });
-$('#introTour').onclick = () => { closeIntro(); openTopic('od-zeme-ke-hvezdam', true); };
-$('#introTopics').onclick = e => { e.preventDefault(); closeIntro(); openCatalog(); };
-$('#introSky').onclick = () => { goKap(KAP.findIndex(k => k.slug === 'obloha')); const w = setInterval(() => { if (L.id === 'obloha' && !tr) { clearInterval(w); showTonight(); } }, 200); };
-$('#introGames').onclick = () => { closeIntro(); $('#gamesB').click(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && introTo < 0) closeIntro(); });
 if (location.hash || location.pathname.includes('/temata/')) $('#intro').hidden = true; else openIntro(false);
 document.documentElement.classList.remove('deep');

@@ -27,8 +27,8 @@ function page({ url, title, desc, body, ld }) {
   h = swap(h, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
   h = swap(h, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
   h = swap(h, /<script type="application\/ld\+json">.*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
-  // atlas kapitol je na stránkách míst schovaný a bez hlavního nadpisu, ten patří článku
-  h = swap(h, /<div id="intro">/, '<div id="intro" hidden>'); h = swap(h, /<h1>Výprava od domova na okraj vesmíru<\/h1>/, '<p class="h">Výprava od domova na okraj vesmíru</p>');
+  // úvod je na stránkách míst bez hlavního nadpisu, ten patří článku
+  h = swap(h, /<h1>Výprava od domova na okraj vesmíru<\/h1>/, '<p class="h">Výprava od domova na okraj vesmíru</p>');
   return swap(h, /<noscript>/, body + '\n<noscript>');
 }
 const CHECK = process.argv.includes('--kontrola'); let stale = 0;

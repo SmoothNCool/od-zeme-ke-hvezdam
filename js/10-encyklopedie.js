@@ -159,21 +159,20 @@ function findList() {
   findFixed.forEach(f => f.n = norm(f.text));
   return findFixed;
 }
-function findHits(q) {
-  const n = norm(q.trim()), out = [], seen = new Set(); if (n.length < 2) return out;
-  const all = L.id === 'mapa' && window.GEO ? [mapPool, findList()] : [findList(), window.GEO ? mapPool : []]; // na mapě mají přednost místa na mapě
-  for (const test of [t => t.startsWith(n), t => !t.startsWith(n) && t.includes(n)]) // nejdřív hesla, která hledaným textem začínají
-    for (const list of all) for (const m of list) {
-      if (out.length >= 8) return out;
+function findHits(q) { // hesla z modelu, kapitoly a články všechny, jména z mapy nejvýš deset; nejdřív ta, která hledaným textem začínají
+  const n = norm(q.trim()), fixed = [], map = [], seen = new Set(); if (n.length < 2) return fixed;
+  for (const test of [t => t.startsWith(n), t => !t.startsWith(n) && t.includes(n)])
+    for (const [list, out, max] of [[findList(), fixed, 30], [window.GEO ? mapPool : [], map, 10]]) for (const m of list) {
+      if (out.length >= max) break;
       if (!m.click && !m.run || !test(m.n || (m.n = norm(m.text)))) continue;
       const key = m.text + '|' + m.kind + '|' + m.sub; if (seen.has(key)) continue;
       seen.add(key); out.push(m);
     }
-  return out;
+  return L.id === 'mapa' ? map.concat(fixed) : fixed.concat(map); // na mapě mají přednost místa na mapě
 }
 function pickHit(m) {
   if (tr) return; // uprostřed přeletu mezi světy to nejde, výsledky zůstanou otevřené
-  closeFind();
+  menuOff();
   if (m.run) return m.run();
   goThen(lv('mapa'), () => { // jmenovka mapy: otevřít kartu a doletět tam
     quiz = null; if (m.mode === 'hory' && mapMode !== 'priroda') pickMode('priroda'); // hory jsou nejlíp vidět na přírodní mapě
@@ -181,33 +180,49 @@ function pickHit(m) {
     m.click(); acts(); mapFly(m.lat, m.lon, THREE.MathUtils.clamp(m.maxD * .8, 1.12, 3));
   });
 }
+// jedno pole nahoře je hledání i obsah: prázdné ukáže přehled (13-nabidka.js), při psaní výsledky ze všeho najednou
+const HIT_GROUPS = [['Kapitoly', m => (m.kind || '').startsWith('kapitola')], ['Místa a články', m => (m.kind || '').includes('průvodce')], ['V modelu', m => !!m.run], ['Na mapě', () => true]];
 function showHits() {
-  const q = $('#q').value, hits = findHits(q);
-  $('#hits').replaceChildren(...hits.map(m => {
-    const b = document.createElement('button'), s = document.createElement('small'); b.textContent = m.text; s.textContent = m.kind + (m.sub ? ', ' + m.sub : ''); b.append(s); b.onclick = () => pickHit(m); return b;
-  }));
-  $('#findNote').textContent = norm(q.trim()).length < 2 ? '' : !window.GEO ? 'Načítám zeměpisná jména…' : hits.length ? '' : 'Nic takového tu není.';
+  const q = $('#q').value, typing = norm(q.trim()).length >= 2, hits = typing ? findHits(q) : [], out = []; let rest = hits;
+  $('#find').classList.toggle('typing', typing);
+  for (const [name, test] of HIT_GROUPS) {
+    const g = rest.filter(test).slice(0, 8); rest = rest.filter(m => !test(m)); if (!g.length) continue;
+    out.push(Object.assign(document.createElement('small'), { textContent: name }), ...g.map(m => { const b = document.createElement('button'), t = document.createElement('small'); b.textContent = m.text; t.textContent = m.kind + (m.sub ? ', ' + m.sub : ''); b.append(t); b.onclick = () => pickHit(m); return b; }));
+  }
+  $('#hits').replaceChildren(...out);
+  $('#findNote').textContent = !typing ? '' : !window.GEO ? 'Načítám zeměpisná jména…' : hits.length ? '' : 'Nic takového tu není. Zkus jiné slovo, třeba jméno planety, souhvězdí nebo města.';
 }
 function openFind() {
-  $('#find').hidden = false; $('#q').value = ''; showHits(); $('#q').focus();
-  loadGeo().then(showHits).catch(() => { $('#findNote').textContent = 'Zeměpisná jména se nepodařilo stáhnout, hledám jen ve vesmíru.'; }); // 30 000 jmen z mapy se stáhne až teď
+  if (!$('#find').hidden) return;
+  for (const k in panels) { $(panels[k]).hidden = true; $('#' + k).setAttribute('aria-expanded', false); }
+  $('#find').hidden = false; $('#find').scrollTop = 0; drawPrehled(); showHits();
+  loadGeo().then(showHits).catch(() => { if ($('#find').classList.contains('typing')) $('#findNote').textContent = 'Zeměpisná jména se nepodařilo stáhnout, hledám jen ve vesmíru.'; }); // 30 000 jmen z mapy se stáhne až teď
 }
-function closeFind() { $('#find').hidden = true; $('#q').blur(); }
-$('#findB').onclick = () => $('#find').hidden ? openFind() : closeFind();
-$('#q').oninput = showHits;
+function closeFind() {
+  if ($('#find').hidden) return;
+  if (document.body.classList.contains('intro')) { if (introTo < 0) closeIntro(); return; } // úvod jde zavřít jen tehdy, když je kam se vrátit
+  $('#find').hidden = true; $('#q').value = ''; $('#q').blur();
+}
+const menuOff = () => { closeIntro(); closeFind(); }; // volba z přehledu nebo z výsledků zavře přehled i úvod
+const hitBtns = () => [...document.querySelectorAll('#hits button')];
+$('#q').onfocus = openFind; $('#q').oninput = () => { openFind(); showHits(); }; $('#findX').onclick = closeFind;
 $('#q').onkeydown = e => {
   e.stopPropagation(); // písmena nesmí spouštět klávesové zkratky (H, W, A, S, D)
   if (e.key === 'Escape') closeFind();
-  if (e.key === 'Enter' && $('#hits').firstChild) $('#hits').firstChild.click();
-  if (e.key === 'ArrowDown' && $('#hits').firstChild) { e.preventDefault(); $('#hits').firstChild.focus(); }
+  if (e.key === 'Enter' && hitBtns()[0]) hitBtns()[0].click();
+  if (e.key === 'ArrowDown' && hitBtns()[0]) { e.preventDefault(); hitBtns()[0].focus(); }
 };
 $('#hits').onkeydown = e => {
-  e.stopPropagation(); const el = document.activeElement;
+  e.stopPropagation(); const l = hitBtns(), i = l.indexOf(document.activeElement);
   if (e.key === 'Escape') closeFind();
-  if (e.key === 'ArrowDown' && el.nextSibling) { e.preventDefault(); el.nextSibling.focus(); }
-  if (e.key === 'ArrowUp') { e.preventDefault(); (el.previousSibling || $('#q')).focus(); }
+  if (e.key === 'ArrowDown' && l[i + 1]) { e.preventDefault(); l[i + 1].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); (l[i - 1] || $('#q')).focus(); }
 };
-addEventListener('keydown', e => { if (e.key === '/' && $('#find').hidden && !(e.target.matches && e.target.matches('input,select,textarea'))) { e.preventDefault(); openFind(); } });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#find').hidden) closeFind();
+  if (e.key === '/' && !(e.target.matches && e.target.matches('input,select,textarea'))) { e.preventDefault(); $('#q').focus(); }
+});
+addEventListener('pointerdown', e => { if (!$('#find').hidden && !e.target.closest('#find,#top')) closeFind(); }); // ťuknutí mimo přehled ho zavře
 
 /* ---------- živá Země: zemětřesení za posledních 30 dní (USGS) a hranice tektonických desek ---------- */
 const QUAKES_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson';
