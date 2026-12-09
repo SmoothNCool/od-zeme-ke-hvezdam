@@ -243,16 +243,7 @@ body.intro #top,body.intro #dock,body.intro #zoom,body.intro #labels,body.intro 
 #tourPlay{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--sun-ink)}
 #tour button:disabled{opacity:.35}
 /* témata: katalog přes celou obrazovku a článek tématu vlevo nad scénou */
-#topics[hidden],#clanek[hidden]{display:none}
-.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.tc{display:flex;flex-direction:column;gap:6px;padding:12px 12px 16px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
-.tc:hover,.tc:focus-visible{border-color:var(--sun)}
-.tc span{font-size:32px}
-.tc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;background:#000}
-.tg h3{grid-column:1/-1;margin:14px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
-.tg h3:first-child{margin-top:0}
-.tc b{font-family:var(--display);font-size:18px;line-height:1.2}
-.tc small{color:var(--muted);font-size:14px;line-height:1.4}
+#clanek[hidden]{display:none}
 #clanek{position:fixed;left:0;top:0;bottom:0;z-index:21;width:min(560px,100vw);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 26px 40px;background:linear-gradient(90deg,rgba(7,10,22,.96) 80%,rgba(7,10,22,.82));border-right:1px solid var(--line);line-height:1.55}
 #clanek h1{margin:4px 0 10px;font-family:var(--display);font-size:clamp(26px,3.4vw,36px);line-height:1.1;text-wrap:balance}
 #clanek h2{margin:22px 0 6px;font-family:var(--display);font-size:20px}
@@ -352,7 +343,6 @@ body.tema #top,body.tema #dock,body.tema #sunHint{opacity:0;pointer-events:none}
 .lbl.misto::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(232,176,74,.22),0 0 10px var(--sun)}
 .lbl.misto:hover{background:var(--sun);color:var(--sun-ink)}
 #pribeh{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
-.tc em{font:600 11.5px var(--data);letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
 /* ---------- orientace: tlačítko Úvod vlevo a názvy kapitol v liště (na úzkém displeji jen čísla a název té aktuální) ---------- */
 #brand{display:flex;position:absolute;left:8px;top:7px;z-index:1;min-height:30px;height:30px;padding:0 10px 0 6px;gap:6px;align-items:center;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--sun);font:700 13.5px var(--body);letter-spacing:0;text-decoration:none}
 #brand svg{width:22px;height:22px}
@@ -417,7 +407,6 @@ body.tour .lbl.misto{display:none}
 #intro header p:not(.h){color:#cfe0ea}
 #introSeen:empty{display:none}
 #intro header #introSeen{color:var(--sun);font-weight:700;font-size:14px}
-.tc.seen b::after{content:" ✓";color:var(--sun)}
 @media (max-width:700px){#arrive{top:17%}#intro header{min-height:20vh}#kick{font-size:10.5px}}
 #labels{transition:opacity .5s}
 body.arriving #labels{opacity:0}
@@ -577,3 +566,8 @@ body.intro #find.first #findX{display:none}
 }
 #hits>small{text-align:left}
 #find{box-sizing:border-box}
+#hits button{display:flex;align-items:center;justify-content:flex-start;gap:11px;text-align:left}
+#hits button img{flex:none;width:74px;height:46px;object-fit:cover;border-radius:3px}
+#hits button span{font:600 15px/1.25 var(--display)}#hits button span small{display:block;margin-top:2px}
+#hits button.best{grid-column:1/-1;border-color:var(--sun);background:var(--chip);padding:12px}#hits button.best img{width:132px;height:80px}#hits button.best span{font-size:20px}
+#hits button small{text-align:left}

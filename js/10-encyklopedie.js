@@ -168,7 +168,9 @@ function findHits(q) { // hesla z modelu, kapitoly a články všechny, jména z
       const key = m.text + '|' + m.kind + '|' + m.sub; if (seen.has(key)) continue;
       seen.add(key); out.push(m);
     }
-  return L.id === 'mapa' ? map.concat(fixed) : fixed.concat(map); // na mapě mají přednost místa na mapě
+  // pořadí: přesná shoda celého jména, pak jména se stejnými háčky a čárkami, jaké člověk napsal; na mapě mají při rovnosti přednost místa na mapě
+  const raw = q.trim().toLowerCase(), rank = m => m.n === n ? 0 : m.text.toLowerCase().includes(raw) ? 1 : 2;
+  return (L.id === 'mapa' ? map.concat(fixed) : fixed.concat(map)).map((m, i) => [rank(m), i, m]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
 function pickHit(m) {
   if (tr) return; // uprostřed přeletu mezi světy to nejde, výsledky zůstanou otevřené
@@ -182,12 +184,18 @@ function pickHit(m) {
 }
 // jedno pole nahoře je hledání i obsah: prázdné ukáže přehled (13-nabidka.js), při psaní výsledky ze všeho najednou
 const HIT_GROUPS = [['Kapitoly', m => (m.kind || '').startsWith('kapitola')], ['Místa a články', m => (m.kind || '').includes('průvodce')], ['V modelu', m => !!m.run], ['Na mapě', () => true]];
+const hitBtn = m => { // řádek výsledku: náhled (kapitoly a články ho mají), název a co to je
+  const b = document.createElement('button'), d = document.createElement('span'), t = document.createElement('small');
+  if (m.img) b.append(Object.assign(document.createElement('img'), { src: m.img, alt: '', loading: 'lazy' }));
+  d.textContent = m.text; t.textContent = m.kind + (m.sub ? ' · ' + m.sub : ''); d.append(t); b.append(d); b.onclick = () => pickHit(m); return b;
+};
 function showHits() {
   const q = $('#q').value, typing = norm(q.trim()).length >= 2, hits = typing ? findHits(q) : [], out = []; let rest = hits;
   $('#find').classList.toggle('typing', typing);
+  if (hits.length) { const b = hitBtn(hits[0]); b.className = 'best'; out.push(Object.assign(document.createElement('small'), { textContent: 'Nejlepší shoda (Enter)' }), b); rest = hits.slice(1); }
   for (const [name, test] of HIT_GROUPS) {
     const g = rest.filter(test).slice(0, 8); rest = rest.filter(m => !test(m)); if (!g.length) continue;
-    out.push(Object.assign(document.createElement('small'), { textContent: name }), ...g.map(m => { const b = document.createElement('button'), t = document.createElement('small'); b.textContent = m.text; t.textContent = m.kind + (m.sub ? ', ' + m.sub : ''); b.append(t); b.onclick = () => pickHit(m); return b; }));
+    out.push(Object.assign(document.createElement('small'), { textContent: name }), ...g.map(hitBtn));
   }
   $('#hits').replaceChildren(...out);
   $('#findNote').textContent = !typing ? '' : !window.GEO ? 'Načítám zeměpisná jména…' : hits.length ? '' : 'Nic takového tu není. Zkus jiné slovo, třeba jméno planety, souhvězdí nebo města.';

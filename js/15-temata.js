@@ -97,8 +97,8 @@ fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l;
  .catch(() => {});
 function findTopics() {
   if (!topicIdx || findFixed.topics) return; findFixed.topics = true;
-  KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), n: norm(k.name), run: () => goKap(i) }));
-  for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'místo s průvodcem', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), run: () => openTopic(t.slug) });
+  KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), sub: k.far, img: ROOT + 'tex/kap-' + (i + 1) + '.jpg', n: norm(k.name), run: () => goKap(i) }));
+  for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'článek s průvodcem', img: t.img ? ROOT + t.img : '', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), run: () => openTopic(t.slug) });
 }
 findList = () => { const l = findListT(); findTopics(); return l; };
 addEventListener('popstate', () => routeTopics(false));

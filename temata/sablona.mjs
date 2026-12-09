@@ -12,6 +12,6 @@ export function clanek(t) {
   const steps = `<h2>${esc(t.stepsTitle || 'Co uvidíš v průvodci')}</h2><ol>` + t.steps.map((s, i) => `<li>${esc(s.text)} <button class="jdi" data-krok="${i}">ukázat v modelu ▸</button></li>`).join('') + '</ol>';
   const facts = t.facts && t.facts.length ? `<h2>${esc(t.factsTitle || 'Fakta')}</h2><dl>` + t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>' : '';
   const src = t.sources && t.sources.length ? '<h2>Zdroje</h2><ul class="src">' + t.sources.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('') + '</ul>' : '';
-  return `<button id="clanekX" aria-label="Zavřít" title="Zavřít">✕</button><p class="kicker"><a href="temata/">Místa k objevení</a></p><h1>${esc(t.title)}</h1><p class="perex">${esc(t.perex)}</p>${hero(t.slug)}` +
+  return `<button id="clanekX" aria-label="Zavřít" title="Zavřít">✕</button><p class="kicker"><a href="temata/">← Kapitoly a místa</a></p><h1>${esc(t.title)}</h1><p class="perex">${esc(t.perex)}</p>${hero(t.slug)}` +
     `<p><button class="pill" id="clanekGo">▶ Spustit průvodce</button></p>${sec}${steps}${facts}${src}`;
 }
