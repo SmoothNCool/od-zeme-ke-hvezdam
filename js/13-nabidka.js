@@ -3,6 +3,7 @@
 const OTAZKY = [['Proč Měsíc při zatmění zčervená?', 'zatmeni-mesice'], ['Jak najdu Polárku?', 'polarka'], ['Proč je v létě teplo a v zimě zima?', 'rocni-obdobi'], ['Odkud se berou padající hvězdy?', 'meteoricke-roje'],
   ['Jak vznikl vesmír?', 'pocatek'], ['Jak velké jsou planety doopravdy?', 'skutecne-velikosti'], ['Jak se žije na vesmírné stanici?', 'obezna-draha']];
 let prehledOpen = -1;
+const topicHref = slug => SITE + 'temata/' + slug + '/';
 const menuGo = fn => () => { menuOff(); fn(); };
 // přeletí do kapitoly a po příletu udělá fn (zmáčkne podsekci, otevře kartu)
 function kapThen(i, fn) { goKap(i); let n = 0; const w = setInterval(() => { if (++n > 60) return clearInterval(w); if (tr || kapI !== i) return; clearInterval(w); fn(); }, 200); }
@@ -42,10 +43,10 @@ function drawPrehled() {
   if (sky) ted.append(pill('Dnes večer na obloze: ' + tonightLine(sky), menuGo(() => kapThen(obl, showTonight))));
   ted.append(pill('▶ Průvodce za 2 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true))), pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click())))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
   KAP.forEach((k, i) => {
-    const b = document.createElement('button'); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');
+    const b = document.createElement('a'); b.href = topicHref(k.slug); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');
     b.style.backgroundImage = 'linear-gradient(transparent 30%,rgba(0,0,0,.88)),url(' + SITE + 'tex/kap-' + (i + 1) + '.jpg)';
     b.append(Object.assign(document.createElement('i'), { textContent: i + 1 }), Object.assign(document.createElement('b'), { textContent: k.name }), Object.assign(document.createElement('span'), { textContent: k.far }));
-    b.onclick = () => kapOpen(grid, i); grid.append(b);
+    b.onclick = e => { e.preventDefault(); kapOpen(grid, i); }; grid.append(b); // odkaz kvůli vyhledávačům a otevření v novém panelu, ťuknutí kapitolu rozbalí
   });
   ot.append(...OTAZKY.map(([t, slug]) => pill(t, menuGo(() => openTopic(slug)))));
   $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Výprava po kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);

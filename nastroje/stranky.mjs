@@ -8,7 +8,10 @@ import { clanek, esc } from '../temata/sablona.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://zivyvesmir.cz'; // při změně domény změnit tady, v index.html a v robots.txt
 const SITE = 'Živý vesmír';
-const tpl = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+let tpl = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+// titulek do 60 znaků (jméno webu jen když se vejde), popis z celých vět perexu do 158 znaků
+const titleOf = t => (t + ' · ' + SITE).length <= 60 ? t + ' · ' + SITE : t;
+const descOf = p => { let out = ''; for (const v of p.match(/[^.!?]+[.!?]+/g) || [p]) { if (out && (out + v).length > 158) break; out += v; } return out.trim(); };
 
 // nahradí právě jeden výskyt, jinak skončí chybou: šablona se změnila a generátor by tiše psal nesmysly
 function swap(html, re, to) {
@@ -40,16 +43,19 @@ const write = (rel, text) => {
 };
 
 const files = fs.readdirSync(path.join(ROOT, 'temata')).filter(f => f.endsWith('.mjs') && f !== 'sablona.mjs').sort();
-const topics = [];
-for (const f of files) {
-  const t = (await import(pathToFileURL(path.join(ROOT, 'temata', f)))).default;
+const topics = [], mods = [];
+for (const f of files) mods.push([f, (await import(pathToFileURL(path.join(ROOT, 'temata', f)))).default]);
+// úvodní stránka nese v HTML odkazy na všechny stránky (přehled je jinak skládá až skript), šablona je pak předá i stránkám míst
+tpl = swap(tpl, /<div id="prehled">.*?<\/div><p id="findNote">/, '<div id="prehled"><nav aria-label="Kapitoly a články"><ul>' + mods.map(([, t]) => `<li><a href="temata/${t.slug}/">${esc(t.title)}</a></li>`).join('') + '</ul></nav></div><p id="findNote">');
+write('index.html', tpl);
+for (const [f, t] of mods) {
   if (t.slug + '.mjs' !== f) throw new Error(f + ': slug musí odpovídat jménu souboru');
   if (!t.sources || !t.sources.length) console.warn('POZOR ' + f + ': téma nemá zdroje, takhle nesmí ven');
   const url = `${ORIGIN}/temata/${t.slug}/`;
   write(`temata/${t.slug}/index.html`, page({
-    url, title: `${t.title} · ${SITE}`, desc: t.perex,
-    body: `<article id="clanek" data-slug="${t.slug}">${clanek(t)}</article>`,
-    ld: { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.perex, inLanguage: 'cs', url, image: ORIGIN + '/og.jpg',
+    url, title: titleOf(t.title), desc: descOf(t.perex),
+    body: `<article id="clanek" data-slug="${t.slug}">${clanek(t, mods.map(m => m[1]).filter(x => x.group === t.group && x.slug !== t.slug))}</article>`,
+    ld: { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.perex, inLanguage: 'cs', url, image: ORIGIN + (['foto', 'nahledy'].map(d => `/temata/${d}/${t.slug}.jpg`).find(p => fs.existsSync(path.join(ROOT, p))) || '/og.jpg'),
       isAccessibleForFree: true, publisher: { '@type': 'Organization', name: SITE, url: ORIGIN + '/' }, citation: (t.sources || []).map(s => s[1]) },
   }));
   const img = fs.existsSync(path.join(ROOT, 'temata', 'nahledy', t.slug + '.jpg')) ? `temata/nahledy/${t.slug}.jpg` : undefined;

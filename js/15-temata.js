@@ -23,7 +23,7 @@ async function loadTopic(slug, el) {
   catch (e) { const p = document.createElement('p'); p.textContent = 'Tohle téma se nepodařilo načíst. Zkus to prosím znovu.'; el.replaceChildren(p, pill('Zavřít', () => closeTopic())); delete el.dataset.slug; return; }
   topic = mod.default;
   // na stránce vygenerované pro vyhledávače už článek je, jinak se vykreslí ze stejné šablony
-  if (el.dataset.slug !== slug) { el.innerHTML = tpl.clanek(topic); el.dataset.slug = slug; }
+  if (el.dataset.slug !== slug) { el.innerHTML = tpl.clanek(topic, (topicIdx || []).filter(x => x.group === topic.group && x.slug !== slug)); el.dataset.slug = slug; }
   document.title = topic.title + ' · Živý vesmír';
 }
 async function openTopic(slug, autostart, push = true) {
@@ -35,6 +35,7 @@ async function openTopic(slug, autostart, push = true) {
 }
 function startGuide(n0 = 0) { const el = $('#clanek'); el.hidden = true; startTour(topic.steps, () => { if (topic) el.hidden = false; }, true, n0); }
 document.addEventListener('click', async e => {
+  const rel = e.target.closest('#clanek .dalsi a'); if (rel) { e.preventDefault(); return openTopic(rel.getAttribute('href').split('/')[1]); } // sousední článek se otevře bez nového načtení stránky
   const t = e.target.closest('#clanekGo,#clanekX,#clanek .kicker a,#clanek .jdi');
   if (!t) { // ťuknutí do ztmaveného okolí článek zavře
     if (e.target.id === 'clanek') { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeTopic(); }

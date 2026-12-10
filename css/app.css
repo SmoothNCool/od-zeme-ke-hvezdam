@@ -571,3 +571,5 @@ body.intro #find.first #findX{display:none}
 #hits button span{font:600 15px/1.25 var(--display)}#hits button span small{display:block;margin-top:2px}
 #hits button.best{grid-column:1/-1;border-color:var(--sun);background:var(--chip);padding:12px}#hits button.best img{width:132px;height:80px}#hits button.best span{font-size:20px}
 #hits button small{text-align:left}
+.pt{text-decoration:none}
+#clanek .dalsi{padding-left:20px}#clanek .dalsi a{color:var(--sun)}
