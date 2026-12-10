@@ -85,6 +85,7 @@ write('o-webu/index.html', `<!doctype html>
 <link rel="canonical" href="${ORIGIN}/o-webu/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;700&display=swap">
 <style>body{margin:0;background:#0a0c10;color:#f3ecdd;font:17px/1.6 'Source Sans 3',system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:28px 20px 60px}h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.2}h1{font-size:32px;margin:14px 0 10px}h2{font-size:22px;margin:30px 0 6px}a{color:#e8b04a}p,li{color:#e4dccb}small{color:#a39a88}</style>
+<body>
 <main>
 <p><a href="/">← ${SITE}</a></p>
 <h1>O webu ${SITE}</h1>
@@ -111,6 +112,7 @@ write('o-webu/index.html', `<!doctype html>
 </ul>
 <p><small>Poslední úprava stránky: 10. 12. 2026</small></p>
 </main>
+</body>
 </html>
 `);
 
