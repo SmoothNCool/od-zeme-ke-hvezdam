@@ -1,6 +1,6 @@
 // Místo: Slunce. Krok = { view, text, run, keep }.
 export default {
-  slug: 'slunce', ico: '☀️', group: 'Slunce a planety', thumb: 0, title: 'Slunce: naše hvězda a jak svítí',
+  slug: 'slunce', published: '2026-11-30', updated: '2026-12-02', ico: '☀️', group: 'Slunce a planety', thumb: 0, title: 'Slunce: naše hvězda a jak svítí',
   perex: 'Slunce je hvězda, obří koule žhavého plynu uprostřed Sluneční soustavy. V jeho jádru se vodík mění na helium a uvolněná energie nám dává světlo a teplo. Bez Slunce by na Zemi nebyl život.',
   sections: [
     { h: 'Jak je Slunce velké a jak je daleko', p: [

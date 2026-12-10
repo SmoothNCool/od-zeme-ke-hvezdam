@@ -1,6 +1,6 @@
 // Téma: polární záře od Slunce až po oblohu. Krok = { view, text, run, keep: nezavírat to, co předchozí krok otevřel }.
 export default {
-  slug: 'polarni-zare', ico: '🌌', group: 'Obloha', thumb: 2, title: 'Polární záře: jak vzniká a proč je zelená',
+  slug: 'polarni-zare', published: '2026-11-29', updated: '2026-12-02', ico: '🌌', group: 'Obloha', thumb: 2, title: 'Polární záře: jak vzniká a proč je zelená',
   perex: 'Polární záři rozsvěcí sluneční vítr. Elektrony urychlené v magnetickém poli Země narazí vysoko v atmosféře do kyslíku a dusíku. Zelenou a červenou barvu dává kyslík, modrou a fialovou dusík.',
   sections: [
     { h: 'Jak polární záře vzniká', p: [

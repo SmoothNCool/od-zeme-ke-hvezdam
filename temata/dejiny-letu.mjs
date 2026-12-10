@@ -1,6 +1,6 @@
 // Místo: dějiny letů do vesmíru. Krok = { view, text, run, keep }.
 export default {
-  slug: 'dejiny-letu', ico: '🚀', group: 'Oběžná dráha', thumb: 0, title: 'Dějiny letů do vesmíru: od Sputniku po vesmírnou stanici',
+  slug: 'dejiny-letu', published: '2026-11-30', updated: '2026-12-02', ico: '🚀', group: 'Oběžná dráha', thumb: 0, title: 'Dějiny letů do vesmíru: od Sputniku po vesmírnou stanici',
   perex: 'Kosmický věk začal 4. října 1957, kdy Sovětský svaz vypustil první umělou družici Sputnik 1. V dubnu 1961 obletěl Zemi první člověk a o osm let později stáli lidé na Měsíci. Od listopadu 2000 žijí lidé ve vesmíru bez přestávky.',
   sections: [
     { h: 'První družice a první člověk', p: [

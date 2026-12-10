@@ -1,6 +1,6 @@
 // Příběh kapitoly 2, Pod povrchem a nad hlavou. Krok = { view, text, run, keep }.
 export default {
-  slug: 'pod-povrchem', ico: '🌋', group: 'Pod povrchem', kap: 2, thumb: 1, title: 'Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru',
+  slug: 'pod-povrchem', published: '2026-11-29', updated: '2026-12-03', ico: '🌋', group: 'Pod povrchem', kap: 2, thumb: 1, title: 'Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru',
   perex: 'Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.',
   sections: [
     { h: 'Z čeho se skládá nitro Země', p: [

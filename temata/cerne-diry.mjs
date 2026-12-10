@@ -1,6 +1,6 @@
 // Místo: černé díry. Krok = { view, text, run, keep }.
 export default {
-  slug: 'cerne-diry', ico: '🕳️', group: 'Galaxie', thumb: 2, title: 'Černé díry: jak vznikají a proč je nevidíme přímo',
+  slug: 'cerne-diry', published: '2026-12-01', updated: '2026-12-04', ico: '🕳️', group: 'Galaxie', thumb: 2, title: 'Černé díry: jak vznikají a proč je nevidíme přímo',
   perex: 'Černá díra je obrovské množství hmoty stlačené do velmi malého prostoru. Její gravitace je tak silná, že z jejího blízkého okolí neunikne nic, ani světlo. Sama proto nesvítí a vědci ji poznají jen podle toho, co dělá se svým okolím.',
   sections: [
     { h: 'Co je černá díra', p: [

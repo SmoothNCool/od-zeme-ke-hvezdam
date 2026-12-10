@@ -1,6 +1,6 @@
 // Místo: život hvězd. Krok = { view, text, run, keep }.
 export default {
-  slug: 'zivot-hvezd', ico: '⭐', group: 'Galaxie', thumb: 1, title: 'Život hvězd: od mlhoviny po supernovu',
+  slug: 'zivot-hvezd', published: '2026-11-30', updated: '2026-12-02', ico: '⭐', group: 'Galaxie', thumb: 1, title: 'Život hvězd: od mlhoviny po supernovu',
   perex: 'Hvězdy se rodí v oblacích plynu a prachu, většinu života svítí díky jaderné fúzi a nakonec zanikají. Jak hvězda skončí, záleží na její hmotnosti. Z menších hvězd, jako je Slunce, zbude bílý trpaslík, ty největší vybuchnou jako supernova.',
   sections: [
     { h: 'Jak se hvězdy rodí', p: [

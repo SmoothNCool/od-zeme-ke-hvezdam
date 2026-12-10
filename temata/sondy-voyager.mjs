@@ -1,6 +1,6 @@
 // Místo: sondy Voyager. Krok = { view, text, run, keep }.
 export default {
-  slug: 'sondy-voyager', ico: '📡', group: 'Slunce a planety', thumb: 1, title: 'Sondy Voyager: nejvzdálenější lidské výtvory',
+  slug: 'sondy-voyager', published: '2026-11-30', updated: '2026-12-02', ico: '📡', group: 'Slunce a planety', thumb: 1, title: 'Sondy Voyager: nejvzdálenější lidské výtvory',
   perex: 'Dvě sondy Voyager odstartovaly v roce 1977 k obřím planetám. Dnes jsou obě v mezihvězdném prostoru a Voyager 1 je nejvzdálenějším předmětem, jaký kdy lidé vyrobili.',
   sections: [
     { h: 'Cesta k obřím planetám', p: [

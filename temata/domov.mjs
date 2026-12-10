@@ -1,6 +1,6 @@
 // Příběh kapitoly 1, Domov. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'domov', ico: '🌍', group: 'Domov', kap: 1, thumb: 0, title: 'Planeta Země: náš domov ve vesmíru',
+  slug: 'domov', published: '2026-11-29', updated: '2026-12-02', ico: '🌍', group: 'Domov', kap: 1, thumb: 0, title: 'Planeta Země: náš domov ve vesmíru',
   perex: 'Země je třetí planeta od Slunce a jediné místo ve vesmíru, o kterém víme, že na něm je život. Kolem své osy se otočí zhruba jednou za 24 hodin a Slunce oběhne za rok. Většinu jejího povrchu pokrývá oceán.',
   sections: [
     { h: 'Jak je Země velká a jak daleko je od Slunce', p: [

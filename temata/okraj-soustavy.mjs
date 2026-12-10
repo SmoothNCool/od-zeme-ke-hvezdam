@@ -1,6 +1,6 @@
 // Příběh kapitoly 7, Okraj soustavy. Krok = { view, text, run, keep }.
 export default {
-  slug: 'okraj-soustavy', ico: '🧊', group: 'Slunce a planety', thumb: 0, title: 'Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager',
+  slug: 'okraj-soustavy', published: '2026-11-29', updated: '2026-12-02', ico: '🧊', group: 'Slunce a planety', thumb: 0, title: 'Okraj Sluneční soustavy: Kuiperův pás, Pluto a sondy Voyager',
   perex: 'Za drahou Neptunu Sluneční soustava nekončí. Začíná tam Kuiperův pás, prstenec ledových těles, do kterého patří i Pluto. Ještě dál doletěly sondy Voyager, které už opustily bublinu slunečního větru.',
   sections: [
     { h: 'Kuiperův pás a Pluto', p: [

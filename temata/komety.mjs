@@ -1,6 +1,6 @@
 // Místo: komety. Krok = { view, text, run, keep }.
 export default {
-  slug: 'komety', ico: '☄️', group: 'Slunce a planety', thumb: 1, title: 'Komety: ledové návštěvy z okraje Sluneční soustavy',
+  slug: 'komety', published: '2026-11-30', updated: '2026-12-02', ico: '☄️', group: 'Slunce a planety', thumb: 1, title: 'Komety: ledové návštěvy z okraje Sluneční soustavy',
   perex: 'Kometa je kus ledu, prachu a kamení, který zbyl ze vzniku Sluneční soustavy. Většinu času je to tmavé zmrzlé těleso daleko od Slunce. Když se ke Slunci přiblíží, začne se vypařovat a narostou jí ohony dlouhé miliony kilometrů.',
   sections: [
     { h: 'Z čeho kometa je', p: [

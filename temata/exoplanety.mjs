@@ -1,6 +1,6 @@
 // Místo: exoplanety. Krok = { view, text, run, keep }.
 export default {
-  slug: 'exoplanety', ico: '🪐', group: 'Galaxie', thumb: 1, title: 'Exoplanety: planety u cizích hvězd a jak je hledáme',
+  slug: 'exoplanety', published: '2026-11-30', updated: '2026-12-02', ico: '🪐', group: 'Galaxie', thumb: 1, title: 'Exoplanety: planety u cizích hvězd a jak je hledáme',
   perex: 'Exoplaneta je planeta, která obíhá jinou hvězdu než Slunce. První byly objeveny v devadesátých letech, dnes jich astronomové potvrdili přes šest tisíc. Většina z nich leží v malém kousku Mléčné dráhy, do několika tisíc světelných let od Slunce.',
   sections: [
     { h: 'Co je exoplaneta', p: [

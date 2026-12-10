@@ -1,6 +1,6 @@
 // Místo: skutečné velikosti planet. Krok = { view, text, run, keep }.
 export default {
-  slug: 'skutecne-velikosti', ico: '⚖️', group: 'Slunce a planety', thumb: 1, title: 'Jak velké jsou planety doopravdy: srovnání velikostí',
+  slug: 'skutecne-velikosti', published: '2026-11-30', updated: '2026-12-02', ico: '⚖️', group: 'Slunce a planety', thumb: 1, title: 'Jak velké jsou planety doopravdy: srovnání velikostí',
   perex: 'V běžném modelu Sluneční soustavy jsou planety zvětšené, jinak by nebyly vidět. Když je postavíš vedle sebe ve správném poměru, ukáže se, jak malá je Země vedle Jupiteru a jak malý je Jupiter vedle Slunce.',
   sections: [
     { h: 'Kamenné planety', p: [

@@ -1,6 +1,6 @@
 // Místo: temná hmota a temná energie. Krok = { view, text, run, keep }.
 export default {
-  slug: 'temna-hmota-a-energie', ico: '🌑', group: 'Vesmír', thumb: 1, title: 'Temná hmota a temná energie: z čeho je vesmír',
+  slug: 'temna-hmota-a-energie', published: '2026-12-01', updated: '2026-12-02', ico: '🌑', group: 'Vesmír', thumb: 1, title: 'Temná hmota a temná energie: z čeho je vesmír',
   perex: 'Hvězdy, planety i lidé jsou z běžné hmoty a ta tvoří jen asi 5 % vesmíru. Asi 27 % připadá na temnou hmotu a asi 68 % na temnou energii. Ani jednu z nich nevidíme, poznáme je jen podle toho, co dělají s galaxiemi a s rozpínáním vesmíru.',
   sections: [
     { h: 'Z čeho se vesmír skládá', p: [

@@ -1,6 +1,6 @@
 // Místo: reliktní záření. Krok = { view, text, run, keep }.
 export default {
-  slug: 'reliktni-zareni', ico: '📡', group: 'Počátek', thumb: 0, title: 'Reliktní záření: nejstarší světlo ve vesmíru',
+  slug: 'reliktni-zareni', published: '2026-11-30', updated: '2026-12-02', ico: '📡', group: 'Počátek', thumb: 0, title: 'Reliktní záření: nejstarší světlo ve vesmíru',
   perex: 'Reliktní záření je světlo, které se vesmírem šíří už od doby, kdy mu bylo asi 380 000 let. Přichází ze všech směrů oblohy a je to nejstarší světlo, jaké můžeme pozorovat. Okem ho nevidíme, zachytí ho jen přístroje citlivé na mikrovlny.',
   sections: [
     { h: 'Co je reliktní záření', p: [

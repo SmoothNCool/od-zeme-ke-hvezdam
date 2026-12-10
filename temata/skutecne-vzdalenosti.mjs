@@ -1,6 +1,6 @@
 // Místo: skutečné vzdálenosti. Krok = { view, text, run, keep }.
 export default {
-  slug: 'skutecne-vzdalenosti', ico: '📏', group: 'Slunce a planety', thumb: 3, title: 'Skutečné vzdálenosti: proč modely Sluneční soustavy nejsou v měřítku',
+  slug: 'skutecne-vzdalenosti', published: '2026-12-01', updated: '2026-12-02', ico: '📏', group: 'Slunce a planety', thumb: 3, title: 'Skutečné vzdálenosti: proč modely Sluneční soustavy nejsou v měřítku',
   perex: 'Planety jsou od sebe mnohem dál, než ukazují běžné obrázky a modely. Vnitřní planety obíhají blízko Slunce, vnější jsou od sebe velmi daleko. Kdyby model ukázal vzdálenosti i velikosti ve stejném měřítku, planety by v něm nebyly vidět.',
   sections: [
     { h: 'Astronomická jednotka místo kilometrů', p: [

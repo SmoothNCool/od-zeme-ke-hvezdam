@@ -573,3 +573,4 @@ body.intro #find.first #findX{display:none}
 #hits button small{text-align:left}
 .pt{text-decoration:none}
 #clanek .dalsi{padding-left:20px}#clanek .dalsi a{color:var(--sun)}
+#findFoot{margin:18px 0 0;font-size:13.5px}#findFoot a,#clanek .stav a{color:var(--sun)}#clanek .stav{margin-top:18px;font-size:14px;color:var(--muted)}

@@ -1,6 +1,6 @@
 // Místo: koloběh vody, cesta jedné kapky. Krok = { view, text, run, keep }.
 export default {
-  slug: 'kolobeh-vody', ico: '💧', group: 'Nad hlavou', thumb: 0, title: 'Koloběh vody: cesta kapky z moře do mraků a zpátky',
+  slug: 'kolobeh-vody', published: '2026-12-03', updated: '2026-12-03', ico: '💧', group: 'Nad hlavou', thumb: 0, title: 'Koloběh vody: cesta kapky z moře do mraků a zpátky',
   perex: 'Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.',
   sections: [
     { h: 'Vypařování: většina vody je v oceánech', p: [

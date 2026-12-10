@@ -1,6 +1,6 @@
 // Místo: temný věk a první hvězdy. Krok = { view, text, run, keep }.
 export default {
-  slug: 'prvni-hvezdy', ico: '✨', group: 'Počátek', thumb: 3, title: 'Temný věk a první hvězdy: kdy se ve vesmíru rozsvítilo',
+  slug: 'prvni-hvezdy', published: '2026-12-01', updated: '2026-12-02', ico: '✨', group: 'Počátek', thumb: 3, title: 'Temný věk a první hvězdy: kdy se ve vesmíru rozsvítilo',
   perex: 'Asi 380 000 let po velkém třesku se vesmírem rozletělo nejstarší světlo. Potom zůstal vesmír až 200 milionů let tmavý, protože v něm nesvítila žádná hvězda. Když se první hvězdy rozsvítily, začaly v nich vznikat těžší prvky, třeba uhlík, kyslík a železo.',
   sections: [
     { h: 'Temný věk vesmíru', p: [

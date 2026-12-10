@@ -1,6 +1,6 @@
 // Místo: galaxie v Andromedě. Krok = { view, text, run, keep }.
 export default {
-  slug: 'andromeda', ico: '🌀', group: 'Vesmír', thumb: 1, title: 'Galaxie v Andromedě: nejbližší velká sousedka Mléčné dráhy',
+  slug: 'andromeda', published: '2026-11-30', updated: '2026-12-02', ico: '🌀', group: 'Vesmír', thumb: 1, title: 'Galaxie v Andromedě: nejbližší velká sousedka Mléčné dráhy',
   perex: 'Galaxie v Andromedě je nejbližší velká galaxie. Je asi 2,5 milionu světelných let daleko, a přesto je za tmavé noci vidět pouhým okem jako slabá mlhavá skvrnka. Světlo, které z ní dnes vidíme, vyrazilo na cestu před 2,5 milionu let.',
   sections: [
     { h: 'Jak je Andromeda daleko a jak je velká', p: [

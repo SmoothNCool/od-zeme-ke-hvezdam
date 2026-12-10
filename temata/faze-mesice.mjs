@@ -1,6 +1,6 @@
 // Téma: fáze Měsíce. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'faze-mesice', ico: '🌙', group: 'Měsíc', thumb: 1, title: 'Fáze Měsíce: proč Měsíc dorůstá a couvá',
+  slug: 'faze-mesice', published: '2026-11-29', updated: '2026-12-02', ico: '🌙', group: 'Měsíc', thumb: 1, title: 'Fáze Měsíce: proč Měsíc dorůstá a couvá',
   perex: 'Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.',
   sections: [
     { h: 'Jak fáze Měsíce vznikají', p: [
