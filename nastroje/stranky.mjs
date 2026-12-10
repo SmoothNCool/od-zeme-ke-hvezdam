@@ -90,6 +90,9 @@ write('o-webu/index.html', `<!doctype html>
 <p><a href="/">← ${SITE}</a></p>
 <h1>O webu ${SITE}</h1>
 <p>${SITE} je výprava od domova na okraj vesmíru: živý 3D model Země, Sluneční soustavy, galaxie a vesmíru v deseti kapitolách a ${mods.length} článků s průvodci. Je zdarma, bez registrace a bez reklam.</p>
+<h2>Kdo za tím stojí</h2>
+<p>Jmenuju se <a href="https://davidzelenka.cz" rel="author">David Zelenka</a>. Živím se marketingem, ne astronomií, a ${SITE} je můj projekt pro radost. Dělám ho ve volném čase, protože mě vesmír baví a chtěl jsem si ho umět prohlédnout a osahat, ne o něm jen číst.</p>
+<p>Nejsem astronom. Proto si každý údaj nechávám ověřit proti zdrojům a pod články je uvádím. Když najdeš chybu, něco ti tu chybí nebo máš nápad, napiš mi na <a href="mailto:jsem@davidzelenka.cz">jsem@davidzelenka.cz</a>.</p>
 <h2>Jak vznikají texty a jak se ověřují</h2>
 <p>Texty vznikají s pomocí umělé inteligence. Každý údaj se před zveřejněním nezávisle ověřuje proti primárním zdrojům, hlavně NASA, ESA, NOAA, USGS a dalším vědeckým institucím. Zdroje najdeš pod každým článkem spolu s datem poslední úpravy.</p>
 <p>Kde věda odpověď nezná nebo se zdroje liší, text to říká. Astrologie na webu není.</p>
