@@ -129,7 +129,7 @@ function acts() {
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   if (inLift() && !info) liftActs(a); // jízda výtahem je první, průvodce a další kapitola až za ní
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
-  if ((!info || info.name === KAP[kapI].home) && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill('▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
+  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill('▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
   if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Místa tady', openFind));
   if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
@@ -204,9 +204,9 @@ function setFocus(p) {
   if (sizes && p === SUN) return; // zvětšené Slunce se do záběru nevejde
   const far = distK > .5, R = p.r * (sizes ? (p.parent || p).k : far ? .05 : 1); // v řadě skutečných velikostí je planeta jinak velká
   focus = p; flyTo = null; zoomTo = p.parent ? Math.max(R * 9, .5) : Math.max(R * 7, sizes ? 1 : far ? .25 : 3); controls.minDistance = R * 1.6; controls.enablePan = false; // u sledované planety by posun bojoval s kamerou
-  card(p); $('#back').hidden = false;
+  card(p); $('#back').hidden = false; acts();
 }
-function unfocus() { controls.enablePan = true; focus = null; zoomTo = 0; controls.minDistance = L.min; $('#back').hidden = true; }
+function unfocus() { const had = focus; controls.enablePan = true; focus = null; zoomTo = 0; controls.minDistance = L.min; $('#back').hidden = true; if (had) acts(); } // karta planety nemá tlačítka kapitoly, po puštění planety se vrátí
 // na telefonu se karta po ťuknutí na jmenovku rozbalí, na širším displeji zůstává bublina a číst se dá tlačítkem Víc
 function showInfo(o) { const wasOpen = info && info.wasMin; if (o.open && $('#card').classList.contains('min')) { o.wasMin = true; setMin(false); } else if (wasOpen && !o.open) setMin(true); info = o; card(o); acts(); $('#back').hidden = false; $('#card').scrollTop = 0; if (W <= 700) setMin(!!o.onClose); } // karta režimu (skutečný poměr, vzdálenost, paprsek) zůstává sbalená, jinak by zakryla to, co ukazuje
 const goBack = () => {

@@ -65,7 +65,7 @@ const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && 
 // místa kolem Měsíce sedí na jeho dráze tam, kde se úkaz děje: zatmění Slunce mezi Zemí a Sluncem, zatmění Měsíce ve stínu za Zemí, čtvrť z boku
 const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0, z); gE.add(o); moonMarks.push([o, o.position.clone()]); return o; };
 misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');
-misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', sunMesh, 3, () => inS() && !sizes && !edge);
+misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', (() => { const o = new THREE.Object3D(); o.position.set(0, 0, 34); gS.add(o); return o; })(), 0, () => inS() && !sizes && !edge && !focus); // vlastní místo pod Sluncem, u Slunce by ji sloupec jmenovek planet vynesl až k liště
 misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && edge && comet.holder.visible && !distFar());
 misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
 const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45)); cutG.add(mistoCut);

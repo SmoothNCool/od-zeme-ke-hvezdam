@@ -267,7 +267,7 @@ SUBS.galaxie = null; SUBS.vesmir = [['Místní skupina', () => { flyTo = home0()
 // zastávka = [poloha na posuvníku, čas od velkého třesku v sekundách, název, text, poznámka, údaje]; vzhled scény je ilustrační, časy a údaje mají zdroje u příběhu kapitoly
 const ERA_Y = 31557600, ERA = [
   [0, 0, 'Velký třesk', 'Před asi 13,8 miliardy let byl celý vesmír nesmírně horký a hustý. Nebyl to výbuch do prázdného prostoru. Začal se rozpínat prostor sám.', 'Co bylo před velkým třeskem, věda zatím neví.', [['Kdy', 'před asi 13,8 miliardy let']]],
-  [.12, 180, 'První minuty', 'Vesmír se rozpíná a chladne. Během prvních minut se z protonů a neutronů poskládala jádra nejlehčích prvků, hlavně vodíku a helia.', 'Potom zůstane vesmír ještě stovky tisíc let žhavou neprůhlednou mlhou, světlo v ní nemůže volně letět.', [['Vznikla', 'jádra vodíku a helia'], ['Skoro všechny těžší prvky', 'vzniknou až ve hvězdách']]],
+  [.12, 180, 'První minuty', 'Vesmír se rozpíná a chladne. Během prvních minut se z protonů a neutronů poskládala jádra nejlehčích prvků, hlavně vodíku a helia.', 'Potom zůstane vesmír ještě stovky tisíc let žhavou neprůhlednou mlhou, světlo v ní nemůže volně letět.', [['Vznikla', 'jádra vodíku a helia'], ['Skoro všechny těžší prvky', 'vzniknou až ve hvězdách']], 'Žhavý neprůhledný vesmír'],
   [.26, 38e4 * ERA_Y, 'Vesmír zprůhledněl', 'Asi po 380 000 letech vesmír zchladl natolik, že vznikly první atomy. Světlo se uvolnilo a letí vesmírem dodnes. Říkáme mu reliktní záření.', 'Skvrny znázorňují nepatrné rozdíly v teplotě záření, v modelu jsou silně zvýrazněné. Z hustších míst později vyrostly galaxie.', [['Kdy', 'asi 380 000 let po velkém třesku'], ['Teplota záření dnes', 'asi 2,7 K'], ['Objev', '1964, Arno Penzias a Robert Wilson']]],
   [.4, 2e7 * ERA_Y, 'Temný věk', 'Ve vesmíru zatím nesvítí žádná hvězda. Je plný vodíku a helia a gravitace plyn pomalu stahuje do hustších oblaků.', 'Záře z počátku vesmíru mezitím zeslábla a pro oči by zmizela.', [['Hvězdy', 'ještě žádné'], ['Skončil', 'když se rozsvítily první hvězdy']]],
   [.52, 2e8 * ERA_Y, 'První hvězdy', 'Asi 150 až 200 milionů let po velkém třesku se začaly rozsvěcet první hvězdy. Přesně to zatím nevíme. V jejich nitru začaly vznikat těžší prvky, třeba uhlík a kyslík.', '', [['Kdy', 'asi 150 až 200 milionů let po velkém třesku'], ['Uhlík, kyslík, železo', 'vznikly až ve hvězdách']]],
@@ -289,7 +289,8 @@ function eraText(sec) {
   return sec < 1 ? 'první okamžik' : sec < 90 ? r(sec, 's') : sec < 5400 ? r(sec / 60, 'min') : sec < 129600 ? r(sec / 3600, 'h') : y < 1 ? r(sec / 86400, 'dní') : y < 1e3 ? r(y, 'let') : y < 1e6 ? r(y / 1e3, 'tis. let') : y < 1e9 ? r(y / 1e6, 'mil. let') : r(y / 1e9, 'mld. let', 3);
 }
 console.assert(eraText(eraTime(.26)) === '380 tis. let' && eraText(eraTime(1)) === '13,8 mld. let' && eraText(eraTime(.12)) === '3 min', 'eraTime: zastávky cesty časem');
-const eraCard = i => ({ name: ERA[i][2], txt: ERA[i][3], note: ERA[i][4], facts: ERA[i][5], chipsTitle: 'Cesta časem', chips: ERA.map(e => [e[2], () => { eraRun = false; eraTo = e[0]; }]) });
+// mid = čas už od zastávky poodešel: zastávka s vlastním názvem pro mezidobí ho ukáže (První minuty by jinak svítily i u tisíců let)
+const eraCard = (i, mid) => ({ name: mid ? ERA[i][6] : ERA[i][2], txt: ERA[i][3], note: ERA[i][4], facts: ERA[i][5], chipsTitle: 'Cesta časem', chips: ERA.map(e => [e[2], () => { eraRun = false; eraTo = e[0]; }]) });
 // žhavá mlha raného vesmíru a reliktní záření: koule kolem scény, hot = jednolitá záře, white = bílý žár počátku, b = jas
 const cmbU = { hot: { value: 0 }, white: { value: 0 }, b: { value: 1 }, t: { value: 0 } }; // t = čas: žhavá mlha se převaluje, ať je vidět, že scéna běží
 const cmb = new THREE.Mesh(new THREE.SphereGeometry(2600, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: cmbU,
@@ -315,7 +316,8 @@ function applyEra() {
   $('#eraL').hidden = !on; document.body.classList.toggle('era', on); if (!on) return;
   $('#era').value = Math.round(p * 1000); $('#eraT').textContent = eraText(eraTime(p));
   let i = ERA.length - 1; while (i && ERA[i][0] > p + .004) i--;
-  if (i !== eraI) { eraI = i; if (!info) { card(eraCard(i)); acts(); } }
+  const mid = ERA[i][6] && p > ERA[i][0] + .03 ? .5 : 0;
+  if (i + mid !== eraI) { eraI = i + mid; if (!info) { card(eraCard(i, mid)); acts(); } }
 }
 // celá cesta časem trvá necelou minutu; bílý žár prvních okamžiků jen pár vteřin, jinak to vypadá, že se nic neděje
 function stepEra(dt) {

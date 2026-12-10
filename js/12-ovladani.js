@@ -12,7 +12,7 @@ const KAP = [
   { slug: 'slunce-a-planety', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
   { slug: 'galaxie', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
   { slug: 'vesmir', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
-  { slug: 'pocatek', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(eraI), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
+  { slug: 'pocatek', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(Math.floor(eraI), eraI % 1), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
@@ -87,6 +87,7 @@ $('#more').onclick = () => setMin(!$('#card').classList.contains('min'));
 $('#now').onclick = () => { simMs = Date.now(); $('#speed').value = L.id === 'mapa' ? 0 : L.def; $('#when').value = ''; $('#when2').classList.remove('flash'); void $('#when2').offsetWidth; $('#when2').classList.add('flash'); }; // datum a čas v liště bliknou, ať je vidět, kam se model vrátil
 const localIso = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16); // tvar, který čeká pole datetime-local
 $('#when').onfocus = () => { if (!$('#when').value) $('#when').value = localIso(simMs); };
+$('#setB').addEventListener('click', () => { $('#when').value = localIso(simMs); }); // pole ukazuje čas modelu hned po otevření nastavení
 $('#when').onchange = () => { const t = new Date($('#when').value).getTime(); if (!isNaN(t)) { simMs = t; playing = false; syncPlay(); } }; // čas se zastaví, ať zvolený okamžik neuteče
 $('#factsMore').onclick = () => { $('#facts').classList.add('all'); $('#factsMore').hidden = true; };
 $('#sunHint').onclick = () => { const d = camera.position.distanceTo(controls.target); unfocus(); flyTo = { pos: V(-4, .6, 2).setLength(Math.max(d, 4.5)), target: V() }; }; // pohled přes noční stranu Země ke Slunci

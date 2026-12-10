@@ -210,7 +210,7 @@ body.bare #zoom{display:none}
 #journey h2{margin:0;font-family:var(--display);font-size:26px}
 #journey header p{margin:2px 0 0;color:var(--muted)}
 .jx{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:18px;flex:none}
-.jw{overflow-x:auto;overflow-y:hidden;flex:none;border-radius:6px;background:linear-gradient(#0b1230,#122046 70%,#1b3a2a);scrollbar-width:thin}
+.jw{overflow-x:auto;overflow-y:hidden;flex:none;border-radius:6px;background:linear-gradient(#0d1016,#171c27 70%,#1f2a22);scrollbar-width:thin}
 .jw svg{display:block}
 .jg{fill:#24502f}.jl{stroke:#ffffff14;stroke-dasharray:4 6}.jz{fill:#9ba7cb;font:600 12px var(--body)}
 .jp{fill:none;stroke:var(--sun);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
@@ -574,3 +574,4 @@ body.intro #find.first #findX{display:none}
 .pt{text-decoration:none}
 #clanek .dalsi{padding-left:20px}#clanek .dalsi a{color:var(--sun)}
 #findFoot{margin:18px 0 0;font-size:13.5px}#findFoot a,#clanek .stav a{color:var(--sun)}#clanek .stav{margin-top:18px;font-size:14px;color:var(--muted)}
+@media (max-width:700px){#vyHud{right:76px}#vyHud span{max-width:none}}
