@@ -1,6 +1,6 @@
 // Téma: fáze Měsíce. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'faze-mesice', published: '2026-11-29', updated: '2026-12-02', ico: '🌙', group: 'Kolem Země', thumb: 1, title: 'Fáze Měsíce: proč Měsíc dorůstá a couvá',
+  slug: 'faze-mesice', published: '2026-11-29', updated: '2026-12-11', ico: '🌙', group: 'Kolem Země', thumb: 1, title: 'Fáze Měsíce: proč Měsíc dorůstá a couvá',
   perex: 'Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.',
   sections: [
     { h: 'Jak fáze Měsíce vznikají', p: [
@@ -18,8 +18,10 @@ export default {
   ],
   steps: [
     { view: 'mesic', still: true, run: a => a.speed(4), text: 'Měsíc obíhá kolem Země. Slunce svítí vždy na jeho polovinu, tu obrácenou ke Slunci.' },
-    { view: 'mesic', keep: true, still: true, text: 'Ze Země vidíme z té osvětlené poloviny pokaždé jinou část. Když je Měsíc mezi námi a Sluncem, je nov. Když je na opačné straně, je úplněk.' },
-    { view: 'mesic', keep: true, still: true, text: 'Od novu k novu uběhne asi 29 a půl dne. Stín Země s fázemi nesouvisí, ten na Měsíc dopadne jen při zatmění.' },
+    { view: 'mesic', keep: true, still: true, run: a => a.phase(0), text: 'Ze Země vidíme z té osvětlené poloviny pokaždé jinou část. Když je Měsíc mezi námi a Sluncem, je k nám obrácená jeho neosvětlená strana. To je nov.' },
+    { view: 'mesic', keep: true, still: true, run: a => a.phase(0), see: '#moonView', task: a => a.moonIs('Úplněk'), text: 'Teď ty: chyť Měsíc a odtáhni ho po dráze tam, kde bude úplněk.', done: 'Správně, to je úplněk. Měsíc je na opačné straně než Slunce a vidíme celou jeho osvětlenou polovinu.' },
+    { view: 'mesic', keep: true, still: true, run: a => a.phase(Math.PI), see: '#moonView', task: a => a.moonIs('První čtvrť'), text: 'Ještě jednou: najdi první čtvrť. Poznáš ji podle toho, že svítí pravá polovina kotouče.', done: 'To je první čtvrť. Ze Země teď vidíme právě polovinu osvětlené strany Měsíce.' },
+    { view: 'mesic', keep: true, still: true, run: a => a.speed(4), text: 'Od novu k novu uběhne asi 29 a půl dne. Stín Země s fázemi nesouvisí, ten na Měsíc dopadne jen při zatmění.' },
   ],
   facts: [['Od novu k novu', 'asi 29 a půl dne'], ['Oběh kolem Země', 'asi 27 dní'], ['Osvětlená část', 'vždy polovina Měsíce'], ['K Zemi obrácená', 'stále stejná strana']],
   sources: [

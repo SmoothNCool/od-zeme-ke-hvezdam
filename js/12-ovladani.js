@@ -299,7 +299,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
 }, true); // dřív než ovládání kamery, aby se scéna při tažení neotáčela
 renderer.domElement.addEventListener('pointermove', e => { if (moonDrag) moonPull(e); });
 for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, () => { if (moonDrag) { moonDrag = false; controls.enabled = true; } });
-label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !moonDragged && !focus && !ecl && !tour, null, 'reg');
+label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !focus && !ecl && (tour ? !!tour.steps[tour.n].task && !tour.solved : !moonDragged), null, 'reg'); // v úkolu průvodce se nápověda ukáže znovu
 
 renderer.domElement.addEventListener('dblclick', e => {
   if (tr || focus || L.id === 'obloha' || L.id === 'mapa') return;

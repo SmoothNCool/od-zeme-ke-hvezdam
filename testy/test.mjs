@@ -498,6 +498,13 @@ try {
   check('lišta má jméno webu, pole hledání a kapitolu se šipkami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && document.querySelector('#q').offsetWidth > 200 && document.querySelector('#kdeNow').textContent.includes('Galaxie') && !document.querySelector('#kdeNext').disabled"));
   await ev("document.querySelector('#gamesB').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
 
+  section('Průvodce s úkolem');
+  await ev("openTopic('faze-mesice', true)"); await until('tour && tour.here', 12000); await ev('tourStep(2)');
+  check('krok s úkolem čeká na návštěvníka a půjčí si z karty fázi Měsíce', await until("tour.here && !tourTween && document.querySelector('#tour').classList.contains('task') && !!document.querySelector('#tour #moonView') && document.querySelector('#phaseName').textContent === 'Nov'", 9000));
+  await ev('simMs += SYN / 2');
+  check('splněný úkol průvodce potvrdí', await until("document.querySelector('#tour').classList.contains('solved') && document.querySelector('#tourT').textContent.startsWith('Správně')", 3000));
+  await ev("document.querySelector('#tourEnd').click()"); check('po průvodci je fáze Měsíce zpátky v kartě', await ev("!document.querySelector('#tour #moonView') && !!document.querySelector('#moonView')")); await ev("document.querySelector('#clanekX').click()"); await sleep(400);
+
   section('Výtah: Pod povrchem a Nad hlavou');
   await ev("goKap(KAP.findIndex(k => k.slug === 'pod-povrchem'))"); check('kapitola Pod povrchem začíná výtahem na povrchu', await until("!tr && inLift() && !document.querySelector('#vytah').hidden && vy.dir === 'dolu' && vy.i === 0 && document.querySelector('#vyA').naturalWidth > 500", 30000));
   await ev("document.querySelector('#vyNext').click()"); await sleep(1500);

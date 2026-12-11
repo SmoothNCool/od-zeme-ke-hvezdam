@@ -575,3 +575,8 @@ body.intro #find.first #findX{display:none}
 .ph{height:150px;display:flex;align-items:flex-end;padding:12px 18px;background:#000 center/cover}.ph h2{margin:0;font:600 26px/1.15 var(--display);text-shadow:0 1px 8px #000}
 .pi{padding:14px 18px 16px}.pi p{margin:0 0 4px;font-size:15px;line-height:1.45}.pi p.pf{margin-bottom:12px;font-size:13.5px;color:#b9b19f}.pi>.pill{margin:0 8px 0 0}
 @media (max-width:700px){.pk{grid-template-columns:1fr;grid-template-rows:none}.pd{grid-column:1;grid-row:auto;margin:2px 0 8px}.ph{height:96px}.pi{padding:12px}}
+#tour.task #tourT::before,#tour.solved #tourT::before{content:"Úkol";display:inline-block;margin-right:10px;padding:1px 8px;border-radius:3px;border:1px solid var(--sun);color:var(--sun);font:700 12px/20px var(--body);letter-spacing:.08em;text-transform:uppercase;vertical-align:3px}
+#tour.solved #tourT::before{content:"✓ Hotovo";background:var(--sun);color:var(--sun-ink)}
+#tour.task #tourPlay{display:none}
+#tour #moonView{display:flex}#tour #moonView canvas{width:48px!important;height:48px!important}
+body.tour[data-view="mesic"] #sunHint{opacity:1}
