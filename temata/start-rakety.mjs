@@ -1,6 +1,6 @@
 // Místo: start rakety. Krok = { view, text, run, keep }.
 export default {
-  slug: 'start-rakety', published: '2026-12-01', updated: '2026-12-03', ico: '🚀', group: 'Nad hlavou', thumb: 5, title: 'Start rakety: osm minut ze Země na oběžnou dráhu',
+  slug: 'start-rakety', published: '2026-12-01', updated: '2026-12-03', ico: '🚀', group: 'Atmosféra', thumb: 5, title: 'Start rakety: osm minut ze Země na oběžnou dráhu',
   perex: 'Nahoru do vesmíru je to blízko, asi 100 km. Raketa tu výšku zvládne za pár minut. Těžší je získat rychlost do strany, asi 28 000 km/h, aby loď kolem Země padala a nikdy nespadla.',
   sections: [
     { h: 'Kterými vrstvami atmosféry raketa prolétá', p: [

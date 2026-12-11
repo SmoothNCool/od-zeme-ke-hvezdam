@@ -1,6 +1,6 @@
 // Příběh kapitoly 10, Počátek. Krok = { view, text, run, keep }.
 export default {
-  slug: 'pocatek', published: '2026-11-30', updated: '2026-12-04', ico: '💥', group: 'Počátek', kap: 10, thumb: 0, title: 'Velký třesk: jak vznikl vesmír a jak to víme',
+  slug: 'pocatek', published: '2026-11-30', updated: '2026-12-04', ico: '💥', group: 'Počátek', kap: 9, thumb: 0, title: 'Velký třesk: jak vznikl vesmír a jak to víme',
   perex: 'Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 150 až 200 milionech let první hvězdy.',
   sections: [
     { h: 'Co byl velký třesk', p: [

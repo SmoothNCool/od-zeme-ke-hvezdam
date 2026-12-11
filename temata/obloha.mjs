@@ -1,6 +1,6 @@
 // Příběh kapitoly 3, Obloha. Krok = { view, text, run, keep }.
 export default {
-  slug: 'obloha', published: '2026-11-29', updated: '2026-12-02', ico: '✨', group: 'Obloha', kap: 3, thumb: 1, title: 'Noční obloha: souhvězdí, Polárka a planety viditelné okem',
+  slug: 'obloha', published: '2026-11-29', updated: '2026-12-02', ico: '✨', group: 'Noční obloha', kap: 4, thumb: 1, title: 'Noční obloha: souhvězdí, Polárka a planety viditelné okem',
   perex: 'Obloha je pohled ze Země do vesmíru. Hvězdy na ní jsou ve dne i v noci, jen je ve dne přesvítí Slunce. Astronomové ji rozdělili na 88 souhvězdí a během noci se celá otáčí kolem Polárky.',
   sections: [
     { h: 'Co jsou souhvězdí', p: [

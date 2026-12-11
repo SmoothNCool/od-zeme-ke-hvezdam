@@ -3,16 +3,15 @@
 // hlavní menu = kapitoly výpravy od domova na okraj vesmíru a k jeho počátku; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
-  { slug: 'domov', name: 'Domov', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa', 'Roční období'] }, // zeměkoule se dnem a nocí zůstává jako pohled pro průvodce, záložku nemá: den a noc je vrstva mapy
-  { slug: 'pod-povrchem', name: 'Pod povrchem', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
-  { slug: 'obloha', name: 'Obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
-  { slug: 'nad-hlavou', name: 'Nad hlavou', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
-  { slug: 'obezna-draha', name: 'Oběžná dráha', far: '400 km nad domovem', views: ['zeme'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } },
-  { slug: 'mesic', name: 'Měsíc', far: '384 400 km od domova', views: ['mesic'] },
-  { slug: 'slunce-a-planety', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
-  { slug: 'galaxie', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
-  { slug: 'vesmir', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
-  { slug: 'pocatek', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(Math.floor(eraI), eraI % 1), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
+  { slug: 'domov', kw: 'mapa světa, den a noc, roční období', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa', 'Roční období'] }, // zeměkoule se dnem a nocí zůstává jako pohled pro průvodce, záložku nemá: den a noc je vrstva mapy
+  { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
+  { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
+  { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
+  { slug: 'obezna-draha', kw: 'vesmírná stanice, družice, Měsíc, zatmění', about: 'Kolem Země obíhají tisíce družic, vesmírná stanice a Měsíc. Uvidíš jejich dráhy, fáze Měsíce i zatmění Slunce a Měsíce.', name: 'Kolem Země', far: '400 km k vesmírné stanici, 384 400 km k Měsíci', views: ['zeme', 'mesic'], tabs: ['Družice', 'Měsíc'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } }, // všechno, co Zemi obíhá: družice a Měsíc
+  { slug: 'slunce-a-planety', kw: 'planety, skutečné velikosti, komety, Voyager', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
+  { slug: 'galaxie', kw: 'hvězdy, mlhoviny, černé díry, exoplanety', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
+  { slug: 'vesmir', kw: 'cizí galaxie, kosmická pavučina, temná hmota', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
+  { slug: 'pocatek', kw: 'velký třesk, první hvězdy, cesta časem', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(Math.floor(eraI), eraI % 1), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
@@ -35,7 +34,7 @@ function arrive() {
 // adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
 const kapHash = () => '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 $('#kdePrev').onclick = () => goKap(kapI - 1); $('#kdeNext').onclick = () => goKap(kapI + 1); $('#kdeNow').onclick = () => $('#find').hidden ? openFind() : closeFind();
-KAP[0].tabs.forEach((t, j) => { const v = KAP[0].views[j]; $('#sub').append(Object.assign(pill(t, () => go(LV.findIndex(l => l.id === v))), { id: 'sub-' + v })); });
+KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i)); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola
 function goKap(i, push = true) {
   if (tr) return;
   leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); liftOff = false; const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);

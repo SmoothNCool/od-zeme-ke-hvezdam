@@ -1,6 +1,6 @@
 // Místo: zatmění Slunce. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'zatmeni-slunce', published: '2026-11-30', updated: '2026-12-02', ico: '🌑', group: 'Měsíc', thumb: 0, title: 'Zatmění Slunce: proč se ve dne setmí',
+  slug: 'zatmeni-slunce', published: '2026-11-30', updated: '2026-12-02', ico: '🌑', group: 'Kolem Země', thumb: 0, title: 'Zatmění Slunce: proč se ve dne setmí',
   perex: 'Při zatmění Slunce se Měsíc dostane přesně mezi Slunce a Zemi a jeho stín dopadne na zemský povrch. Kdo stojí v nejtmavší části stínu, uvidí na pár minut místo Slunce černý kotouč se zářící korónou.',
   sections: [
     { h: 'Jak zatmění Slunce vzniká', p: [

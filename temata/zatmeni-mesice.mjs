@@ -1,6 +1,6 @@
 // Téma: zatmění Měsíce. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'zatmeni-mesice', published: '2026-11-29', updated: '2026-12-02', ico: '🌘', group: 'Obloha', thumb: 2, title: 'Zatmění Měsíce: proč Měsíc zčervená',
+  slug: 'zatmeni-mesice', published: '2026-11-29', updated: '2026-12-02', ico: '🌘', group: 'Noční obloha', thumb: 2, title: 'Zatmění Měsíce: proč Měsíc zčervená',
   perex: 'Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.',
   sections: [
     { h: 'Jak zatmění Měsíce vzniká', p: [

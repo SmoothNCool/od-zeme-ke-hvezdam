@@ -74,10 +74,10 @@ const mistoCut2 = new THREE.Object3D(); mistoCut2.position.copy(cutAt(3.6, .4));
 misto('Sopky', 'sopky', mistoCut2, 0, () => L.id === 'rez' && cutK < .5);
 const mistoCut3 = new THREE.Object3D(); mistoCut3.position.copy(cutAt(9.4, 0)); airG.add(mistoCut3);
 misto('Start rakety', 'start-rakety', mistoCut3, 0, () => L.id === 'rez' && airG.visible && cutK < .5);
-misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && kapI === 0);
+misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && KAP[kapI].slug === 'domov');
 misto('Družice na obloze', 'druzice', orbMarks.leo, 0, () => orbG.visible);
-misto('Galaxie v Andromedě', 'andromeda', LOCAL[2][3].obj, .36, () => L.id === 'vesmir' && kapI === 8);
-misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, .4, () => L.id === 'vesmir' && kapI === 9 && era > .2 && era < .5);
+misto('Galaxie v Andromedě', 'andromeda', LOCAL[2][3].obj, .36, () => L.id === 'vesmir' && KAP[kapI].slug === 'vesmir');
+misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, .4, () => L.id === 'vesmir' && inEra() && era > .2 && era < .5);
 SUN.chips = [['Slunce, naše hvězda', () => openTopic('slunce')]]; SUN.chipsTitle = 'Přečíst víc'; // u Slunce už bod místa je (Prohlídka soustavy), stránka o Slunci se nabízí v jeho kartě
 misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && edge && !!lay.sondy);
 misto('Přistání na Měsíci', 'pristani-na-mesici', moon, .27, () => L.id === 'mesic');
@@ -89,8 +89,8 @@ const mistoIn = (parent, x, y, z) => { const o = new THREE.Object3D(); o.positio
 misto('K čemu jsou družice', 'k-cemu-jsou-druzice', mistoIn(orbG, ORB_R(35786) * .72, 0, -ORB_R(35786) * .72), 0, () => orbG.visible);
 misto('Heliosféra', 'heliosfera', mistoIn(helio, HELIO_R * .7, 0, -HELIO_R * .7), 0, () => inS() && helio.visible);
 misto('Černé díry', 'cerne-diry', mistoIn(gG, 0, 0, 0), 6, () => L.id === 'galaxie');
-misto('Temná hmota a temná energie', 'temna-hmota-a-energie', mistoIn(gU, -170, 30, 60), 0, () => L.id === 'vesmir' && kapI === 8);
-misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, .4, () => L.id === 'vesmir' && kapI === 9 && era > .5 && era < .75);
+misto('Temná hmota a temná energie', 'temna-hmota-a-energie', mistoIn(gU, -170, 30, 60), 0, () => L.id === 'vesmir' && KAP[kapI].slug === 'vesmir');
+misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, .4, () => L.id === 'vesmir' && inEra() && era > .5 && era < .75);
 // hledání zná i místa, průvodce a kapitoly; k názvu přidává slova, pod kterými je lidé hledají
 const TOPIC_WORDS = { 'cerne-diry': 'černá díra', pocatek: 'velký třesk vznik vesmíru big bang', 'temna-hmota-a-energie': 'temná energie', 'reliktni-zareni': 'kosmické mikrovlnné pozadí', 'k-cemu-jsou-druzice': 'gps satelit', 'start-rakety': 'raketa', 'obezna-draha': 'iss vesmírná stanice družice', heliosfera: 'sluneční vítr heliopauza', 'zivot-hvezd': 'supernova mlhovina hvězda', 'pristani-na-mesici': 'apollo armstrong', 'dejiny-letu': 'gagarin sputnik kosmonaut', 'sondy-voyager': 'voyager sonda', andromeda: 'andromeda galaxie', galaxie: 'mléčná dráha', 'zatmeni-slunce': 'zatmění slunce', 'faze-mesice': 'úplněk nov fáze', zemetreseni: 'tektonické desky', 'den-a-noc': 'den noc', 'rocni-obdobi': 'léto zima jaro podzim', 'skutecne-vzdalenosti': 'astronomická jednotka au vzdálenost' };
 const findListT = findList; let topicIdx = null;
@@ -98,7 +98,7 @@ fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l;
  .catch(() => {});
 function findTopics() {
   if (!topicIdx || findFixed.topics) return; findFixed.topics = true;
-  KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), sub: k.far, img: ROOT + 'tex/kap-' + (i + 1) + '.jpg', n: norm(k.name), run: () => goKap(i) }));
+  KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), sub: k.far, img: ROOT + 'tex/kap-' + k.slug + '.jpg', n: norm(k.name), run: () => goKap(i) }));
   for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'článek s průvodcem', img: t.img ? ROOT + t.img : '', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), run: () => openTopic(t.slug) });
 }
 findList = () => { const l = findListT(); findTopics(); return l; };

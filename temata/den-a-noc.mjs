@@ -1,6 +1,6 @@
 // Místo: den a noc. Krok = { view, text, run, keep }.
 export default {
-  slug: 'den-a-noc', published: '2026-11-30', updated: '2026-12-02', ico: '🌗', group: 'Domov', thumb: 0, title: 'Den a noc: proč se střídají a proč nejsou stejně dlouhé',
+  slug: 'den-a-noc', published: '2026-11-30', updated: '2026-12-02', ico: '🌗', group: 'Země', thumb: 0, title: 'Den a noc: proč se střídají a proč nejsou stejně dlouhé',
   perex: 'Den a noc se střídají, protože se Země otáčí kolem své osy. Slunce svítí vždy jen na polovinu planety. Kdo je zrovna na osvětlené polovině, má den, kdo na odvrácené, má noc.',
   sections: [
     { h: 'Proč se střídá den a noc', p: [

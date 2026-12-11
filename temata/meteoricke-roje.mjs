@@ -1,6 +1,6 @@
 // Téma: meteorické roje. Krok = { view, text, run, keep }. thumb = číslo kroku, ze kterého se fotí náhled.
 export default {
-  slug: 'meteoricke-roje', published: '2026-11-29', updated: '2026-12-02', ico: '🌠', group: 'Obloha', thumb: 2, title: 'Meteorické roje: odkud se berou padající hvězdy',
+  slug: 'meteoricke-roje', published: '2026-11-29', updated: '2026-12-02', ico: '🌠', group: 'Noční obloha', thumb: 2, title: 'Meteorické roje: odkud se berou padající hvězdy',
   perex: 'Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.',
   sections: [
     { h: 'Co je meteor', p: [

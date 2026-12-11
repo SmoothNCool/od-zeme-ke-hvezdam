@@ -1,6 +1,6 @@
 // Místo: přistání na Měsíci. Krok = { view, text, run, keep }.
 export default {
-  slug: 'pristani-na-mesici', published: '2026-11-30', updated: '2026-12-02', ico: '👨‍🚀', group: 'Měsíc', thumb: 0, title: 'Přistání na Měsíci: lety Apollo a první lidé na jiném světě',
+  slug: 'pristani-na-mesici', published: '2026-11-30', updated: '2026-12-02', ico: '👨‍🚀', group: 'Kolem Země', thumb: 0, title: 'Přistání na Měsíci: lety Apollo a první lidé na jiném světě',
   perex: 'Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11. Do roku 1972 na Měsíci přistálo ještě pět dalších posádek. Celkem po něm chodilo dvanáct lidí.',
   sections: [
     { h: 'Apollo 11: první přistání', p: [

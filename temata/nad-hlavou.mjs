@@ -1,6 +1,6 @@
 // Příběh kapitoly 4, Nad hlavou. Krok = { view, text, run, keep }.
 export default {
-  slug: 'nad-hlavou', published: '2026-12-03', updated: '2026-12-03', ico: '🎈', group: 'Nad hlavou', kap: 4, thumb: 0, title: 'Nad hlavou: výtahem od země až na hranici vesmíru',
+  slug: 'nad-hlavou', published: '2026-12-03', updated: '2026-12-11', ico: '🎈', group: 'Atmosféra', kap: 3, thumb: 0, title: 'Atmosféra: výtahem od země až na hranici vesmíru',
   perex: 'Cestou nahoru potkáme ptáky, mraky, vrchol Mount Everestu, dopravní letadla i meteorologické balóny. Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír, a nad ní svítí polární záře.',
   sections: [
     { h: 'Kde létají ptáci, plují mraky a končí hory', p: [

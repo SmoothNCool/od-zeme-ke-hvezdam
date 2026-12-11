@@ -77,7 +77,7 @@ const SUBS = {
 function subMenu() {
   const sub = $('#sub'), k = KAP[kapI], many = k.views.length > 1, list = k.subs !== false && SUBS[L.id];
   sub.querySelectorAll('.dyn').forEach(b => b.remove());
-  sub.querySelectorAll('button').forEach(b => b.hidden = !many);
+  sub.querySelectorAll('button').forEach(b => b.hidden = +b.dataset.kap !== kapI);
   if (list) list.forEach(([t, fn], k) => {
     const b = pill(t, () => { fn(); sub.querySelectorAll('.dyn').forEach(x => x.setAttribute('aria-pressed', x === b)); }, k === 0); b.classList.add('dyn'); sub.append(b);
   });

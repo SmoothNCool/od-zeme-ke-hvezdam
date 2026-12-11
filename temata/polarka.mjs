@@ -1,6 +1,6 @@
 // Místo: Polárka. Krok = { view, text, run, keep }.
 export default {
-  slug: 'polarka', published: '2026-11-30', updated: '2026-12-02', ico: '🧭', group: 'Obloha', thumb: 1, title: 'Polárka: jak ji najít a proč ukazuje sever',
+  slug: 'polarka', published: '2026-11-30', updated: '2026-12-02', ico: '🧭', group: 'Noční obloha', thumb: 1, title: 'Polárka: jak ji najít a proč ukazuje sever',
   perex: 'Polárka je hvězda, která na obloze skoro nemění místo. Leží téměř přesně nad severním pólem Země, takže ukazuje sever. Není to nejjasnější hvězda oblohy, jak si lidé často myslí, ale dá se snadno najít podle Velkého vozu.',
   sections: [
     { h: 'Proč Polárka stojí na místě', p: [

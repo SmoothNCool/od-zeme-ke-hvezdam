@@ -1,6 +1,6 @@
 // Místo: družice na obloze. Krok = { view, text, run, keep }.
 export default {
-  slug: 'druzice', published: '2026-11-30', updated: '2026-12-02', ico: '🛰️', group: 'Oběžná dráha', thumb: 1, title: 'Družice na noční obloze: jak je poznat a kdy je vidět stanice ISS',
+  slug: 'druzice', published: '2026-11-30', updated: '2026-12-02', ico: '🛰️', group: 'Kolem Země', thumb: 1, title: 'Družice na noční obloze: jak je poznat a kdy je vidět stanice ISS',
   perex: 'Po setmění je na obloze často vidět světelná tečka, která pomalu a bez blikání pluje mezi hvězdami. Je to družice. Sama nesvítí, jen odráží sluneční světlo. Velmi jasná je Mezinárodní vesmírná stanice.',
   sections: [
     { h: 'Proč jsou družice vidět', p: [

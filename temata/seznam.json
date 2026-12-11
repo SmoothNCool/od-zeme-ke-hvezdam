@@ -2,7 +2,7 @@
  {
   "slug": "domov",
   "ico": "🌍",
-  "group": "Domov",
+  "group": "Země",
   "kap": 1,
   "title": "Planeta Země: náš domov ve vesmíru",
   "perex": "Země je třetí planeta od Slunce a jediné místo ve vesmíru, o kterém víme, že na něm je život. Kolem své osy se otočí zhruba jednou za 24 hodin a Slunce oběhne za rok. Většinu jejího povrchu pokrývá oceán.",
@@ -12,7 +12,7 @@
  {
   "slug": "den-a-noc",
   "ico": "🌗",
-  "group": "Domov",
+  "group": "Země",
   "title": "Den a noc: proč se střídají a proč nejsou stejně dlouhé",
   "perex": "Den a noc se střídají, protože se Země otáčí kolem své osy. Slunce svítí vždy jen na polovinu planety. Kdo je zrovna na osvětlené polovině, má den, kdo na odvrácené, má noc.",
   "img": "temata/nahledy/den-a-noc.jpg",
@@ -21,7 +21,7 @@
  {
   "slug": "rocni-obdobi",
   "ico": "🍂",
-  "group": "Domov",
+  "group": "Země",
   "title": "Roční období: proč je v létě teplo a v zimě zima",
   "perex": "Roční období způsobuje sklon zemské osy, ne vzdálenost od Slunce. Polokoule přikloněná ke Slunci má léto, protože na ni světlo dopadá strměji a den je delší.",
   "img": "temata/nahledy/rocni-obdobi.jpg",
@@ -30,7 +30,7 @@
  {
   "slug": "pod-povrchem",
   "ico": "🌋",
-  "group": "Pod povrchem",
+  "group": "Pod zemí",
   "kap": 2,
   "title": "Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru",
   "perex": "Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.",
@@ -40,7 +40,7 @@
  {
   "slug": "sopky",
   "ico": "🌋",
-  "group": "Pod povrchem",
+  "group": "Pod zemí",
   "title": "Sopky: kde na Zemi jsou a proč soptí",
   "perex": "Sopka je místo, kde se roztavená hornina z hlubin dostává na povrch. Na Zemi je asi 1 350 sopek, které mohou být činné, a většina z nich leží na hranicích litosférických desek, mnoho kolem Tichého oceánu.",
   "img": "temata/nahledy/sopky.jpg",
@@ -49,64 +49,18 @@
  {
   "slug": "zemetreseni",
   "ico": "🌐",
-  "group": "Pod povrchem",
+  "group": "Pod zemí",
   "title": "Zemětřesení a litosférické desky: proč se Země třese",
   "perex": "Pevný povrch Země je rozlámaný na desky, které se velmi pomalu pohybují. Tam, kde se desky stýkají, se hromadí napětí. Když se náhle uvolní, zem se zatřese.",
   "img": "temata/nahledy/zemetreseni.jpg",
   "thumb": 1
  },
  {
-  "slug": "obloha",
-  "ico": "✨",
-  "group": "Obloha",
-  "kap": 3,
-  "title": "Noční obloha: souhvězdí, Polárka a planety viditelné okem",
-  "perex": "Obloha je pohled ze Země do vesmíru. Hvězdy na ní jsou ve dne i v noci, jen je ve dne přesvítí Slunce. Astronomové ji rozdělili na 88 souhvězdí a během noci se celá otáčí kolem Polárky.",
-  "img": "temata/nahledy/obloha.jpg",
-  "thumb": 1
- },
- {
-  "slug": "meteoricke-roje",
-  "ico": "🌠",
-  "group": "Obloha",
-  "title": "Meteorické roje: odkud se berou padající hvězdy",
-  "perex": "Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.",
-  "img": "temata/nahledy/meteoricke-roje.jpg",
-  "thumb": 2
- },
- {
-  "slug": "polarka",
-  "ico": "🧭",
-  "group": "Obloha",
-  "title": "Polárka: jak ji najít a proč ukazuje sever",
-  "perex": "Polárka je hvězda, která na obloze skoro nemění místo. Leží téměř přesně nad severním pólem Země, takže ukazuje sever. Není to nejjasnější hvězda oblohy, jak si lidé často myslí, ale dá se snadno najít podle Velkého vozu.",
-  "img": "temata/nahledy/polarka.jpg",
-  "thumb": 1
- },
- {
-  "slug": "polarni-zare",
-  "ico": "🌌",
-  "group": "Obloha",
-  "title": "Polární záře: jak vzniká a proč je zelená",
-  "perex": "Polární záři rozsvěcí sluneční vítr. Elektrony urychlené v magnetickém poli Země narazí vysoko v atmosféře do kyslíku a dusíku. Zelenou a červenou barvu dává kyslík, modrou a fialovou dusík.",
-  "img": "temata/nahledy/polarni-zare.jpg",
-  "thumb": 2
- },
- {
-  "slug": "zatmeni-mesice",
-  "ico": "🌘",
-  "group": "Obloha",
-  "title": "Zatmění Měsíce: proč Měsíc zčervená",
-  "perex": "Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.",
-  "img": "temata/nahledy/zatmeni-mesice.jpg",
-  "thumb": 2
- },
- {
   "slug": "nad-hlavou",
   "ico": "🎈",
-  "group": "Nad hlavou",
-  "kap": 4,
-  "title": "Nad hlavou: výtahem od země až na hranici vesmíru",
+  "group": "Atmosféra",
+  "kap": 3,
+  "title": "Atmosféra: výtahem od země až na hranici vesmíru",
   "perex": "Cestou nahoru potkáme ptáky, mraky, vrchol Mount Everestu, dopravní letadla i meteorologické balóny. Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír, a nad ní svítí polární záře.",
   "img": "temata/nahledy/nad-hlavou.jpg",
   "thumb": 0
@@ -114,7 +68,7 @@
  {
   "slug": "kolobeh-vody",
   "ico": "💧",
-  "group": "Nad hlavou",
+  "group": "Atmosféra",
   "title": "Koloběh vody: cesta kapky z moře do mraků a zpátky",
   "perex": "Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.",
   "img": "temata/nahledy/kolobeh-vody.jpg",
@@ -123,16 +77,62 @@
  {
   "slug": "start-rakety",
   "ico": "🚀",
-  "group": "Nad hlavou",
+  "group": "Atmosféra",
   "title": "Start rakety: osm minut ze Země na oběžnou dráhu",
   "perex": "Nahoru do vesmíru je to blízko, asi 100 km. Raketa tu výšku zvládne za pár minut. Těžší je získat rychlost do strany, asi 28 000 km/h, aby loď kolem Země padala a nikdy nespadla.",
   "img": "temata/nahledy/start-rakety.jpg",
   "thumb": 5
  },
  {
+  "slug": "obloha",
+  "ico": "✨",
+  "group": "Noční obloha",
+  "kap": 4,
+  "title": "Noční obloha: souhvězdí, Polárka a planety viditelné okem",
+  "perex": "Obloha je pohled ze Země do vesmíru. Hvězdy na ní jsou ve dne i v noci, jen je ve dne přesvítí Slunce. Astronomové ji rozdělili na 88 souhvězdí a během noci se celá otáčí kolem Polárky.",
+  "img": "temata/nahledy/obloha.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "meteoricke-roje",
+  "ico": "🌠",
+  "group": "Noční obloha",
+  "title": "Meteorické roje: odkud se berou padající hvězdy",
+  "perex": "Padající hvězda je zrnko prachu, které vletí do zemské atmosféry a shoří. Meteorický roj nastává, když Země prolétá proudem prachu, který za sebou nechala kometa nebo planetka.",
+  "img": "temata/nahledy/meteoricke-roje.jpg",
+  "thumb": 2
+ },
+ {
+  "slug": "polarka",
+  "ico": "🧭",
+  "group": "Noční obloha",
+  "title": "Polárka: jak ji najít a proč ukazuje sever",
+  "perex": "Polárka je hvězda, která na obloze skoro nemění místo. Leží téměř přesně nad severním pólem Země, takže ukazuje sever. Není to nejjasnější hvězda oblohy, jak si lidé často myslí, ale dá se snadno najít podle Velkého vozu.",
+  "img": "temata/nahledy/polarka.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "polarni-zare",
+  "ico": "🌌",
+  "group": "Noční obloha",
+  "title": "Polární záře: jak vzniká a proč je zelená",
+  "perex": "Polární záři rozsvěcí sluneční vítr. Elektrony urychlené v magnetickém poli Země narazí vysoko v atmosféře do kyslíku a dusíku. Zelenou a červenou barvu dává kyslík, modrou a fialovou dusík.",
+  "img": "temata/nahledy/polarni-zare.jpg",
+  "thumb": 2
+ },
+ {
+  "slug": "zatmeni-mesice",
+  "ico": "🌘",
+  "group": "Noční obloha",
+  "title": "Zatmění Měsíce: proč Měsíc zčervená",
+  "perex": "Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.",
+  "img": "temata/nahledy/zatmeni-mesice.jpg",
+  "thumb": 2
+ },
+ {
   "slug": "obezna-draha",
   "ico": "🛰️",
-  "group": "Oběžná dráha",
+  "group": "Kolem Země",
   "kap": 5,
   "title": "Mezinárodní vesmírná stanice: jak se žije na oběžné dráze",
   "perex": "Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Letí rychlostí 28 000 km/h a Zemi obletí zhruba za 90 minut. Lidé na ní žijí bez přestávky od listopadu 2000.",
@@ -142,7 +142,7 @@
  {
   "slug": "dejiny-letu",
   "ico": "🚀",
-  "group": "Oběžná dráha",
+  "group": "Kolem Země",
   "title": "Dějiny letů do vesmíru: od Sputniku po vesmírnou stanici",
   "perex": "Kosmický věk začal 4. října 1957, kdy Sovětský svaz vypustil první umělou družici Sputnik 1. V dubnu 1961 obletěl Zemi první člověk a o osm let později stáli lidé na Měsíci. Od listopadu 2000 žijí lidé ve vesmíru bez přestávky.",
   "img": "temata/nahledy/dejiny-letu.jpg",
@@ -151,16 +151,25 @@
  {
   "slug": "druzice",
   "ico": "🛰️",
-  "group": "Oběžná dráha",
+  "group": "Kolem Země",
   "title": "Družice na noční obloze: jak je poznat a kdy je vidět stanice ISS",
   "perex": "Po setmění je na obloze často vidět světelná tečka, která pomalu a bez blikání pluje mezi hvězdami. Je to družice. Sama nesvítí, jen odráží sluneční světlo. Velmi jasná je Mezinárodní vesmírná stanice.",
   "img": "temata/nahledy/druzice.jpg",
   "thumb": 1
  },
  {
+  "slug": "faze-mesice",
+  "ico": "🌙",
+  "group": "Kolem Země",
+  "title": "Fáze Měsíce: proč Měsíc dorůstá a couvá",
+  "perex": "Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.",
+  "img": "temata/nahledy/faze-mesice.jpg",
+  "thumb": 1
+ },
+ {
   "slug": "k-cemu-jsou-druzice",
   "ico": "📡",
-  "group": "Oběžná dráha",
+  "group": "Kolem Země",
   "title": "Družice: k čemu jsou a proč létají v různých výškách",
   "perex": "Družice pozorují Zemi, určují polohu, sledují počasí a přenášejí hovory i televizi. Výška dráhy se volí podle úkolu. Z nízké dráhy jsou dobře vidět podrobnosti, na vysoké může družice zůstat nad jedním místem.",
   "img": "temata/nahledy/k-cemu-jsou-druzice.jpg",
@@ -169,26 +178,16 @@
  {
   "slug": "mesic",
   "ico": "🌙",
-  "group": "Měsíc",
-  "kap": 6,
+  "group": "Kolem Země",
   "title": "Měsíc: nejbližší soused Země",
   "perex": "Měsíc je jediná přirozená družice Země a jediné cizí těleso, na kterém stáli lidé. Je od nás průměrně 384 400 km daleko a k Zemi má obrácenou stále stejnou stranu.",
   "img": "temata/nahledy/mesic.jpg",
   "thumb": 0
  },
  {
-  "slug": "faze-mesice",
-  "ico": "🌙",
-  "group": "Měsíc",
-  "title": "Fáze Měsíce: proč Měsíc dorůstá a couvá",
-  "perex": "Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.",
-  "img": "temata/nahledy/faze-mesice.jpg",
-  "thumb": 1
- },
- {
   "slug": "pristani-na-mesici",
   "ico": "👨‍🚀",
-  "group": "Měsíc",
+  "group": "Kolem Země",
   "title": "Přistání na Měsíci: lety Apollo a první lidé na jiném světě",
   "perex": "Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11. Do roku 1972 na Měsíci přistálo ještě pět dalších posádek. Celkem po něm chodilo dvanáct lidí.",
   "img": "temata/nahledy/pristani-na-mesici.jpg",
@@ -197,7 +196,7 @@
  {
   "slug": "zatmeni-slunce",
   "ico": "🌑",
-  "group": "Měsíc",
+  "group": "Kolem Země",
   "title": "Zatmění Slunce: proč se ve dne setmí",
   "perex": "Při zatmění Slunce se Měsíc dostane přesně mezi Slunce a Zemi a jeho stín dopadne na zemský povrch. Kdo stojí v nejtmavší části stínu, uvidí na pár minut místo Slunce černý kotouč se zářící korónou.",
   "img": "temata/nahledy/zatmeni-slunce.jpg",
@@ -207,7 +206,7 @@
   "slug": "slunce-a-planety",
   "ico": "☀️",
   "group": "Slunce a planety",
-  "kap": 7,
+  "kap": 6,
   "title": "Sluneční soustava: Slunce a osm planet",
   "perex": "Sluneční soustavu tvoří jedna hvězda, osm planet, trpasličí planety, stovky měsíců a nespočet menších těles. Čtyři vnitřní planety jsou kamenné, čtyři vnější jsou obři z plynu a ledu.",
   "img": "temata/nahledy/slunce-a-planety.jpg",
@@ -289,7 +288,7 @@
   "slug": "galaxie",
   "ico": "🌌",
   "group": "Galaxie",
-  "kap": 8,
+  "kap": 7,
   "title": "Mléčná dráha: naše galaxie a místo Slunce v ní",
   "perex": "Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.",
   "img": "temata/nahledy/galaxie.jpg",
@@ -326,7 +325,7 @@
   "slug": "vesmir",
   "ico": "🔭",
   "group": "Vesmír",
-  "kap": 9,
+  "kap": 8,
   "title": "Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru",
   "perex": "Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.",
   "img": "temata/nahledy/vesmir.jpg",
@@ -354,7 +353,7 @@
   "slug": "pocatek",
   "ico": "💥",
   "group": "Počátek",
-  "kap": 10,
+  "kap": 9,
   "title": "Velký třesk: jak vznikl vesmír a jak to víme",
   "perex": "Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 150 až 200 milionech let první hvězdy.",
   "img": "temata/nahledy/pocatek.jpg",
