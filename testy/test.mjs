@@ -502,6 +502,9 @@ try {
   await ev("goKap(KAP.findIndex(k => k.slug === 'pod-povrchem'))"); check('kapitola Pod povrchem začíná výtahem na povrchu', await until("!tr && inLift() && !document.querySelector('#vytah').hidden && vy.dir === 'dolu' && vy.i === 0 && document.querySelector('#vyA').naturalWidth > 500", 30000));
   await ev("document.querySelector('#vyNext').click()"); await sleep(1500);
   check('tlačítko Hlouběji sjede o zastávku a vymění obrázek, údaj i kartu', await ev("vy.i === 1 && document.querySelector('#ttl').textContent === VYTAH.dolu[1].name && document.querySelector('#vyHud b').textContent === VYTAH.dolu[1].at && document.querySelector('#' + vy.top).getAttribute('src').endsWith('d1.jpg') && document.querySelector('#kick').textContent.includes('zastávka 2 z ' + VYTAH.dolu.length)"));
+  const liftCam = await ev('camera.position.length()');
+  await ev("new Promise(r => { let n = 0; const t = setInterval(() => { document.querySelector('#vytah').dispatchEvent(new WheelEvent('wheel', { deltaY: 40, bubbles: true, cancelable: true })); if (++n >= 60) { clearInterval(t); r(); } }, 16); })"); await sleep(1500);
+  check('gesto touchpadu sjede o jednu zastávku a nevyskočí z výtahu', await ev("vy.i === 2 && !tr && inLift() && L.id === 'rez'") && Math.abs(await ev('camera.position.length()') - liftCam) < 1e-6, await ev('vy.i + " " + L.id'));
   await ev("document.querySelector('#vyAlt button[data-i=\"6\"]').click()"); await sleep(1500);
   check('výškoměr skočí na zastávku', await ev("vy.i === 6 && document.querySelector('#vyAlt button.now').dataset.i === '6'"));
   check('každá zastávka má obrázek a text', await ev("Promise.all([...VYTAH.dolu, ...VYTAH.nahoru].map(s => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 500 && s.txt.length > 40 && s.facts.length > 0); i.onerror = () => r(false); i.src = 'tex/vytah/' + s.id + '.jpg'; }))).then(a => a.every(Boolean))"));

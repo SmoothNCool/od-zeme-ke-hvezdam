@@ -117,6 +117,7 @@ function label(text, obj, r, show, onClick, cls) {
 addEventListener('wheel', e => {
   // nad panely kolečko posouvá jejich obsah, scénu nepřibližuje
   if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro')) return;
+  if (inLift()) { e.preventDefault(); return; } // ve výtahu je scéna schovaná; zoom by ji potichu přepnul do jiného pohledu
   if (L.id === 'obloha') { // stojíme na místě, takže zoom = užší zorné pole
     e.preventDefault(); e.stopPropagation();
     if (!tr) { camera.fov = THREE.MathUtils.clamp(camera.fov * (e.deltaY < 0 ? .93 : 1 / .93), 12, 85); resize(); }

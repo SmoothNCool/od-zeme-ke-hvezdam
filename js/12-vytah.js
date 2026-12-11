@@ -36,8 +36,8 @@ function liftBuild() { // výškoměr: zastávky pod sebou ve stlačeném měř�
 }
 let liftShown = false;
 function syncLift() { // volá hlavní smyčka: ukáže nebo schová výtah podle kapitoly a režimu
-  const on = inLift();
-  if (on) liftPrep();
+  const live = inLift(), on = live || (liftShown && !!tr && !tr.phase && L.id === 'rez'); // při odletu výtah drží do zatmění, jinak by probleskl řez Zemí
+  if (live) liftPrep();
   if (on === liftShown) return; liftShown = on; liftEl.hidden = !on; document.body.classList.toggle('lift', on);
   if (!info) { card(baseCard()); acts(); }
 }
@@ -55,8 +55,9 @@ function showPrehled(t, pick, chipsTitle) {
   showInfo({ name: t.name, txt: t.txt, note: '', facts: t.items, open: true, chips: stops.map((s, i) => [s, i]).filter(([s]) => pick(s)).map(([s, i]) => [s.stop, () => { goBack(); liftGo(i); }]), chipsTitle });
 }
 // kolečko, šipky a tah prstem jedou o zastávku
-let liftWheel = 0;
-liftEl.addEventListener('wheel', e => { e.preventDefault(); const now = performance.now(); if (now - liftWheel < 650 || Math.abs(e.deltaY) < 8) return; liftWheel = now; const down = e.deltaY > 0; liftGo(vy.i + ((vy.dir === 'dolu') === down ? 1 : -1)); }, { passive: false });
+// touchpad posílá jedno gesto jako dlouhou řadu událostí i s dojezdem: jedno gesto = jedna zastávka, další až po pauze
+let liftWheel = 0, liftWheelLast = 0;
+liftEl.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); const now = performance.now(), gap = now - liftWheelLast; liftWheelLast = now; if (Math.abs(e.deltaY) < 8 || (gap < 200 && now - liftWheel < 1400)) return; liftWheel = now; const down = e.deltaY > 0; liftGo(vy.i + ((vy.dir === 'dolu') === down ? 1 : -1)); }, { passive: false });
 addEventListener('keydown', e => { if (!inLift() || info || e.target.matches('input,select,textarea') || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault(); liftGo(vy.i + ((vy.dir === 'dolu') === (e.key === 'ArrowDown') ? 1 : -1)); });
 let liftTouch = null;
 liftEl.addEventListener('touchstart', e => { liftTouch = e.touches[0].clientY; }, { passive: true });
