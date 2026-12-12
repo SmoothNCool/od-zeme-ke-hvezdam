@@ -52,6 +52,8 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
     tourTween = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); simMs = from + d / TAU * SYN * k * k * (3 - 2 * k); if (k === 1) { clearInterval(tourTween); tourTween = 0; } }, 16); },
   // úkol je splněný, když návštěvník Měsíc pustil ve fázi daného jména
   moonIs: name => !tourTween && !moonDrag && PHASES.find(p => moonPhi(simMs) <= p[0])[1] === name,
+  // úkol je splněný, když je otevřená karta daného jména (návštěvník na věc ve scéně ťukl)
+  card: name => !!info && info.name === name,
   kap: s => { edge = s === 'okraj-soustavy'; kapI = KAP.findIndex(k => k.slug === (edge ? 'slunce-a-planety' : s)); syncKap(); }, // okraj soustavy je režim kapitoly Slunce a planety
   era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { tourSpeed = true; $('#speed').value = n; playing = true; syncPlay(); },
   // natočí pohled na Zemi tak, aby byla vidět hranice dne a noci
@@ -92,7 +94,7 @@ function tourSee(sel) {
 }
 // po příletu: pomalé otáčení a odpočet do další zastávky; při pauze obojí stojí a jde se volně rozhlížet
 function tourRun() {
-  clearTimeout(tour.timer); controls.autoRotate = !tour.paused && ['zeme', 'mesic', 'soustava', 'galaxie', 'vesmir'].includes(tour.steps[tour.n].view) && !tour.steps[tour.n].still; controls.autoRotateSpeed = .5; // otáčí se jen kolem těles a soustav; mapa, obloha, výseč Země a nákres ročních období stojí
+  clearTimeout(tour.timer); controls.autoRotate = !tour.paused && ['zeme', 'mesic', 'stanice', 'soustava', 'galaxie', 'vesmir'].includes(tour.steps[tour.n].view) && !tour.steps[tour.n].still; controls.autoRotateSpeed = .5; // otáčí se jen kolem těles a soustav; mapa, obloha, výseč Země a nákres ročních období stojí
   const st = tour.steps[tour.n]; if (!tour.paused && tour.here && (!st.task || tour.solved)) tour.timer = setTimeout(() => tourStep(tour.n + 1), tourMs(tour.solved ? st.done : st.text));
   $('#tourPlay').textContent = tour.paused ? '▶' : '⏸'; $('#tourPlay').setAttribute('aria-label', tour.paused ? 'Pokračovat v průvodci' : 'Pozastavit průvodce');
 }

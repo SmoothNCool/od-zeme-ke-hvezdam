@@ -35,6 +35,7 @@ const cutAlign = side => cutFlat ? [-50, side < 0 ? -100 : 0] : [side < 0 ? -100
 
 /* ---------- Obloha u nás: země pod nohama a světové strany; hvězdy jsou ve skupině sky ---------- */
 const gO = new THREE.Group(); scene.add(gO);
+const gI = new THREE.Group(); scene.add(gI); // vesmírná stanice zblízka, model se načte až při vstupu (12-stanice.js)
 const groundMat = new THREE.MeshBasicMaterial({ color: 0x0b1220, side: THREE.BackSide });
 gO.add(new THREE.Mesh(new THREE.SphereGeometry(2000, 48, 12, 0, TAU, Math.PI / 2, Math.PI / 2), groundMat));
 // obzor: silueta kopců a lesa místo rovné čáry

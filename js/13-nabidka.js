@@ -1,4 +1,4 @@
-// Přehled pod polem nahoře: co je právě ted, devět kapitol (u každé hesla, co v ní je; ťuknutí ukáže detail: co je v modelu a články) a otázky. Je to zároveň úvodní stránka.
+// Přehled pod polem nahoře: co je právě ted, deset kapitol (u každé hesla, co v ní je; ťuknutí ukáže detail: co je v modelu a články) a otázky. Je to zároveň úvodní stránka.
 // Kreslí se při každém otevření, ať sedí „jsi tady“ a navštívené. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 const OTAZKY = [['Proč Měsíc při zatmění zčervená?', 'zatmeni-mesice'], ['Jak najdu Polárku?', 'polarka'], ['Proč je v létě teplo a v zimě zima?', 'rocni-obdobi'], ['Odkud se berou padající hvězdy?', 'meteoricke-roje'],
   ['Jak vznikl vesmír?', 'pocatek'], ['Jak velké jsou planety doopravdy?', 'skutecne-velikosti'], ['Jak se žije na vesmírné stanici?', 'obezna-draha']];
@@ -28,7 +28,7 @@ function kapOpen(grid, i, quiet) {
   const mk = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text || '' });
   const d = mk('div', 'pd'), top = mk('div', 'ph'), a = mk('div', 'pi');
   top.style.backgroundImage = 'linear-gradient(transparent 35%,rgba(0,0,0,.88)),url(' + SITE + 'tex/kap-' + k.slug + '.jpg)'; top.append(mk('h2', '', k.name));
-  a.append(mk('p', '', k.about || (guide ? guide.perex : '')), mk('p', 'pf', 'Kapitola ' + (i + 1) + ' · ' + k.far), Object.assign(pill('Vstoupit do kapitoly', menuGo(() => goKap(i))), { className: 'pill go' }), pill('▶ Průvodce kapitolou', menuGo(() => openTopic(k.slug, true))));
+  a.append(mk('p', '', k.about || (guide ? guide.perex : '')), mk('p', 'pf', 'Kapitola ' + (i + 1) + ' · ' + k.far), Object.assign(pill('Vstoupit do kapitoly', menuGo(() => goKap(i))), { className: 'pill go' }), pill('▶ Průvodce kapitolou', menuGo(() => openTopic(k.guide || k.slug, true))));
   if (subs.length) { const r = mk('div', 'pr'); r.append(...subs.map(([t, fn]) => pill(t, menuGo(() => kapThen(i, fn))))); a.append(mk('small', '', 'V modelu uvidíš'), r); }
   if (arts.length) {
     const g = mk('div', 'pa');
@@ -45,11 +45,11 @@ function drawPrehled() {
   if (sky) ted.append(pill('Dnes večer na obloze: ' + tonightLine(sky), menuGo(() => kapThen(obl, showTonight))));
   ted.append(pill('▶ Průvodce za 2 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true))), pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click())))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
   KAP.forEach((k, i) => {
-    const b = document.createElement('a'); b.href = topicHref(k.slug); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');
+    const b = document.createElement('a'); b.href = topicHref(k.guide || k.slug); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');
     b.append(Object.assign(document.createElement('img'), { src: SITE + 'tex/kap-' + k.slug + '.jpg', alt: '' }), Object.assign(document.createElement('i'), { textContent: i + 1 }), Object.assign(document.createElement('b'), { textContent: k.name }), Object.assign(document.createElement('span'), { textContent: k.kw })); // hesla říkají, co v kapitole je
     b.onclick = e => { e.preventDefault(); kapOpen(grid, i); }; grid.append(b); // odkaz kvůli vyhledávačům a otevření v novém panelu, ťuknutí kapitolu rozbalí
   });
   ot.append(...OTAZKY.map(([t, slug]) => pill(t, menuGo(() => openTopic(slug)))));
-  $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Výprava v devíti kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);
+  $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Výprava v deseti kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);
   prehledOpen = -1; if (!intro || W > 700) kapOpen(grid, Math.max(0, now), true); // uvnitř kapitoly je rovnou rozbalená ta, ve které jsem; na širší obrazovce je detail vidět vždy
 }

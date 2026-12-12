@@ -1,6 +1,6 @@
 // Příběh kapitoly 8, Galaxie. Krok = { view, text, run, keep }.
 export default {
-  slug: 'galaxie', published: '2026-11-29', updated: '2026-12-03', ico: '🌌', group: 'Galaxie', kap: 7, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
+  slug: 'galaxie', published: '2026-11-29', updated: '2026-12-03', ico: '🌌', group: 'Galaxie', kap: 8, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
   perex: 'Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.',
   sections: [
     { h: 'Jak Mléčná dráha vypadá', p: [

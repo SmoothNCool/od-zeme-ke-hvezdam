@@ -132,7 +132,7 @@
  {
   "slug": "obezna-draha",
   "ico": "🛰️",
-  "group": "Kolem Země",
+  "group": "Vesmírná stanice",
   "kap": 5,
   "title": "Mezinárodní vesmírná stanice: jak se žije na oběžné dráze",
   "perex": "Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Letí rychlostí 28 000 km/h a Zemi obletí zhruba za 90 minut. Lidé na ní žijí bez přestávky od listopadu 2000.",
@@ -142,11 +142,21 @@
  {
   "slug": "dejiny-letu",
   "ico": "🚀",
-  "group": "Kolem Země",
+  "group": "Vesmírná stanice",
   "title": "Dějiny letů do vesmíru: od Sputniku po vesmírnou stanici",
   "perex": "Kosmický věk začal 4. října 1957, kdy Sovětský svaz vypustil první umělou družici Sputnik 1. V dubnu 1961 obletěl Zemi první člověk a o osm let později stáli lidé na Měsíci. Od listopadu 2000 žijí lidé ve vesmíru bez přestávky.",
   "img": "temata/nahledy/dejiny-letu.jpg",
   "thumb": 0
+ },
+ {
+  "slug": "k-cemu-jsou-druzice",
+  "ico": "📡",
+  "group": "Kolem Země",
+  "kap": 6,
+  "title": "Družice: k čemu jsou a proč létají v různých výškách",
+  "perex": "Družice pozorují Zemi, určují polohu, sledují počasí a přenášejí hovory i televizi. Výška dráhy se volí podle úkolu. Z nízké dráhy jsou dobře vidět podrobnosti, na vysoké může družice zůstat nad jedním místem.",
+  "img": "temata/nahledy/k-cemu-jsou-druzice.jpg",
+  "thumb": 3
  },
  {
   "slug": "druzice",
@@ -165,15 +175,6 @@
   "perex": "Měsíc sám nesvítí, jen odráží sluneční světlo, a osvětlenou má vždy právě polovinu. Jak obíhá kolem Země, díváme se na tu osvětlenou polovinu pokaždé z jiného úhlu. Proto vidíme nov, srpek, čtvrť nebo úplněk.",
   "img": "temata/nahledy/faze-mesice.jpg",
   "thumb": 1
- },
- {
-  "slug": "k-cemu-jsou-druzice",
-  "ico": "📡",
-  "group": "Kolem Země",
-  "title": "Družice: k čemu jsou a proč létají v různých výškách",
-  "perex": "Družice pozorují Zemi, určují polohu, sledují počasí a přenášejí hovory i televizi. Výška dráhy se volí podle úkolu. Z nízké dráhy jsou dobře vidět podrobnosti, na vysoké může družice zůstat nad jedním místem.",
-  "img": "temata/nahledy/k-cemu-jsou-druzice.jpg",
-  "thumb": 3
  },
  {
   "slug": "mesic",
@@ -206,7 +207,7 @@
   "slug": "slunce-a-planety",
   "ico": "☀️",
   "group": "Slunce a planety",
-  "kap": 6,
+  "kap": 7,
   "title": "Sluneční soustava: Slunce a osm planet",
   "perex": "Sluneční soustavu tvoří jedna hvězda, osm planet, trpasličí planety, stovky měsíců a nespočet menších těles. Čtyři vnitřní planety jsou kamenné, čtyři vnější jsou obři z plynu a ledu.",
   "img": "temata/nahledy/slunce-a-planety.jpg",
@@ -288,7 +289,7 @@
   "slug": "galaxie",
   "ico": "🌌",
   "group": "Galaxie",
-  "kap": 7,
+  "kap": 8,
   "title": "Mléčná dráha: naše galaxie a místo Slunce v ní",
   "perex": "Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.",
   "img": "temata/nahledy/galaxie.jpg",
@@ -325,7 +326,7 @@
   "slug": "vesmir",
   "ico": "🔭",
   "group": "Vesmír",
-  "kap": 8,
+  "kap": 9,
   "title": "Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru",
   "perex": "Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.",
   "img": "temata/nahledy/vesmir.jpg",
@@ -353,7 +354,7 @@
   "slug": "pocatek",
   "ico": "💥",
   "group": "Počátek",
-  "kap": 9,
+  "kap": 10,
   "title": "Velký třesk: jak vznikl vesmír a jak to víme",
   "perex": "Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 150 až 200 milionech let první hvězdy.",
   "img": "temata/nahledy/pocatek.jpg",

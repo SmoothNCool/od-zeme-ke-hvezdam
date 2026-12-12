@@ -1,6 +1,6 @@
 // Příběh kapitoly 9, Vesmír. Krok = { view, text, run, keep }.
 export default {
-  slug: 'vesmir', published: '2026-11-29', updated: '2026-12-03', ico: '🔭', group: 'Vesmír', kap: 8, thumb: 0, title: 'Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru',
+  slug: 'vesmir', published: '2026-11-29', updated: '2026-12-03', ico: '🔭', group: 'Vesmír', kap: 9, thumb: 0, title: 'Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru',
   perex: 'Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.',
   sections: [
     { h: 'Místní skupina galaxií', p: [

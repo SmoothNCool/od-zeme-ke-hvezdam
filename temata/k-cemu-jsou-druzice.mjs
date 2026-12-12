@@ -1,6 +1,6 @@
 // Místo: k čemu jsou družice. Krok = { view, text, run, keep }.
 export default {
-  slug: 'k-cemu-jsou-druzice', published: '2026-12-01', updated: '2026-12-02', ico: '📡', group: 'Kolem Země', thumb: 3, title: 'Družice: k čemu jsou a proč létají v různých výškách',
+  slug: 'k-cemu-jsou-druzice', published: '2026-12-01', updated: '2026-12-02', ico: '📡', group: 'Kolem Země', kap: 6, thumb: 3, title: 'Družice: k čemu jsou a proč létají v různých výškách',
   perex: 'Družice pozorují Zemi, určují polohu, sledují počasí a přenášejí hovory i televizi. Výška dráhy se volí podle úkolu. Z nízké dráhy jsou dobře vidět podrobnosti, na vysoké může družice zůstat nad jedním místem.',
   sections: [
     { h: 'Nízké dráhy: blízko Země a rychle', p: [

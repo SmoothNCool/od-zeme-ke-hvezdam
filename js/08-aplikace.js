@@ -7,6 +7,9 @@ const LV = [
   { id: 'mesic', ico: '🌙', name: 'Země a Měsíc', tab: 'Měsíc', hidden: true, group: gE, cam: [0, 7, 15], min: 1.6, max: 175, def: 2, anchor: gE,
     txt: 'Měsíc oběhne Zemi jednou za 27 dní. Sám nesvítí, jen odráží sluneční světlo. Podle toho, z jakého úhlu se díváme na jeho osvětlenou polovinu, vidíme nov, srpek, čtvrť nebo úplněk.',
     note: 'Pomůcka: vypadá jako D, dorůstá. Vypadá jako C, couvá. V modelu je Měsíc blíž, než odpovídá měřítku. Ve skutečnosti by se mezi něj a Zemi vešlo třicet Zemí vedle sebe.' },
+  { id: 'stanice', ico: '🛰️', name: 'Mezinárodní vesmírná stanice', hidden: true, noChain: true, group: gI, cam: [9, 5, 13], min: 2.5, max: 40, def: 0, anchor: gI,
+    txt: 'Mezinárodní vesmírná stanice obíhá asi 400 km nad zemí a lidé na ní žijí bez přestávky od listopadu 2000. Otoč si ji, přibliž a ťukni na modul, dozvíš se, k čemu slouží.',
+    note: 'Model stanice vytvořila NASA. Neodpovídá přesně dnešní podobě: je v něm ještě modul Pirs, odpojený v roce 2021, a chybí modul Nauka.' },
   { id: 'rok', ico: '🍂', name: 'Roční období', hidden: true, group: gY, cam: [0, 20, 42], min: 6, max: 90, def: 6, anchor: yHolder,
     txt: 'Země oběhne Slunce za jeden rok. Její osa je nakloněná a míří pořád stejným směrem. Když je severní polokoule přikloněná ke Slunci, dopadá na ni světlo strměji a déle a máme léto. O půl roku později je odkloněná a je zima.',
     note: 'Roční období nezpůsobuje vzdálenost od Slunce. Země je mu nejblíž začátkem ledna, kdy je u nás zima. Při rychlém čase model otáčení Země přibrzdí, jinak by z ní byla jen šmouha.' },
@@ -130,7 +133,7 @@ function acts() {
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   if (inLift() && !info) liftActs(a); // jízda výtahem je první, průvodce a další kapitola až za ní
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
-  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce Měsícem' : '▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'mesic' : KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
+  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce Měsícem' : '▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'mesic' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
   if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Místa tady', openFind));
   if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
@@ -153,7 +156,7 @@ function endModes() {
 function setLevel(i, keepCam) {
   endModes(); L = LV[i]; syncKap();
   if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
-  [gE, gY, gC, gM, gO, gS, gG, gU].forEach(g => g.visible = g === L.group); document.body.dataset.view = L.id;
+  [gE, gY, gC, gM, gO, gS, gG, gU, gI].forEach(g => g.visible = g === L.group); if (L.id === 'stanice') stLoad(); document.body.dataset.view = L.id;
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
   sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';
   const flat = L.id === 'rez'; controls.enableRotate = !flat && !(L.id === 'mapa' && tiltOn); controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; // plochý řez se neotáčí, tažením se posouvá

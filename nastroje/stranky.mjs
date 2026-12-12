@@ -64,11 +64,11 @@ for (const [f, t] of mods) {
   topics.push({ slug: t.slug, ico: t.ico, group: t.group, kap: t.kap, title: t.title, perex: t.perex, img, thumb: t.thumb });
 }
 // pořadí skupin v katalogu; téma bez známé skupiny jde na konec
-const GROUPS = ['Země', 'Noční obloha', 'Pod zemí', 'Atmosféra', 'Kolem Země', 'Slunce a planety', 'Galaxie', 'Vesmír', 'Počátek']; // kapitoly výpravy
+const GROUPS = ['Země', 'Noční obloha', 'Pod zemí', 'Atmosféra', 'Vesmírná stanice', 'Kolem Země', 'Slunce a planety', 'Galaxie', 'Vesmír', 'Počátek']; // kapitoly výpravy
 topics.sort((a, b) => (GROUPS.indexOf(a.group) + 99) % 99 - (GROUPS.indexOf(b.group) + 99) % 99 || !!b.kap - !!a.kap); // v každé kapitole nejdřív její příběh
 write('temata/seznam.json', JSON.stringify(topics, null, 1));
 write('temata/index.html', page({
-  url: ORIGIN + '/temata/', title: `Místa k objevení · ${SITE}`, desc: 'Příběhy devíti kapitol výpravy od domova na okraj vesmíru a průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',
+  url: ORIGIN + '/temata/', title: `Místa k objevení · ${SITE}`, desc: 'Příběhy deseti kapitol výpravy od domova na okraj vesmíru a průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',
   body: '<nav id="topicsStatic" aria-label="Témata"><h1>Místa k objevení</h1><ul>' + topics.map(t => `<li><a href="temata/${t.slug}/">${esc(t.title)}</a>: ${esc(t.perex)}</li>`).join('') + '</ul></nav>',
   ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Témata', inLanguage: 'cs', url: ORIGIN + '/temata/', hasPart: topics.map(t => `${ORIGIN}/temata/${t.slug}/`) },
 }));
@@ -89,7 +89,7 @@ write('o-webu/index.html', `<!doctype html>
 <main>
 <p><a href="/">← ${SITE}</a></p>
 <h1>O webu ${SITE}</h1>
-<p>${SITE} je výprava od domova na okraj vesmíru: živý 3D model Země, Sluneční soustavy, galaxie a vesmíru v devíti kapitolách a ${mods.length} článků s průvodci. Je zdarma, bez registrace a bez reklam.</p>
+<p>${SITE} je výprava od domova na okraj vesmíru: živý 3D model Země, Sluneční soustavy, galaxie a vesmíru v deseti kapitolách a ${mods.length} článků s průvodci. Je zdarma, bez registrace a bez reklam.</p>
 <h2>Kdo za tím stojí</h2>
 <p>Jmenuju se <a href="https://davidzelenka.cz" rel="author">David Zelenka</a>. Živím se marketingem, ne astronomií, a ${SITE} je můj projekt pro radost. Dělám ho ve volném čase, protože mě vesmír baví.</p>
 <p>Chtěl jsem udělat místo, kde budou podstatné informace pohromadě a v souvislostech. Web, který je hezký, užitečný a dobře se používá, a kde si vesmír můžeš prohlédnout a osahat, ne o něm jen číst.</p>
@@ -101,6 +101,7 @@ write('o-webu/index.html', `<!doctype html>
 <ul>
 <li>Polohy planet, Měsíce a Slunce se počítají pro nastavené datum. Planety na obloze sedí zhruba na jeden stupeň, Měsíc je méně přesný.</li>
 <li>Velikosti a vzdálenosti nejsou ve většině pohledů v měřítku, jinak by planety nebyly vidět. Kde měřítko platí, model to píše (skutečné velikosti, okraj soustavy, dráhy družic).</li>
+<li>3D model Mezinárodní vesmírné stanice vytvořila NASA (<a href="https://science.nasa.gov/resource/international-space-station-3d-model/" target="_blank" rel="noopener">International Space Station 3D Model</a>), pro web je zmenšený. NASA tento web nijak nepodporuje ani neschvaluje.</li>
 <li>Obrázky zastávek výtahu v kapitolách Pod zemí a Atmosféra jsou ilustrace vytvořené umělou inteligencí podle ověřených údajů, ne fotografie.</li>
 <li>Kometa, polární záře a přelety družic na obloze jsou ukázky, ne předpověď pro konkrétní noc. Tvar kosmické pavučiny a vzhled raného vesmíru jsou ilustrační.</li>
 </ul>
