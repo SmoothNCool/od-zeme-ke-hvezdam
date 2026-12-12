@@ -251,7 +251,7 @@ function stepMapLayers(now) { // volá hlavní smyčka v pohledu na mapu
 // ISS v pohledu na Zemi: místo věčného kroužení skutečná poloha nad tím místem, kde právě je
 earth.add(iss); iss.scale.setScalar(1.6);
 Object.assign(INFO.ISS, { note: 'Stanice je ve skutečné poloze, která se obnovuje každých pět vteřin. Výška nad Zemí je v modelu zvětšená, jinak by nebyla vidět.' });
-function stepEarthIss(now) { iss.visible = !!lay.iss && !!issNow; if (lay.iss) pollIss(now); }
+function stepEarthIss(now) { iss.visible = !!lay.iss && !!issNow && L.id !== 'mesic'; if (lay.iss) pollIss(now); } // u Měsíce stanice jen ruší
 
 // popisek k bílému kruhu kolem severního pólu na přírodní mapě
 const initMapData1 = initMapData;

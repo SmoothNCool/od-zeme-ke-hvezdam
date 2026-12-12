@@ -152,7 +152,7 @@ addEventListener('wheel', e => {
 const front = (obj, ball) => { obj.getWorldPosition(wp); ball.getWorldPosition(v); return t1.copy(wp).sub(v).dot(v.copy(camera.position).sub(wp)) > 0; };
 const inS = () => L.id === 'soustava' && !game;
 const tip = key => () => showInfo(INFO[key]);
-label('Vesmírná stanice', iss, .05, () => L.group === gE && lay.iss && !!issNow && front(iss, earth), () => showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })));
+label('Vesmírná stanice', iss, .05, () => L.group === gE && iss.visible && front(iss, earth), () => showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })));
 const MOON_F = Object.assign({ holder: moon, r: .27, moons: [] }, INFO.Mesic); // přílet k Měsíci jako k planetě
 label('Měsíc', moon, .27, () => L.group === gE && moonPivot.visible && focus !== MOON_F, () => setFocus(MOON_F));
 // roční doba je i tlačítko: skočí na den, kdy začíná, a zastaví čas, aby šel prohlédnout náklon osy
