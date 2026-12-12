@@ -43,10 +43,10 @@ function drawPrehled() {
   const sec = t => Object.assign(document.createElement('small'), { textContent: t }), row = () => Object.assign(document.createElement('div'), { className: 'pr' });
   const ted = row(), grid = Object.assign(document.createElement('div'), { className: 'pk' }), ot = row(), sky = tonight(), obl = KAP.findIndex(k => k.slug === 'obloha');
   if (sky) ted.append(pill('Dnes večer na obloze: ' + tonightLine(sky), menuGo(() => kapThen(obl, showTonight))));
-  ted.append(pill('▶ Průvodce za 2 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true))), pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click())))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
+  ted.append(pill('▶ Průvodce za 3 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true))), pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click())))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
   KAP.forEach((k, i) => {
     const b = document.createElement('a'); b.href = topicHref(k.guide || k.slug); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');
-    b.append(Object.assign(document.createElement('img'), { src: SITE + 'tex/kap-' + k.slug + '.jpg', alt: '' }), Object.assign(document.createElement('i'), { textContent: i + 1 }), Object.assign(document.createElement('b'), { textContent: k.name }), Object.assign(document.createElement('span'), { textContent: k.kw })); // hesla říkají, co v kapitole je
+    b.append(Object.assign(document.createElement('img'), { src: SITE + 'tex/kap-' + k.slug + '.jpg', alt: '' }), Object.assign(document.createElement('i'), { textContent: i + 1 }), Object.assign(document.createElement('b'), { textContent: k.name }), Object.assign(document.createElement('span'), { textContent: k.kw })); if (i === now && mark) b.querySelector('b').append(Object.assign(document.createElement('em'), { textContent: mark })); // hesla říkají, co v kapitole je
     b.onclick = e => { e.preventDefault(); kapOpen(grid, i); }; grid.append(b); // odkaz kvůli vyhledávačům a otevření v novém panelu, ťuknutí kapitolu rozbalí
   });
   ot.append(...OTAZKY.map(([t, slug]) => pill(t, menuGo(() => openTopic(slug)))));

@@ -42,7 +42,7 @@ const SKY_FX = {
     facts: [['Kdy', 'jen při úplňku'], ['Barva', 'tmavě červená až měděná'], ['Trvá', 'až kolem 4 hodin, úplná fáze nejvýš asi 1 hodinu 47 minut']], wiki: { t: 'Zatmění Měsíce' } },
   druzice: { name: 'Družice', when: () => findTime(t => sunAltAt(t) < rad(-8)), look: false,
     txt: 'Po setmění je vidět, jak po obloze pomalu a bez blikání plují světelné tečky. Jsou to družice, které jsou vysoko ještě na slunci a odrážejí jeho světlo. Za pár minut přeletí celou oblohu. Řada teček za sebou je vlak družic Starlink krátce po startu.', note: 'Družice v modelu letí po náhodných drahách, skutečné přelety se počítají z jejich drah. Nejjasnější je Mezinárodní vesmírná stanice.',
-    facts: [['Kdy jsou vidět', 'hlavně 1 až 2 hodiny po západu a před východem Slunce'], ['Na oběžné dráze', 'asi 16 tisíc funkčních družic, většina z nich patří do sítě Starlink'], ['Nejjasnější', 'Mezinárodní vesmírná stanice']], wiki: { t: 'Umělá družice' } },
+    facts: [['Kdy jsou vidět', 'hlavně 1 až 2 hodiny po západu a před východem Slunce'], ['Na oběžné dráze', 'přes 17 000 funkčních družic, většina z nich patří do sítě Starlink'], ['Nejjasnější', 'Mezinárodní vesmírná stanice']], wiki: { t: 'Umělá družice' } },
 };
 let skyFx = null;
 const fxOn = key => !!(info && info.fx === key && L.id === 'obloha');

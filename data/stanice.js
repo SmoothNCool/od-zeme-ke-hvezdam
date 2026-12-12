@@ -2,9 +2,9 @@
 window.STANICE = {
  "karty": {
   "stanice": {
-   "name": "Mezinárodní vesmírná stanice (ISS)",
+   "name": "Mezinárodní vesmírná stanice",
    "txt": "Laboratoř, která létá kolem Země ve výšce asi 400 km. Žijí a pracují na ní astronauti a dělají pokusy ve stavu beztíže. Provozuje ji pět kosmických agentur z 15 zemí.",
-   "note": "Zemi oblétne asi za 90 minut, takže posádka zažije 16 východů a západů Slunce za den.",
+   "note": "Zemi obletí asi za 90 minut, takže posádka zažije 16 východů a západů Slunce za den.",
    "facts": [
     [
      "Délka",
@@ -29,7 +29,7 @@ window.STANICE = {
    ]
   },
   "zarja": {
-   "name": "Zarja (FGB)",
+   "name": "Zarja",
    "txt": "První část stanice, která se dostala do vesmíru. Odstartovala 20. listopadu 1998 na ruské raketě Proton. Šestnáct dní létala kolem Země sama, než k ní raketoplán Endeavour přivezl modul Unity.",
    "note": "Jméno znamená „východ slunce“. Modul postavili v Moskvě, ale zaplatily ho Spojené státy.",
    "facts": [
@@ -52,7 +52,7 @@ window.STANICE = {
    ]
   },
   "unity": {
-   "name": "Unity (Node 1)",
+   "name": "Unity",
    "txt": "Spojovací uzel a druhý modul stanice. V prosinci 1998 ho přivezl raketoplán Endeavour a posádka ho spojila se Zarjou. Nabízí místo k životu a práci a vedou tudy rozvody stanice.",
    "note": "Uvnitř je 216 potrubí na kapaliny a plyny a skoro 10 km drátů.",
    "facts": [
@@ -75,7 +75,7 @@ window.STANICE = {
    ]
   },
   "zvezda": {
-   "name": "Zvezda (servisní modul)",
+   "name": "Zvezda",
    "txt": "Ruský servisní modul, díky kterému mohli na stanici začít bydlet první lidé. Jsou v něm obytné prostory, systémy pro podporu života, rozvod elektřiny, řízení letu a motory. Kotví u něj lodě Sojuz a Progress.",
    "note": "Ke stanici se 25. července 2000 připojil sám, automaticky.",
    "facts": [
@@ -147,7 +147,7 @@ window.STANICE = {
    ]
   },
   "harmony": {
-   "name": "Harmony (Node 2)",
+   "name": "Harmony",
    "txt": "Spojovací uzel, na který navazují tři laboratoře: americká Destiny, evropský Columbus a japonská Kibó. Vyrobili ho v Evropě pro NASA. Má také porty, u kterých kotví lodě s posádkou.",
    "facts": [
     [
@@ -223,7 +223,7 @@ window.STANICE = {
    ]
   },
   "tranquility": {
-   "name": "Tranquility (Node 3)",
+   "name": "Tranquility",
    "txt": "Spojovací uzel, kde se stanice stará o posádku. Čistí se tu vzduch, vyrábí kyslík a recykluje voda. Je tu také záchod, běžecký pás a posilovací stroj. Připojená je k němu i kupole Cupola.",
    "note": "Postavili ho v italském Turíně a je připojený k levému boku modulu Unity.",
    "facts": [
@@ -242,8 +242,8 @@ window.STANICE = {
    ]
   },
   "kupole": {
-   "name": "Kupole Cupola",
-   "txt": "Vyhlídka se sedmi okny, šesti po stranách a jedním nahoře. Posádka odtud pozoruje Zemi, vesmír i přilétající lodě. Každé okno má okenici, která ho chrání před drobnými meteoroidy a kosmickým smetím.",
+   "name": "Kupole",
+   "txt": "Vyhlídka se sedmi okny, šesti po stranách a jedním uprostřed. Posádka odtud pozoruje Zemi, vesmír i přilétající lodě. Každé okno má okenici, která ho chrání před drobnými meteoroidy a kosmickým smetím.",
    "note": "Vyrobili ji v Evropě a je připojená k modulu Tranquility.",
    "facts": [
     [
@@ -411,7 +411,7 @@ window.STANICE = {
    ]
   },
   "poisk": {
-   "name": "Poisk (MRM-2)",
+   "name": "Poisk",
    "txt": "Malý ruský modul na horní straně Zvezdy. Kotví u něj lodě Sojuz a Progress. Kosmonauti se v něm chystají na výstupy do vesmíru a ošetřují skafandry Orlan. Je tu i místo pro vědecké pokusy.",
    "note": "Je skoro stejný jako modul Pirs.",
    "facts": [
@@ -434,7 +434,7 @@ window.STANICE = {
    ]
   },
   "rassvet": {
-   "name": "Rassvet (MRM-1)",
+   "name": "Rassvet",
    "txt": "Malý ruský modul připojený ke spodní straně Zarji, která míří k Zemi. Slouží hlavně jako sklad a místo pro některé pokusy. Ke stanici ho v květnu 2010 přivezl raketoplán Atlantis.",
    "note": "Jméno znamená rusky „úsvit“. Z raketoplánu ho vyndala robotická ruka Canadarm2.",
    "facts": [
@@ -457,7 +457,7 @@ window.STANICE = {
    ]
   },
   "leonardo": {
-   "name": "Leonardo (PMM)",
+   "name": "Sklad Leonardo",
    "txt": "Sklad stanice. Italský modul nejdřív vozil v raketoplánu náklad na stanici a zpět. V březnu 2011 na ní zůstal natrvalo. Jsou v něm nákladní vaky, náhradní díly a jídlo. Vejde se do něj až 16 skříní.",
    "note": "V květnu 2015 ho robotická ruka přestěhovala z modulu Unity na modul Tranquility.",
    "facts": [
@@ -556,8 +556,8 @@ window.STANICE = {
  ],
  "uvnitr": {
   "unity": {
-   "name": "Unity (Node 1)",
-   "txt": "Unity je první americký díl stanice a druhý modul, který se dostal do vesmíru. Raketoplán Endeavour ho tam spojil s ruským modulem Zarja. Dnes je tu kuchyňský kout, kde si posádka chystá jídlo.",
+   "name": "Unity",
+   "txt": "Unity je první americký díl stanice a druhý modul, který se dostal do vesmíru. Raketoplán Endeavour ho tam spojil s ruským modulem Zarja. Dnes je tu jídelní kout, kde si posádka chystá jídlo.",
    "note": "Tácy s jídlem tu drží suchý zip, jinak by odpluly.",
    "facts": [
     [
@@ -594,7 +594,7 @@ window.STANICE = {
    ]
   },
   "harmony": {
-   "name": "Harmony (Node 2)",
+   "name": "Harmony",
    "txt": "Harmony je křižovatka stanice. Proletíš odtud do tří laboratoří: do americké Destiny, evropského Columbusu a japonského Kibó. Jsou tu čtyři kajuty posádky a k modulu se připojují lodě s astronauty.",
    "note": "Harmony rozvádí vzduch, elektřinu a vodu, bez kterých by se na stanici nedalo žít.",
    "facts": [
@@ -613,7 +613,7 @@ window.STANICE = {
    ]
   },
   "columbus": {
-   "name": "Evropská laboratoř Columbus",
+   "name": "Laboratoř Columbus",
    "txt": "Columbus je evropská laboratoř připojená k modulu Harmony. Vejde se do ní deset skříní s přístroji. Zkoumají se tu buňky, malé rostliny a hmyz. Vědci tu také sledují, co dělá s lidským tělem dlouhý let a jak se ve stavu beztíže chovají kapaliny.",
    "note": "Zvenku jsou na Columbusu dvě zařízení pro pokusy, která jsou vystavená přímo vesmíru.",
    "facts": [
@@ -636,7 +636,7 @@ window.STANICE = {
    ]
   },
   "kibo": {
-   "name": "Japonská laboratoř Kibó",
+   "name": "Laboratoř Kibó",
    "txt": "Kibó znamená japonsky „naděje“. Je to největší modul stanice, ve kterém mohou lidé pracovat. Dělají se tu pokusy z biologie, fyziky a techniky. Kibó má vlastní robotickou ruku a přechodovou komoru, kterou se pokusy vysouvají ven do vesmíru.",
    "note": "Nad přechodovou komorou má modul dvě okna.",
    "facts": [
@@ -659,7 +659,7 @@ window.STANICE = {
    ]
   },
   "tranquility": {
-   "name": "Tranquility (Node 3)",
+   "name": "Tranquility",
    "txt": "V Tranquility posádka cvičí a chodí na záchod. Je tu běžecký pás a posilovací stroj. Pracují tu také systémy, které čistí vzduch, vyrábějí kyslík a recyklují vodu.",
    "note": "Odtud se dostaneš do kupole, do skladu Leonardo, do modulu BEAM a k přechodové komoře Bishop.",
    "facts": [
@@ -678,7 +678,7 @@ window.STANICE = {
    ]
   },
   "kupole": {
-   "name": "Kupole (Cupola)",
+   "name": "Kupole",
    "txt": "Kupole má sedm oken. Šest je po stranách a jedno uprostřed míří přímo dolů k Zemi. Posádka odtud fotí Zemi a sleduje přílety lodí i výstupy do vesmíru. Je tu také pracoviště pro ovládání robotické ruky Canadarm2.",
    "note": "Každé okno má okenici, která ho chrání před nečistotami a nárazy drobných úlomků.",
    "facts": [
@@ -720,7 +720,7 @@ window.STANICE = {
    ]
   },
   "leonardo": {
-   "name": "Sklad Leonardo (PMM)",
+   "name": "Sklad Leonardo",
    "txt": "Leonardo je sklad stanice. Jsou v něm vaky s nákladem, náhradní díly a jídlo. Jedna skříň slouží astronautům jako osobní skříňka na oblečení a hygienické potřeby.",
    "note": "Než zůstal na stanici natrvalo, sedmkrát k ní přiletěl s nákladem v raketoplánu.",
    "facts": [
@@ -777,7 +777,7 @@ window.STANICE = {
    ]
   },
   "pas": {
-   "name": "Běžecký pás T2 (COLBERT)",
+   "name": "Běžecký pás",
    "txt": "Na pásu v Tranquility se běhá v postroji. Postroj je spojený s pásem a tlačí astronauta dolů přes ramena a boky. Na začátku mise tlačí silou 60 % jeho váhy, postupně až 85 %. Cvičení brání tomu, aby ve stavu beztíže slábly svaly a kosti.",
    "note": "Astronauti na stanici cvičí asi dvě hodiny denně.",
    "facts": [
@@ -796,7 +796,7 @@ window.STANICE = {
    ]
   },
   "toaleta": {
-   "name": "Záchod (Waste and Hygiene Compartment)",
+   "name": "Záchod",
    "txt": "Ve stavu beztíže nic nespadne dolů. Vesmírný záchod proto všechno odsává proudem vzduchu. Na čurání je trychtýř s hadicí, na velkou potřebu sedátko. Z moči se pak získává voda, která se čistí a používá znovu.",
    "note": "V roce 2023 stanice dokázala vrátit do oběhu 98 % vody, včetně potu a vlhkosti z dechu.",
    "facts": [
@@ -815,7 +815,7 @@ window.STANICE = {
    ]
   },
   "rotoped": {
-   "name": "Rotoped (CEVIS)",
+   "name": "Rotoped",
    "txt": "Rotoped CEVIS stojí v laboratoři Destiny a nemá sedlo. Ve stavu beztíže ho nepotřebuješ. Astronaut si obuje cyklistické boty, zacvakne je do pedálů a drží se madel.",
    "note": "Šlapání procvičuje hlavně srdce a cévy.",
    "facts": [
@@ -834,7 +834,7 @@ window.STANICE = {
    ]
   },
   "cal": {
-   "name": "Laboratoř studených atomů (Cold Atom Lab)",
+   "name": "Laboratoř studených atomů",
    "txt": "Tenhle přístroj chladí atomy lasery na teplotu méně než jeden stupeň nad absolutní nulou. Tak studené atomy mohou vytvořit pátý stav hmoty, kterému se říká Boseho-Einsteinův kondenzát. Na oběžné dráze Země vznikl poprvé právě tady.",
    "note": "Přístroj je velký asi jako malá lednička a vědci ho ovládají na dálku ze Země.",
    "facts": [
@@ -857,7 +857,7 @@ window.STANICE = {
    ]
   },
   "pec": {
-   "name": "Pec Zero-G Oven",
+   "name": "Pec",
    "txt": "Tuhle pec přivezla na stanici nákladní loď Cygnus v listopadu 2019. Pokus zkoušel, jestli se dá ve stavu beztíže péct jídlo. Astronauti Luca Parmitano a Christina Kochová v ní upekli sušenky s čokoládou.",
    "note": "Sušenky se v lednu 2020 vrátily na Zemi nákladní lodí SpaceX.",
    "facts": [
@@ -899,7 +899,7 @@ window.STANICE = {
    ]
   },
   "worf": {
-   "name": "Okno Destiny a zařízení WORF",
+   "name": "Okno k Zemi",
    "txt": "Laboratoř Destiny má okno, které míří přímo dolů k Zemi. Zařízení WORF u něj pevně drží kamery a čidla a dodává jim proud, chlazení a spojení. Díky němu mohli astronauti sundat ochrannou tabuli, která snímky často rozmazávala.",
    "note": "První zkušební snímek z ledna 2011 ukázal zasněžené hory a pobřeží Britské Kolumbie v Kanadě.",
    "facts": [
@@ -956,7 +956,7 @@ window.STANICE = {
    ]
   },
   "mrazak": {
-   "name": "Laboratorní mrazáky (MELFI, GLACIER, POLAR)",
+   "name": "Laboratorní mrazáky",
    "txt": "Mrazáky uchovávají vzorky z pokusů, třeba krev, aby se v pořádku dostaly k vědcům na Zemi. MELFI má čtyři komory a každá se dá nastavit zvlášť. Ty nejchladnější mrazí kolem −80 °C i níž. Menší GLACIER zvládne na stanici až −160 °C.",
    "note": "MELFI udrží chlad nejméně 8 hodin i bez elektřiny.",
    "facts": [

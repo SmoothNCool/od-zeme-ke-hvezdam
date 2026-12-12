@@ -26,7 +26,7 @@ function liftGo(i, instant) {
     if (b.complete && b.naturalWidth) show(); else b.onload = show;
   }
   for (const k of [i - 1, i + 1]) if (list[k]) new Image().src = liftImg(list[k]); // sousední zastávky dopředu, ať jízda neškube
-  $('#vyHud b').textContent = s.at; $('#vyHud span').textContent = (s.km ? (vy.dir === 'dolu' ? 'pod povrchem' : 'nad zemí') : 'tady výtah začíná') + (s.hud ? ' · ' + s.hud : '');
+  $('#vyHud b').textContent = s.at; $('#vyHud span').textContent = (s.km ? (vy.dir === 'dolu' ? 'pod povrchem' : 'nad zemí') : 'tady výtah začíná') + (s.hud ? ' · ' + s.hud : '') + ' · ilustrace';
   document.querySelectorAll('#vyAlt button').forEach((e, k) => e.classList.toggle('now', +e.dataset.i === i));
   if (!info) { card(baseCard()); acts(); }
 }

@@ -20,7 +20,7 @@ async function loadTopic(slug, el) {
   if (topic && topic.slug === slug) return;
   let mod, tpl;
   try { [mod, tpl] = await Promise.all([import(ROOT + 'temata/' + slug + '.mjs'), import(ROOT + 'temata/sablona.mjs')]); }
-  catch (e) { const p = document.createElement('p'); p.textContent = 'Tohle téma se nepodařilo načíst. Zkus to prosím znovu.'; el.replaceChildren(p, pill('Zavřít', () => closeTopic())); delete el.dataset.slug; return; }
+  catch (e) { const p = document.createElement('p'); p.textContent = 'Tenhle článek se nepodařilo načíst. Zkus to prosím znovu.'; el.replaceChildren(p, pill('Zavřít', () => closeTopic())); delete el.dataset.slug; return; }
   topic = mod.default;
   // na stránce vygenerované pro vyhledávače už článek je, jinak se vykreslí ze stejné šablony
   if (el.dataset.slug !== slug) { el.innerHTML = tpl.clanek(topic, (topicIdx || []).filter(x => x.group === topic.group && x.slug !== slug)); el.dataset.slug = slug; }

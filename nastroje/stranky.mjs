@@ -68,8 +68,8 @@ const GROUPS = ['Země', 'Noční obloha', 'Pod zemí', 'Atmosféra', 'Vesmírn�
 topics.sort((a, b) => (GROUPS.indexOf(a.group) + 99) % 99 - (GROUPS.indexOf(b.group) + 99) % 99 || !!b.kap - !!a.kap); // v každé kapitole nejdřív její příběh
 write('temata/seznam.json', JSON.stringify(topics, null, 1));
 write('temata/index.html', page({
-  url: ORIGIN + '/temata/', title: `Místa k objevení · ${SITE}`, desc: 'Příběhy deseti kapitol výpravy od domova na okraj vesmíru a průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',
-  body: '<nav id="topicsStatic" aria-label="Témata"><h1>Místa k objevení</h1><ul>' + topics.map(t => `<li><a href="temata/${t.slug}/">${esc(t.title)}</a>: ${esc(t.perex)}</li>`).join('') + '</ul></nav>',
+  url: ORIGIN + '/temata/', title: `Články a průvodci · ${SITE}`, desc: 'Příběhy deseti kapitol výpravy od domova na okraj vesmíru a průvodci po jevech na Zemi a ve vesmíru: krok za krokem ve 3D modelu, s vysvětlením a zdroji.',
+  body: '<nav id="topicsStatic" aria-label="Témata"><h1>Články a průvodci</h1><ul>' + topics.map(t => `<li><a href="temata/${t.slug}/">${esc(t.title)}</a>: ${esc(t.perex)}</li>`).join('') + '</ul></nav>',
   ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Témata', inLanguage: 'cs', url: ORIGIN + '/temata/', hasPart: topics.map(t => `${ORIGIN}/temata/${t.slug}/`) },
 }));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

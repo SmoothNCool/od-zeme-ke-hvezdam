@@ -183,7 +183,7 @@ function pickHit(m) {
   });
 }
 // jedno pole nahoře je hledání i obsah: prázdné ukáže přehled (13-nabidka.js), při psaní výsledky ze všeho najednou
-const HIT_GROUPS = [['Kapitoly', m => (m.kind || '').startsWith('kapitola')], ['Místa a články', m => (m.kind || '').includes('průvodce')], ['V modelu', m => !!m.run], ['Na mapě', () => true]];
+const HIT_GROUPS = [['Kapitoly', m => (m.kind || '').startsWith('kapitola')], ['Články a průvodci', m => (m.kind || '').includes('průvodce')], ['V modelu', m => !!m.run], ['Na mapě', () => true]];
 const hitBtn = m => { // řádek výsledku: náhled (kapitoly a články ho mají), název a co to je
   const b = document.createElement('button'), d = document.createElement('span'), t = document.createElement('small');
   if (m.img) b.append(Object.assign(document.createElement('img'), { src: m.img, alt: '', loading: 'lazy' }));

@@ -29,15 +29,22 @@ const stScript = (src, integrity) => new Promise((ok, fail) => { const s = docum
 function stGltf(file) {
   stLib = stLib || Promise.all([stScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E'),
     stScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js', 'sha384-Ua4+miEfAhtQpWvzgEohUG5UfbDPgyuYVVT+sgb2QvRC3fjACMsy7LV3Zoxnv2xf')]);
-  return stLib.then(() => new Promise((ok, fail) => new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(SITE + file, g => ok(g.scene), null, fail)));
+  return stLib.then(() => new Promise((ok, fail) => new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(SITE + file, g => ok(g.scene), e => { stPct = e.total ? Math.round(e.loaded / e.total * 100) : 0; stMsg(); }, fail)));
+}
+// stav načítání je vidět uprostřed scény, karta bývá na telefonu sbalená
+let stPct = 0; const stMsgEl = Object.assign(document.createElement('div'), { id: 'stMsg', hidden: true }); stMsgEl.setAttribute('role', 'status'); document.body.append(stMsgEl);
+function stMsg() {
+  const o = L.id === 'stanice' ? STN : L.id === 'uvnitr' ? INT : null; stMsgEl.hidden = !o || o.state === 2 || o.state === 0; if (stMsgEl.hidden) return;
+  if (o.state === 1) return stMsgEl.replaceChildren('Načítám model stanice' + (stPct ? ', ' + stPct + ' %' : '…'));
+  stMsgEl.replaceChildren('Model stanice se nepodařilo načíst. ', pill('Zkusit znovu', () => { o.state = 0; stLib = null; stPct = 0; stEnter(); }));
 }
 const stState = o => o.state < 0 ? 'Model stanice se nepodařilo načíst. Zkus stránku obnovit.' : o.state < 2 ? 'Načítám model stanice…' : '';
 
 /* ---------- stanice zvenku ---------- */
 const STN = { root: null, state: 0, parts: {}, cards: {} }; // state: 0 nic, 1 stahuje se, 2 hotovo, -1 chyba
-// [klíč karty v data/stanice.js, číslo dílu v modelu NASA, text jmenovky, 1 = jmenovka je vidět i zdálky]
-const ST_PARTS = [['zarja', 1, 'Zarja'], ['unity', 2, 'Unity'], ['zvezda', 5, 'Zvezda', 1], ['destiny', 9, 'Destiny'], ['quest', 12, 'Quest'], ['harmony', 26, 'Harmony'], ['columbus', 27, 'Columbus'], ['kibo', 30, 'Kibó', 1],
-  ['tranquility', 37, 'Tranquility'], ['kupole', 38, 'Kupole'], ['canadarm', 11, 'Canadarm2'], ['panely', 8, 'Sluneční panely', 1], ['nosnik', 14, 'Nosník'], ['ams', 42, 'AMS-02'], ['pirs', 13, 'Pirs'], ['poisk', 34, 'Poisk'], ['rassvet', 39, 'Rassvet'], ['leonardo', 40, 'Leonardo']];
+// [klíč karty v data/stanice.js, číslo dílu v modelu NASA, text jmenovky, 1 = jmenovka je vidět i zdálky; pořadí = přednost jmenovky při kolizi]
+const ST_PARTS = [['kupole', 38, 'Kupole'], ['canadarm', 11, 'Canadarm2'], ['panely', 8, 'Sluneční panely', 1], ['zvezda', 5, 'Zvezda', 1], ['kibo', 30, 'Kibó', 1], ['destiny', 9, 'Destiny'], ['columbus', 27, 'Columbus'], ['harmony', 26, 'Harmony'],
+  ['unity', 2, 'Unity'], ['zarja', 1, 'Zarja'], ['tranquility', 37, 'Tranquility'], ['quest', 12, 'Quest'], ['leonardo', 40, 'Leonardo'], ['nosnik', 14, 'Nosník'], ['ams', 42, 'AMS-02'], ['rassvet', 39, 'Rassvet'], ['poisk', 34, 'Poisk'], ['pirs', 13, 'Pirs']];
 const ST_SIZE = 10; // delší rozměr stanice ve scéně; ve skutečnosti 109 m
 function stLoad() {
   if (STN.state) return; STN.state = 1;
@@ -50,10 +57,10 @@ function stLoad() {
       const part = STN.parts[n], c = window.STANICE && STANICE.karty[id]; if (!part || !c) continue;
       const at = new THREE.Object3D(); new THREE.Box3().setFromObject(part).getCenter(at.position); gI.add(at);
       const o = Object.assign({ obj: at, note: '' }, c); STN.cards[id] = o;
-      label(short, at, .2, () => L.id === 'stanice' && (big || camera.position.distanceTo(controls.target) < 11), () => cardAt(o, 5)); // zdálky by se jmenovky modulů slily do sloupce
+      label(short, at, .12, () => L.id === 'stanice' && (big || camera.position.distanceTo(controls.target) < 11), () => cardAt(o, 5), 'tag').solo = true; // zdálky by se jmenovky modulů slily do sloupce
     }
     STN.state = 2;
-  }, () => { STN.state = -1; }).then(() => { if (L.id === 'stanice' && !info) { card(baseCard()); acts(); } });
+  }, () => { STN.state = -1; }).then(() => { stMsg(); if (L.id === 'stanice' && !info) { card(baseCard()); acts(); } });
 }
 // základní karta kapitoly: údaje o celé stanici a seznam částí, na které jde přiletět
 function stCard() {
@@ -68,8 +75,8 @@ const INT_WP = { destiny: [85, 0, -35], unity: [0, 0, -34], harmony: [146, 0, -3
 const INT_NEXT = { destiny: ['harmony', 'unity'], unity: ['destiny', 'tranquility', 'quest'], harmony: ['destiny', 'columbus', 'kibo'], columbus: ['harmony'], kibo: ['harmony'], tranquility: ['unity', 'kupole', 'leonardo'], kupole: ['tranquility'], quest: ['unity'], leonardo: ['tranquility'] };
 const INT_NAME = { destiny: 'Destiny', unity: 'Unity', harmony: 'Harmony', columbus: 'Columbus', kibo: 'Kibó', tranquility: 'Tranquility', kupole: 'Kupole', quest: 'Quest', leonardo: 'Leonardo' };
 // vybavení: [klíč karty, modul, poloha v modelu, text jmenovky]
-const INT_ITEMS = [['jidelna', 'unity', [-19, 1, -46], 'Jídelní kout'], ['kajuty', 'harmony', [122, 0, -42], 'Kajuty'], ['pas', 'tranquility', [8, 0, -68], 'Běžecký pás'], ['toaleta', 'tranquility', [5, -1, -83], 'Toaleta'],
-  ['rotoped', 'destiny', [75, -7, -41], 'Rotoped'], ['cal', 'destiny', [80, -1, -45], 'Cold Atom Lab'], ['pec', 'destiny', [56, 13, -33], 'Pec'], ['mrazak', 'destiny', [77, 13, -35], 'Mrazák'], ['worf', 'destiny', [66, -14, -33], 'Okno k Zemi'],
+const INT_ITEMS = [['jidelna', 'unity', [-19, 1, -46], 'Jídelní kout'], ['kajuty', 'harmony', [122, 0, -42], 'Kajuty'], ['pas', 'tranquility', [8, 0, -68], 'Běžecký pás'], ['toaleta', 'tranquility', [5, -1, -83], 'Záchod'],
+  ['rotoped', 'destiny', [75, -7, -41], 'Rotoped'], ['cal', 'destiny', [80, -1, -45], 'Studené atomy'], ['pec', 'destiny', [56, 13, -33], 'Pec'], ['mrazak', 'destiny', [77, 13, -35], 'Mrazáky'], ['worf', 'destiny', [66, -14, -33], 'Okno k Zemi'],
   ['veggie', 'columbus', [164, 6, 11], 'Veggie'], ['robotika', 'kupole', [5, -23, -98], 'Robotické pracoviště'], ['komora', 'kibo', [151, -4, -140], 'Přechodová komora']];
 const INT = { state: 0, at: INT_START, cards: {}, items: {} };
 const intP = a => V(a[0] - INT_WP[INT_START][0], a[1] - INT_WP[INT_START][1], a[2] - INT_WP[INT_START][2]).multiplyScalar(INT_K);
@@ -78,30 +85,32 @@ function intLoad() {
   if (INT.state) return; INT.state = 1;
   stGltf('tex/stanice-uvnitr.glb').then(root => { root.scale.setScalar(INT_K); root.position.copy(intP([0, 0, 0])); gJ.add(root);
     root.traverse(o => { if (/^Cupola_WC_\d\d$/.test(o.name)) o.visible = false; }); /* okenice kupole jsou v modelu zavřené, bez nich je vidět Země */ INT.state = 2; }, () => { INT.state = -1; })
-    .then(() => { if (L.id === 'uvnitr' && !info) { card(baseCard()); acts(); } });
+    .then(() => { stMsg(); if (L.id === 'uvnitr' && !info) { card(baseCard()); acts(); } });
 }
 // přelet do modulu: díváme se ve směru letu
 function intGo(id) {
   if (!INT_WP[id] || tr) return; const to = intP(INT_WP[id]), dir = to.clone().sub(controls.target);
   INT.at = id; closeAll(); if (dir.lengthSq() < 1e-6) return;
+  if (id === 'kupole') dir.set(.12, -1, .05); // v kupoli se díváme středovým oknem dolů na Zemi
   flyTo = { target: to, pos: to.clone().addScaledVector(dir.normalize(), -.09) }; card(baseCard()); acts();
 }
 // otočí pohled k věci v modulu
 function intLook(p) { const dir = p.clone().sub(controls.target).normalize(); flyTo = { target: controls.target.clone(), pos: controls.target.clone().addScaledVector(dir, -.09) }; }
-for (const id in INT_WP) { const at = new THREE.Object3D(); at.position.copy(intP(INT_WP[id])); gJ.add(at); label('➜ ' + INT_NAME[id], at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT_NEXT[INT.at].includes(id), () => intGo(id), 'home'); }
+for (const id in INT_WP) { const at = new THREE.Object3D(); at.position.copy(intP(INT_WP[id])); gJ.add(at); label('➜ ' + INT_NAME[id], at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT_NEXT[INT.at].includes(id), () => intGo(id), 'home').edge = true; }
 for (const [id, wp, pos, short] of INT_ITEMS) {
   const at = new THREE.Object3D(); at.position.copy(intP(pos)); gJ.add(at);
   const open = () => { const c = intData(id); if (!c) return; intLook(at.position); showInfo(Object.assign({ note: '' }, c)); };
-  INT.items[id] = open; label(short, at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT.at === wp && !!intData(id), open);
+  INT.items[id] = open; label(short, at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT.at === wp && !!intData(id), open, 'tag');
 }
 // karta modulu, ve kterém právě jsme: co tu je a kam se dá letět dál
 function intCard() {
   const c = intData(INT.at) || { name: INT_NAME[INT.at], txt: L.txt, facts: [] };
-  return Object.assign({}, c, { note: (c.note ? c.note + ' ' : '') + 'Tažením se rozhlížíš, šipky vedou do sousedních modulů. ' + L.note, txt: stState(INT) || c.txt, chipsTitle: 'Kam dál', chips: [...INT_NEXT[INT.at].map(id => ['➜ ' + INT_NAME[id], () => intGo(id)]), ...INT_ITEMS.filter(i => i[1] === INT.at && intData(i[0])).map(i => [i[3], INT.items[i[0]]])] });
+  return Object.assign({}, c, { note: (c.note ? c.note + ' ' : '') + 'Tažením se rozhlížíš, šipky vedou do sousedních modulů. ' + L.note, txt: stState(INT) || c.txt, chipsTitle: 'Co je tady', chips: INT_ITEMS.filter(i => i[1] === INT.at && intData(i[0])).map(i => [i[3], INT.items[i[0]]]) });
 }
 // vstup do pohledu: vždy začínáme v laboratoři Destiny a díváme se chodbou k modulu Harmony
 function stEnter() {
   if ((L.group === gI || L.group === gJ) && !stHi) { stHi = true; const t = tex('earth_daymap_8k.jpg'); t.anisotropy = cloudT.anisotropy = renderer.capabilities.getMaxAnisotropy(); cloudT.needsUpdate = true; stEarthMat.uniforms.dayT = { value: t }; }
   if (L.id === 'stanice') { gI.add(stSpace); stLoad(); }
   if (L.id === 'uvnitr') { gJ.add(stSpace); INT.at = INT_START; intLoad(); }
+  stPct = 0; stMsg();
 }

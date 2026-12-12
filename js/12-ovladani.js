@@ -7,9 +7,9 @@ const KAP = [
   { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
-  { slug: 'vesmirna-stanice', guide: 'obezna-draha', kw: 'moduly stanice, život posádky, jak stanice rostla', name: 'Vesmírná stanice', short: 'Stanice', far: '400 km nad zemí', views: ['stanice', 'uvnitr'], tabs: ['Zvenku', 'Uvnitř'], card: () => stCard() },
-  { slug: 'obezna-draha', guide: 'k-cemu-jsou-druzice', kw: 'vesmírná stanice, družice, Měsíc, zatmění', about: 'Kolem Země obíhají tisíce družic, vesmírná stanice a Měsíc. Uvidíš jejich dráhy, fáze Měsíce i zatmění Slunce a Měsíce.', name: 'Kolem Země', far: '400 km k vesmírné stanici, 384 400 km k Měsíci', views: ['zeme', 'mesic'], tabs: ['Družice', 'Měsíc'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } }, // všechno, co Zemi obíhá: družice a Měsíc
-  { slug: 'slunce-a-planety', kw: 'planety, skutečné velikosti, komety, Voyager', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
+  { slug: 'vesmirna-stanice', guide: 'obezna-draha', kw: 'moduly stanice, život posádky, pohled z kupole', name: 'Vesmírná stanice', short: 'Stanice', far: '400 km nad zemí', views: ['stanice', 'uvnitr'], tabs: ['Zvenku', 'Uvnitř'], card: () => stCard() },
+  { slug: 'obezna-draha', guide: 'k-cemu-jsou-druzice', kw: 'dráhy družic, GPS, Měsíc, zatmění', about: 'Kolem Země obíhají tisíce družic, vesmírná stanice a Měsíc. Uvidíš jejich dráhy, fáze Měsíce i zatmění Slunce a Měsíce.', name: 'Kolem Země', far: '2 000 km k nízkým družicím, 384 400 km k Měsíci', views: ['zeme', 'mesic'], tabs: ['Družice', 'Měsíc'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } }, // všechno, co Zemi obíhá: družice a Měsíc
+  { slug: 'slunce-a-planety', kw: 'planety, skutečné velikosti, komety, Voyager', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondě Voyager 1', short: 'Planety', views: ['soustava'] },
   { slug: 'galaxie', kw: 'hvězdy, mlhoviny, černé díry, exoplanety', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
   { slug: 'vesmir', kw: 'cizí galaxie, kosmická pavučina, temná hmota', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
   { slug: 'pocatek', kw: 'velký třesk, první hvězdy, cesta časem', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(Math.floor(eraI), eraI % 1), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
@@ -108,10 +108,10 @@ const cardAt = (c, dist) => { showInfo(c); if (c.obj) spot(c.obj, dist); };
 
 /* ---------- popisky přichycené k tělesům ---------- */
 const labels = [], wp = V(), v = V(), t1 = V();
-function label(text, obj, r, show, onClick, cls) {
+function label(text, obj, r, show, onClick, cls) { // vrací záznam jmenovky, jde mu doplnit edge nebo solo
   const el = document.createElement(onClick ? 'button' : 'span'); el.className = 'lbl' + (cls ? ' ' + cls : ''); el.textContent = text; el.hidden = true;
   if (onClick) el.onclick = onClick;
-  $('#labels').append(el); labels.push({ el, obj, r, show });
+  $('#labels').append(el); const l = { el, obj, r, show }; labels.push(l); return l;
 }
 // kolečko a gesto touchpadu mají zoomovat, ať je kurzor nad čímkoli kromě menu a karty (ty se samy posouvají)
 addEventListener('wheel', e => {
@@ -227,7 +227,8 @@ function drawLabels() {
   const on = $('#names').checked && !tr, pxPerUnit = H / 2 / Math.tan(rad(camera.fov / 2));
   const placed = [];
   for (const l of labels) {
-    const vis = on && l.show() && !hidden(l.obj) && project(l.obj) && wp.x > -50 && wp.x < W + 50 && wp.y > 0 && wp.y < H + 50;
+    // šipka přeletu (edge) je vidět vždy: když je cíl mimo záběr nebo za zády, drží se u okraje na té straně, kam se má návštěvník otočit
+    const vis = on && l.show() && !hidden(l.obj) && (project(l.obj) || !!l.edge && (wp.x = wp.x < W / 2 ? W : 0, wp.y = H / 2, true)) && (l.edge ? (wp.x = Math.max(70, Math.min(W - 70, wp.x)), wp.y = Math.max(120, Math.min(H - 230, wp.y)), true) : wp.x > -50 && wp.x < W + 50 && wp.y > 0 && wp.y < H + 50);
     l.el.hidden = !vis;
     if (!vis) continue;
     if (l.align) { const [ax, ay] = l.align(); if (!l.w) l.w = l.el.offsetWidth; const lx = l.w < W - 8 ? Math.max(4, Math.min(W - l.w - 4, wp.x + ax / 100 * l.w)) : wp.x + ax / 100 * l.w; l.el.style.transform = `translate(${lx}px,${wp.y}px) translate(0,${ay}%)`; continue; } // jmenovka s pevným umístěním, rozmístění hlídá sám pohled
@@ -236,6 +237,7 @@ function drawLabels() {
     const x = l.w < W - 8 ? Math.max(l.w / 2 + 4, Math.min(W - l.w / 2 - 4, wp.x)) : wp.x, rp = l.r * l.obj.scale.x * pxPerUnit / wp.z, y0 = wp.y - rp - 8; let y = y0;
     // jmenovky se nesmí překrývat: ta, která koliduje s už umístěnou, uhne o řádek výš
     const taken = yy => placed.some(q => Math.abs(q[0] - x) < (q[2] + l.w) / 2 + 4 && Math.abs(q[1] - yy) < 34);
+    if (l.solo && taken(y) && taken(y -= 30)) { l.el.hidden = true; continue; } // jmenovka dílu stanice musí sedět u svého dílu: uhne nejvýš o řádek, jinak se schová (dřívější v pořadí má přednost)
     for (let n = 0; n < 6 && taken(y); n++) y -= 34;
     // když sloupec jmenovek vyjede až pod horní lištu, zkusí se místo pod tělesem
     if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { y = wp.y + rp + 38; for (let n = 0; n < 6 && taken(y); n++) y += 34; }

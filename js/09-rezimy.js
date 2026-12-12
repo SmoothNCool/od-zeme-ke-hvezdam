@@ -49,8 +49,8 @@ function eclipse(kind) {
 function endEclipse() { ecl = null; eclAt = 0; simMs = Date.now(); playing = !reduced; syncPlay(); earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff); flyTo = home0(); card(L); acts(); }
 
 /* ---------- fáze Měsíce, jak ji vidíme ze Země ---------- */
-const PHASES = [[.25, 'Nov'], [Math.PI/2 - .2, 'Dorůstající srpek'], [Math.PI/2 + .2, 'První čtvrť'], [Math.PI - .25, 'Dorůstá'], [Math.PI + .25, 'Úplněk'],
-  [Math.PI*1.5 - .2, 'Couvá'], [Math.PI*1.5 + .2, 'Poslední čtvrť'], [TAU - .25, 'Couvající srpek'], [TAU, 'Nov']];
+const PHASES = [[.25, 'Nov'], [Math.PI/2 - .2, 'Dorůstající srpek'], [Math.PI/2 + .2, 'První čtvrť'], [Math.PI - .25, 'Dorůstající Měsíc'], [Math.PI + .25, 'Úplněk'],
+  [Math.PI*1.5 - .2, 'Couvající Měsíc'], [Math.PI*1.5 + .2, 'Poslední čtvrť'], [TAU - .25, 'Couvající srpek'], [TAU, 'Nov']];
 let phaseDrawn = -1, phaseRed = 0;
 function drawPhase(phi, red = 0) { // red = jak hluboko je Měsíc ve stínu Země
   if (Math.abs(phi - phaseDrawn) < .02 && Math.abs(red - phaseRed) < .04) return; phaseDrawn = phi; phaseRed = red;

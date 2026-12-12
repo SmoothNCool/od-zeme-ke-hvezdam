@@ -15,7 +15,7 @@ export default {
       'Nejspíš největší známé stavby ve vesmíru jsou stěny galaxií. Nejznámější z nich, Sloanova velká zeď, je dlouhá asi 1,4 miliardy světelných let. Ani prostor mezi galaxiemi není úplně prázdný. Vyplňuje ho velmi řídký plyn horký miliony stupňů. V objemu asi 28 litrů je v něm jen asi jeden atom.' ] },
   ],
   steps: [
-    { view: 'vesmir', text: 'Mléčná dráha patří do Místní skupiny, více než padesáti galaxií, které drží pohromadě gravitace.' },
+    { view: 'vesmir', run: a => a.kap('vesmir'), text: 'Mléčná dráha patří do Místní skupiny, více než padesáti galaxií, které drží pohromadě gravitace.' },
     { view: 'vesmir', run: a => a.tap('Galaxie v Andromedě'), text: 'Nejbližší velká galaxie je Andromeda. Světlo z ní k nám letí 2,5 milionu let.' },
     { view: 'vesmir', run: a => a.near(2.4), text: 'Galaxie nejsou rozmístěné rovnoměrně. Tvoří vlákna kolem obrovských prázdnot, kosmickou pavučinu. Její tvar je tady jen ilustrační.' },
     { view: 'vesmir', keep: true, text: 'Vesmír je starý asi 13,8 miliardy let a od svého vzniku se rozpíná.' },

@@ -65,15 +65,6 @@
   "thumb": 2
  },
  {
-  "slug": "zatmeni-mesice",
-  "ico": "🌘",
-  "group": "Noční obloha",
-  "title": "Zatmění Měsíce: proč Měsíc zčervená",
-  "perex": "Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.",
-  "img": "temata/nahledy/zatmeni-mesice.jpg",
-  "thumb": 2
- },
- {
   "slug": "pod-povrchem",
   "ico": "🌋",
   "group": "Pod zemí",
@@ -193,6 +184,15 @@
   "perex": "Dne 20. července 1969 přistáli na Měsíci první lidé, Neil Armstrong a Buzz Aldrin z lodi Apollo 11. Do roku 1972 na Měsíci přistálo ještě pět dalších posádek. Celkem po něm chodilo dvanáct lidí.",
   "img": "temata/nahledy/pristani-na-mesici.jpg",
   "thumb": 0
+ },
+ {
+  "slug": "zatmeni-mesice",
+  "ico": "🌘",
+  "group": "Kolem Země",
+  "title": "Zatmění Měsíce: proč Měsíc zčervená",
+  "perex": "Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.",
+  "img": "temata/nahledy/zatmeni-mesice.jpg",
+  "thumb": 2
  },
  {
   "slug": "zatmeni-slunce",

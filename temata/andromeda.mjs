@@ -16,7 +16,7 @@ export default {
       'Hubbleův dalekohled složil z jejích snímků obří mozaiku. Vznikala přes deset let a dalekohled při tom oběhl Zemi víc než tisíckrát. Obraz má nejméně 2,5 miliardy pixelů a je na něm vidět asi 200 milionů jednotlivých hvězd. I to je jen zlomek všech hvězd, které Andromeda má.' ] },
   ],
   steps: [
-    { view: 'vesmir', text: 'Mléčná dráha není ve vesmíru sama. Kolem ní je více než padesát dalších galaxií, většinou malých, a jedna velká sousedka.' },
+    { view: 'vesmir', run: a => a.kap('vesmir'), text: 'Mléčná dráha není ve vesmíru sama. Kolem ní je více než padesát dalších galaxií, většinou malých, a jedna velká sousedka.' },
     { view: 'vesmir', run: a => a.tap('Galaxie v Andromedě'), text: 'Galaxie v Andromedě je nejbližší velká galaxie. Je asi 2,5 milionu světelných let daleko.' },
     { view: 'vesmir', keep: true, text: 'Za tmavé noci je vidět pouhým okem jako slabá mlhavá skvrnka. Světlo, které vidíš, vyrazilo na cestu před 2,5 milionu let.' },
     { view: 'vesmir', keep: true, text: 'Andromeda se k nám přibližuje. Jestli se s Mléčnou dráhou srazí, jisté není. Podle novějších výpočtů je šance asi poloviční.' },

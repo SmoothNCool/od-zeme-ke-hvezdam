@@ -17,7 +17,7 @@ export default {
       'Podle vědců je tou hmotou nejspíš temná hmota. NASA řadí Střelu mezi nejzřetelnější přímé doklady temné hmoty. Na temnou hmotu a temnou energii se zaměřuje i dalekohled Euclid Evropské kosmické agentury. Odstartoval 1. července 2023 a jeho úkolem je vytvořit trojrozměrnou mapu vesmíru.' ] },
   ],
   steps: [
-    { view: 'vesmir', run: a => a.near(1.6), text: 'Tohle je dnešní vesmír. Všechno, co v něm svítí, je běžná hmota a ta tvoří jen asi 5 % vesmíru.' },
+    { view: 'vesmir', run: a => { a.kap('vesmir'); a.near(1.6); }, text: 'Tohle je dnešní vesmír. Všechno, co v něm svítí, je běžná hmota a ta tvoří jen asi 5 % vesmíru.' },
     { view: 'vesmir', keep: true, run: a => a.near(1.1), text: 'V téhle scéně jsou galaxie seřazené do kosmické pavučiny. Podle vědců uspořádává galaxie ve velkém měřítku temná hmota. Tvar pavučiny v modelu je ilustrační.' },
     { view: 'vesmir', keep: true, text: 'Temnou hmotu nevidíme. Hvězdy na okrajích spirálních galaxií se ale pohybují tak rychle, že je musí držet gravitace hmoty, která není vidět.' },
     { view: 'vesmir', keep: true, text: 'V roce 1998 astronomové zjistili, že se rozpínání vesmíru zrychluje. Příčině říkají temná energie a připadá na ni asi 68 % vesmíru.' },

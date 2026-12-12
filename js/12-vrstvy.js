@@ -96,6 +96,10 @@ $('#homeQ').oninput = () => {
 $('#homeQ').onkeydown = e => e.stopPropagation(); // psaní nesmí spouštět klávesové zkratky
 $('#homeOff').onclick = () => setHome(HOME0[0], HOME0[1], '');
 const panels = { layB: '#lays', setB: '#sets' }; // vpravo je vždy otevřený nejvýš jeden panel
+// panel se zavře ťuknutím mimo něj, klávesou Esc i přechodem do jiné kapitoly, scéna má zůstat volná
+const panelsOff = () => { for (const k in panels) if (!$(panels[k]).hidden) { $(panels[k]).hidden = true; $('#' + k).setAttribute('aria-expanded', false); } };
+addEventListener('pointerdown', e => { if (!e.target.closest || !e.target.closest(Object.values(panels).join(',') + ',' + Object.keys(panels).map(k => '#' + k).join(','))) panelsOff(); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') panelsOff(); });
 for (const id in panels) $('#' + id).onclick = () => { for (const k in panels) { const open = k === id && $(panels[k]).hidden; $(panels[k]).hidden = !open; $('#' + k).setAttribute('aria-expanded', open); } };
 try { const h = JSON.parse(localStorage.getItem('domov')); if (Array.isArray(h) && Number.isFinite(h[0]) && Number.isFinite(h[1])) setHome(h[0], h[1], String(h[2] || '').slice(0, 60), false); else setHome(HOME0[0], HOME0[1], '', false); } catch (e) { setHome(HOME0[0], HOME0[1], '', false); }
 // co se ve které vrstvě atmosféry děje, rovnou ve výseči; ťuknutí otevře kartu vrstvy (údaje jsou na kartách)
@@ -143,7 +147,7 @@ const ORB_INFO = {
   geo: { name: 'Geostacionární dráha', txt: 'V téhle výšce nad rovníkem oběhne družice Zemi přesně za dobu, za kterou se Země jednou otočí. Ze Země proto vypadá, že visí pořád nad stejným místem. Hodí se to pro televizní vysílání a pro družice, které sledují počasí.', note: 'Tři družice mají čáru k místu na rovníku, nad kterým visí. Pusť čas a sleduj je: točí se spolu se Zemí a čára pořád míří na stejné místo.', facts: [['Výška', '35 786 km nad rovníkem'], ['Jeden oběh', '23 hodin 56 minut']] },
 };
 const orbIss = () => { flyTo = home0(); showInfo(Object.assign(issCard(false), { note: INFO.ISS.note })); };
-const ORBIT_CARD = { name: 'Oběžná dráha', txt: 'Kolem Země obíhá přes 15 000 fungujících družic. Většina létá nízko, do 2 000 km nad zemí, stejně jako vesmírná stanice. Navigační družice obíhají ve výšce kolem 20 000 km. Nejdál z nich je kroužek družic, které visí pořád nad stejným místem na Zemi.',
+const ORBIT_CARD = { name: 'Družice kolem Země', txt: 'Kolem Země obíhá přes 17 000 fungujících družic. Většina létá nízko, do 2 000 km nad zemí, stejně jako vesmírná stanice. Navigační družice obíhají ve výšce kolem 20 000 km. Nejdál z nich je kroužek družic, které visí pořád nad stejným místem na Zemi.',
   note: 'Dráhy jsou ve správném měřítku k Zemi. Družice jsou zvětšené a je jich v modelu mnohem míň než doopravdy. Měsíc tu chybí schválně: byl by devětkrát dál než vnější kroužek.',
   facts: [['Vesmírná stanice', 'asi 400 km nad zemí'], ['Navigační družice GPS', 'asi 20 200 km'], ['Geostacionární dráha', '35 786 km'], ['Měsíc', '384 400 km']],
   chipsTitle: 'Co tu najdeš', chips: [['Vesmírná stanice', orbIss], ...Object.keys(ORB_INFO).map(k => [ORB_INFO[k].name, () => showInfo(ORB_INFO[k])]), ['Jak se sem raketa dostane', () => openTopic('start-rakety')]] };
