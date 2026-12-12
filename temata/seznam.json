@@ -28,66 +28,10 @@
   "thumb": 0
  },
  {
-  "slug": "pod-povrchem",
-  "ico": "🌋",
-  "group": "Pod zemí",
-  "kap": 2,
-  "title": "Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru",
-  "perex": "Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.",
-  "img": "temata/nahledy/pod-povrchem.jpg",
-  "thumb": 1
- },
- {
-  "slug": "sopky",
-  "ico": "🌋",
-  "group": "Pod zemí",
-  "title": "Sopky: kde na Zemi jsou a proč soptí",
-  "perex": "Sopka je místo, kde se roztavená hornina z hlubin dostává na povrch. Na Zemi je asi 1 350 sopek, které mohou být činné, a většina z nich leží na hranicích litosférických desek, mnoho kolem Tichého oceánu.",
-  "img": "temata/nahledy/sopky.jpg",
-  "thumb": 1
- },
- {
-  "slug": "zemetreseni",
-  "ico": "🌐",
-  "group": "Pod zemí",
-  "title": "Zemětřesení a litosférické desky: proč se Země třese",
-  "perex": "Pevný povrch Země je rozlámaný na desky, které se velmi pomalu pohybují. Tam, kde se desky stýkají, se hromadí napětí. Když se náhle uvolní, zem se zatřese.",
-  "img": "temata/nahledy/zemetreseni.jpg",
-  "thumb": 1
- },
- {
-  "slug": "nad-hlavou",
-  "ico": "🎈",
-  "group": "Atmosféra",
-  "kap": 3,
-  "title": "Atmosféra: výtahem od země až na hranici vesmíru",
-  "perex": "Cestou nahoru potkáme ptáky, mraky, vrchol Mount Everestu, dopravní letadla i meteorologické balóny. Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír, a nad ní svítí polární záře.",
-  "img": "temata/nahledy/nad-hlavou.jpg",
-  "thumb": 0
- },
- {
-  "slug": "kolobeh-vody",
-  "ico": "💧",
-  "group": "Atmosféra",
-  "title": "Koloběh vody: cesta kapky z moře do mraků a zpátky",
-  "perex": "Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.",
-  "img": "temata/nahledy/kolobeh-vody.jpg",
-  "thumb": 0
- },
- {
-  "slug": "start-rakety",
-  "ico": "🚀",
-  "group": "Atmosféra",
-  "title": "Start rakety: osm minut ze Země na oběžnou dráhu",
-  "perex": "Nahoru do vesmíru je to blízko, asi 100 km. Raketa tu výšku zvládne za pár minut. Těžší je získat rychlost do strany, asi 28 000 km/h, aby loď kolem Země padala a nikdy nespadla.",
-  "img": "temata/nahledy/start-rakety.jpg",
-  "thumb": 5
- },
- {
   "slug": "obloha",
   "ico": "✨",
   "group": "Noční obloha",
-  "kap": 4,
+  "kap": 2,
   "title": "Noční obloha: souhvězdí, Polárka a planety viditelné okem",
   "perex": "Obloha je pohled ze Země do vesmíru. Hvězdy na ní jsou ve dne i v noci, jen je ve dne přesvítí Slunce. Astronomové ji rozdělili na 88 souhvězdí a během noci se celá otáčí kolem Polárky.",
   "img": "temata/nahledy/obloha.jpg",
@@ -128,6 +72,62 @@
   "perex": "Zatmění Měsíce nastává při úplňku, když Měsíc vstoupí do stínu Země. Při úplném zatmění nezmizí, ale potemní a zčervená, protože na něj dopadá jen světlo lomené zemskou atmosférou.",
   "img": "temata/nahledy/zatmeni-mesice.jpg",
   "thumb": 2
+ },
+ {
+  "slug": "pod-povrchem",
+  "ico": "🌋",
+  "group": "Pod zemí",
+  "kap": 3,
+  "title": "Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru",
+  "perex": "Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.",
+  "img": "temata/nahledy/pod-povrchem.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "sopky",
+  "ico": "🌋",
+  "group": "Pod zemí",
+  "title": "Sopky: kde na Zemi jsou a proč soptí",
+  "perex": "Sopka je místo, kde se roztavená hornina z hlubin dostává na povrch. Na Zemi je asi 1 350 sopek, které mohou být činné, a většina z nich leží na hranicích litosférických desek, mnoho kolem Tichého oceánu.",
+  "img": "temata/nahledy/sopky.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "zemetreseni",
+  "ico": "🌐",
+  "group": "Pod zemí",
+  "title": "Zemětřesení a litosférické desky: proč se Země třese",
+  "perex": "Pevný povrch Země je rozlámaný na desky, které se velmi pomalu pohybují. Tam, kde se desky stýkají, se hromadí napětí. Když se náhle uvolní, zem se zatřese.",
+  "img": "temata/nahledy/zemetreseni.jpg",
+  "thumb": 1
+ },
+ {
+  "slug": "nad-hlavou",
+  "ico": "🎈",
+  "group": "Atmosféra",
+  "kap": 4,
+  "title": "Atmosféra: výtahem od země až na hranici vesmíru",
+  "perex": "Cestou nahoru potkáme ptáky, mraky, vrchol Mount Everestu, dopravní letadla i meteorologické balóny. Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír, a nad ní svítí polární záře.",
+  "img": "temata/nahledy/nad-hlavou.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "kolobeh-vody",
+  "ico": "💧",
+  "group": "Atmosféra",
+  "title": "Koloběh vody: cesta kapky z moře do mraků a zpátky",
+  "perex": "Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.",
+  "img": "temata/nahledy/kolobeh-vody.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "start-rakety",
+  "ico": "🚀",
+  "group": "Atmosféra",
+  "title": "Start rakety: osm minut ze Země na oběžnou dráhu",
+  "perex": "Nahoru do vesmíru je to blízko, asi 100 km. Raketa tu výšku zvládne za pár minut. Těžší je získat rychlost do strany, asi 28 000 km/h, aby loď kolem Země padala a nikdy nespadla.",
+  "img": "temata/nahledy/start-rakety.jpg",
+  "thumb": 5
  },
  {
   "slug": "obezna-draha",

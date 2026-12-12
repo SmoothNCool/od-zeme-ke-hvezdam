@@ -64,7 +64,7 @@ for (const [f, t] of mods) {
   topics.push({ slug: t.slug, ico: t.ico, group: t.group, kap: t.kap, title: t.title, perex: t.perex, img, thumb: t.thumb });
 }
 // pořadí skupin v katalogu; téma bez známé skupiny jde na konec
-const GROUPS = ['Země', 'Pod zemí', 'Atmosféra', 'Noční obloha', 'Kolem Země', 'Slunce a planety', 'Galaxie', 'Vesmír', 'Počátek']; // kapitoly výpravy
+const GROUPS = ['Země', 'Noční obloha', 'Pod zemí', 'Atmosféra', 'Kolem Země', 'Slunce a planety', 'Galaxie', 'Vesmír', 'Počátek']; // kapitoly výpravy
 topics.sort((a, b) => (GROUPS.indexOf(a.group) + 99) % 99 - (GROUPS.indexOf(b.group) + 99) % 99 || !!b.kap - !!a.kap); // v každé kapitole nejdřív její příběh
 write('temata/seznam.json', JSON.stringify(topics, null, 1));
 write('temata/index.html', page({

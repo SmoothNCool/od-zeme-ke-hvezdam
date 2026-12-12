@@ -4,9 +4,9 @@
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
   { slug: 'domov', kw: 'mapa světa, den a noc, roční období', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa', 'Roční období'] }, // zeměkoule se dnem a nocí zůstává jako pohled pro průvodce, záložku nemá: den a noc je vrstva mapy
+  { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
-  { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'obezna-draha', kw: 'vesmírná stanice, družice, Měsíc, zatmění', about: 'Kolem Země obíhají tisíce družic, vesmírná stanice a Měsíc. Uvidíš jejich dráhy, fáze Měsíce i zatmění Slunce a Měsíce.', name: 'Kolem Země', far: '400 km k vesmírné stanici, 384 400 km k Měsíci', views: ['zeme', 'mesic'], tabs: ['Družice', 'Měsíc'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } }, // všechno, co Zemi obíhá: družice a Měsíc
   { slug: 'slunce-a-planety', kw: 'planety, skutečné velikosti, komety, Voyager', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
   { slug: 'galaxie', kw: 'hvězdy, mlhoviny, černé díry, exoplanety', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
