@@ -10,6 +10,8 @@ const LV = [
   { id: 'stanice', ico: '🛰️', name: 'Mezinárodní vesmírná stanice', hidden: true, noChain: true, group: gI, cam: [9, 5, 13], min: 2.5, max: 40, def: 0, anchor: gI,
     txt: 'Mezinárodní vesmírná stanice obíhá asi 400 km nad zemí a lidé na ní žijí bez přestávky od listopadu 2000. Otoč si ji, přibliž a ťukni na modul, dozvíš se, k čemu slouží.',
     note: 'Země zabírá stejnou část výhledu jako ve skutečnosti a ubíhá pod stanicí skutečnou rychlostí. Model stanice vytvořila NASA. Neodpovídá přesně dnešní podobě: je v něm ještě modul Pirs, odpojený v roce 2021, a chybí modul Nauka.' },
+  { id: 'uvnitr', ico: '🛰️', name: 'Uvnitř stanice', hidden: true, noChain: true, group: gJ, cam: [-.1, 0, 0], min: .1, max: .1, def: 0, anchor: gJ,
+    txt: 'Jsi uvnitř stanice. Tažením se rozhlížíš, ťuknutím na šipku přeletíš do sousedního modulu.', note: 'Model vytvořila NASA a ukazuje americkou část stanice, ruská v něm chybí. Okenice kupole jsou odkryté, aby byla vidět Země.' },
   { id: 'rok', ico: '🍂', name: 'Roční období', hidden: true, group: gY, cam: [0, 20, 42], min: 6, max: 90, def: 6, anchor: yHolder,
     txt: 'Země oběhne Slunce za jeden rok. Její osa je nakloněná a míří pořád stejným směrem. Když je severní polokoule přikloněná ke Slunci, dopadá na ni světlo strměji a déle a máme léto. O půl roku později je odkloněná a je zima.',
     note: 'Roční období nezpůsobuje vzdálenost od Slunce. Země je mu nejblíž začátkem ledna, kdy je u nás zima. Při rychlém čase model otáčení Země přibrzdí, jinak by z ní byla jen šmouha.' },
@@ -132,6 +134,7 @@ function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   if (inLift() && !info) liftActs(a); // jízda výtahem je první, průvodce a další kapitola až za ní
+  if (L.id === 'uvnitr' && !info) INT_NEXT[INT.at].forEach(id => a.append(pill('➜ ' + INT_NAME[id], () => intGo(id)))); // kam se dá z modulu letět, i když šipka zrovna není v záběru
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
   if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce Měsícem' : '▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'mesic' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => goKap(kapI + 1)) : pill('Zpátky domů →', finale), { id: 'dalsi' }));
   if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Místa tady', openFind));
@@ -156,11 +159,11 @@ function endModes() {
 function setLevel(i, keepCam) {
   endModes(); L = LV[i]; syncKap();
   if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
-  [gE, gY, gC, gM, gO, gS, gG, gU, gI].forEach(g => g.visible = g === L.group); if (L.id === 'stanice') stLoad(); document.body.dataset.view = L.id;
+  [gE, gY, gC, gM, gO, gS, gG, gU, gI, gJ].forEach(g => g.visible = g === L.group); stEnter(); document.body.dataset.view = L.id;
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
   sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';
   const flat = L.id === 'rez'; controls.enableRotate = !flat && !(L.id === 'mapa' && tiltOn); controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; // plochý řez se neotáčí, tažením se posouvá
-  camera.fov = L.id === 'obloha' ? 65 : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = L.id === 'obloha' ? -.3 : 1; controls.enablePan = L.id !== 'obloha' && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
+  camera.fov = look() ? (L.id === 'uvnitr' ? 75 : 65) : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = look() ? -.3 : 1; controls.enablePan = !look() && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
   subMenu(); document.querySelectorAll('#sub button').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id));
@@ -171,7 +174,8 @@ function setLevel(i, keepCam) {
 const home0 = () => ({ pos: preset(), target: V() });
 const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu. Měsíce jsou ve stejném měřítku jako planety, ty nejmenší proto nejsou vidět.' };
 // kapitola, která sdílí pohled s jinou, může mít vlastní základní kartu
-const baseCard = () => sizes ? SIZES_CARD : inDist() ? EDGE_CARD : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
+const look = () => L.id === 'obloha' || L.id === 'uvnitr'; // stojíme na místě a rozhlížíme se
+const baseCard = () => sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
 function overview() { // celkový pohled: soustava shora, nebo celá řada planet vedle sebe
   if (!sizes) return home0();
   const mid = rowX / 2, d = (mid + 5) / (Math.tan(rad(camera.fov / 2)) * camera.aspect);

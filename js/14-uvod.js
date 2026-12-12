@@ -54,6 +54,8 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   moonIs: name => !tourTween && !moonDrag && PHASES.find(p => moonPhi(simMs) <= p[0])[1] === name,
   // úkol je splněný, když je otevřená karta daného jména (návštěvník na věc ve scéně ťukl)
   card: name => !!info && info.name === name,
+  // úkol uvnitř stanice: návštěvník doletěl do daného modulu
+  inside: id => L.id === 'uvnitr' && INT.at === id && !flyTo,
   kap: s => { edge = s === 'okraj-soustavy'; kapI = KAP.findIndex(k => k.slug === (edge ? 'slunce-a-planety' : s)); syncKap(); }, // okraj soustavy je režim kapitoly Slunce a planety
   era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { tourSpeed = true; $('#speed').value = n; playing = true; syncPlay(); },
   // natočí pohled na Zemi tak, aby byla vidět hranice dne a noci

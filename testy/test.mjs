@@ -503,6 +503,11 @@ try {
   check('základní karta má údaje o stanici a seznam částí', await ev("document.querySelector('#kick').textContent.endsWith('Vesmírná stanice') && document.querySelectorAll('#facts dt').length >= 3 && document.querySelectorAll('#chipsB button').length === ST_PARTS.length"));
   await ev('camera.position.setLength(8)'); await sleep(600); check('zblízka mají moduly jmenovky a ťuknutí otevře kartu modulu', await tapLabel('Kupole') && await title() === await ev('STANICE.karty.kupole.name') && await ev("document.querySelectorAll('#facts dt').length") >= 3, await title());
   await ev('closeAll()'); await sleep(400);
+  await ev("document.querySelector('#sub-uvnitr').click()"); check('záložka Uvnitř načte vnitřek stanice a postaví nás do laboratoře Destiny', await until("!tr && L.id === 'uvnitr' && INT.state === 2 && INT.at === 'destiny' && document.querySelector('#ttl').textContent === STANICE.uvnitr.destiny.name && location.hash === '#uvnitr'", 60000), await ev('INT.state + " " + L.id'));
+  check('karta modulu nabízí sousední moduly i bez míření na šipku', await ev("['➜ Harmony', '➜ Unity'].every(t => [...document.querySelectorAll('#acts button')].some(b => b.textContent === t)) && [...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent === '➜ Harmony')"));
+  await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === '➜ Harmony').click()"); check('přelet do sousedního modulu vymění kartu a nabídku', await until("INT.at === 'harmony' && !flyTo && document.querySelector('#ttl').textContent === STANICE.uvnitr.harmony.name && [...document.querySelectorAll('#acts button')].some(b => b.textContent === '➜ Kibó')", 8000));
+  await ev('INT.items.kajuty()'); await sleep(600); check('vybavení modulu má kartu s údaji', await title() === await ev('STANICE.uvnitr.kajuty.name') && await ev("document.querySelectorAll('#facts dt').length") >= 2, await title());
+  await ev('closeAll()'); await ev("document.querySelector('#sub-stanice').click()"); check('zpátky ven ze stanice', await until("!tr && L.id === 'stanice'", 12000)); await sleep(400);
 
   section('Průvodce s úkolem');
   await ev("openTopic('faze-mesice', true)"); await until('tour && tour.here', 12000); await ev('tourStep(2)');

@@ -7,7 +7,7 @@ const KAP = [
   { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
-  { slug: 'vesmirna-stanice', guide: 'obezna-draha', kw: 'moduly stanice, život posádky, jak stanice rostla', name: 'Vesmírná stanice', short: 'Stanice', far: '400 km nad zemí', views: ['stanice'], card: () => stCard() },
+  { slug: 'vesmirna-stanice', guide: 'obezna-draha', kw: 'moduly stanice, život posádky, jak stanice rostla', name: 'Vesmírná stanice', short: 'Stanice', far: '400 km nad zemí', views: ['stanice', 'uvnitr'], tabs: ['Zvenku', 'Uvnitř'], card: () => stCard() },
   { slug: 'obezna-draha', guide: 'k-cemu-jsou-druzice', kw: 'vesmírná stanice, družice, Měsíc, zatmění', about: 'Kolem Země obíhají tisíce družic, vesmírná stanice a Měsíc. Uvidíš jejich dráhy, fáze Měsíce i zatmění Slunce a Měsíce.', name: 'Kolem Země', far: '400 km k vesmírné stanici, 384 400 km k Měsíci', views: ['zeme', 'mesic'], tabs: ['Družice', 'Měsíc'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } }, // všechno, co Zemi obíhá: družice a Měsíc
   { slug: 'slunce-a-planety', kw: 'planety, skutečné velikosti, komety, Voyager', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondám Voyager', short: 'Planety', views: ['soustava'] },
   { slug: 'galaxie', kw: 'hvězdy, mlhoviny, černé díry, exoplanety', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
@@ -74,7 +74,7 @@ addEventListener('keydown', e => {
   if (zoom) zoomStep(zoom);
   if (L.id === 'mapa' && tiltOn && (e.key === 'q' || e.key === 'e')) turn3d(e.key === 'q' ? -1 : 1);
   const mv = { a: [-1, 0], d: [1, 0], w: [0, 1], s: [0, -1] }[e.key.toLowerCase()]; // WASD posouvá stejně jako šipky
-  if (mv && !focus && !tr && L.id !== 'obloha' && L.id !== 'mapa') { // mapa se točí kolem středu Země, posun by ji rozhodil
+  if (mv && !focus && !tr && !look() && L.id !== 'mapa') { // mapa se točí kolem středu Země, posun by ji rozhodil
     const stp = camera.position.distanceTo(controls.target) * .06;
     const dv = V().setFromMatrixColumn(camera.matrix, 0).multiplyScalar(mv[0] * stp).add(V().setFromMatrixColumn(camera.matrix, 1).multiplyScalar(mv[1] * stp));
     camera.position.add(dv); controls.target.add(dv);
@@ -118,7 +118,7 @@ addEventListener('wheel', e => {
   // nad panely kolečko posouvá jejich obsah, scénu nepřibližuje
   if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro')) return;
   if (inLift()) { e.preventDefault(); return; } // ve výtahu je scéna schovaná; zoom by ji potichu přepnul do jiného pohledu
-  if (L.id === 'obloha') { // stojíme na místě, takže zoom = užší zorné pole
+  if (look()) { // stojíme na místě, takže zoom = užší zorné pole
     e.preventDefault(); e.stopPropagation();
     if (!tr) { camera.fov = THREE.MathUtils.clamp(camera.fov * (e.deltaY < 0 ? .93 : 1 / .93), 12, 85); resize(); }
     return;
@@ -303,7 +303,7 @@ for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventLis
 label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !focus && !ecl && (tour ? !!tour.steps[tour.n].task && !tour.solved : !moonDragged), null, 'reg'); // v úkolu průvodce se nápověda ukáže znovu
 
 renderer.domElement.addEventListener('dblclick', e => {
-  if (tr || focus || L.id === 'obloha' || L.id === 'mapa') return;
+  if (tr || focus || look() || L.id === 'mapa') return;
   ray.setFromCamera({ x: e.clientX / W * 2 - 1, y: 1 - e.clientY / H * 2 }, camera);
   const hit = ray.intersectObjects(L.group.children, true).find(h => h.object.isMesh && h.object.material.visible !== false);
   if (hit) flyTo = { pos: camera.position.clone().add(hit.point.clone().sub(controls.target)), target: hit.point.clone() };
@@ -317,5 +317,5 @@ function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
   const intro = document.body.matches('.intro'), side = 0;
   // na obloze se scéna neposouvá, posun nahoru by jen přidával zem pod obzorem
   // při prohlídce je dole titulek, scéna jde na střed; v úvodu je scéna nahoře za nadpisem, karty kapitol jsou pod ní
-  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? H * .1 : L.id === 'obloha' ? 0 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
+  camera.setViewOffset(W, H, -side, intro ? H * .3 : document.body.matches('.tour') ? H * .1 : look() ? 0 : H * .1, W, H); fatMats.forEach(mt => mt.resolution.set(W, H)); }
 addEventListener('resize', resize); resize();
