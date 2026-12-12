@@ -9,7 +9,7 @@ const LV = [
     note: 'Pomůcka: vypadá jako D, dorůstá. Vypadá jako C, couvá. V modelu je Měsíc blíž, než odpovídá měřítku. Ve skutečnosti by se mezi něj a Zemi vešlo třicet Zemí vedle sebe.' },
   { id: 'stanice', ico: '🛰️', name: 'Mezinárodní vesmírná stanice', hidden: true, noChain: true, group: gI, cam: [9, 5, 13], min: 2.5, max: 40, def: 0, anchor: gI,
     txt: 'Mezinárodní vesmírná stanice obíhá asi 400 km nad zemí a lidé na ní žijí bez přestávky od listopadu 2000. Otoč si ji, přibliž a ťukni na modul, dozvíš se, k čemu slouží.',
-    note: 'Model stanice vytvořila NASA. Neodpovídá přesně dnešní podobě: je v něm ještě modul Pirs, odpojený v roce 2021, a chybí modul Nauka.' },
+    note: 'Země zabírá stejnou část výhledu jako ve skutečnosti a ubíhá pod stanicí skutečnou rychlostí. Model stanice vytvořila NASA. Neodpovídá přesně dnešní podobě: je v něm ještě modul Pirs, odpojený v roce 2021, a chybí modul Nauka.' },
   { id: 'rok', ico: '🍂', name: 'Roční období', hidden: true, group: gY, cam: [0, 20, 42], min: 6, max: 90, def: 6, anchor: yHolder,
     txt: 'Země oběhne Slunce za jeden rok. Její osa je nakloněná a míří pořád stejným směrem. Když je severní polokoule přikloněná ke Slunci, dopadá na ni světlo strměji a déle a máme léto. O půl roku později je odkloněná a je zima.',
     note: 'Roční období nezpůsobuje vzdálenost od Slunce. Země je mu nejblíž začátkem ledna, kdy je u nás zima. Při rychlém čase model otáčení Země přibrzdí, jinak by z ní byla jen šmouha.' },

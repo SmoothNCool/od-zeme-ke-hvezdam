@@ -1,7 +1,16 @@
 // Kapitola Vesmírná stanice: 3D model stanice od NASA (tex/stanice.glb, zmenšený ISS_stationary.glb), na moduly jde ťuknout.
 // Model i zavaděč se stahují až při prvním vstupu do kapitoly. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 gI.add(new THREE.AmbientLight(0xffffff, .35));
-const iLight = new THREE.DirectionalLight(0xffffff, 1.6); iLight.position.set(6, 5, 8); gI.add(iLight);
+const ST_SUN = V(6, 5, 8).normalize();
+const iLight = new THREE.DirectionalLight(0xffffff, 1.6); iLight.position.copy(ST_SUN).multiplyScalar(10); gI.add(iLight);
+// Země pod stanicí: koule je blíž a menší než ve skutečnosti, ale ve stejném poměru (poloměr 6 371 km, stanice 400 km nad povrchem), takže zabírá na obloze stejný úhel
+const ST_ED = 3000, ST_ER = ST_ED * 6371 / 6771, stEarth = new THREE.Group(); stEarth.position.y = -ST_ED; gI.add(stEarth); // směrem k Zemi míří v modelu kupole, tedy dolů
+stEarth.add(new THREE.Mesh(new THREE.SphereGeometry(ST_ER, 128, 96), earthMat(ST_SUN)));
+const stAir = atmosphere(1, ST_SUN); stAir.scale.setScalar(ST_ER * .985); gI.add(stAir); stAir.position.y = -ST_ED;
+const stSun = glow(0xfff1cf, 900); stSun.position.copy(ST_SUN).multiplyScalar(5200); gI.add(stSun);
+const stMoon = new THREE.Mesh(new THREE.SphereGeometry(5000 * Math.tan(rad(.26)), 24, 16), new THREE.MeshLambertMaterial({ map: moonT })); gI.add(stMoon); // skutečná úhlová velikost, půl stupně
+// stanice obletí Zemi asi za 90 minut, krajina pod ní ubíhá touhle rychlostí; Měsíc stojí vůči Slunci podle své dnešní fáze
+function stStep(dt) { stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 const STN = { root: null, state: 0, parts: {}, cards: {} };
 // [klíč karty v data/stanice.js, číslo dílu v modelu NASA, text jmenovky, 1 = jmenovka je vidět i zdálky]
 const ST_PARTS = [['zarja', 1, 'Zarja'], ['unity', 2, 'Unity'], ['zvezda', 5, 'Zvezda', 1], ['destiny', 9, 'Destiny'], ['quest', 12, 'Quest'], ['harmony', 26, 'Harmony'], ['columbus', 27, 'Columbus'], ['kibo', 30, 'Kibó', 1],

@@ -54,6 +54,7 @@ function frame(now) {
   if (L.id === 'rez') { layoutCut(); stepCut(dt); stepRocket(dt); }
   stepMoonFar(dt); stepBeam(dt);
   if (L.group === gE) stepEarthIss(now);
+  if (L.id === 'stanice') stStep(dt);
   if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = true; tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
   coreGlow.scale.setScalar(1 + .08 * Math.sin(now / 450));
   if (L.id === 'obloha') {
