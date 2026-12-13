@@ -7,7 +7,7 @@ const LV = [
   { id: 'mesic', ico: '🌙', name: 'Země a Měsíc', tab: 'Měsíc', hidden: true, group: gE, cam: [0, 7, 15], min: 1.6, max: 175, def: 2, anchor: gE,
     txt: 'Měsíc oběhne Zemi jednou za 27 dní. Sám nesvítí, jen odráží sluneční světlo. Podle toho, z jakého úhlu se díváme na jeho osvětlenou polovinu, vidíme nov, srpek, čtvrť nebo úplněk.',
     note: 'Pomůcka: vypadá jako D, dorůstá. Vypadá jako C, couvá. V modelu je Měsíc blíž, než odpovídá měřítku. Ve skutečnosti by se mezi něj a Zemi vešlo třicet Zemí vedle sebe.' },
-  { id: 'stanice', ico: '🛰️', name: 'Mezinárodní vesmírná stanice', hidden: true, noChain: true, group: gI, cam: [9, 5, 13], min: 2.5, max: 40, def: 0, anchor: gI,
+  { id: 'stanice', ico: '🛰️', name: 'Mezinárodní vesmírná stanice', hidden: true, noChain: true, group: gI, cam: [9, 5, 13], min: .5, max: 40, def: 0, anchor: gI,
     txt: 'Mezinárodní vesmírná stanice obíhá asi 400 km nad zemí a lidé na ní žijí bez přestávky od listopadu 2000. Otoč si ji, přibliž a ťukni na modul, dozvíš se, k čemu slouží.',
     note: 'Země zabírá stejnou část výhledu jako ve skutečnosti a ubíhá pod stanicí skutečnou rychlostí. Model stanice vytvořila NASA. Neodpovídá přesně dnešní podobě: je v něm ještě modul Pirs, odpojený v roce 2021, a chybí modul Nauka.' },
   { id: 'uvnitr', ico: '🛰️', name: 'Uvnitř stanice', hidden: true, noChain: true, group: gJ, cam: [-.1, 0, 0], min: .1, max: .1, def: 0, anchor: gJ,

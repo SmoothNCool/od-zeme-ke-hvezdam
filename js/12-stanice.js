@@ -52,7 +52,7 @@ const stCloud = new THREE.Mesh(new THREE.SphereGeometry(ST_ER * 1.0012, 192, 128
   vertexShader: 'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
   fragmentShader: 'uniform sampler2D cloudT;uniform vec3 sunDir;varying vec2 vUv;varying vec3 vN;void main(){float c1=texture2D(cloudT,vUv).r;float c2=texture2D(cloudT,vec2(vUv.x*24.0,vUv.y*12.0)).r;float c3=texture2D(cloudT,vec2(vUv.x*97.0+0.3,vUv.y*49.0)).r;float a=smoothstep(0.16,0.72,c1*(0.4+0.9*c2+0.5*c3));float d=max(dot(normalize(vN),sunDir),0.0);gl_FragColor=vec4(vec3(0.55+0.45*d),a*0.9);}' }));
 stCloud.renderOrder = -10; stGlobe.add(stCloud);
-function stStep(dt) { intStep(dt); stTiles(); $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
+function stStep(dt) { intStep(dt); stTiles(); if (stMan && !reduced) { const t = performance.now() / 1000; stMan.position.copy(stMan.userData.at).add(V(Math.sin(t * .31) * .012, Math.sin(t * .23) * .02, Math.cos(t * .27) * .012)); stMan.rotation.z = Math.sin(t * .19) * .12; } $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
 // zavaděč modelů glTF a rozbalovač geometrie (meshopt) z jsdelivr, jednou pro oba modely
 let stLib = null;
@@ -97,8 +97,21 @@ function stLoad() {
       const o = Object.assign({ obj: at, note: '', inside: INT_WP[id] ? id : null }, c); STN.cards[id] = o; // do modulů, které má i model vnitřku, jde z karty vstoupit
       label(short, at, .12, () => L.id === 'stanice' && (big || camera.position.distanceTo(controls.target) < 11), () => cardAt(o, 5), 'tag').solo = true; // zdálky by se jmenovky modulů slily do sloupce
     }
-    STN.state = 2;
+    STN.state = 2; stAstro();
   }, () => { STN.state = -1; }).then(() => { stEarthHi(); stMsg(); if (L.id === 'stanice' && !info) { card(baseCard()); acts(); } });
+}
+// Astronaut na výstupu u přechodové komory Quest, ve skutečné velikosti vůči stanici (model skafandru EMU od NASA). Lehce se pohupuje, ať je scéna živější.
+const ST_ASTRO = { name: 'Astronaut na výstupu', txt: 'Astronaut ve skafandru při práci venku na stanici. Ven a zpátky se chodí přechodovou komorou Quest, ve které se skafandry také připravují a opravují.',
+  note: 'Model skafandru vytvořila NASA. Astronaut je v modelu ve správné velikosti vůči stanici, která je dlouhá asi 109 metrů.', facts: [] };
+let stMan = null;
+function stAstro() {
+  const quest = STN.parts[12]; if (!quest || stMan) return;
+  stGltf('tex/astronaut.glb').then(g => {
+    const b = new THREE.Box3().setFromObject(quest), c = b.getCenter(V()), out = c.clone().setY(0).normalize(), h = new THREE.Group();
+    g.scene.scale.setScalar(ST_SIZE / 109); g.scene.rotation.y = Math.PI; // model je v metrech a dívá se směrem −Z
+    h.add(g.scene); h.position.copy(c).addScaledVector(out, b.getSize(V()).length() * .32).add(V(0, .12, 0)); h.lookAt(c); gI.add(h); stMan = h; h.userData.at = h.position.clone();
+    ST_ASTRO.obj = h; ST_ASTRO.inside = 'quest'; label('Astronaut', h, .12, () => L.id === 'stanice', () => cardAt(ST_ASTRO, 1.1), 'tag');
+  }, () => {});
 }
 // základní karta kapitoly: údaje o celé stanici a seznam částí, na které jde přiletět
 function stCard() {

@@ -586,3 +586,4 @@ body.tour[data-view="mesic"] #sunHint{opacity:1}
 #tour.task #tourNext{width:auto;border-radius:4px;padding:0 12px;font-size:14px;font-weight:600}#tour.task #tourNext::after{content:" Přeskočit úkol"}
 @media (max-width:700px){#kdePrev,#kdeNext{min-width:40px;min-height:44px}#kdeNow{min-height:44px}#q{font-size:16px;min-height:44px}button.lbl.home{padding:11px 12px}}
 body.tour.ukol #vyAlt{display:flex}
+@media (min-width:701px){body[data-view="stanice"] #tileCredit,body[data-view="uvnitr"] #tileCredit{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
