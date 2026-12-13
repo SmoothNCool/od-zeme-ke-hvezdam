@@ -47,10 +47,15 @@ function stTiles() {
     m.material.map = tileLoader.load(IMG_URL(z, x, y), t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.visible = true; stEarthMat.uniforms.clouds.value = 0; }, undefined, () => {}); // mraky kreslí zvlášť vrstva nad dlaždicemi
   }
 }
-// Oblačnost nad dlaždicemi: průhledná vrstva ze stejného snímku mraků jako jinde na webu, zdrobněná hustší kopií téhož vzoru. Je ilustrační, ne dnešní počasí.
+// Oblačnost nad dlaždicemi: kde mraky jsou, určuje (rozmazaně) stejný snímek oblačnosti jako jinde na webu, jejich tvar ale počítá šum přímo
+// ve stínovači, takže zůstávají hladké při jakémkoli přiblížení (zvětšený snímek byl zblízka hranatý). Je ilustrační, ne dnešní počasí.
 const stCloud = new THREE.Mesh(new THREE.SphereGeometry(ST_ER * 1.0012, 192, 128), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { cloudT: { value: cloudT }, sunDir: { value: ST_SUN } },
-  vertexShader: 'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader: 'uniform sampler2D cloudT;uniform vec3 sunDir;varying vec2 vUv;varying vec3 vN;void main(){float c1=texture2D(cloudT,vUv).r;float c2=texture2D(cloudT,vec2(vUv.x*24.0,vUv.y*12.0)).r;float c3=texture2D(cloudT,vec2(vUv.x*97.0+0.3,vUv.y*49.0)).r;float a=smoothstep(0.16,0.72,c1*(0.4+0.9*c2+0.5*c3));float d=max(dot(normalize(vN),sunDir),0.0);gl_FragColor=vec4(vec3(0.55+0.45*d),a*0.9);}' }));
+  vertexShader: 'varying vec2 vUv;varying vec3 vN;varying vec3 vL;varying vec3 vW;void main(){vUv=uv;vL=normalize(position);vW=(modelMatrix*vec4(position,1.0)).xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader: 'precision highp float;uniform sampler2D cloudT;uniform vec3 sunDir;varying vec2 vUv;varying vec3 vN;varying vec3 vL;varying vec3 vW;'
+    + 'float h(vec3 p){p=fract(p*0.3183099+vec3(0.1,0.2,0.3));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}'
+    + 'float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}'
+    + 'void main(){vec3 p=normalize(vL);float c=texture2D(cloudT,vUv).r;float f=0.0,a=0.5,s=38.0;float g=clamp(dot(normalize(vN),normalize(cameraPosition-vW))*3.0,0.0,1.0);for(int i=0;i<7;i++){f+=a*n(p*s)*(i<4?1.0:g);s*=2.07;a*=0.5;}'
+    + 'float al=smoothstep(0.40,0.66,f*(0.5+1.0*c));float d=max(dot(normalize(vN),sunDir),0.0);gl_FragColor=vec4(vec3(0.6+0.4*d)*(0.86+0.14*f),al*0.92);}' }));
 stCloud.renderOrder = -10; stGlobe.add(stCloud);
 function stStep(dt) { intStep(dt); stTiles(); if (stMan && !reduced) { const t = performance.now() / 1000; stMan.position.copy(stMan.userData.at).add(V(Math.sin(t * .31) * .012, Math.sin(t * .23) * .02, Math.cos(t * .27) * .012)); stMan.rotation.z = Math.sin(t * .19) * .12; } $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
