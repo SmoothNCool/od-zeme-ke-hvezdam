@@ -48,6 +48,10 @@ const hex = c => '#' + c.toString(16).padStart(6, '0');
 let rowX = 2;
 // oběžné doby měsíců ve dnech (záporná = obíhá pozpátku)
 const MOON_DAYS = { 'Měsíc': 27.3, Phobos: .32, Deimos: 1.26, Io: 1.77, Europa: 3.55, Ganymed: 7.15, Callisto: 16.7, Titan: 15.9, Titania: 8.7, Triton: -5.88, Charon: 6.39 };
+// Textury planet (1,6 MB) úvod ani pohledy na Zemi nepotřebují: stáhnou se až při vstupu do Sluneční soustavy, nejpozději chvíli po načtení stránky.
+const PLANET_TEX = [];
+function planetTex() { for (const [m, t] of PLANET_TEX.splice(0)) { m.map = tex(t); m.color.set(0xffffff); m.needsUpdate = true; } }
+setTimeout(planetTex, 12000);
 const planets = [
   { name: 'Merkur', t: 'mercury.jpg', r: .35, R: 6, T: 88, tilt: 0, real: .38, lm: 3.2, dat: 'k Merkuru', moons: [], txt: 'Nejmenší planeta a nejblíž u Slunce. Rok tam trvá jen 88 dní.', note: 'Nemá žádný měsíc.' },
   { name: 'Venuše', t: 'venus_atmosphere.jpg', r: .6, R: 8.5, T: 225, tilt: 3, real: .95, lm: 6, dat: 'k Venuši', moons: [], txt: 'Nejteplejší planeta, je tam tepleji než v troubě. Celá je schovaná v hustých mracích.', note: 'Nemá žádný měsíc.' },
@@ -60,7 +64,7 @@ const planets = [
   { name: 'Pluto', dwarf: true, color: 0xcdb69c, r: .25, R: 43, T: 90560, tilt: 120, real: .19, lm: 328, dat: 'k Plutu', moons: [['Charon', 0xa9a39c]], txt: 'Pluto není planeta, je to trpasličí planeta. Je menší než náš Měsíc a neobíhá v jedné rovině s planetami, jeho dráha je šišatá a nakloněná. Mezi planety se počítalo do roku 2006.', note: 'Má pět měsíců, největší je Charon. Světlé srdce na povrchu je kreslené podle fotek sondy New Horizons.' },
 ].map((p, i) => {
   const holder = new THREE.Group(), tg = new THREE.Group(); tg.rotation.z = rad(p.tilt); holder.add(tg);
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(p.r, 48, 32), new THREE.MeshLambertMaterial({ map: p.t ? tex(p.t) : BODY_TEX[p.name]() })); tg.add(mesh);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(p.r, 48, 32), new THREE.MeshLambertMaterial(p.t ? { color: 0x8a8a8a } : { map: BODY_TEX[p.name]() })); tg.add(mesh); if (p.t) PLANET_TEX.push([mesh.material, p.t]);
   const ringed = p.name === 'Saturn';
   if (ringed) {
     const g = new THREE.RingGeometry(p.r*1.25, p.r*2.3, 96), pos = g.attributes.position, uv = g.attributes.uv, v = V();

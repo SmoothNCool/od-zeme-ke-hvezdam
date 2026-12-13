@@ -162,7 +162,7 @@ function endModes() {
 function setLevel(i, keepCam) {
   endModes(); L = LV[i]; syncKap();
   if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
-  [gE, gY, gC, gM, gO, gS, gG, gU, gI, gJ].forEach(g => g.visible = g === L.group); stEnter(); document.body.dataset.view = L.id;
+  [gE, gY, gC, gM, gO, gS, gG, gU, gI, gJ].forEach(g => g.visible = g === L.group); stEnter(); if (L.group === gS) planetTex(); document.body.dataset.view = L.id;
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
   sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';
   const flat = L.id === 'rez'; controls.enableRotate = !flat && !(L.id === 'mapa' && tiltOn); controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; // plochý řez se neotáčí, tažením se posouvá

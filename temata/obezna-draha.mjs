@@ -1,21 +1,35 @@
 // Příběh kapitoly Vesmírná stanice (slug článku zůstal obezna-draha kvůli adrese). Krok = { view, text, run, keep }.
 export default {
-  slug: 'obezna-draha', published: '2026-11-29', updated: '2026-12-12', ico: '🛰️', group: 'Vesmírná stanice', kap: 5, thumb: 1, title: 'Mezinárodní vesmírná stanice: jak se žije na oběžné dráze',
+  slug: 'obezna-draha', published: '2026-11-29', updated: '2026-12-13', ico: '🛰️', group: 'Vesmírná stanice', kap: 5, thumb: 1, title: 'Mezinárodní vesmírná stanice: jak se žije na oběžné dráze',
   perex: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Letí rychlostí 28 000 km/h a Zemi obletí zhruba za 90 minut. Lidé na ní žijí bez přestávky od listopadu 2000.',
   sections: [
     { h: 'Jak vysoko a jak rychle stanice letí', p: [
       'Mezinárodní vesmírná stanice (ISS) obíhá ve výšce asi 400 km. Letí rychlostí 28 000 km/h, takže Zemi obletí přibližně jednou za 90 minut, šestnáctkrát za den. Posádka tak vidí 16 východů a 16 západů Slunce denně.',
       'Stanice měří od konce ke konci 109 metrů, zhruba jako fotbalové hřiště.' ] },
-    { h: 'Jak vysoko létají družice', p: [
-      'Většina družic obíhá na nízkých drahách, do 2 000 km nad zemí. Patří sem i vesmírná stanice.',
-      'Navigační družice létají mnohem výš. Družice systému GPS obíhají ve výšce asi 20 200 km a Zemi obletí dvakrát za den. Evropské družice Galileo jsou ve výšce 23 222 km.',
-      'Ve výšce 35 786 km nad rovníkem oběhne družice Zemi přesně za dobu, za kterou se Země jednou otočí. Ze Země proto vypadá, že visí pořád nad stejným místem. Téhle dráze se říká geostacionární a využívají ji třeba družice, které sledují počasí. Měsíc je víc než desetkrát dál.' ] },
     { h: 'Proč se na stanici všechno vznáší', p: [
       'Není to tím, že by tam nebyla gravitace. Ve výšce stanice má gravitace stále asi 90 % síly, jakou má na povrchu Země.',
       'Stanice i posádka ale neustále padají kolem Země. Letí tak rychle, že Zemi pořád míjejí. Při volném pádu nic netlačí lidi ani věci k podlaze, a tak se vznášejí.' ] },
     { h: 'Jak posádka na stanici bydlí', p: [
       'Na stanici žije obvykle sedm lidí, při střídání posádek i víc. Obytný prostor má 388 metrů krychlových. Je v něm sedm kajut na spaní (stav 2021), toalety, tělocvična a vyhlídkové okno s výhledem do všech stran. Ke stanici může být připojeno až osm kosmických lodí najednou. Loď k ní po startu ze Země doletí nejrychleji asi za čtyři hodiny.',
       'Astronauti cvičí aspoň dvě hodiny denně. Voda se na stanici čistí a používá znovu, takže se jí ze Země musí vozit o 65 % méně. Elektřinu vyrábí osm hlavních slunečních panelů s výkonem 75 až 90 kilowattů. Stanici provozuje pět kosmických agentur z 15 zemí.' ] },
+    // následující tři oddíly jsou složené z ověřených karet v data/stanice.js (testy/snimky/stanice-overeno.json a interier-overeno.json); při změně karet upravit i tady
+    { h: 'Z čeho se stanice skládá', p: [
+      'Zarja. První část stanice, která se dostala do vesmíru. Odstartovala 20. listopadu 1998 na ruské raketě Proton. Šestnáct dní létala kolem Země sama, než k ní raketoplán Endeavour přivezl modul Unity.',
+      'Unity. Spojovací uzel a druhý modul stanice. V prosinci 1998 ho přivezl raketoplán Endeavour a posádka ho spojila se Zarjou. Nabízí místo k životu a práci a vedou tudy rozvody stanice.',
+      'Zvezda. Ruský servisní modul, díky kterému mohli na stanici začít bydlet první lidé. Jsou v něm obytné prostory, systémy pro podporu života, rozvod elektřiny, řízení letu a motory. Kotví u něj lodě Sojuz a Progress.',
+      'Laboratoř Destiny. Americká laboratoř a hlavní místo pro americké pokusy na stanici. Byla čtvrtým modulem a první laboratoří, která ke stanici přibyla. Vejde se do ní 24 skříní s přístroji, z toho 13 je vědeckých.',
+      'Harmony. Spojovací uzel, na který navazují tři laboratoře: americká Destiny, evropský Columbus a japonská Kibó. Vyrobili ho v Evropě pro NASA. Má také porty, u kterých kotví lodě s posádkou.',
+      'Laboratoř Columbus. Evropská laboratoř a největší příspěvek Evropské kosmické agentury ke stanici. Uvnitř je místo na deset skříní s přístroji. Další pokusy jsou připevněné zvenku, přímo ve vesmírném vakuu.',
+      'Laboratoř Kibó. Japonská laboratoř. Skládá se z hlavního přetlakového modulu, skladu, venkovní plošiny pro pokusy ve volném vesmíru a vlastní robotické ruky. Podle japonské agentury JAXA je její hlavní modul největším přetlakovým modulem stanice.',
+      'Robotická ruka Canadarm2. Kanadská robotická ruka dlouhá asi 17 metrů. Pomáhala stanici stavět a dnes ji udržuje. Přenáší zásoby, přístroje i astronauty a chytá přilétající nákladní lodě. Ovládat ji může posádka i řídicí střediska na Zemi.' ] },
+    { h: 'Jak se na stanici jí, spí a cvičí', p: [
+      'Jídlo je na stanici v balíčcích. Astronauti ho ohřejí v ohřívači nebo do sušeného jídla napustí vodu z výdejníku. Jí se přímo z obalu a pije se brčkem. Každý balíček má suchý zip, aby šel přichytit a neodplul.',
+      'V Harmony jsou čtyři kajuty. Každá je velká asi jako telefonní budka. Astronaut v ní spí ve spacím pytli a má tu soukromí, tmu a klid. Spí se blízko větrání, aby se u hlavy nedržel vydechnutý oxid uhličitý.',
+      'Na pásu v Tranquility se běhá v postroji. Postroj je spojený s pásem a tlačí astronauta dolů přes ramena a boky. Na začátku mise tlačí silou 60 % jeho váhy, postupně až 85 %. Cvičení brání tomu, aby ve stavu beztíže slábly svaly a kosti.',
+      'Ve stavu beztíže nic nespadne dolů. Vesmírný záchod proto všechno odsává proudem vzduchu. Na čurání je trychtýř s hadicí, na velkou potřebu sedátko. Z moči se pak získává voda, která se čistí a používá znovu.' ] },
+    { h: 'Kupole: okno na Zemi', p: [
+      'Kupole má sedm oken. Šest je po stranách a jedno uprostřed míří přímo dolů k Zemi. Posádka odtud fotí Zemi a sleduje přílety lodí i výstupy do vesmíru. Je tu také pracoviště pro ovládání robotické ruky Canadarm2.',
+      'Vyhlídka se sedmi okny, šesti po stranách a jedním uprostřed. Posádka odtud pozoruje Zemi, vesmír i přilétající lodě. Každé okno má okenici, která ho chrání před drobnými meteoroidy a kosmickým smetím.' ] },
   ],
   steps: [
     { view: 'stanice', text: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Tohle je její model od NASA, Země pod ní ubíhá skutečnou rychlostí.' },
@@ -27,7 +41,7 @@ export default {
     { view: 'uvnitr', text: 'Teď se podíváme dovnitř. Jsi v laboratoři Destiny. Tažením se rozhlédni, šipky vedou do sousedních modulů.' },
     { view: 'uvnitr', keep: true, run: a => a.face('unity'), task: a => a.inside('kupole'), text: 'Poslední úkol: doleť do kupole. Ťukej na šipky: nejdřív Unity, pak Tranquility a Kupole.', done: 'Jsi v kupoli. Jejími okny je vidět Země, nad kterou stanice letí.' },
   ],
-  facts: [['Výška', 'asi 400 km'], ['Rychlost', '28 000 km/h'], ['Jeden oblet Země', 'asi 90 minut'], ['Obletů za den', '16'], ['Délka', '109 m'], ['Trvale obydlená', 'od listopadu 2000'], ['Navigační družice GPS', 'asi 20 200 km'], ['Geostacionární dráha', '35 786 km']],
+  facts: [['Výška', 'asi 400 km'], ['Rychlost', '28 000 km/h'], ['Jeden oblet Země', 'asi 90 minut'], ['Obletů za den', '16'], ['Délka', '109 m'], ['Trvale obydlená', 'od listopadu 2000']],
   sources: [
     ['Sts 88 (NASA)', 'https://www.nasa.gov/mission/sts-88/'],
     ['Dinner is served (NASA)', 'https://www.nasa.gov/image-article/dinner-is-served/'],
