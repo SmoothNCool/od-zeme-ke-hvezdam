@@ -1,6 +1,6 @@
 // Příběh kapitoly 4, Nad hlavou. Krok = { view, text, run, keep }.
 export default {
-  slug: 'nad-hlavou', published: '2026-12-03', updated: '2026-12-11', ico: '🎈', group: 'Atmosféra', kap: 4, thumb: 0, title: 'Atmosféra: výtahem od země až na hranici vesmíru',
+  slug: 'nad-hlavou', published: '2026-12-03', updated: '2026-12-13', ico: '🎈', group: 'Atmosféra', kap: 4, thumb: 0, title: 'Atmosféra: výtahem od země až na hranici vesmíru',
   perex: 'Cestou nahoru potkáme ptáky, mraky, vrchol Mount Everestu, dopravní letadla i meteorologické balóny. Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír, a nad ní svítí polární záře.',
   sections: [
     { h: 'Kde létají ptáci, plují mraky a končí hory', p: [
@@ -23,7 +23,7 @@ export default {
     { view: 'rez', run: a => a.lift('u4'), text: 'Tady létají dopravní letadla. Řídký vzduch jim klade menší odpor a většina počasí zůstává pod nimi.' },
     { view: 'rez', run: a => a.lift('u6'), text: 'Meteorologický balón se cestou nahoru roztahuje. Ve výšce i přes 35 km praskne a sonda se snese na padáčku.' },
     { view: 'rez', run: a => a.lift('u7'), text: 'Odsud v roce 2012 vyskočil Felix Baumgartner. Při pádu dosáhl rychlosti 1 357,6 km/h.' },
-    { view: 'rez', run: a => a.lift('u9'), text: 'Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír. Je to dohoda, ne ostrá čára.' },
+    { view: 'rez', run: a => a.lift('u7'), task: a => a.liftAt('u9'), text: 'Teď ty: vyjeď výtahem až na hranici vesmíru. Jede se kolečkem myši, šipkami nebo tahem prstu.', done: 'Jsi 100 km vysoko. Tady leží Kármánova hranice, od které se počítá vesmír. Je to dohoda, ne ostrá čára.' },
     { view: 'rez', run: a => a.lift('u10'), text: 'Polární záře svítí obvykle 80 až 500 km nad zemí. Asi ve 400 km obíhá Mezinárodní vesmírná stanice.' },
   ],
   facts: [['Ptačí rekord', 'sup Rüppellův, 11 300 m'], ['Mount Everest', '8 848,86 m, tlak asi třetinový'], ['Dopravní letadla', 'asi 10 až 12 km, venku asi −56 °C'], ['Meteorologický balón', 'i přes 35 km'], ['Nejvyšší seskok', 'Alan Eustace 2014, 41 422 m'], ['Hranice vesmíru', '100 km, Kármánova hranice'], ['Polární záře', 'obvykle 80 až 500 km']],
