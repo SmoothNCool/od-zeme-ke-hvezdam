@@ -57,7 +57,10 @@ const stCloud = new THREE.Mesh(new THREE.SphereGeometry(ST_ER * 1.0012, 192, 128
     + 'void main(){vec3 p=normalize(vL);float c=texture2D(cloudT,vUv).r;float f=0.0,a=0.5,s=38.0;float g=clamp(dot(normalize(vN),normalize(cameraPosition-vW))*3.0,0.0,1.0);for(int i=0;i<7;i++){f+=a*n(p*s)*(i<4?1.0:g);s*=2.07;a*=0.5;}'
     + 'float al=smoothstep(0.40,0.66,f*(0.5+1.0*c));float d=max(dot(normalize(vN),sunDir),0.0);gl_FragColor=vec4(vec3(0.6+0.4*d)*(0.86+0.14*f),al*0.92);}' }));
 stCloud.renderOrder = -10; stGlobe.add(stCloud);
-function stStep(dt) { intStep(dt); stTiles(); if (stMan && !reduced) { const t = performance.now() / 1000; stMan.position.copy(stMan.userData.at).add(V(Math.sin(t * .31) * .012, Math.sin(t * .23) * .02, Math.cos(t * .27) * .012)); stMan.rotation.z = Math.sin(t * .19) * .12; } $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
+function stStep(dt) { intStep(dt); stTiles();
+  // Model vnitřku nemá vnější plášť, mezi panely jsou škvíry. Aby jimi neprosvítala Země a hvězdy, je okolí stanice zevnitř vidět jen z kupole (a při odletu z ní).
+  if (L.id === 'uvnitr') { if (INT.at === 'kupole') INT.out = true; else if (!intFly) INT.out = false; sky.visible = INT.out; }
+  stSpace.visible = L.id !== 'uvnitr' || INT.out; if (stMan && !reduced) { const t = performance.now() / 1000; stMan.position.copy(stMan.userData.at).add(V(Math.sin(t * .31) * .012, Math.sin(t * .23) * .02, Math.cos(t * .27) * .012)); stMan.rotation.z = Math.sin(t * .19) * .12; } $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
 // zavaděč modelů glTF a rozbalovač geometrie (meshopt) z jsdelivr, jednou pro oba modely
 let stLib = null;
