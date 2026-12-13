@@ -75,7 +75,7 @@ const SUBS = {
   galaxie: [['Mléčná dráha', () => { info = null; card(L); $('#back').hidden = true; }], ['Exoplanety', showExo]],
 };
 function subMenu() {
-  const sub = $('#sub'), k = KAP[kapI], many = k.views.length > 1, list = k.subs !== false && SUBS[L.id];
+  const sub = $('#sub'), k = KAP[kapI], many = k.views.length > 1 || k.slug === 'pocasi', list = k.subs !== false && SUBS[L.id];
   sub.querySelectorAll('.dyn').forEach(b => b.remove());
   sub.querySelectorAll('button').forEach(b => b.hidden = +b.dataset.kap !== kapI);
   if (list) list.forEach(([t, fn], k) => {

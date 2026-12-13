@@ -226,7 +226,7 @@ function drawMapLabels(placed, on) {
       const x = (wp.x + 1) / 2 * W, y = (1 - wp.y) / 2 * H;
       if (x < -40 || x > W + 40 || y < 0 || y > H + 30) continue;
       if (!m.el) { // prvek vzniká až teď
-        m.el = document.createElement(m.click ? 'button' : 'span'); m.el.className = 'lbl ' + m.cls; m.el.textContent = m.text; if (m.click) m.el.onclick = m.click;
+        m.el = document.createElement(m.click ? 'button' : 'span'); m.el.className = 'lbl ' + m.cls; m.el.textContent = m.text; if (m.click) m.el.onclick = () => mapClick(m);
         $('#labels').append(m.el); m.w = m.el.offsetWidth; m.el.hidden = true;
       }
       // místo (město, hora, sopka) má jméno vpravo od své tečky, oblast (stát, moře) má jméno na středu; obojí přesně na povrchu, aby při otáčení neplavalo

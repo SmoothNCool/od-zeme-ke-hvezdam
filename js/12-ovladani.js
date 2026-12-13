@@ -4,6 +4,7 @@
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
   { slug: 'domov', kw: 'mapa světa, den a noc, roční období', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa', 'Roční období'] }, // zeměkoule se dnem a nocí zůstává jako pohled pro průvodce, záložku nemá: den a noc je vrstva mapy
+  { slug: 'pocasi', kw: 'počasí právě teď, vítr a tlak, předpověď, podnebné pásy', about: 'Skutečné počasí na celé Zemi právě teď: teplota, vítr, tlak, srážky a snímek z družice. K tomu podnebí, tedy dlouhodobé průměry, a klimadiagram pro každé místo.', name: 'Počasí a podnebí', short: 'Počasí', far: 'Prvních 12 km nad zemí, kde se odehrává počasí', views: ['mapa'], card: () => wxCard() }, /* sdílí pohled mapa s kapitolou Země; režimy Počasí dnes a Podnebí řídí 12-pocasi.js */
   { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
@@ -33,7 +34,7 @@ function arrive() {
   }, 150);
 }
 // adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
-const kapHash = () => '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
+const kapHash = () => wxOn() && wx.mode === 'klima' ? '#podnebi' : '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 let kapAt = 0; const kapStep = d => { if (performance.now() - kapAt < 600) return; kapAt = performance.now(); goKap(kapI + d); }; // dvojí ťuknutí nesmí přeskočit kapitolu
 $('#kdePrev').onclick = () => kapStep(-1); $('#kdeNext').onclick = () => kapStep(1); $('#kdeNow').onclick = () => $('#find').hidden ? openFind() : closeFind();
 KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i)); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola
@@ -272,7 +273,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (e.pointerType === 'touch') for (const el of document.querySelectorAll('#labels button.lbl:not([hidden])')) { const r = el.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return el.click(); }
   ray.setFromCamera({ x: e.clientX / W * 2 - 1, y: 1 - e.clientY / H * 2 }, camera);
   if (L.id === 'mapa') { // ťuknutí na stát
-    const hit = ray.intersectObject(globe)[0], i = hit ? countryAt(hit.uv.x * 360 - 180, hit.uv.y * 180 - 90) : -1;
+    const hit = ray.intersectObject(globe)[0]; if (wxOn()) { if (hit) wxTap(hit.uv.y * 180 - 90, hit.uv.x * 360 - 180); return; } /* v kapitole Počasí je ťuknutí dotaz na počasí v místě */
+    const i = hit ? countryAt(hit.uv.x * 360 - 180, hit.uv.y * 180 - 90) : -1;
     const q = hit && quakesOn && quakes && !quiz && quakeAt(latLon(hit.uv.y * 180 - 90, hit.uv.x * 360 - 180));
     if (quiz) { if (quiz.mode === 'najdi' && i >= 0) quizAnswer(i); } // v kvízu je ťuknutí odpověď
     else if (q) showQuake(q);

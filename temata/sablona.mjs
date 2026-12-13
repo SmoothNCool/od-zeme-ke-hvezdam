@@ -10,7 +10,10 @@ function hero(slug, title) {
 // rel = další stránky téže kapitoly [{ slug, title }]: čtenář i vyhledávač se z článku dostane k sousedním
 const datum = iso => { const [y, m, d] = iso.split('-').map(Number); return d + '. ' + m + '. ' + y; };
 export function clanek(t, rel = []) {
-  const sec = (t.sections || []).map(s => `<h2>${esc(s.h)}</h2>` + s.p.map(p => `<p>${esc(p)}</p>`).join('')).join('');
+  // graf za oddílem: vodorovné sloupce jako tabulka, text se nezapéká do obrázku; rows = [[popisek, hodnota]]
+  const cz = v => String(v.toFixed(2)).replace('-', '−').replace('.', ','), ch = t.chart, lo = ch ? Math.min(0, ...ch.rows.map(r => r[1])) : 0, span = ch ? Math.max(...ch.rows.map(r => r[1])) - lo : 1;
+  const chart = ch ? `<figure class="sloupce"><table><caption>${esc(ch.caption)}</caption>` + ch.rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td><i class="${v < 0 ? 'm' : ''}" style="margin-left:${((Math.min(v, 0) - lo) / span * 100).toFixed(1)}%;width:${(Math.abs(v) / span * 100).toFixed(1)}%"></i></td><td>${cz(v)} °C</td></tr>`).join('') + '</table></figure>' : '';
+  const sec = (t.sections || []).map((s, i) => `<h2>${esc(s.h)}</h2>` + s.p.map(p => `<p>${esc(p)}</p>`).join('') + (ch && ch.after === i ? chart : '')).join('');
   const steps = `<h2>${esc(t.stepsTitle || 'Co uvidíš v průvodci')}</h2><ol>` + t.steps.map((s, i) => `<li>${esc(s.text)} <button class="jdi" data-krok="${i}">ukázat v modelu ▸</button></li>`).join('') + '</ol>';
   const facts = t.facts && t.facts.length ? `<h2>${esc(t.factsTitle || 'Fakta')}</h2><dl>` + t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>' : '';
   const src = t.sources && t.sources.length ? '<h2>Zdroje</h2><ul class="src">' + t.sources.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('') + '</ul>' : '';

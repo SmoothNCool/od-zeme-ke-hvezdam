@@ -22,6 +22,7 @@ if (KAP[kapI].enter && location.hash === '#' + KAP[kapI].slug) setTimeout(KAP[ka
 // adresa drží kapitolu nebo pohled, takže jde poslat odkaz třeba rovnou na oblohu
 addEventListener('hashchange', () => {
   if (location.hash === '#okraj-soustavy') { history.replaceState(null, '', '#slunce-a-planety'); goKap(KAP.findIndex(k => k.slug === 'slunce-a-planety'), false); const w = setInterval(() => { if (!tr) { clearInterval(w); setEdge(true); } }, 200); return; } // stará adresa zrušené kapitoly
+  if (location.hash === '#podnebi' || location.hash === '#pocasi') { const klima = location.hash === '#podnebi'; if (!wxOn()) goKap(KAP.findIndex(k => k.slug === 'pocasi'), false); wxMode(klima ? 'klima' : 'dnes', false); return; }
   const h = location.hash.slice(1), k = KAP.findIndex(k => k.slug === h), i = LV.findIndex(l => l.id === h);
   if (k >= 0) { if (k !== kapI || L.id !== KAP[k].views[0]) goKap(k, false); } else if (i >= 0 && LV[i] !== L) go(i); else if (!h && !document.body.dataset.tema) openIntro(false);
 });
@@ -45,6 +46,9 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   date: (m, d) => { tourStop = true; simMs = Date.UTC(new Date(simMs).getUTCFullYear(), m, d, 11); playing = false; syncPlay(); },
   // natočí mapu na místo (zeměpisná šířka, délka, odstup)
   look: (lat, lon, d) => mapFly(lat, lon, d),
+  /* kapitola Počasí a podnebí: režim (dnes, klima), plošná vrstva, vítr a tlak; úkoly: otevřená karta místa nebo tlakového útvaru */
+  wx: (mode, fill, vitr, tlak) => { TEMA_API.kap('pocasi'); wxSync(); wxShow(mode, fill, vitr, tlak); },
+  wxPlace: () => !!(info && info.wxAt && info.facts.length), wxCard: name => !!info && info.name === name,
   // přiletí k Měsíci ze strany, kterou osvětluje Slunce (Slunce svítí ze směru +X)
   moon: () => { tourTap('Měsíc'); const t = tour; setTimeout(() => { if (tour !== t || focus !== MOON_F) return; const m = moon.getWorldPosition(V()); flyTo = null; camera.position.copy(m).add(V(1, .3, .45).setLength(camera.position.distanceTo(m))); }, 1600); },
   // zastaví čas a plynule doveze Měsíc po dráze do dané fáze (0 = nov, π = úplněk)

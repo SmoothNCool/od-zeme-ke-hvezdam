@@ -41,6 +41,7 @@ function cardExtras(o) {
   $('#chipsB').classList.toggle('tiles', !!o.tiles); if (o.tiles) { $('#chips').hidden = false; $('#chipsT').textContent = o.chipsTitle || ''; }
   $('#chipsB').replaceChildren(...(o.tiles ? o.tiles.map(([ico, t, sub, fn]) => { const b = document.createElement('button'), i = document.createElement('span'), n = document.createElement('b'), s = document.createElement('small'); b.className = 'tile'; i.textContent = ico; n.textContent = t; s.textContent = sub; b.append(i, n, s); b.onclick = fn; return b; }) : ch.map(([t, fn]) => pill(t, fn))));
   $('#flag').classList.toggle('big', !!o.bigFlag);
+  $('#graf').hidden = !o.graf; $('#grafT').textContent = o.grafT || ''; $('#grafB').replaceChildren(...(o.graf ? [o.graf] : [])); // graf nebo řada dnů ke kartě (počasí a podnebí)
   $('#pic').hidden = $('#wiki').hidden = true; const tok = ++wikiTok;
   if (o.wiki) wikiGet(o.wiki).then(w => {
     if (tok !== wikiTok || !w) return; // mezitím se otevřela jiná karta
@@ -179,7 +180,7 @@ function pickHit(m) {
   goThen(lv('mapa'), () => { // jmenovka mapy: otevřít kartu a doletět tam
     quiz = null; if (m.mode === 'hory' && mapMode !== 'priroda') pickMode('priroda'); // hory jsou nejlíp vidět na přírodní mapě
     if (m.mode && !lay[m.mode]) { lay[m.mode] = 1; layPanel(); }
-    m.click(); acts(); mapFly(m.lat, m.lon, THREE.MathUtils.clamp(m.maxD * .8, 1.12, 3));
+    mapClick(m); acts(); mapFly(m.lat, m.lon, THREE.MathUtils.clamp(m.maxD * .8, 1.12, 3));
   });
 }
 // jedno pole nahoře je hledání i obsah: prázdné ukáže přehled (13-nabidka.js), při psaní výsledky ze všeho najednou

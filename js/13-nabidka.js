@@ -1,4 +1,4 @@
-// Přehled pod polem nahoře: co je právě ted, deset kapitol (u každé hesla, co v ní je; ťuknutí ukáže detail: co je v modelu a články) a otázky. Je to zároveň úvodní stránka.
+// Přehled pod polem nahoře: co je právě ted, kapitoly výpravy (u každé hesla, co v ní je; ťuknutí ukáže detail: co je v modelu a články) a otázky. Je to zároveň úvodní stránka.
 // Kreslí se při každém otevření, ať sedí „jsi tady“ a navštívené. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 const OTAZKY = [['Proč Měsíc při zatmění zčervená?', 'zatmeni-mesice'], ['Jak najdu Polárku?', 'polarka'], ['Proč je v létě teplo a v zimě zima?', 'rocni-obdobi'], ['Odkud se berou padající hvězdy?', 'meteoricke-roje'],
   ['Jak vznikl vesmír?', 'pocatek'], ['Jak velké jsou planety doopravdy?', 'skutecne-velikosti'], ['Jak se žije na vesmírné stanici?', 'obezna-draha']];
@@ -12,6 +12,7 @@ function kapSubs(i) {
   const k = KAP[i], v = k.views[0], sub = t => () => { const b = [...document.querySelectorAll('#sub button')].find(b => !b.hidden && b.textContent === t); if (b) b.click(); } /* jen záložky a položky téhle kapitoly, stejné jméno může mít i jiná */, dir = { 'pod-povrchem': 'dolu', 'nad-hlavou': 'nahoru' }[k.slug];
   const moon = fn => () => { go(LV.findIndex(l => l.id === 'mesic')); fn(); }; // Měsíc je druhý pohled kapitoly Kolem Země
   if (k.slug === 'obezna-draha') return [...ORBIT_CARD.chips.slice(0, 4), ['Měsíc', moon(() => {})], ['Zatmění Slunce', moon(() => eclipse('sun'))], ['Zatmění Měsíce', moon(() => eclipse('moon'))], ['Skutečná vzdálenost Měsíce', moon(toggleMoonFar)]];
+  if (k.slug === 'pocasi') return [['Teplota právě teď', () => wxShow('dnes', 'tep', 0, 0)], ['Vítr a tlak', () => wxShow('dnes', '', 1, 1)], ['Kde právě prší', () => wxShow('dnes', 'sraz', 0, 1)], ['Snímek z družice', () => wxShow('dnes', 'foto', 0, 0)], ['Průměrné teploty během roku', () => wxShow('klima', 'tep', 0)], ['Průměrné srážky', () => wxShow('klima', 'sraz', 0)], ['Podnebné pásy', () => wxShow('klima', 'pasy', 0)]];
   if (k.tabs) return k.tabs.map(t => [t, sub(t)]);
   if (dir) return (window.VYTAH ? VYTAH[dir] : []).slice(1).map((s, j) => [s.stop, () => { liftPrep(); liftGo(j + 1); }]);
   if (k.slug === 'pocatek') return ERA.map(e => [e[2], () => { eraRun = false; eraTo = e[0]; }]);
@@ -50,6 +51,6 @@ function drawPrehled() {
     b.onclick = e => { e.preventDefault(); kapOpen(grid, i); }; grid.append(b); // odkaz kvůli vyhledávačům a otevření v novém panelu, ťuknutí kapitolu rozbalí
   });
   ot.append(...OTAZKY.map(([t, slug]) => pill(t, menuGo(() => openTopic(slug)))));
-  $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Výprava v deseti kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);
+  $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Výprava v jedenácti kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);
   prehledOpen = -1; if (!intro || W > 700) kapOpen(grid, Math.max(0, now), true); // uvnitř kapitoly je rovnou rozbalená ta, ve které jsem; na širší obrazovce je detail vidět vždy
 }

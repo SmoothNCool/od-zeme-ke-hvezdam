@@ -121,7 +121,7 @@ function preset() {
 }
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
 const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
-const nextTab = () => { const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap && L.id !== 'mapa' ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
+const nextTab = () => { if (wxOn()) return wx.mode === 'dnes' ? $('#sub-wx-klima') : null; const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap && L.id !== 'mapa' ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
 function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + (o.name === KAP[kapI].name ? '' : ' · ' + KAP[kapI].name) + (inLift() ? ' · zastávka ' + (vy.i + 1) + ' z ' + liftStops().length : '') : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
   $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů
@@ -143,7 +143,8 @@ function acts() {
   if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Články tady', openFind));
   if (inEra() && !info) { if (era < .996) a.append(Object.assign(pill('Dál v čase ▶', eraNext), { id: 'eraDal', className: 'pill go' })); a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' })); }
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
-  if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
+  if (L.id === 'mapa' && wxOn()) { if (info) $('#legend').hidden = true; else { wxActs(a); a.append(...[...a.querySelectorAll('#pribeh,#dalsi')]); } } /* vrstvy počasí jsou hlavní ovládání kapitoly, proto jsou první; průvodce a další kapitola až za nimi */
+  else if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   const story = info ? null : ecl === 'sun' ? 'zatmeni-slunce' : ecl === 'moon' ? 'zatmeni-mesice' : sizes ? 'skutecne-velikosti' : inDist() ? 'skutecne-vzdalenosti' : L.id === 'rok' ? 'rocni-obdobi' : null; // režim má svou stránku; bod ve scéně by tu zdvojoval tlačítko režimu
@@ -160,7 +161,7 @@ function endModes() {
   unspot(); moonFar = false; cutReal = false; sizes = false; game = null; focus = null; zoomTo = 0; flyTo = null; recenter = false; info = null; controls.enablePan = true;
 }
 function setLevel(i, keepCam) {
-  endModes(); L = LV[i]; syncKap();
+  endModes(); L = LV[i]; syncKap(); wxSync();
   if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
   [gE, gY, gC, gM, gO, gS, gG, gU, gI, gJ].forEach(g => g.visible = g === L.group); stEnter(); if (L.group === gS) planetTex(); document.body.dataset.view = L.id;
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
@@ -169,9 +170,9 @@ function setLevel(i, keepCam) {
   camera.fov = look() ? (L.id === 'uvnitr' ? 75 : 65) : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = look() ? -.3 : 1; controls.enablePan = !look() && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
-  subMenu(); document.querySelectorAll('#sub button:not(.dyn)').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id));
+  subMenu(); document.querySelectorAll('#sub button:not(.dyn)').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id || b.id === 'sub-wx-' + wx.mode));
   $('#back').hidden = true; orbSync();
-  $('#speed').value = lay.rok && L.group === gE ? 6 : L.id === 'mapa' ? 0 : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
+  $('#speed').value = lay.rok && L.group === gE ? 6 : L.id === 'mapa' ? (wx.on && wx.mode === 'klima' ? 7 : 0) : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
   card(baseCard()); acts(); layPanel(); if (synth) synth.cancel();
 }
 const home0 = () => ({ pos: preset(), target: V() });

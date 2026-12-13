@@ -7,6 +7,7 @@ const LAY_VIEWS = {
   mapa: [['staty', 'Jména států'], ['mesta', 'Města'], ['regiony', 'Kraje a regiony'], ['reky', 'Řeky a jezera'], ['hory', 'Hory a pohoří'], ['more', 'Moře a ostrovy']],
   obloha: [['souhvezdi', 'Čáry souhvězdí'], ['jmenaS', 'Jména souhvězdí'], ['hvezdy', 'Jména hvězd']],
   soustava: [['drahy', 'Dráhy'], ['pas', 'Pás asteroidů']],
+  pocasi: [['staty', 'Jména států'], ['mesta', 'Města'], ['more', 'Moře a ostrovy'], ['hory', 'Hory a pohoří']], // kapitola Počasí a podnebí nad mapou: jen jmenovky, datové vrstvy má na kartě
 };
 function setLay(key, on) {
   lay[key] = on ? 1 : 0;
@@ -20,14 +21,14 @@ function applyLay() { // promítne stav vrstev do scény; mapa a jmenovky si lay
 }
 function layPanel() { // zaškrtávátka pro právě otevřený pohled; Popisky jsou ve všech
   const top = [];
-  if (L.id === 'mapa' && !quiz) { // podklad mapy jako přepínač nahoře, pod ním barvy států nebo 3D terén
+  if (L.id === 'mapa' && !quiz && !wx.on) { // podklad mapy jako přepínač nahoře, pod ním barvy států nebo 3D terén
     const seg2 = document.createElement('div'); seg2.className = 'seg';
     seg2.append(pill('Státy', () => pickMode('staty'), mapMode === 'staty'), pill('Příroda', () => pickMode('priroda'), mapMode === 'priroda'));
     top.push(seg2);
     if (mapMode === 'staty') top.push(themeSelect());
     else { const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = tiltOn; c.id = 'tilt3d'; c.onchange = () => set3d(c.checked); l.append(c, ' 3D terén'); top.push(l); if (tiltOn) { const r = document.createElement('div'); r.className = 'seg'; r.append(pill('↺ Otočit', () => turn3d(-1)), pill('Otočit ↻', () => turn3d(1))); top.push(r); } }
   }
-  $('#laysB').replaceChildren(...top, ...(LAY_VIEWS[L.id] || []).filter(([key]) => !(key === 'rok' && (L.id === 'mesic' || inOrb())) && !(key === 'iss' && L.id === 'mesic')).map(([key, name]) => { // roční období mají vlastní pohled, u drah družic a Měsíce jen matou
+  $('#laysB').replaceChildren(...top, ...(LAY_VIEWS[wx.on ? 'pocasi' : L.id] || []).filter(([key]) => !(key === 'rok' && (L.id === 'mesic' || inOrb())) && !(key === 'iss' && L.id === 'mesic')).map(([key, name]) => { // roční období mají vlastní pohled, u drah družic a Měsíce jen matou
     const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!lay[key]; c.dataset.lay = key;
     c.onchange = () => setLay(key, c.checked); l.append(c, ' ' + name); return l;
   }));
