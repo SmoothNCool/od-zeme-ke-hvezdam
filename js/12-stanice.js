@@ -21,30 +21,37 @@ const stAir = atmosphere(1, ST_SUN); stAir.scale.setScalar(ST_ER * .985); stAir.
 const stSun = glow(0xfff1cf, 900); stSun.position.copy(ST_SUN).multiplyScalar(5200); stSpace.add(stSun);
 const stMoon = new THREE.Mesh(new THREE.SphereGeometry(5000 * Math.tan(rad(.26)), 24, 16), new THREE.MeshLambertMaterial({ map: moonT })); stSpace.add(stMoon); // skutečná úhlová velikost, půl stupně
 // stanice obletí Zemi asi za 90 minut, krajina pod ní ubíhá touhle rychlostí; Měsíc stojí vůči Slunci podle své dnešní fáze
-// Podrobná Země pod stanicí: satelitní dlaždice (stejné jako na mapě, bez oblačnosti) se skládají na glóbus v okolí bodu pod stanicí.
-// Dlaždice jsou děti glóbu, takže ubíhají s ním; co je daleko za stanicí, se uvolní. Mimo tenhle kruh zůstává celkový snímek Země.
+// Podrobná Země pod stanicí: satelitní dlaždice (stejné jako na mapě) se skládají na glóbus až za obzor, ve dvou stupních podrobnosti:
+// jemné pod stanicí, hrubší dál k obzoru. Celá viditelná Země je tak z jednoho zdroje a nejsou vidět přechody barev.
+// Dlaždice jsou děti glóbu, takže ubíhají s ním; co je daleko za stanicí, se uvolní.
 const stTile = new Map(); let stTileN = 0;
 const deg = r => r * 180 / Math.PI;
 function stTiles() {
   if (stTileN++ % 30) return;
-  const z = W >= 900 && !lite() ? 7 : 6, n = 2 ** z, R = z === 7 ? 9 : 13, p = stGlobe.worldToLocal(stSpace.getWorldPosition(V())).normalize(), lat = deg(Math.asin(p.y)), lon = deg(Math.atan2(-p.z, p.x));
-  const ty = a => Math.floor((1 - Math.log(Math.tan(rad(a)) + 1 / Math.cos(rad(a))) / Math.PI) / 2 * n), dl = R / Math.cos(rad(Math.min(70, Math.abs(lat))));
-  const want = new Set();
-  for (let y = Math.max(0, ty(Math.min(84, lat + R))); y <= Math.min(n - 1, ty(Math.max(-84, lat - R))); y++)
-    for (let x = Math.floor((lon - dl + 180) / 360 * n); x <= Math.floor((lon + dl + 180) / 360 * n); x++) want.add(((x % n) + n) % n + '/' + y);
-  for (const [k, m] of stTile) if (!want.has(k) && m.position.dot(p) < Math.cos(rad(R * 2.2))) { stGlobe.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); stTile.delete(k); }
+  const fine = W >= 900 && !lite(), p = stGlobe.worldToLocal(stSpace.getWorldPosition(V())).normalize(), lat = deg(Math.asin(p.y)), lon = deg(Math.atan2(-p.z, p.x)), want = new Set();
+  for (const [z, R] of fine ? [[5, 26], [7, 8]] : [[4, 26], [6, 9]]) { // [stupeň, poloměr ve stupních kolem bodu pod stanicí]; obzor je ze 400 km asi 20° daleko
+    const n = 2 ** z, ty = a => Math.floor((1 - Math.log(Math.tan(rad(a)) + 1 / Math.cos(rad(a))) / Math.PI) / 2 * n), dl = Math.min(180, R / Math.cos(rad(Math.min(75, Math.abs(lat) + R * .6))));
+    for (let y = Math.max(0, ty(Math.min(84, lat + R))); y <= Math.min(n - 1, ty(Math.max(-84, lat - R))); y++)
+      for (let x = Math.floor((lon - dl + 180) / 360 * n); x <= Math.floor((lon + dl + 180) / 360 * n); x++) want.add(z + '/' + (((x % n) + n) % n) + '/' + y + '/' + R);
+  }
+  for (const [k, m] of stTile) if (!want.has(k) && m.position.dot(p) < Math.cos(rad(Math.min(80, m.userData.R * 2)))) { stGlobe.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); stTile.delete(k); }
   for (const k of want) if (!stTile.has(k)) {
-    const [x, y] = k.split('/').map(Number), g = new THREE.PlaneGeometry(1, 1, 6, 6), pos = g.attributes.position, uv = g.attributes.uv, mid = V();
-    for (let i = 0; i < pos.count; i++) { // vrchol dlaždice na kouli: zeměpisná délka lineárně, šířka z Mercatorova zobrazení
-      const u = uv.getX(i), v = 1 - uv.getY(i), la = deg(Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + v) / n)))), q = latLon(la, (x + u) / n * 360 - 180).multiplyScalar(ST_ER * 1.0002);
+    const [z, x, y, R] = k.split('/').map(Number), n = 2 ** z, g = new THREE.PlaneGeometry(1, 1, 8, 8), pos = g.attributes.position, uv = g.attributes.uv, mid = V();
+    for (let i = 0; i < pos.count; i++) { // vrchol dlaždice na kouli: zeměpisná délka lineárně, šířka z Mercatorova zobrazení; jemnější stupeň leží o vlásek výš
+      const u = uv.getX(i), v = 1 - uv.getY(i), la = deg(Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + v) / n)))), q = latLon(la, (x + u) / n * 360 - 180).multiplyScalar(ST_ER * (1.0002 + z * .00003));
       pos.setXYZ(i, q.x, q.y, q.z); mid.add(q);
     }
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xd0d0d0, transparent: true, depthWrite: false })); m.position.copy(mid.normalize()); m.visible = false; m.frustumCulled = false; stTile.set(k, m);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xd8d8d8, transparent: true, depthWrite: false })); m.position.copy(mid.normalize()); m.userData.R = R; m.renderOrder = z - 40; /* průhledné díly stanice (okna kupole) se musí kreslit až po Zemi */ m.visible = false; m.frustumCulled = false; stTile.set(k, m);
     // poloha uzlu slouží jen k měření vzdálenosti od stanice, vrcholy jsou v souřadnicích glóbu
     pos.applyMatrix4(new THREE.Matrix4().makeTranslation(-m.position.x, -m.position.y, -m.position.z)); stGlobe.add(m);
-    m.material.map = tileLoader.load(IMG_URL(z, x, y), t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.visible = true; stEarthMat.uniforms.clouds.value = 0; }, undefined, () => {}); // snímky jsou bez oblačnosti, mraky celkového snímku by na ně nenavazovaly
+    m.material.map = tileLoader.load(IMG_URL(z, x, y), t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.visible = true; stEarthMat.uniforms.clouds.value = 0; }, undefined, () => {}); // mraky kreslí zvlášť vrstva nad dlaždicemi
   }
 }
+// Oblačnost nad dlaždicemi: průhledná vrstva ze stejného snímku mraků jako jinde na webu, zdrobněná hustší kopií téhož vzoru. Je ilustrační, ne dnešní počasí.
+const stCloud = new THREE.Mesh(new THREE.SphereGeometry(ST_ER * 1.0012, 192, 128), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { cloudT: { value: cloudT }, sunDir: { value: ST_SUN } },
+  vertexShader: 'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader: 'uniform sampler2D cloudT;uniform vec3 sunDir;varying vec2 vUv;varying vec3 vN;void main(){float c1=texture2D(cloudT,vUv).r;float c2=texture2D(cloudT,vec2(vUv.x*24.0,vUv.y*12.0)).r;float c3=texture2D(cloudT,vec2(vUv.x*97.0+0.3,vUv.y*49.0)).r;float a=smoothstep(0.16,0.72,c1*(0.4+0.9*c2+0.5*c3));float d=max(dot(normalize(vN),sunDir),0.0);gl_FragColor=vec4(vec3(0.55+0.45*d),a*0.9);}' }));
+stCloud.renderOrder = -10; stGlobe.add(stCloud);
 function stStep(dt) { intStep(dt); stTiles(); $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
 // zavaděč modelů glTF a rozbalovač geometrie (meshopt) z jsdelivr, jednou pro oba modely
@@ -142,7 +149,7 @@ const intData = id => window.STANICE && STANICE.uvnitr && STANICE.uvnitr[id];
 function intLoad() {
   if (INT.state) return; INT.state = 1;
   stGltf('tex/stanice-uvnitr.glb').then(g => { const root = g.scene; intMaps(g); root.scale.setScalar(INT_K); INT.root = root; root.position.copy(intP([0, 0, 0])); gJ.add(root);
-    root.traverse(o => { if (/^Cupola_WC_\d\d$/.test(o.name)) o.visible = false; }); /* okenice kupole jsou v modelu zavřené, bez nich je vidět Země */ INT.state = 2; }, () => { INT.state = -1; })
+    root.traverse(o => { if (/^Cupola_WC_\d\d(_Roll)?$/.test(o.name)) o.visible = false; }); /* okenice kupole jsou v modelu zavřené, bez nich je vidět Země */ INT.state = 2; }, () => { INT.state = -1; })
     .then(() => { stEarthHi(); stMsg(); if (L.id === 'uvnitr' && !info) { card(baseCard()); acts(); } });
 }
 // přelet do modulu: díváme se ve směru letu
