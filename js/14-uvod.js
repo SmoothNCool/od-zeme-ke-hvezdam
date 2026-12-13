@@ -57,6 +57,8 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   // Měsíc je (po puštění) do daného úhlu od fáze phi: pro nápovědu „skoro“
   moonAt: (phi, tol) => !tourTween && !moonDrag && Math.abs(((moonPhi(simMs) - phi) % TAU + TAU + Math.PI) % TAU - Math.PI) < tol,
   // úkol uvnitř stanice: návštěvník doletěl do daného modulu
+  // úkol ve výtahu: návštěvník dojel na danou zastávku
+  liftAt: id => inLift() && liftStops()[vy.i].id === id,
   inside: id => L.id === 'uvnitr' && INT.at === id && !intFly,
   kap: s => { edge = s === 'okraj-soustavy'; kapI = KAP.findIndex(k => k.slug === (edge ? 'slunce-a-planety' : s)); syncKap(); subMenu(); }, // okraj soustavy je režim kapitoly Slunce a planety
   era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { tourSpeed = true; $('#speed').value = n; playing = true; syncPlay(); },
@@ -75,7 +77,7 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
 function tourStep(n) {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait);
   if (n >= tour.steps.length) { tour.finished = true; return tour.ask ? tourAsk() : endTour(); }
-  $('#tour').classList.remove('done', 'task', 'solved'); tourSee();
+  $('#tour').classList.remove('done', 'task', 'solved'); document.body.classList.remove('ukol'); tourSee();
   tour.n = n; tour.solved = false; tour.here = false; tourRun(); const st = tour.steps[n], i = LV.findIndex(l => l.id === st.view);
   $('#tourT').textContent = st.text; $('#tourN').textContent = (n + 1) + ' / ' + tour.steps.length; $('#tourPrev').disabled = !n;
   if (!st.keep) { tourClean(); closeAll(); }
@@ -90,7 +92,7 @@ function tourStep(n) {
     tour.here = true; tourRun();
     if (!st.task) return;
     // krok s úkolem: průvodce čeká, až ho návštěvník ve scéně splní; přeskočit jde tlačítkem dál
-    $('#tour').classList.add('task'); tourSee(st.see);
+    $('#tour').classList.add('task'); document.body.classList.add('ukol'); tourSee(st.see);
     tour.wait = setInterval(() => { if (!st.task(TEMA_API)) { if (st.almost) $('#tourT').textContent = st.almost(TEMA_API) ? st.almostText : st.text; return; } clearInterval(tour.wait); $('#tour').classList.replace('task', 'solved'); $('#tourT').textContent = st.done; tour.solved = true; tourRun(); }, 250);
   }, 200);
 }
@@ -107,11 +109,11 @@ function tourRun() {
   $('#tourPlay').textContent = tour.paused ? '▶' : '⏸'; $('#tourPlay').setAttribute('aria-label', tour.paused ? 'Pokračovat v průvodci' : 'Pozastavit průvodce');
 }
 // ask = po posledním kroku nabídnout, co dál (znovu, článek, zpět do výpravy)
-function tourAsk() { $('#tour').classList.remove('task', 'solved'); tourSee(); clearTimeout(tour.timer); clearInterval(tour.wait); controls.autoRotate = false; $('#tourT').textContent = 'To je konec průvodce.'; $('#tour').classList.add('done'); $('#tourOn').focus(); }
+function tourAsk() { $('#tour').classList.remove('task', 'solved'); document.body.classList.remove('ukol'); tourSee(); clearTimeout(tour.timer); clearInterval(tour.wait); controls.autoRotate = false; $('#tourT').textContent = 'To je konec průvodce.'; $('#tour').classList.add('done'); $('#tourOn').focus(); }
 function startTour(steps, onEnd, ask, n0 = 0) { if (tour) return; edge = false; liftTour = false; tour = { steps, onEnd, ask, from: kapI, off: simMs - Date.now(), speed: $('#speed').value }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(n0); }
 function endTour() { edge = false; liftTour = false;
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); const done = tour.onEnd, t0 = tour; tour = null;
-  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done', 'task', 'solved'); tourSee(); resize(); tourClean(); closeAll(); subMenu(); card(baseCard()); acts(); // kroky mohly přepnout kapitolu, karta a záložky musí odpovídat
+  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done', 'task', 'solved'); document.body.classList.remove('ukol'); tourSee(); resize(); tourClean(); closeAll(); subMenu(); card(baseCard()); acts(); // kroky mohly přepnout kapitolu, karta a záložky musí odpovídat
   simMs = Date.now() + t0.off; $('#speed').value = t0.speed; // čas a jeho rychlost se vrátí tam, kde byly před průvodcem
   if (done) done(t0.finished);
 }

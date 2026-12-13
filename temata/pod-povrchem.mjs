@@ -1,7 +1,7 @@
 // Příběh kapitoly 2, Pod povrchem a nad hlavou. Krok = { view, text, run, keep }.
 export default {
-  slug: 'pod-povrchem', published: '2026-11-29', updated: '2026-12-03', ico: '🌋', group: 'Pod zemí', kap: 3, thumb: 1, title: 'Nitro Země a vrstvy atmosféry: řez od jádra do vesmíru',
-  perex: 'Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Nad hlavou je pět vrstev atmosféry, od troposféry s počasím až po exosféru, která plynule přechází do vesmíru.',
+  slug: 'pod-povrchem', published: '2026-11-29', updated: '2026-12-13', ico: '🌋', group: 'Pod zemí', kap: 3, thumb: 1, title: 'Nitro Země: výtahem od povrchu do středu',
+  perex: 'Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Výtahem sjedeme od povrchu přes doly a nejhlubší vrt až do středu Země.',
   sections: [
     { h: 'Z čeho se skládá nitro Země', p: [
       'Země má čtyři hlavní vrstvy. Uprostřed je vnitřní jádro, pevná koule ze železa a niklu o poloměru asi 1 221 km. Teplota v něm dosahuje až 5 400 °C.',
@@ -16,12 +16,13 @@ export default {
       'Hodně prozradily seismické vlny. Dva jejich druhy se chovají odlišně. Vlny, kterým se říká P, procházejí pevnou i tekutou látkou. Vlny, kterým se říká S, tekutinou neprojdou. Právě pozorováním seismických vln vědci zjistili, že vnější jádro Země je tekuté.' ] },
   ],
   steps: [
-    { view: 'rez', text: 'Tohle je řez Zemí od středu až na okraj atmosféry. Výseč není v měřítku, kůra a vzduch by jinak nebyly vidět.' },
-    { view: 'rez', run: a => a.tap('Vnitřní jádro\npoloměr asi 1 221 km'), text: 'Uprostřed je pevné jádro ze železa a niklu. Je v něm až 5 400 °C.' },
-    { view: 'rez', run: a => a.tap('Plášť\nasi 2 900 km silný'), text: 'Nejvíc místa zabírá plášť, silný asi 2 900 km. Je to horká a vazká hornina.' },
-    { view: 'rez', run: a => a.cut(), text: 'Kůra, po které chodíme, je proti tomu tenká slupka. Pod oceány má jen asi 5 km, pod pevninou průměrně 30 km.' },
-    { view: 'rez', run: a => a.tap('Troposféra\n0 až 12 km'), text: 'Nad hlavou máme vzduch. V nejnižší vrstvě, troposféře, se odehrává skoro všechno počasí.' },
-    { view: 'rez', run: a => a.tap('Termosféra\n85 až 600 km'), text: 'Vysoko v termosféře svítí polární záře a obíhá tu Mezinárodní vesmírná stanice.' },
+    { view: 'rez', run: a => a.lift('d0'), text: 'Stojíme na zemské kůře. Do středu Země je to odsud 6 371 km. Sjedeme tam výtahem.' },
+    { view: 'rez', keep: true, run: a => a.lift('d3'), text: 'Solný důl Vělička u Krakova. Jeho nejhlubší místo leží 327 metrů pod zemí.' },
+    { view: 'rez', keep: true, run: a => a.lift('d6'), text: 'Nejhlubší důl světa, Mponeng v Jihoafrické republice. Horníci tu těží zlato skoro 4 kilometry pod zemí a skála je horká až 60 °C.' },
+    { view: 'rez', keep: true, task: a => a.liftAt('d8'), text: 'Teď ty: sjeď výtahem tam, kde skončil nejhlubší vrt. Jede se kolečkem myši, šipkami nebo tahem prstu.', done: 'To je on. Vrt na poloostrově Kola skončil v hloubce 12 262 metrů, hlouběji se do zemské kůry nikdo neprovrtal.' },
+    { view: 'rez', keep: true, run: a => a.lift('d10'), text: 'Pod kůrou je plášť, silný asi 2 900 km. Je to hornina, která se za miliony let pomalu přelévá.' },
+    { view: 'rez', keep: true, run: a => a.lift('d12'), text: 'Uprostřed Země je pevná koule ze železa a niklu. Je v ní až 5 400 °C.' },
+    { view: 'rez', keep: true, run: a => a.lift('d13'), text: 'Střed Země, 6 371 km pod povrchem. Nikdo tu nikdy nebyl, o nitru víme hlavně ze zemětřesných vln.' },
   ],
   facts: [['Vnitřní jádro', 'pevné, poloměr asi 1 221 km'], ['Teplota v jádru', 'až 5 400 °C'], ['Vnější jádro', 'tekuté, asi 2 300 km silné'], ['Plášť', 'asi 2 900 km silný'], ['Kůra', 'asi 5 km pod oceány, průměrně 30 km pod pevninou'], ['Vrstvy atmosféry', 'troposféra, stratosféra, mezosféra, termosféra, exosféra']],
   sources: [
