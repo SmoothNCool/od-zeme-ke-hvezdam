@@ -55,7 +55,7 @@ function frame(now) {
   stepMoonFar(dt); stepBeam(dt);
   if (L.group === gE) stepEarthIss(now);
   if (L.group === gI || L.group === gJ) stStep(dt);
-  if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = true; tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
+  if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = L.group !== gI && L.group !== gJ; /* u stanice je pod ní Země ze stejných snímků */ tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
   coreGlow.scale.setScalar(1 + .08 * Math.sin(now / 450));
   if (L.id === 'obloha') {
     // oblohu otočíme tak, aby zenit mířil nahoru (+Y), sever k −Z a východ k +X

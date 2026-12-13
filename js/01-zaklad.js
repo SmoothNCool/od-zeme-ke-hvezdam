@@ -5,6 +5,9 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true }); }
 catch (e) { $('#fail').hidden = false; $('#dock').hidden = true; throw e; } // bez 3D grafiky nemá smysl pokračovat
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// úsporný obraz (Nastavení): pro slabší zařízení nižší rozlišení a méně podrobné textury; volba se pamatuje jen v prohlížeči
+const lite = () => $('#lite').checked;
+try { $('#lite').checked = localStorage.getItem('lite') === '1'; } catch (e) { /* bez úložiště se jen nepamatuje */ }
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 6000);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);

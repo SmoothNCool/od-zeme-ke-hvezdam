@@ -21,7 +21,31 @@ const stAir = atmosphere(1, ST_SUN); stAir.scale.setScalar(ST_ER * .985); stAir.
 const stSun = glow(0xfff1cf, 900); stSun.position.copy(ST_SUN).multiplyScalar(5200); stSpace.add(stSun);
 const stMoon = new THREE.Mesh(new THREE.SphereGeometry(5000 * Math.tan(rad(.26)), 24, 16), new THREE.MeshLambertMaterial({ map: moonT })); stSpace.add(stMoon); // skutečná úhlová velikost, půl stupně
 // stanice obletí Zemi asi za 90 minut, krajina pod ní ubíhá touhle rychlostí; Měsíc stojí vůči Slunci podle své dnešní fáze
-function stStep(dt) { intStep(dt); stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
+// Podrobná Země pod stanicí: satelitní dlaždice (stejné jako na mapě, bez oblačnosti) se skládají na glóbus v okolí bodu pod stanicí.
+// Dlaždice jsou děti glóbu, takže ubíhají s ním; co je daleko za stanicí, se uvolní. Mimo tenhle kruh zůstává celkový snímek Země.
+const stTile = new Map(); let stTileN = 0;
+const deg = r => r * 180 / Math.PI;
+function stTiles() {
+  if (stTileN++ % 30) return;
+  const z = W >= 900 && !lite() ? 7 : 6, n = 2 ** z, R = z === 7 ? 9 : 13, p = stGlobe.worldToLocal(stSpace.getWorldPosition(V())).normalize(), lat = deg(Math.asin(p.y)), lon = deg(Math.atan2(-p.z, p.x));
+  const ty = a => Math.floor((1 - Math.log(Math.tan(rad(a)) + 1 / Math.cos(rad(a))) / Math.PI) / 2 * n), dl = R / Math.cos(rad(Math.min(70, Math.abs(lat))));
+  const want = new Set();
+  for (let y = Math.max(0, ty(Math.min(84, lat + R))); y <= Math.min(n - 1, ty(Math.max(-84, lat - R))); y++)
+    for (let x = Math.floor((lon - dl + 180) / 360 * n); x <= Math.floor((lon + dl + 180) / 360 * n); x++) want.add(((x % n) + n) % n + '/' + y);
+  for (const [k, m] of stTile) if (!want.has(k) && m.position.dot(p) < Math.cos(rad(R * 2.2))) { stGlobe.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); stTile.delete(k); }
+  for (const k of want) if (!stTile.has(k)) {
+    const [x, y] = k.split('/').map(Number), g = new THREE.PlaneGeometry(1, 1, 6, 6), pos = g.attributes.position, uv = g.attributes.uv, mid = V();
+    for (let i = 0; i < pos.count; i++) { // vrchol dlaždice na kouli: zeměpisná délka lineárně, šířka z Mercatorova zobrazení
+      const u = uv.getX(i), v = 1 - uv.getY(i), la = deg(Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + v) / n)))), q = latLon(la, (x + u) / n * 360 - 180).multiplyScalar(ST_ER * 1.0002);
+      pos.setXYZ(i, q.x, q.y, q.z); mid.add(q);
+    }
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xd0d0d0, transparent: true, depthWrite: false })); m.position.copy(mid.normalize()); m.visible = false; m.frustumCulled = false; stTile.set(k, m);
+    // poloha uzlu slouží jen k měření vzdálenosti od stanice, vrcholy jsou v souřadnicích glóbu
+    pos.applyMatrix4(new THREE.Matrix4().makeTranslation(-m.position.x, -m.position.y, -m.position.z)); stGlobe.add(m);
+    m.material.map = tileLoader.load(IMG_URL(z, x, y), t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.visible = true; stEarthMat.uniforms.clouds.value = 0; }, undefined, () => {}); // snímky jsou bez oblačnosti, mraky celkového snímku by na ně nenavazovaly
+  }
+}
+function stStep(dt) { intStep(dt); stTiles(); $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
 // zavaděč modelů glTF a rozbalovač geometrie (meshopt) z jsdelivr, jednou pro oba modely
 let stLib = null;
@@ -29,7 +53,7 @@ const stScript = (src, integrity) => new Promise((ok, fail) => { const s = docum
 function stGltf(file) {
   stLib = stLib || Promise.all([stScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E'),
     stScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js', 'sha384-Ua4+miEfAhtQpWvzgEohUG5UfbDPgyuYVVT+sgb2QvRC3fjACMsy7LV3Zoxnv2xf')]);
-  return stLib.then(() => new Promise((ok, fail) => new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(SITE + file, g => ok(g.scene), e => { stPct = e.total ? Math.round(e.loaded / e.total * 100) : 0; stMsg(); }, fail)));
+  return stLib.then(() => new Promise((ok, fail) => new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(SITE + file, ok, e => { stPct = e.total ? Math.round(e.loaded / e.total * 100) : 0; stMsg(); }, fail)));
 }
 // stav načítání je vidět uprostřed scény, karta bývá na telefonu sbalená
 let stPct = 0; const stMsgEl = Object.assign(document.createElement('div'), { id: 'stMsg', hidden: true }); stMsgEl.setAttribute('role', 'status'); document.body.append(stMsgEl);
@@ -41,7 +65,7 @@ function stMsg() {
 // podrobný snímek Země se stahuje až po modelu (ať se s ním nedělí o linku) a sdílí se s mapou, do té doby stačí běžný
 function stEarthHi() {
   if (stHi) return; stHi = true; cloudT.anisotropy = renderer.capabilities.getMaxAnisotropy(); cloudT.needsUpdate = true;
-  if (W < 900 || renderer.capabilities.maxTextureSize < 8192) return; // stejná podmínka jako u mapy: na telefonu by zabral přes 150 MB grafické paměti
+  if (W < 900 || lite() || renderer.capabilities.maxTextureSize < 8192) return; // stejná podmínka jako u mapy: na telefonu by zabral přes 150 MB grafické paměti
   if (!photo8k) photo8k = loader.load(SITE + 'tex/earth_daymap_8k.jpg', t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
   const w = setInterval(() => { if (photo8k.image) { clearInterval(w); stEarthMat.uniforms.dayT.value = photo8k; } }, 300);
 }
@@ -55,7 +79,7 @@ const ST_PARTS = [['kupole', 38, 'Kupole'], ['canadarm', 11, 'Canadarm2'], ['pan
 const ST_SIZE = 10; // delší rozměr stanice ve scéně; ve skutečnosti 109 m
 function stLoad() {
   if (STN.state) return; STN.state = 1;
-  stGltf('tex/stanice.glb').then(root => {
+  stGltf('tex/stanice.glb').then(g => { const root = g.scene;
     const box = new THREE.Box3().setFromObject(root), size = box.getSize(V()), k = ST_SIZE / Math.max(size.x, size.y, size.z);
     root.scale.setScalar(k); root.position.copy(box.getCenter(V())).multiplyScalar(-k);
     STN.root = root; gI.add(root); gI.updateMatrixWorld(true);
@@ -63,7 +87,7 @@ function stLoad() {
     for (const [id, n, short, big] of ST_PARTS) { // jmenovka sedí ve středu dílu, počátek dílu bývá jinde
       const part = STN.parts[n], c = window.STANICE && STANICE.karty[id]; if (!part || !c) continue;
       const at = new THREE.Object3D(); new THREE.Box3().setFromObject(part).getCenter(at.position); gI.add(at);
-      const o = Object.assign({ obj: at, note: '' }, c); STN.cards[id] = o;
+      const o = Object.assign({ obj: at, note: '', inside: INT_WP[id] ? id : null }, c); STN.cards[id] = o; // do modulů, které má i model vnitřku, jde z karty vstoupit
       label(short, at, .12, () => L.id === 'stanice' && (big || camera.position.distanceTo(controls.target) < 11), () => cardAt(o, 5), 'tag').solo = true; // zdálky by se jmenovky modulů slily do sloupce
     }
     STN.state = 2;
@@ -85,20 +109,46 @@ const INT_NAME = { destiny: 'Destiny', unity: 'Unity', harmony: 'Harmony', colum
 const INT_ITEMS = [['jidelna', 'unity', [-19, 1, -46], 'Jídelní kout'], ['kajuty', 'harmony', [122, 0, -42], 'Kajuty'], ['pas', 'tranquility', [8, 0, -68], 'Běžecký pás'], ['toaleta', 'tranquility', [5, -1, -83], 'Záchod'],
   ['rotoped', 'destiny', [75, -7, -41], 'Rotoped'], ['cal', 'destiny', [80, -1, -45], 'Studené atomy'], ['pec', 'destiny', [56, 13, -33], 'Pec'], ['mrazak', 'destiny', [77, 13, -35], 'Mrazáky'], ['worf', 'destiny', [66, -14, -33], 'Okno k Zemi'],
   ['veggie', 'columbus', [164, 6, 11], 'Veggie'], ['robotika', 'kupole', [5, -23, -98], 'Robotické pracoviště'], ['komora', 'kibo', [151, -4, -140], 'Přechodová komora']];
-const INT = { state: 0, at: INT_START, cards: {}, items: {} };
-const intP = a => V(a[0] - INT_WP[INT_START][0], a[1] - INT_WP[INT_START][1], a[2] - INT_WP[INT_START][2]).multiplyScalar(INT_K);
+// Ostré textury: model se stahuje s malými (512 px), jinak by zabral stovky MB grafické paměti. Modul, ve kterém návštěvník stojí
+// (na širší obrazovce i ten předchozí), si dotáhne textury 2048 px z tex/stanice/ a po odchodu je zase uvolní.
+const INT_NODE = { US_Lab: 'destiny', Node1: 'unity', Node2: 'harmony', Columbus: 'columbus', JPM: 'kibo', JLP: 'kibo', Node3: 'tranquility', Cupola: 'kupole', Airlock_Int_Sys: 'quest', PMM: 'leonardo' };
+function intMaps(g) {
+  const json = g.parser.json, aniso = renderer.capabilities.getMaxAnisotropy();
+  g.scene.traverse(o => {
+    if (!o.isMesh || !o.material.map) return; const a = g.parser.associations.get(o.material), md = a && json.materials[a.index], ti = md && md.pbrMetallicRoughness && md.pbrMetallicRoughness.baseColorTexture;
+    const td = ti && json.textures[ti.index], src = td && (td.source !== undefined ? td.source : td.extensions && td.extensions.EXT_texture_webp && td.extensions.EXT_texture_webp.source), name = json.images[src] && json.images[src].name; if (!name) return; /* obrázky webp mají zdroj v rozšíření */
+    const e = INT.maps[name] || (INT.maps[name] = { low: o.material.map, hi: null, mats: new Set() }); e.mats.add(o.material); e.low.anisotropy = aniso;
+    for (let p = o; p; p = p.parent) if (INT_NODE[p.name]) { (INT.mod[INT_NODE[p.name]] || (INT.mod[INT_NODE[p.name]] = new Set())).add(name); break; }
+  });
+  intSharp(INT.at);
+}
+function intSharp(id) {
+  if (INT.state !== 2 && !Object.keys(INT.maps).length) return;
+  INT.hot = lite() ? [] : [id, ...INT.hot.filter(x => x !== id)].slice(0, W >= 900 ? 2 : 1);
+  const want = new Set(INT.hot.flatMap(m => [...(INT.mod[m] || [])])), aniso = renderer.capabilities.getMaxAnisotropy();
+  for (const n in INT.maps) {
+    const e = INT.maps[n], put = t => e.mats.forEach(m => { m.map = t; m.needsUpdate = true; });
+    if (want.has(n) && !e.hi) e.hi = loader.load(SITE + 'tex/stanice/' + n + '.webp', t => { if (e.hi !== t) return t.dispose(); Object.assign(t, { flipY: e.low.flipY, encoding: e.low.encoding, wrapS: e.low.wrapS, wrapT: e.low.wrapT, anisotropy: aniso }); t.needsUpdate = true; put(t); });
+    else if (!want.has(n) && e.hi) { put(e.low); e.hi.dispose(); e.hi = null; }
+  }
+}
+const INT = { state: 0, at: INT_START, org: INT_START, next: null, root: null, cards: {}, items: {}, maps: {}, mod: {}, hot: [] };
+// počátek scény leží v modulu, do kterého se vstoupilo (kamera pohledu vždy začíná v počátku); při vstupu jinam se model i značky posunou
+const intP = a => V(a[0] - INT_WP[INT.org][0], a[1] - INT_WP[INT.org][1], a[2] - INT_WP[INT.org][2]).multiplyScalar(INT_K);
+const intAnchors = [];
+function intOrigin(id) { INT.org = INT.at = id; if (INT.root) INT.root.position.copy(intP([0, 0, 0])); intAnchors.forEach(([o, p]) => o.position.copy(intP(p))); }
+function intEnter(id) { INT.next = id; closeAll(); go(LV.findIndex(l => l.id === 'uvnitr')); }
 const intData = id => window.STANICE && STANICE.uvnitr && STANICE.uvnitr[id];
 function intLoad() {
   if (INT.state) return; INT.state = 1;
-  // telefon a slabší zařízení dostanou textury poloviční velikosti, jinak by vnitřek zabral stovky MB grafické paměti
-  stGltf(W <= 700 || navigator.deviceMemory <= 4 ? 'tex/stanice-uvnitr-m.glb' : 'tex/stanice-uvnitr.glb').then(root => { root.scale.setScalar(INT_K); root.position.copy(intP([0, 0, 0])); gJ.add(root);
+  stGltf('tex/stanice-uvnitr.glb').then(g => { const root = g.scene; intMaps(g); root.scale.setScalar(INT_K); INT.root = root; root.position.copy(intP([0, 0, 0])); gJ.add(root);
     root.traverse(o => { if (/^Cupola_WC_\d\d$/.test(o.name)) o.visible = false; }); /* okenice kupole jsou v modelu zavřené, bez nich je vidět Země */ INT.state = 2; }, () => { INT.state = -1; })
     .then(() => { stEarthHi(); stMsg(); if (L.id === 'uvnitr' && !info) { card(baseCard()); acts(); } });
 }
 // přelet do modulu: díváme se ve směru letu
 function intGo(id) {
   if (!INT_WP[id] || tr) return; const to = intP(INT_WP[id]), dir = to.clone().sub(controls.target);
-  INT.at = id; closeAll(); if (dir.lengthSq() < 1e-6) { card(baseCard()); acts(); return; }
+  INT.at = id; intSharp(id); closeAll(); if (dir.lengthSq() < 1e-6) { card(baseCard()); acts(); return; }
   if (id === 'kupole') dir.set(.12, -1, .05); // v kupoli se díváme středovým oknem dolů na Zemi
   intFly = { target: to, dir: dir.normalize() }; card(baseCard()); acts();
 }
@@ -108,14 +158,15 @@ function intLook(p) { const t = intFly ? intFly.target : controls.target.clone()
 let intFly = null;
 function intStep(dt) {
   if (!intFly || L.id !== 'uvnitr') { intFly = null; return; }
+  if (tr) return; // během přeletu mezi pohledy řídí kameru přelet
   const k = Math.min(1, dt * 3.2), d = controls.target.clone().sub(camera.position).normalize();
   if (d.dot(intFly.dir) < -.97) d.add(V(.3, .05, .3)); // přesně za zády: lineární stáčení by prošlo nulou
   d.lerp(intFly.dir, k).normalize(); controls.target.lerp(intFly.target, k); camera.position.copy(controls.target).addScaledVector(d, -.09);
   if (d.dot(intFly.dir) > .9995 && controls.target.distanceTo(intFly.target) < .02) { controls.target.copy(intFly.target); camera.position.copy(intFly.target).addScaledVector(intFly.dir, -.09); intFly = null; }
 }
-for (const id in INT_WP) { const at = new THREE.Object3D(); at.position.copy(intP(INT_WP[id])); gJ.add(at); label('➜ ' + INT_NAME[id], at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT_NEXT[INT.at].includes(id), () => intGo(id), 'home').edge = true; }
+for (const id in INT_WP) { const at = new THREE.Object3D(); at.position.copy(intP(INT_WP[id])); gJ.add(at); intAnchors.push([at, INT_WP[id]]); label('➜ ' + INT_NAME[id], at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT_NEXT[INT.at].includes(id), () => intGo(id), 'home').edge = true; }
 for (const [id, wp, pos, short] of INT_ITEMS) {
-  const at = new THREE.Object3D(); at.position.copy(intP(pos)); gJ.add(at);
+  const at = new THREE.Object3D(); at.position.copy(intP(pos)); gJ.add(at); intAnchors.push([at, pos]);
   const open = () => { const c = intData(id); if (!c) return; intLook(at.position); showInfo(Object.assign({ note: '' }, c)); };
   INT.items[id] = open; label(short, at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT.at === wp && !!intData(id), open, 'tag');
 }
@@ -127,6 +178,7 @@ function intCard() {
 // vstup do pohledu: vždy začínáme v laboratoři Destiny a díváme se chodbou k modulu Harmony
 function stEnter() {
   if (L.id === 'stanice') { gI.add(stSpace); stLoad(); }
-  if (L.id === 'uvnitr') { gJ.add(stSpace); INT.at = INT_START; intLoad(); }
+  if (L.id === 'uvnitr') { gJ.add(stSpace); intOrigin(INT.next || INT_START); INT.next = null; intFly = { target: V(), dir: INT.at === 'kupole' ? V(.12, -1, .05).normalize() : intP(INT_WP[INT_NEXT[INT.at][0]]).normalize() }; /* po příletu se díváme k sousednímu modulu (v kupoli dolů na Zemi), ne do stěny */ intLoad(); intSharp(INT.at); }
   stPct = 0; stMsg();
 }
+$('#lite').onchange = () => { try { localStorage.setItem('lite', lite() ? '1' : '0'); } catch (e) { /* nevadí */ } resize(); if (L.id === 'uvnitr') intSharp(INT.at); if (!lite()) { stHi = false; if (STN.state === 2 || INT.state === 2) stEarthHi(); } };

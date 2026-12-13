@@ -229,7 +229,7 @@ function drawLabels() {
   const placed = [];
   for (const l of labels) {
     // šipka přeletu (edge) je vidět vždy: když je cíl mimo záběr nebo za zády, drží se u okraje na té straně, kam se má návštěvník otočit
-    const vis = on && l.show() && !hidden(l.obj) && (project(l.obj) || !!l.edge && (wp.x = wp.x < W / 2 ? W : 0, wp.y = H / 2, true)) && (l.edge ? (wp.x = Math.max(70, Math.min(W - 70, wp.x)), wp.y = Math.max(120, Math.min(H - 230, wp.y)), true) : wp.x > -50 && wp.x < W + 50 && wp.y > 0 && wp.y < H + 50);
+    const vis = on && l.show() && !hidden(l.obj) && (project(l.obj) || !!l.edge && (wp.x = wp.x < W / 2 ? W : 0, wp.y = H / 2, true)) && (l.edge ? (wp.x = Math.max(70, Math.min(W - 120, wp.x)), wp.y = Math.max(120, Math.min(H - 230, wp.y)), true) : wp.x > -50 && wp.x < W + 50 && wp.y > 0 && wp.y < H + 50);
     l.el.hidden = !vis;
     if (!vis) continue;
     if (l.align) { const [ax, ay] = l.align(); if (!l.w) l.w = l.el.offsetWidth; const lx = l.w < W - 8 ? Math.max(4, Math.min(W - l.w - 4, wp.x + ax / 100 * l.w)) : wp.x + ax / 100 * l.w; l.el.style.transform = `translate(${lx}px,${wp.y}px) translate(0,${ay}%)`; continue; } // jmenovka s pevným umístěním, rozmístění hlídá sám pohled
@@ -241,6 +241,7 @@ function drawLabels() {
     if (l.solo && taken(y) && taken(y -= 30)) { l.el.hidden = true; continue; } // jmenovka dílu stanice musí sedět u svého dílu: uhne nejvýš o řádek, jinak se schová (dřívější v pořadí má přednost)
     for (let n = 0; n < 6 && taken(y); n++) y -= 34;
     // když sloupec jmenovek vyjede až pod horní lištu, zkusí se místo pod tělesem
+    if (l.edge) for (let n = 0; n < 8 && underUi(x - l.w / 2, y - 30, x + l.w / 2, y); n++) y -= 44; // šipka u okraje nesmí zmizet pod kartou, vyjede nad ni
     if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { y = wp.y + rp + 38; for (let n = 0; n < 6 && taken(y); n++) y += 34; }
     if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { l.el.hidden = true; continue; }
     placed.push([x, y, l.w]);
@@ -313,7 +314,7 @@ renderer.domElement.addEventListener('dblclick', e => {
 });
 
 function resize() { W = innerWidth; H = innerHeight; uiRectsAt = 0;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, L.id === 'mapa' ? 1.5 : 2)); // mapa má přes milion trojúhelníků, plné rozlišení by zbytečně dusilo grafiku
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite() ? 1 : L.id === 'mapa' ? 1.5 : 2)); // mapa má přes milion trojúhelníků, plné rozlišení by zbytečně dusilo grafiku
   renderer.setSize(W, H, false); camera.aspect = W / H;
   // scéna výš, ať ji dole nezakrývá karta; na širokém displeji i doprava od rozbalené karty
   // střed scény se nehýbe podle toho, co je zrovna otevřené; posouvá ho jen článek tématu

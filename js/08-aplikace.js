@@ -134,6 +134,7 @@ function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   if (inLift() && !info) liftActs(a); // jízda výtahem je první, průvodce a další kapitola až za ní
+  if (L.id === 'stanice' && info && info.inside) a.append(Object.assign(pill('Vstoupit dovnitř', () => intEnter(info.inside)), { className: 'pill go', id: 'dovnitr' }));
   if (L.id === 'uvnitr' && !info && INT.state === 2) INT_NEXT[INT.at].forEach(id => a.append(pill('➜ ' + INT_NAME[id], () => intGo(id)))); // kam se dá z modulu letět, i když šipka zrovna není v záběru
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
   if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : '▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
