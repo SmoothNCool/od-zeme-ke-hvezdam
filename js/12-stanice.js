@@ -117,7 +117,7 @@ function stAstro() {
 /* ---------- jak stanice rostla: díly se objevují v pořadí montáže (čísla dílů v modelu NASA, data z ověřeného seznamu STANICE.montaz) ---------- */
 const ST_BN = { nosnik: 6 }; // první díl nosníku (Z1) má v modelu číslo 6, karta nosníku jinak sedí na středním dílu
 let stB = -1; // krok stavby, -1 = celá stanice
-function stShow(max) { STN.max = max; STN.loose.forEach(([o, n]) => o.visible = n <= max); if (stMan) stMan.visible = max >= 45; }
+function stShow(max) { STN.max = max; document.body.classList.toggle('stavba', max < 99); /* při stavbě drží tlačítka kroků na dolním okraji karty */ STN.loose.forEach(([o, n]) => o.visible = n <= max); if (stMan) stMan.visible = max >= 45; }
 function stBuild(i) {
   const M = STANICE.montaz; i = Math.max(0, Math.min(M.length - 1, i)); stB = i; const [id, kdy] = M[i], c = STANICE.karty[id];
   stShow(ST_BN[id] || ST_PARTS.find(p => p[0] === id)[1]);

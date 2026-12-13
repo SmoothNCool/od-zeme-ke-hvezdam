@@ -587,3 +587,5 @@ body.tour[data-view="mesic"] #sunHint{opacity:1}
 @media (max-width:700px){#kdePrev,#kdeNext{min-width:40px;min-height:44px}#kdeNow{min-height:44px}#q{font-size:16px;min-height:44px}button.lbl.home{padding:11px 12px}}
 body.tour.ukol #vyAlt{display:flex}
 @media (min-width:701px){body[data-view="stanice"] #tileCredit,body[data-view="uvnitr"] #tileCredit{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+body.stavba #acts{position:sticky;bottom:-14px;z-index:2;margin:0 -18px -14px;padding:10px 18px 14px;background:var(--panel);border-top:1px solid var(--line)}
+@media (max-width:700px){body.stavba #acts{bottom:-8px;margin:0 -12px -8px;padding:8px 12px}}
