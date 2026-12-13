@@ -11,7 +11,7 @@ const stSpace = new THREE.Group(); gI.add(stSpace);
 const ST_LON = 180; // natočení Země kolem osy: nad kterým poledníkem prohlídka začíná
 const ST_ED = 3000, ST_ER = ST_ED * 6371 / 6771, stEarth = new THREE.Group(); stEarth.position.y = -ST_ED; stSpace.add(stEarth); // směrem k Zemi míří v modelu kupole, tedy dolů
 // zblízka by běžná textura Země byla rozmazaná: stanice dostane podrobnější snímek (načte se až při vstupu) a mraky se zdrobní druhou, hustší vrstvou téhož vzoru
-const stEarthMat = earthMat(ST_SUN); stEarthMat.uniforms.clouds = { value: 1 };
+const stEarthMat = earthMat(ST_SUN); stEarthMat.uniforms.clouds = { value: 1 }; stEarthMat.uniforms.dayT = { value: dayT };
 { const f = 'float cl=texture2D(cloudT,vec2(vUv.x+shift,vUv.y)).r*clouds;'; console.assert(stEarthMat.fragmentShader.includes(f), 'stínovač Země se změnil');
   stEarthMat.fragmentShader = stEarthMat.fragmentShader.replace(f, 'float c1=texture2D(cloudT,vec2(vUv.x+shift,vUv.y)).r;float c2=texture2D(cloudT,vec2(vUv.x*24.0+shift*3.0,vUv.y*12.0)).r;float cl=clamp(c1*(0.25+1.5*c2),0.0,1.0)*clouds;'); }
 // dráha stanice je skloněná 51,6° k rovníku: osa Země svírá s osou oběhu (X) tenhle úhel, takže stanice přelétá mezi 51,6° severní a jižní šířky a nikdy nad póly
@@ -38,6 +38,13 @@ function stMsg() {
   if (o.state === 1) return stMsgEl.replaceChildren('Načítám model stanice' + (stPct ? ', ' + stPct + ' %' : '…'));
   stMsgEl.replaceChildren('Model stanice se nepodařilo načíst. ', pill('Zkusit znovu', () => { o.state = 0; stLib = null; stPct = 0; stEnter(); }));
 }
+// podrobný snímek Země se stahuje až po modelu (ať se s ním nedělí o linku) a sdílí se s mapou, do té doby stačí běžný
+function stEarthHi() {
+  if (stHi) return; stHi = true; cloudT.anisotropy = renderer.capabilities.getMaxAnisotropy(); cloudT.needsUpdate = true;
+  if (W < 900 || renderer.capabilities.maxTextureSize < 8192) return; // stejná podmínka jako u mapy: na telefonu by zabral přes 150 MB grafické paměti
+  if (!photo8k) photo8k = loader.load(SITE + 'tex/earth_daymap_8k.jpg', t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
+  const w = setInterval(() => { if (photo8k.image) { clearInterval(w); stEarthMat.uniforms.dayT.value = photo8k; } }, 300);
+}
 const stState = o => o.state < 0 ? 'Model stanice se nepodařilo načíst. Zkus stránku obnovit.' : o.state < 2 ? 'Načítám model stanice…' : '';
 
 /* ---------- stanice zvenku ---------- */
@@ -60,7 +67,7 @@ function stLoad() {
       label(short, at, .12, () => L.id === 'stanice' && (big || camera.position.distanceTo(controls.target) < 11), () => cardAt(o, 5), 'tag').solo = true; // zdálky by se jmenovky modulů slily do sloupce
     }
     STN.state = 2;
-  }, () => { STN.state = -1; }).then(() => { stMsg(); if (L.id === 'stanice' && !info) { card(baseCard()); acts(); } });
+  }, () => { STN.state = -1; }).then(() => { stEarthHi(); stMsg(); if (L.id === 'stanice' && !info) { card(baseCard()); acts(); } });
 }
 // základní karta kapitoly: údaje o celé stanici a seznam částí, na které jde přiletět
 function stCard() {
@@ -83,9 +90,10 @@ const intP = a => V(a[0] - INT_WP[INT_START][0], a[1] - INT_WP[INT_START][1], a[
 const intData = id => window.STANICE && STANICE.uvnitr && STANICE.uvnitr[id];
 function intLoad() {
   if (INT.state) return; INT.state = 1;
-  stGltf('tex/stanice-uvnitr.glb').then(root => { root.scale.setScalar(INT_K); root.position.copy(intP([0, 0, 0])); gJ.add(root);
+  // telefon a slabší zařízení dostanou textury poloviční velikosti, jinak by vnitřek zabral stovky MB grafické paměti
+  stGltf(W <= 700 || navigator.deviceMemory <= 4 ? 'tex/stanice-uvnitr-m.glb' : 'tex/stanice-uvnitr.glb').then(root => { root.scale.setScalar(INT_K); root.position.copy(intP([0, 0, 0])); gJ.add(root);
     root.traverse(o => { if (/^Cupola_WC_\d\d$/.test(o.name)) o.visible = false; }); /* okenice kupole jsou v modelu zavřené, bez nich je vidět Země */ INT.state = 2; }, () => { INT.state = -1; })
-    .then(() => { stMsg(); if (L.id === 'uvnitr' && !info) { card(baseCard()); acts(); } });
+    .then(() => { stEarthHi(); stMsg(); if (L.id === 'uvnitr' && !info) { card(baseCard()); acts(); } });
 }
 // přelet do modulu: díváme se ve směru letu
 function intGo(id) {
@@ -118,7 +126,6 @@ function intCard() {
 }
 // vstup do pohledu: vždy začínáme v laboratoři Destiny a díváme se chodbou k modulu Harmony
 function stEnter() {
-  if ((L.group === gI || L.group === gJ) && !stHi) { stHi = true; const t = tex('earth_daymap_8k.jpg'); t.anisotropy = cloudT.anisotropy = renderer.capabilities.getMaxAnisotropy(); cloudT.needsUpdate = true; stEarthMat.uniforms.dayT = { value: t }; }
   if (L.id === 'stanice') { gI.add(stSpace); stLoad(); }
   if (L.id === 'uvnitr') { gJ.add(stSpace); INT.at = INT_START; intLoad(); }
   stPct = 0; stMsg();
