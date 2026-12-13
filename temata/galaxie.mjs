@@ -1,6 +1,6 @@
 // Příběh kapitoly 8, Galaxie. Krok = { view, text, run, keep }.
 export default {
-  slug: 'galaxie', published: '2026-11-29', updated: '2026-12-03', ico: '🌌', group: 'Galaxie', kap: 8, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
+  slug: 'galaxie', published: '2026-11-29', updated: '2026-12-13', ico: '🌌', group: 'Galaxie', kap: 8, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
   perex: 'Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.',
   sections: [
     { h: 'Jak Mléčná dráha vypadá', p: [
@@ -19,6 +19,7 @@ export default {
     { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Slunce leží asi 26 000 světelných let od středu. Jeden oběh kolem něj mu trvá zhruba 230 milionů let.' },
     { view: 'galaxie', run: a => a.tap('Střed galaxie'), text: 'Uprostřed je obří černá díra Sagittarius A*, asi čtyřmilionkrát hmotnější než Slunce.' },
     { view: 'galaxie', run: a => a.tap('Mlhovina v Orionu'), text: 'V mlhovinách, jako je ta v Orionu, se z plynu a prachu rodí nové hvězdy.' },
+    { view: 'galaxie', task: a => a.card('Střed Mléčné dráhy'), text: 'Teď ty: kde je v galaxii obří černá díra? Ťukni na to místo.', done: 'Ano, uprostřed. Černá díra Sagittarius A* je asi čtyřmilionkrát hmotnější než Slunce.' },
   ],
   facts: [['Typ', 'spirální galaxie s příčkou'], ['Průměr', 'asi 100 000 světelných let'], ['Hvězd', 'nejméně 100 miliard'], ['Slunce od středu', 'asi 26 000 světelných let'], ['Oběh Slunce kolem středu', 'zhruba 230 milionů let'], ['Černá díra ve středu', 'Sagittarius A*, asi 4 miliony hmotností Slunce']],
   sources: [

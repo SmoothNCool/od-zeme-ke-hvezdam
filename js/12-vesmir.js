@@ -260,7 +260,9 @@ const COSMIC = [
 ];
 const cosmicChips = () => COSMIC.map(e => [e[1], () => showInfo({ name: e[1], txt: e[2], note: '', facts: [['Kdy', e[0]]], wiki: { t: e[3] }, chips: cosmicChips(), chipsTitle: 'Dějiny vesmíru' })]);
 const showCosmic = () => showInfo({ name: 'Dějiny vesmíru', txt: 'Vesmír je starý 13,8 miliardy let. Většinu té doby tu nebyla Země ani Slunce. Vyber si událost.', note: 'Kdyby se celé dějiny vesmíru stlačily do jednoho roku, Slunce by vzniklo na začátku září a dinosauři by žili od Vánoc.', facts: [['Stáří vesmíru', '13,8 miliardy let'], ['Stáří Země', '4,5 miliardy let']], wiki: { t: 'Vznik a vývoj vesmíru' }, chips: cosmicChips(), chipsTitle: 'Od velkého třesku po člověka' });
-const WEB_CARD = { name: 'Kosmická pavučina', txt: 'Galaxie nejsou ve vesmíru rozmístěné rovnoměrně. Tvoří vlákna a kupy, mezi kterými jsou obrovské skoro prázdné oblasti.', note: 'Tvar pavučiny je v modelu ilustrační. Skutečnou mapují přehlídky oblohy jako SDSS a DESI.', facts: [] };
+const WEB_CARD = { name: 'Kosmická pavučina', txt: 'Galaxie nejsou ve vesmíru rozmístěné rovnoměrně. Tvoří vlákna a kupy, mezi kterými jsou obrovské skoro prázdné oblasti.', note: 'Tvar pavučiny je v modelu ilustrační. Skutečnou mapují přehlídky oblohy jako SDSS a DESI.', facts: [], chipsTitle: 'Cesta časem',
+  // odskok do kapitoly Počátek do doby před prvními hvězdami: odtud je vidět, jak se rozptýlená hmota stahuje do vláken
+  chips: [['Podívej se, jak pavučina vznikla', () => { goKap(KAP.findIndex(k => k.slug === 'pocatek')); const w = setInterval(() => { if (tr || !inEra()) return; clearInterval(w); setTimeout(() => { era = .4; eraTo = null; eraHold = 0; eraRun = true; playing = true; syncPlay(); applyEra(); }, 450); }, 200); }]] };
 // podmenu vesmíru mění i pohled: zblízka Místní skupina, zdálky pavučina galaxií
 SUBS.galaxie = null; SUBS.vesmir = [['Místní skupina', () => { flyTo = home0(); showInfo(LOCAL_CARD); }], ['Kosmická pavučina', () => { flyTo = { pos: preset().multiplyScalar(2), target: V() }; showInfo(WEB_CARD); }]];
 /* ---------- kapitola Počátek: cesta časem od velkého třesku po dnešek; era 0 = velký třesk, 1 = dnes ---------- */
@@ -322,12 +324,21 @@ function applyEra() {
 // celá cesta časem trvá necelou minutu; bílý žár prvních okamžiků jen pár vteřin, jinak to vypadá, že se nic neděje
 function stepEra(dt) {
   if (!inEra() || tr) return; cmbU.t.value += dt;
-  if (eraTo !== null) { const d = eraTo - era, st = dt * .22; if (Math.abs(d) <= st) { era = eraTo; eraTo = null; } else era += Math.sign(d) * st; applyEra(); }
-  else if (eraRun && playing) { era = Math.min(1, era + dt / (era < .12 ? 14 : 42)); if (era >= 1) eraRun = false; applyEra(); }
+  if (eraTo !== null) { const d = eraTo - era, st = dt * .22; if (Math.abs(d) <= st) { era = eraTo; eraTo = null; eraHold = eraWait(era); } else era += Math.sign(d) * st; applyEra(); }
+  else if (eraRun && playing) {
+    if (eraHold > 0) { eraHold -= dt; return; } // na zastávce čas chvíli stojí, ať se dá karta přečíst
+    const next = ERA.find(e => e[0] > era + 1e-6), to = Math.min(1, era + dt / (era < .12 ? 14 : 42));
+    if (next && to >= next[0]) { era = next[0]; eraHold = eraWait(era); } else era = to;
+    if (era >= 1) eraRun = false; applyEra();
+  }
 }
 // začátek cesty časem: skok na velký třesk a přehrávání až po dnešek
-function eraStart() { era = 0; eraTo = null; eraRun = true; playing = true; syncPlay(); applyEra(); }
+// jak dlouho čas na zastávce počká: podle délky textu karty (stejný vzorec jako titulky průvodce), mínus doba, po kterou karta svítí cestou dál
+let eraHold = 0;
+const eraWait = p => { const e = ERA.find(e => Math.abs(e[0] - p) < .004); return !e ? 0 : p < .01 ? 6 : Math.max(4, tourMs(e[3]) / 1000 - 5); };
+const eraNext = () => { const n = ERA.find(e => e[0] > era + .004); if (n) { eraHold = 0; eraRun = true; playing = true; syncPlay(); eraTo = n[0]; } };
+function eraStart() { era = 0; eraTo = null; eraRun = true; eraHold = eraWait(0); playing = true; syncPlay(); applyEra(); }
 { const dl = Object.assign(document.createElement('datalist'), { id: 'eraTicks' }); ERA.forEach(e => dl.append(Object.assign(document.createElement('option'), { value: Math.round(e[0] * 1000) }))); document.body.append(dl); $('#era').setAttribute('list', 'eraTicks'); }
-$('#era').oninput = () => { eraRun = false; eraTo = null; era = $('#era').value / 1000; applyEra(); };
+$('#era').oninput = () => { eraRun = false; eraTo = null; eraHold = 0; era = $('#era').value / 1000; applyEra(); };
 $('#play').addEventListener('click', () => { if (playing && inEra()) eraRun = era < 1; });
 LV[lv('vesmir')].chipsTitle = 'Co ve vesmíru najdeš'; LV[lv('vesmir')].chips = [['Galaxie v Andromedě', () => cardAt(LOCAL[2][3], 130)], ['Magellanova mračna', () => cardAt(LOCAL[0][3], 60)], ['Místní skupina', () => showInfo(LOCAL_CARD)], ['Dějiny vesmíru', showCosmic]];

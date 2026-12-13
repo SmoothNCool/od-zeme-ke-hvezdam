@@ -134,12 +134,14 @@ function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
   if (inLift() && !info) liftActs(a); // jízda výtahem je první, průvodce a další kapitola až za ní
+  if (L.id === 'stanice' && !info && !focus && STN.state === 2) a.append(Object.assign(pill('Jak stanice rostla', () => stBuild(0)), { id: 'stavba' }));
+  if (L.id === 'stanice' && info && stB >= 0) a.append(pill('◀ Dřív', () => stBuild(stB - 1)), Object.assign(pill('Další díl ▶', () => stBuild(stB + 1)), { className: 'pill go', id: 'stavbaDal' }));
   if (L.id === 'stanice' && info && info.inside) a.append(Object.assign(pill('Vstoupit dovnitř', () => intEnter(info.inside)), { className: 'pill go', id: 'dovnitr' }));
   if (L.id === 'uvnitr' && !info && INT.state === 2) INT_NEXT[INT.at].forEach(id => a.append(pill('➜ ' + INT_NAME[id], () => intGo(id)))); // kam se dá z modulu letět, i když šipka zrovna není v záběru
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
   if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : '▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
   if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Články tady', openFind));
-  if (inEra() && !info) a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' }));
+  if (inEra() && !info) { if (era < .996) a.append(Object.assign(pill('Dál v čase ▶', eraNext), { id: 'eraDal', className: 'pill go' })); a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' })); }
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
   if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět

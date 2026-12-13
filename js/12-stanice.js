@@ -79,7 +79,7 @@ function stEarthHi() {
 const stState = o => o.state < 0 ? 'Model stanice se nepodařilo načíst. Zkus stránku obnovit.' : o.state < 2 ? 'Načítám model stanice…' : '';
 
 /* ---------- stanice zvenku ---------- */
-const STN = { root: null, state: 0, parts: {}, cards: {} }; // state: 0 nic, 1 stahuje se, 2 hotovo, -1 chyba
+const STN = { root: null, state: 0, parts: {}, cards: {}, loose: [], max: 99 }; // state: 0 nic, 1 stahuje se, 2 hotovo, -1 chyba
 // [klíč karty v data/stanice.js, číslo dílu v modelu NASA, text jmenovky, 1 = jmenovka je vidět i zdálky; pořadí = přednost jmenovky při kolizi]
 const ST_PARTS = [['kupole', 38, 'Kupole'], ['canadarm', 11, 'Canadarm2'], ['panely', 8, 'Sluneční panely', 1], ['zvezda', 5, 'Zvezda', 1], ['kibo', 30, 'Kibó', 1], ['destiny', 9, 'Destiny'], ['columbus', 27, 'Columbus'], ['harmony', 26, 'Harmony'],
   ['unity', 2, 'Unity'], ['zarja', 1, 'Zarja'], ['tranquility', 37, 'Tranquility'], ['quest', 12, 'Quest'], ['leonardo', 40, 'Leonardo'], ['nosnik', 14, 'Nosník'], ['ams', 42, 'AMS-02'], ['rassvet', 39, 'Rassvet'], ['poisk', 34, 'Poisk'], ['pirs', 13, 'Pirs']];
@@ -91,11 +91,12 @@ function stLoad() {
     root.scale.setScalar(k); root.position.copy(box.getCenter(V())).multiplyScalar(-k);
     STN.root = root; gI.add(root); gI.updateMatrixWorld(true);
     root.traverse(o => { const m = /^(\d\d)[ _]/.exec(o.name); if (m && !STN.parts[+m[1]]) STN.parts[+m[1]] = o; }); // díly modelu nesou číslo v pořadí montáže
+    root.traverse(o => { if (!o.isMesh) return; let n = 99; for (let p = o; p && p !== root; p = p.parent) { const m = /^(\d\d)[ _]/.exec(p.name); if (m) { n = +m[1]; break; } } STN.loose.push([o, n]); }); // každá síť patří k nejbližšímu očíslovanému dílu nad sebou (díly jsou v modelu zavěšené do sebe), bez čísla až k hotové stanici
     for (const [id, n, short, big] of ST_PARTS) { // jmenovka sedí ve středu dílu, počátek dílu bývá jinde
       const part = STN.parts[n], c = window.STANICE && STANICE.karty[id]; if (!part || !c) continue;
       const at = new THREE.Object3D(); new THREE.Box3().setFromObject(part).getCenter(at.position); gI.add(at);
       const o = Object.assign({ obj: at, note: '', inside: INT_WP[id] ? id : null }, c); STN.cards[id] = o; // do modulů, které má i model vnitřku, jde z karty vstoupit
-      label(short, at, .12, () => L.id === 'stanice' && (big || camera.position.distanceTo(controls.target) < 11), () => cardAt(o, 5), 'tag').solo = true; // zdálky by se jmenovky modulů slily do sloupce
+      label(short, at, .12, () => L.id === 'stanice' && n <= STN.max && (big || camera.position.distanceTo(controls.target) < 11 || stB >= 0 && STANICE.montaz[stB][0] === id), () => cardAt(o, 5), 'tag').solo = true; // zdálky by se jmenovky modulů slily do sloupce
     }
     STN.state = 2; stAstro();
   }, () => { STN.state = -1; }).then(() => { stEarthHi(); stMsg(); if (L.id === 'stanice' && !info) { card(baseCard()); acts(); } });
@@ -110,8 +111,22 @@ function stAstro() {
     const b = new THREE.Box3().setFromObject(quest), c = b.getCenter(V()), out = c.clone().setY(0).normalize(), h = new THREE.Group();
     g.scene.scale.setScalar(ST_SIZE / 109); g.scene.rotation.y = Math.PI; // model je v metrech a dívá se směrem −Z
     h.add(g.scene); h.position.copy(c).addScaledVector(out, b.getSize(V()).length() * .32).add(V(0, .12, 0)); h.lookAt(c); gI.add(h); stMan = h; h.userData.at = h.position.clone();
-    ST_ASTRO.obj = h; ST_ASTRO.inside = 'quest'; label('Astronaut', h, .12, () => L.id === 'stanice', () => cardAt(ST_ASTRO, 1.1), 'tag');
+    ST_ASTRO.obj = h; ST_ASTRO.inside = 'quest'; label('Astronaut', h, .12, () => L.id === 'stanice' && h.visible, () => cardAt(ST_ASTRO, 1.1), 'tag');
   }, () => {});
+}
+/* ---------- jak stanice rostla: díly se objevují v pořadí montáže (čísla dílů v modelu NASA, data z ověřeného seznamu STANICE.montaz) ---------- */
+const ST_BN = { nosnik: 6 }; // první díl nosníku (Z1) má v modelu číslo 6, karta nosníku jinak sedí na středním dílu
+let stB = -1; // krok stavby, -1 = celá stanice
+function stShow(max) { STN.max = max; STN.loose.forEach(([o, n]) => o.visible = n <= max); if (stMan) stMan.visible = max >= 45; }
+function stBuild(i) {
+  const M = STANICE.montaz; i = Math.max(0, Math.min(M.length - 1, i)); stB = i; const [id, kdy] = M[i], c = STANICE.karty[id];
+  stShow(ST_BN[id] || ST_PARTS.find(p => p[0] === id)[1]);
+  // kamera zabere to, co už stojí, a kroužek ukáže nový díl
+  const box = new THREE.Box3(); STN.loose.forEach(([o]) => { if (o.visible) box.expandByObject(o); });
+  const mid = box.getCenter(V()), d = THREE.MathUtils.clamp(box.getSize(V()).length() * 1.1 + 1.2, 2.2, 17), dir = camera.position.clone().sub(controls.target).normalize();
+  flyTo = { target: mid, pos: mid.clone().addScaledVector(dir, d) }; spotObj = STN.cards[id] ? STN.cards[id].obj : null;
+  showInfo({ name: 'Jak stanice rostla', txt: kdy[0].toUpperCase() + kdy.slice(1) + ': ' + c.name + '. ' + c.txt, facts: [], chipsTitle: 'Krok za krokem', chips: M.map(([d, k], j) => [k.split(' (')[0] + ' · ' + STANICE.karty[d].name, () => stBuild(j)]),
+    note: 'Krok ' + (i + 1) + ' z ' + M.length + '. Model ukazuje díly tam, kde jsou na hotové stanici, i když některé byly během stavby dočasně jinde.', onClose: () => { stB = -1; stShow(99); flyTo = home0(); } });
 }
 // základní karta kapitoly: údaje o celé stanici a seznam částí, na které jde přiletět
 function stCard() {
@@ -197,7 +212,7 @@ function intCard() {
 }
 // vstup do pohledu: vždy začínáme v laboratoři Destiny a díváme se chodbou k modulu Harmony
 function stEnter() {
-  if (L.id === 'stanice') { gI.add(stSpace); stLoad(); }
+  if (L.id === 'stanice') { gI.add(stSpace); stLoad(); if (stB >= 0) { stB = -1; stShow(99); } }
   if (L.id === 'uvnitr') { gJ.add(stSpace); intOrigin(INT.next || INT_START); INT.next = null; intFly = { target: V(), dir: INT.at === 'kupole' ? V(.12, -1, .05).normalize() : intP(INT_WP[INT_NEXT[INT.at][0]]).normalize() }; /* po příletu se díváme k sousednímu modulu (v kupoli dolů na Zemi), ne do stěny */ intLoad(); intSharp(INT.at); }
   stPct = 0; stMsg();
 }
