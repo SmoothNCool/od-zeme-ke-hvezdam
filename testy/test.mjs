@@ -498,6 +498,14 @@ try {
   check('lišta má jméno webu, pole hledání a kapitolu se šipkami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && document.querySelector('#q').offsetWidth > 200 && document.querySelector('#kdeNow').textContent.includes('Galaxie') && !document.querySelector('#kdeNext').disabled"));
   await ev("document.querySelector('#gamesB').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
 
+  { // každá kapitola musí naběhnout i čerstvým načtením své adresy, ne jen přeletem z jiné
+    const bad = [];
+    for (const slug of await ev('KAP.map(k => k.slug)')) {
+      await send('Page.navigate', { url: URL0 + '?k=' + slug + '#' + slug }); await sleep(1500);
+      if (!await until("typeof __t === 'object' && !document.querySelector('#boot') && KAP[kapI].slug === " + JSON.stringify(slug) + " && !!document.querySelector('#ttl').textContent", 30000)) bad.push(slug);
+    }
+    check('všech deset kapitol naběhne čerstvým načtením své adresy', !bad.length, bad.join(', '));
+  }
   await send('Page.navigate', { url: URL0 + '?znovu=1#pocatek' }); await sleep(2500); check('obnovení stránky v poslední kapitole aplikaci neshodí', await until("typeof __t === 'object' && !document.querySelector('#boot') && L.id === 'vesmir' && KAP[kapI].slug === 'pocatek' && !!document.querySelector('#dalsi')", 30000), await ev("typeof L === 'object' ? L.id + ' ' + kapI : 'nenačteno'"));
 
   section('Vesmírná stanice');
