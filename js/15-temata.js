@@ -99,6 +99,12 @@ fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l;
 function findTopics() {
   if (!topicIdx || findFixed.topics) return; findFixed.topics = true;
   KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), sub: k.far, img: ROOT + 'tex/kap-' + k.slug + '.jpg', n: norm(k.name), run: () => goKap(i) }));
+  const st = KAP.findIndex(k => k.slug === 'vesmirna-stanice'), when = (ok, fn) => { let n = 0; const w = setInterval(() => { if (++n > 300) return clearInterval(w); if (ok()) { clearInterval(w); fn(); } }, 200); };
+  findFixed.push({ text: 'Vesmírná stanice ISS', kind: 'kapitola ' + (st + 1), n: norm('ISS mezinárodní vesmírná stanice'), run: () => goKap(st) });
+  if (window.STANICE) {
+    for (const [id] of ST_PARTS) if (STANICE.karty[id]) findFixed.push({ text: STANICE.karty[id].name, kind: 'část vesmírné stanice', n: norm(STANICE.karty[id].name + ' stanice ISS'), run: () => { goKap(st); when(() => !tr && L.id === 'stanice' && STN.state === 2, () => cardAt(STN.cards[id], 5)); } });
+    for (const [id, wp, , short] of INT_ITEMS) if ((STANICE.uvnitr || {})[id]) findFixed.push({ text: STANICE.uvnitr[id].name, kind: 'uvnitř vesmírné stanice', n: norm(STANICE.uvnitr[id].name + ' ' + short + ' stanice ISS'), run: () => { if (kapI !== st) goKap(st); when(() => !tr && kapI === st, () => { go(LV.findIndex(l => l.id === 'uvnitr')); when(() => !tr && L.id === 'uvnitr' && INT.state === 2, () => { intGo(wp); INT.items[id](); }); }); } });
+  }
   for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'článek s průvodcem', img: t.img ? ROOT + t.img : '', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), run: () => openTopic(t.slug) });
 }
 findList = () => { const l = findListT(); findTopics(); return l; };

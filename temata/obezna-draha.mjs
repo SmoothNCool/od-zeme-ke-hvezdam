@@ -18,9 +18,8 @@ export default {
       'Astronauti cvičí aspoň dvě hodiny denně. Voda se na stanici čistí a používá znovu, takže se jí ze Země musí vozit o 65 % méně. Elektřinu vyrábí osm hlavních slunečních panelů s výkonem 75 až 90 kilowattů. Stanici provozuje pět kosmických agentur z 15 zemí.' ] },
   ],
   steps: [
-    { view: 'zeme', run: a => { a.kap('obezna-draha'); a.near(3.4); }, text: 'Kolem Země obíhají družice v různých výškách. Většina létá nízko, navigační družice asi 20 000 km vysoko a nejdál jsou družice, které visí pořád nad stejným místem.' },
-    { view: 'zeme', keep: true, still: true, run: a => a.iss(), text: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. V modelu letí dál od Země, než doopravdy je, jinak by nebyla vidět.' },
-    { view: 'stanice', text: 'Letí rychlostí 28 000 km/h. Zemi obletí asi za 90 minut, posádka tak vidí 16 východů Slunce denně.' },
+    { view: 'stanice', text: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Tohle je její model od NASA, Země pod ní ubíhá skutečnou rychlostí.' },
+    { view: 'stanice', keep: true, text: 'Letí rychlostí 28 000 km/h. Zemi obletí asi za 90 minut, posádka tak vidí 16 východů Slunce denně.' },
     { view: 'stanice', keep: true, text: 'Gravitace tu má stále asi 90 % síly jako na zemi. Stanice i posádka ale neustále padají kolem Země, a proto se v ní všechno vznáší.' },
     { view: 'stanice', keep: true, text: 'Lidé na stanici žijí bez přestávky od listopadu 2000.' },
     { view: 'stanice', keep: true, run: a => a.dist(8), task: a => a.card('Kupole'), text: 'Teď ty: najdi na stanici kupoli, vyhlídku se sedmi okny, a ťukni na její jmenovku. Stanici si můžeš otáčet.', done: 'To je ona. Posádka odtud pozoruje Zemi, vesmír i přilétající lodě.' },

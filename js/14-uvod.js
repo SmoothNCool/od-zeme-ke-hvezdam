@@ -55,8 +55,8 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   // úkol je splněný, když je otevřená karta daného jména (návštěvník na věc ve scéně ťukl)
   card: name => !!info && info.name === name,
   // úkol uvnitř stanice: návštěvník doletěl do daného modulu
-  inside: id => L.id === 'uvnitr' && INT.at === id && !flyTo,
-  kap: s => { edge = s === 'okraj-soustavy'; kapI = KAP.findIndex(k => k.slug === (edge ? 'slunce-a-planety' : s)); syncKap(); }, // okraj soustavy je režim kapitoly Slunce a planety
+  inside: id => L.id === 'uvnitr' && INT.at === id && !intFly,
+  kap: s => { edge = s === 'okraj-soustavy'; kapI = KAP.findIndex(k => k.slug === (edge ? 'slunce-a-planety' : s)); syncKap(); subMenu(); }, // okraj soustavy je režim kapitoly Slunce a planety
   era: p => { TEMA_API.kap('pocatek'); eraRun = false; eraTo = p; }, speed: n => { tourSpeed = true; $('#speed').value = n; playing = true; syncPlay(); },
   // natočí pohled na Zemi tak, aby byla vidět hranice dne a noci
   // na obloze se otočí k severu a zvedne pohled k Polárce
@@ -72,7 +72,7 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   near: k => { flyTo = null; const t = controls.target, d = THREE.MathUtils.clamp((focus ? camera.position.distanceTo(t) : preset().length()) * k, controls.minDistance * 1.1, L.max * .9); camera.position.sub(t).setLength(d).add(t); } };
 function tourStep(n) {
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait);
-  if (n >= tour.steps.length) return tour.ask ? tourAsk() : endTour();
+  if (n >= tour.steps.length) { tour.finished = true; return tour.ask ? tourAsk() : endTour(); }
   $('#tour').classList.remove('done', 'task', 'solved'); tourSee();
   tour.n = n; tour.solved = false; tour.here = false; tourRun(); const st = tour.steps[n], i = LV.findIndex(l => l.id === st.view);
   $('#tourT').textContent = st.text; $('#tourN').textContent = (n + 1) + ' / ' + tour.steps.length; $('#tourPrev').disabled = !n;
@@ -109,9 +109,9 @@ function tourAsk() { $('#tour').classList.remove('task', 'solved'); tourSee(); c
 function startTour(steps, onEnd, ask, n0 = 0) { if (tour) return; edge = false; liftTour = false; tour = { steps, onEnd, ask, from: kapI, off: simMs - Date.now(), speed: $('#speed').value }; document.body.classList.add('tour'); $('#sets').hidden = true; $('#tour').hidden = false; resize(); tourStep(n0); }
 function endTour() { edge = false; liftTour = false;
   if (!tour) return; clearTimeout(tour.timer); clearInterval(tour.wait); const done = tour.onEnd, t0 = tour; tour = null;
-  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done', 'task', 'solved'); tourSee(); resize(); tourClean(); closeAll();
+  controls.autoRotate = false; document.body.classList.remove('tour'); $('#tour').hidden = true; $('#tour').classList.remove('done', 'task', 'solved'); tourSee(); resize(); tourClean(); closeAll(); subMenu(); card(baseCard()); acts(); // kroky mohly přepnout kapitolu, karta a záložky musí odpovídat
   simMs = Date.now() + t0.off; $('#speed').value = t0.speed; // čas a jeho rychlost se vrátí tam, kde byly před průvodcem
-  if (done) done();
+  if (done) done(t0.finished);
 }
 $('#tourNext').onclick = () => tourStep(tour.n + 1); $('#tourPrev').onclick = () => tourStep(tour.n - 1);
 $('#tourPlay').onclick = () => { tour.paused = !tour.paused; tourRun(); }; $('#tourEnd').onclick = endTour;
@@ -126,7 +126,7 @@ function finale() {
     { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Mléčná dráha, naše galaxie. Slunce je jedna z jejích stovek miliard hvězd.' },
     { view: 'soustava', run: a => { a.kap('slunce-a-planety'); a.tap('Země'); }, text: 'Sluneční soustava. Třetí planeta od Slunce je ta naše.' },
     { view: 'zeme', run: a => { a.kap('domov'); a.dayside(); }, text: 'Jsme doma. Všechno, co jsme na výpravě viděli, je pořád tam nahoře nad námi.' },
-  ], () => { try { localStorage.setItem('kap', kapLast = 'domov'); } catch (e) { /* nevadí */ } openIntro(false); $('#introSeen').textContent = 'Výprava je u konce a jsi zpátky doma. ' + $('#introSeen').textContent; });
+  ], fin => { if (!fin) return; /* finále ukončené dřív není dokončená výprava */ try { localStorage.setItem('kap', kapLast = 'domov'); } catch (e) { /* nevadí */ } openIntro(false); $('#introSeen').textContent = 'Výprava je u konce a jsi zpátky doma. ' + $('#introSeen').textContent; });
 }
 addEventListener('keydown', e => { if (tour && e.key === 'Escape') { e.stopImmediatePropagation(); endTour(); } }, true); // průvodce si Esc vezme první, jinak by stejný stisk zavřel i článek pod ním
 $('#boot').remove(); // všechny skripty doběhly a scéna se kreslí

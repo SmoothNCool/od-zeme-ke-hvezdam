@@ -518,7 +518,7 @@ try {
   check('splněný úkol průvodce potvrdí', await until("document.querySelector('#tour').classList.contains('solved') && document.querySelector('#tourT').textContent.startsWith('Správně')", 3000));
   await ev("document.querySelector('#tourEnd').click()"); check('po průvodci je fáze Měsíce zpátky v kartě', await ev("!document.querySelector('#tour #moonView') && !!document.querySelector('#moonView')")); await ev("document.querySelector('#clanekX').click()"); await sleep(400);
 
-  await ev("openTopic('obezna-draha', true)"); await until('tour && tour.here', 15000); await ev('tourStep(5)');
+  await ev("openTopic('obezna-draha', true)"); await until('tour && tour.here', 40000); await ev('tourStep(4)');
   check('úkol na stanici: průvodce přiblíží a čeká na ťuknutí na kupoli', await until("tour.here && L.id === 'stanice' && STN.state === 2 && document.querySelector('#tour').classList.contains('task')", 40000) && await until("[...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent === 'Kupole')", 6000));
   await tapLabel('Kupole'); check('ťuknutí na kupoli úkol splní', await until("document.querySelector('#tour').classList.contains('solved') && document.querySelector('#tourT').textContent.startsWith('To je ona')", 4000));
   await ev("document.querySelector('#tourEnd').click()"); await ev("document.querySelector('#clanekX').click()"); await sleep(400);

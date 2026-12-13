@@ -9,7 +9,7 @@ const menuGo = fn => () => { menuOff(); fn(); };
 function kapThen(i, fn) { goKap(i); let n = 0; const w = setInterval(() => { if (++n > 60) return clearInterval(w); if (tr || kapI !== i) return; clearInterval(w); fn(); }, 200); }
 // podsekce kapitoly: další pohledy, položky podmenu, zastávky výtahu, zastávky cesty časem, jinak objekty ze scény
 function kapSubs(i) {
-  const k = KAP[i], v = k.views[0], sub = t => () => { const b = [...document.querySelectorAll('#sub button')].find(b => b.textContent === t); if (b) b.click(); }, dir = { 'pod-povrchem': 'dolu', 'nad-hlavou': 'nahoru' }[k.slug];
+  const k = KAP[i], v = k.views[0], sub = t => () => { const b = [...document.querySelectorAll('#sub button')].find(b => !b.hidden && b.textContent === t); if (b) b.click(); } /* jen záložky a položky téhle kapitoly, stejné jméno může mít i jiná */, dir = { 'pod-povrchem': 'dolu', 'nad-hlavou': 'nahoru' }[k.slug];
   const moon = fn => () => { go(LV.findIndex(l => l.id === 'mesic')); fn(); }; // Měsíc je druhý pohled kapitoly Kolem Země
   if (k.slug === 'obezna-draha') return [...ORBIT_CARD.chips.slice(0, 4), ['Měsíc', moon(() => {})], ['Zatmění Slunce', moon(() => eclipse('sun'))], ['Zatmění Měsíce', moon(() => eclipse('moon'))], ['Skutečná vzdálenost Měsíce', moon(toggleMoonFar)]];
   if (k.tabs) return k.tabs.map(t => [t, sub(t)]);

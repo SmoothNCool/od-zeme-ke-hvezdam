@@ -21,7 +21,7 @@ const stAir = atmosphere(1, ST_SUN); stAir.scale.setScalar(ST_ER * .985); stAir.
 const stSun = glow(0xfff1cf, 900); stSun.position.copy(ST_SUN).multiplyScalar(5200); stSpace.add(stSun);
 const stMoon = new THREE.Mesh(new THREE.SphereGeometry(5000 * Math.tan(rad(.26)), 24, 16), new THREE.MeshLambertMaterial({ map: moonT })); stSpace.add(stMoon); // skutečná úhlová velikost, půl stupně
 // stanice obletí Zemi asi za 90 minut, krajina pod ní ubíhá touhle rychlostí; Měsíc stojí vůči Slunci podle své dnešní fáze
-function stStep(dt) { stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
+function stStep(dt) { intStep(dt); stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
 // zavaděč modelů glTF a rozbalovač geometrie (meshopt) z jsdelivr, jednou pro oba modely
 let stLib = null;
@@ -90,12 +90,21 @@ function intLoad() {
 // přelet do modulu: díváme se ve směru letu
 function intGo(id) {
   if (!INT_WP[id] || tr) return; const to = intP(INT_WP[id]), dir = to.clone().sub(controls.target);
-  INT.at = id; closeAll(); if (dir.lengthSq() < 1e-6) return;
+  INT.at = id; closeAll(); if (dir.lengthSq() < 1e-6) { card(baseCard()); acts(); return; }
   if (id === 'kupole') dir.set(.12, -1, .05); // v kupoli se díváme středovým oknem dolů na Zemi
-  flyTo = { target: to, pos: to.clone().addScaledVector(dir.normalize(), -.09) }; card(baseCard()); acts();
+  intFly = { target: to, dir: dir.normalize() }; card(baseCard()); acts();
 }
 // otočí pohled k věci v modulu
-function intLook(p) { const dir = p.clone().sub(controls.target).normalize(); flyTo = { target: controls.target.clone(), pos: controls.target.clone().addScaledVector(dir, -.09) }; }
+function intLook(p) { const t = intFly ? intFly.target : controls.target.clone(); intFly = { target: t, dir: p.clone().sub(t).normalize() }; } // i během přeletu: doletí a otočí se
+// přelet a otočení pohledu: střed otáčení jede k cíli, směr pohledu se stáčí k cílovému směru, kamera je vždy 9 cm za středem
+let intFly = null;
+function intStep(dt) {
+  if (!intFly || L.id !== 'uvnitr') { intFly = null; return; }
+  const k = Math.min(1, dt * 3.2), d = controls.target.clone().sub(camera.position).normalize();
+  if (d.dot(intFly.dir) < -.97) d.add(V(.3, .05, .3)); // přesně za zády: lineární stáčení by prošlo nulou
+  d.lerp(intFly.dir, k).normalize(); controls.target.lerp(intFly.target, k); camera.position.copy(controls.target).addScaledVector(d, -.09);
+  if (d.dot(intFly.dir) > .9995 && controls.target.distanceTo(intFly.target) < .02) { controls.target.copy(intFly.target); camera.position.copy(intFly.target).addScaledVector(intFly.dir, -.09); intFly = null; }
+}
 for (const id in INT_WP) { const at = new THREE.Object3D(); at.position.copy(intP(INT_WP[id])); gJ.add(at); label('➜ ' + INT_NAME[id], at, 0, () => L.id === 'uvnitr' && INT.state === 2 && INT_NEXT[INT.at].includes(id), () => intGo(id), 'home').edge = true; }
 for (const [id, wp, pos, short] of INT_ITEMS) {
   const at = new THREE.Object3D(); at.position.copy(intP(pos)); gJ.add(at);
