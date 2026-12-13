@@ -53,7 +53,9 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   // úkol je splněný, když návštěvník Měsíc pustil ve fázi daného jména
   moonIs: name => !tourTween && !moonDrag && PHASES.find(p => moonPhi(simMs) <= p[0])[1] === name,
   // úkol je splněný, když je otevřená karta daného jména (návštěvník na věc ve scéně ťukl)
-  card: name => !!info && info.name === name,
+  card: name => (!!info || !!focus) && $('#ttl').textContent === name,
+  // Měsíc je (po puštění) do daného úhlu od fáze phi: pro nápovědu „skoro“
+  moonAt: (phi, tol) => !tourTween && !moonDrag && Math.abs(((moonPhi(simMs) - phi) % TAU + TAU + Math.PI) % TAU - Math.PI) < tol,
   // úkol uvnitř stanice: návštěvník doletěl do daného modulu
   inside: id => L.id === 'uvnitr' && INT.at === id && !intFly,
   kap: s => { edge = s === 'okraj-soustavy'; kapI = KAP.findIndex(k => k.slug === (edge ? 'slunce-a-planety' : s)); syncKap(); subMenu(); }, // okraj soustavy je režim kapitoly Slunce a planety
@@ -89,7 +91,7 @@ function tourStep(n) {
     if (!st.task) return;
     // krok s úkolem: průvodce čeká, až ho návštěvník ve scéně splní; přeskočit jde tlačítkem dál
     $('#tour').classList.add('task'); tourSee(st.see);
-    tour.wait = setInterval(() => { if (!st.task(TEMA_API)) return; clearInterval(tour.wait); $('#tour').classList.replace('task', 'solved'); $('#tourT').textContent = st.done; tour.solved = true; tourRun(); }, 250);
+    tour.wait = setInterval(() => { if (!st.task(TEMA_API)) { if (st.almost) $('#tourT').textContent = st.almost(TEMA_API) ? st.almostText : st.text; return; } clearInterval(tour.wait); $('#tour').classList.replace('task', 'solved'); $('#tourT').textContent = st.done; tour.solved = true; tourRun(); }, 250);
   }, 200);
 }
 // kousek karty (třeba fáze Měsíce, jak ji vidíme ze Země) se na dobu úkolu půjčí do okna průvodce

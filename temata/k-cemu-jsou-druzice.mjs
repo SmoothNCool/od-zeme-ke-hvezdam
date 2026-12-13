@@ -1,6 +1,6 @@
 // Místo: k čemu jsou družice. Krok = { view, text, run, keep }.
 export default {
-  slug: 'k-cemu-jsou-druzice', published: '2026-12-01', updated: '2026-12-02', ico: '📡', group: 'Kolem Země', kap: 6, thumb: 3, title: 'Družice: k čemu jsou a proč létají v různých výškách',
+  slug: 'k-cemu-jsou-druzice', published: '2026-12-01', updated: '2026-12-13', ico: '📡', group: 'Kolem Země', kap: 6, thumb: 3, title: 'Družice: k čemu jsou a proč létají v různých výškách',
   perex: 'Družice pozorují Zemi, určují polohu, sledují počasí a přenášejí hovory i televizi. Výška dráhy se volí podle úkolu. Z nízké dráhy jsou dobře vidět podrobnosti, na vysoké může družice zůstat nad jedním místem.',
   sections: [
     { h: 'Nízké dráhy: blízko Země a rychle', p: [
@@ -22,6 +22,7 @@ export default {
     { view: 'zeme', keep: true, run: a => a.tap('Navigační družice, 20 200 km'), text: 'Družice GPS obíhají asi 20 200 km vysoko a Zemi obletí dvakrát denně. Evropské družice Galileo létají o něco výš, 23 222 km nad Zemí.' },
     { view: 'zeme', keep: true, run: a => a.tap('Geostacionární dráha, 35 786 km'), text: 'Ve výšce 35 786 km nad rovníkem trvá oběh stejně dlouho jako otočení Země. Družice tak zůstává nad jedním místem a hodí se pro počasí a spojení.' },
     { view: 'zeme', keep: true, text: 'Čím výš družice obíhá, tím pomaleji letí. Na nízké dráze je to asi 7,8 km za sekundu, na geostacionární asi 3 km za sekundu.' },
+    { view: 'zeme', run: a => { a.kap('obezna-draha'); a.near(3.4); }, task: a => a.card('Geostacionární dráha'), text: 'Teď ty: na které dráze zůstává družice pořád nad stejným místem? Ťukni na její jmenovku.', done: 'Ano, geostacionární dráha, 35 786 km nad rovníkem.' },
   ],
   facts: [['Nízká dráha', 'do 2 000 km'], ['Oběh na nízké dráze', 'asi 90 minut'], ['Družice GPS', 'asi 20 200 km, dva oběhy denně'], ['Družice Galileo', '23 222 km'], ['Geostacionární dráha', '35 786 km'], ['Oběh na geostacionární dráze', '23 h 56 min 4 s']],
   sources: [

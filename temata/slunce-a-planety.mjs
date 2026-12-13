@@ -1,6 +1,6 @@
 // Příběh kapitoly 6, Slunce a planety. Krok = { view, text, run, keep }.
 export default {
-  slug: 'slunce-a-planety', published: '2026-11-29', updated: '2026-12-03', ico: '☀️', group: 'Slunce a planety', kap: 7, thumb: 0, title: 'Sluneční soustava: Slunce a osm planet',
+  slug: 'slunce-a-planety', published: '2026-11-29', updated: '2026-12-13', ico: '☀️', group: 'Slunce a planety', kap: 7, thumb: 0, title: 'Sluneční soustava: Slunce a osm planet',
   perex: 'Sluneční soustavu tvoří jedna hvězda, osm planet, trpasličí planety, stovky měsíců a nespočet menších těles. Čtyři vnitřní planety jsou kamenné, čtyři vnější jsou obři z plynu a ledu.',
   sections: [
     { h: 'Slunce uprostřed', p: [
@@ -22,6 +22,7 @@ export default {
     { view: 'soustava', text: 'Dál obíhají obři. Jupiter a Saturn jsou plynní, Uran a Neptun ledoví.' },
     { view: 'soustava', run: a => a.tap('Pás asteroidů'), text: 'Mezi Marsem a Jupiterem obíhá pás asteroidů, zbytky ze stavby planet.' },
     { view: 'soustava', run: a => a.speed(7), text: 'Čím blíž je planeta Slunci, tím rychleji obíhá. Merkuru trvá jeden oběh 88 dní, Neptunu 165 let.' },
+    { view: 'soustava', run: a => a.speed(7), task: a => a.card('Merkur'), text: 'Teď ty: která planeta oběhne Slunce nejrychleji? Ťukni na ni.', done: 'Ano, Merkur. Jeden oběh mu trvá jen 88 dní.' },
     { view: 'soustava', text: 'Celá soustava vznikla asi před 4,6 miliardy let z oblaku plynu a prachu.' },
   ],
   facts: [['Hvězda', 'Slunce, 99,8 % hmoty soustavy'], ['Planet', '8'], ['Uznaných trpasličích planet', '5'], ['Kamenné planety', 'Merkur, Venuše, Země, Mars'], ['Obří planety', 'Jupiter, Saturn, Uran, Neptun'], ['Stáří', 'asi 4,6 miliardy let']],

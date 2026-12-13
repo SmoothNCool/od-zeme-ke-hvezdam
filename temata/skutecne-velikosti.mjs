@@ -1,6 +1,6 @@
 // Místo: skutečné velikosti planet. Krok = { view, text, run, keep }.
 export default {
-  slug: 'skutecne-velikosti', published: '2026-11-30', updated: '2026-12-02', ico: '⚖️', group: 'Slunce a planety', thumb: 1, title: 'Jak velké jsou planety doopravdy: srovnání velikostí',
+  slug: 'skutecne-velikosti', published: '2026-11-30', updated: '2026-12-13', ico: '⚖️', group: 'Slunce a planety', thumb: 1, title: 'Jak velké jsou planety doopravdy: srovnání velikostí',
   perex: 'V běžném modelu Sluneční soustavy jsou planety zvětšené, jinak by nebyly vidět. Když je postavíš vedle sebe ve správném poměru, ukáže se, jak malá je Země vedle Jupiteru a jak malý je Jupiter vedle Slunce.',
   sections: [
     { h: 'Kamenné planety', p: [
@@ -19,6 +19,7 @@ export default {
     { view: 'soustava', run: a => a.sizes(), text: 'Takhle vypadají ve správném poměru. Jupiter je asi jedenáctkrát širší než Země, Saturn asi devětkrát.' },
     { view: 'soustava', keep: true, text: 'Nejmenší je Merkur. Mars má asi poloviční průměr oproti Zemi a Venuše je skoro stejně velká jako Země.' },
     { view: 'soustava', keep: true, text: 'A Slunce? Je asi stodevětkrát širší než Země. Vešlo by se do něj zhruba 1,3 milionu Zemí.' },
+    { view: 'soustava', run: a => a.sizes(), task: a => a.card('Země'), text: 'Teď ty: najdi mezi planetami Zemi a ťukni na ni.', done: 'To je ona. Vedle Jupiteru je Země malá jako hrášek vedle melounu.' },
   ],
   facts: [['Merkur', '4 879 km'], ['Venuše', '12 104 km'], ['Země', '12 756 km'], ['Mars', '6 792 km'], ['Jupiter', '142 984 km'], ['Saturn', '120 536 km'], ['Uran', '51 118 km'], ['Neptun', '49 528 km'], ['Slunce', 'asi 109krát širší než Země']],
   factsTitle: 'Průměr na rovníku',

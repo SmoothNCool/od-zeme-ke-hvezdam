@@ -1,6 +1,6 @@
 // Příběh kapitoly 9, Vesmír. Krok = { view, text, run, keep }.
 export default {
-  slug: 'vesmir', published: '2026-11-29', updated: '2026-12-03', ico: '🔭', group: 'Vesmír', kap: 9, thumb: 0, title: 'Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru',
+  slug: 'vesmir', published: '2026-11-29', updated: '2026-12-13', ico: '🔭', group: 'Vesmír', kap: 9, thumb: 0, title: 'Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru',
   perex: 'Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.',
   sections: [
     { h: 'Místní skupina galaxií', p: [
@@ -19,6 +19,7 @@ export default {
     { view: 'vesmir', run: a => a.tap('Galaxie v Andromedě'), text: 'Nejbližší velká galaxie je Andromeda. Světlo z ní k nám letí 2,5 milionu let.' },
     { view: 'vesmir', run: a => a.near(2.4), text: 'Galaxie nejsou rozmístěné rovnoměrně. Tvoří vlákna kolem obrovských prázdnot, kosmickou pavučinu. Její tvar je tady jen ilustrační.' },
     { view: 'vesmir', keep: true, text: 'Vesmír je starý asi 13,8 miliardy let a od svého vzniku se rozpíná.' },
+    { view: 'vesmir', run: a => a.kap('vesmir'), task: a => a.card('Galaxie v Andromedě'), text: 'Teď ty: najdi nejbližší velkou galaxii a ťukni na ni.', done: 'Ano, Galaxie v Andromedě. Světlo z ní k nám letí 2,5 milionu let.' },
   ],
   facts: [['Místní skupina', 'více než 50 galaxií'], ['Galaxie v Andromedě', 'asi 2,5 milionu světelných let'], ['Stavba ve velkém měřítku', 'vlákna, kupy a prázdnoty'], ['Stáří vesmíru', 'asi 13,8 miliardy let']],
   sources: [
