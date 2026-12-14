@@ -1,6 +1,6 @@
 // Příběh kapitoly Vesmírná stanice (slug článku zůstal obezna-draha kvůli adrese). Krok = { view, text, run, keep }.
 export default {
-  slug: 'obezna-draha', published: '2026-11-29', updated: '2026-12-13', ico: '🛰️', group: 'Vesmírná stanice', kap: 6, thumb: 1, title: 'Mezinárodní vesmírná stanice: jak se žije na oběžné dráze',
+  slug: 'obezna-draha', published: '2026-11-29', updated: '2026-12-13', ico: '🛰️', group: 'Vesmírná stanice', kap: 5, thumb: 1, title: 'Mezinárodní vesmírná stanice: jak se žije na oběžné dráze',
   perex: 'Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Letí rychlostí 28 000 km/h a Zemi obletí zhruba za 90 minut. Lidé na ní žijí bez přestávky od listopadu 2000.',
   sections: [
     { h: 'Jak vysoko a jak rychle stanice letí', p: [

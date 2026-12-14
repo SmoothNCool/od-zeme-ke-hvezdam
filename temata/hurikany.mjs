@@ -1,6 +1,6 @@
-// Článek kapitoly Počasí a podnebí. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/hurikany-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
+// Článek k záložkám Počasí a Podnebí kapitoly Země. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/hurikany-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
 export default {
-  slug: "hurikany", published: '2026-12-14', updated: '2026-12-14', ico: '🌀', group: 'Počasí a podnebí', thumb: 0, title: "Hurikán, tajfun, cyklón: jak vzniká tropická bouře",
+  slug: "hurikany", published: '2026-12-14', updated: '2026-12-14', ico: '🌀', group: 'Země', thumb: 0, title: "Hurikán, tajfun, cyklón: jak vzniká tropická bouře",
   perex: "Hurikán, tajfun a cyklón jsou tři jména pro stejný jev, tropickou cyklónu. Vzniká nad teplým oceánem a hurikánem se stává při větru od 119 km/h. Nejvíc ale neohrožuje větrem, nýbrž vodou.",
   sections: [
     { h: "Hurikán, tajfun a cyklón jsou stejný jev s různým jménem", p: [

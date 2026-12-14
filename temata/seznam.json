@@ -10,6 +10,15 @@
   "thumb": 0
  },
  {
+  "slug": "bourky-a-blesky",
+  "ico": "⛈️",
+  "group": "Země",
+  "title": "Bouřka a blesk: jak vznikají a jak se při bouřce chovat",
+  "perex": "Bouřka vzniká, když teplý vlhký vzduch rychle stoupá a vytvoří oblak, jehož vrchol často sahá do výšky 12 až 18 km. V něm se oddělí elektrické náboje a přeskočí blesk. Vzduch kolem něj se zahřeje až na 30 000 °C a ozve se hrom.",
+  "img": "temata/nahledy/bourky-a-blesky.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "den-a-noc",
   "ico": "🌗",
   "group": "Země",
@@ -17,6 +26,33 @@
   "perex": "Den a noc se střídají, protože se Země otáčí kolem své osy. Slunce svítí vždy jen na polovinu planety. Kdo je zrovna na osvětlené polovině, má den, kdo na odvrácené, má noc.",
   "img": "temata/nahledy/den-a-noc.jpg",
   "thumb": 0
+ },
+ {
+  "slug": "hurikany",
+  "ico": "🌀",
+  "group": "Země",
+  "title": "Hurikán, tajfun, cyklón: jak vzniká tropická bouře",
+  "perex": "Hurikán, tajfun a cyklón jsou tři jména pro stejný jev, tropickou cyklónu. Vzniká nad teplým oceánem a hurikánem se stává při větru od 119 km/h. Nejvíc ale neohrožuje větrem, nýbrž vodou.",
+  "img": "temata/nahledy/hurikany.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "pocasi",
+  "ico": "🌦️",
+  "group": "Země",
+  "title": "Jak vzniká počasí: tlak, vítr, mraky, déšť a předpověď",
+  "perex": "Počasí vzniká tím, že Slunce ohřívá Zemi nerovnoměrně. Rozdíly teplot vytvářejí rozdíly tlaku a ty uvádějí vzduch do pohybu. Když vlhký vzduch stoupá a chladne, vznikají oblaky a déšť.",
+  "img": "temata/nahledy/pocasi.jpg",
+  "thumb": 2
+ },
+ {
+  "slug": "podnebi",
+  "ico": "🌡️",
+  "group": "Země",
+  "title": "Podnebí a podnebné pásy: proč je někde poušť a jinde prales",
+  "perex": "Podnebí je dlouhodobý průměr počasí na určitém místě. Rozhoduje o něm hlavně zeměpisná šířka, vzdálenost od moře, nadmořská výška a proudění vzduchu i vody. Proto u rovníku rostou deštné pralesy a kolem 30. rovnoběžky leží pásy pouští.",
+  "img": "temata/nahledy/podnebi.jpg",
+  "thumb": 1
  },
  {
   "slug": "rocni-obdobi",
@@ -28,55 +64,9 @@
   "thumb": 0
  },
  {
-  "slug": "pocasi",
-  "ico": "🌦️",
-  "group": "Počasí a podnebí",
-  "kap": 2,
-  "title": "Jak vzniká počasí: tlak, vítr, mraky, déšť a předpověď",
-  "perex": "Počasí vzniká tím, že Slunce ohřívá Zemi nerovnoměrně. Rozdíly teplot vytvářejí rozdíly tlaku a ty uvádějí vzduch do pohybu. Když vlhký vzduch stoupá a chladne, vznikají oblaky a déšť.",
-  "img": "temata/nahledy/pocasi.jpg",
-  "thumb": 2
- },
- {
-  "slug": "bourky-a-blesky",
-  "ico": "⛈️",
-  "group": "Počasí a podnebí",
-  "title": "Bouřka a blesk: jak vznikají a jak se při bouřce chovat",
-  "perex": "Bouřka vzniká, když teplý vlhký vzduch rychle stoupá a vytvoří oblak, jehož vrchol často sahá do výšky 12 až 18 km. V něm se oddělí elektrické náboje a přeskočí blesk. Vzduch kolem něj se zahřeje až na 30 000 °C a ozve se hrom.",
-  "img": "temata/nahledy/bourky-a-blesky.jpg",
-  "thumb": 0
- },
- {
-  "slug": "hurikany",
-  "ico": "🌀",
-  "group": "Počasí a podnebí",
-  "title": "Hurikán, tajfun, cyklón: jak vzniká tropická bouře",
-  "perex": "Hurikán, tajfun a cyklón jsou tři jména pro stejný jev, tropickou cyklónu. Vzniká nad teplým oceánem a hurikánem se stává při větru od 119 km/h. Nejvíc ale neohrožuje větrem, nýbrž vodou.",
-  "img": "temata/nahledy/hurikany.jpg",
-  "thumb": 0
- },
- {
-  "slug": "kolobeh-vody",
-  "ico": "💧",
-  "group": "Počasí a podnebí",
-  "title": "Koloběh vody: cesta kapky z moře do mraků a zpátky",
-  "perex": "Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.",
-  "img": "temata/nahledy/kolobeh-vody.jpg",
-  "thumb": 0
- },
- {
-  "slug": "podnebi",
-  "ico": "🌡️",
-  "group": "Počasí a podnebí",
-  "title": "Podnebí a podnebné pásy: proč je někde poušť a jinde prales",
-  "perex": "Podnebí je dlouhodobý průměr počasí na určitém místě. Rozhoduje o něm hlavně zeměpisná šířka, vzdálenost od moře, nadmořská výška a proudění vzduchu i vody. Proto u rovníku rostou deštné pralesy a kolem 30. rovnoběžky leží pásy pouští.",
-  "img": "temata/nahledy/podnebi.jpg",
-  "thumb": 1
- },
- {
   "slug": "zmena-klimatu",
   "ico": "📈",
-  "group": "Počasí a podnebí",
+  "group": "Země",
   "title": "Změna klimatu: proč se Země otepluje a jak to víme",
   "perex": "V letech 2011 až 2020 byla Země o 1,09 °C teplejší než ve druhé polovině 19. století. Hlavní příčinou jsou skleníkové plyny, které do vzduchu přidává člověk. Vědci to dokládají měřením teploty, složení vzduchu, oceánů i ledu.",
   "img": "temata/nahledy/zmena-klimatu.jpg",
@@ -86,7 +76,7 @@
   "slug": "obloha",
   "ico": "✨",
   "group": "Noční obloha",
-  "kap": 3,
+  "kap": 2,
   "title": "Noční obloha: souhvězdí, Polárka a planety viditelné okem",
   "perex": "Obloha je pohled ze Země do vesmíru. Hvězdy na ní jsou ve dne i v noci, jen je ve dne přesvítí Slunce. Astronomové ji rozdělili na 88 souhvězdí a během noci se celá otáčí kolem Polárky.",
   "img": "temata/nahledy/obloha.jpg",
@@ -123,7 +113,7 @@
   "slug": "pod-povrchem",
   "ico": "🌋",
   "group": "Pod zemí",
-  "kap": 4,
+  "kap": 3,
   "title": "Nitro Země: výtahem od povrchu do středu",
   "perex": "Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Výtahem sjedeme od povrchu přes doly a nejhlubší vrt až do středu Země.",
   "img": "temata/nahledy/pod-povrchem.jpg",
@@ -151,10 +141,19 @@
   "slug": "nad-hlavou",
   "ico": "🎈",
   "group": "Atmosféra",
-  "kap": 5,
+  "kap": 4,
   "title": "Atmosféra: výtahem od země až na hranici vesmíru",
   "perex": "Cestou nahoru potkáme ptáky, mraky, vrchol Mount Everestu, dopravní letadla i meteorologické balóny. Ve výšce 100 km leží Kármánova hranice, od které se počítá vesmír, a nad ní svítí polární záře.",
   "img": "temata/nahledy/nad-hlavou.jpg",
+  "thumb": 0
+ },
+ {
+  "slug": "kolobeh-vody",
+  "ico": "💧",
+  "group": "Atmosféra",
+  "title": "Koloběh vody: cesta kapky z moře do mraků a zpátky",
+  "perex": "Voda na Zemi pořád obíhá. Z oceánu se vypaří, ve vzduchu z ní vznikne mrak, spadne jako déšť nebo sníh a řekami a podzemím se vrací zpátky do moře. Ve vzduchu vydrží asi 10 dní, v oceánu přes 3 000 let.",
+  "img": "temata/nahledy/kolobeh-vody.jpg",
   "thumb": 0
  },
  {
@@ -170,7 +169,7 @@
   "slug": "obezna-draha",
   "ico": "🛰️",
   "group": "Vesmírná stanice",
-  "kap": 6,
+  "kap": 5,
   "title": "Mezinárodní vesmírná stanice: jak se žije na oběžné dráze",
   "perex": "Asi 400 km nad zemí obíhá Mezinárodní vesmírná stanice. Letí rychlostí 28 000 km/h a Zemi obletí zhruba za 90 minut. Lidé na ní žijí bez přestávky od listopadu 2000.",
   "img": "temata/nahledy/obezna-draha.jpg",
@@ -189,7 +188,7 @@
   "slug": "k-cemu-jsou-druzice",
   "ico": "📡",
   "group": "Kolem Země",
-  "kap": 7,
+  "kap": 6,
   "title": "Družice: k čemu jsou a proč létají v různých výškách",
   "perex": "Družice pozorují Zemi, určují polohu, sledují počasí a přenášejí hovory i televizi. Výška dráhy se volí podle úkolu. Z nízké dráhy jsou dobře vidět podrobnosti, na vysoké může družice zůstat nad jedním místem.",
   "img": "temata/nahledy/k-cemu-jsou-druzice.jpg",
@@ -253,7 +252,7 @@
   "slug": "slunce-a-planety",
   "ico": "☀️",
   "group": "Slunce a planety",
-  "kap": 8,
+  "kap": 7,
   "title": "Sluneční soustava: Slunce a osm planet",
   "perex": "Sluneční soustavu tvoří jedna hvězda, osm planet, trpasličí planety, stovky měsíců a nespočet menších těles. Čtyři vnitřní planety jsou kamenné, čtyři vnější jsou obři z plynu a ledu.",
   "img": "temata/nahledy/slunce-a-planety.jpg",
@@ -335,7 +334,7 @@
   "slug": "galaxie",
   "ico": "🌌",
   "group": "Galaxie",
-  "kap": 9,
+  "kap": 8,
   "title": "Mléčná dráha: naše galaxie a místo Slunce v ní",
   "perex": "Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.",
   "img": "temata/nahledy/galaxie.jpg",
@@ -372,7 +371,7 @@
   "slug": "vesmir",
   "ico": "🔭",
   "group": "Vesmír",
-  "kap": 10,
+  "kap": 9,
   "title": "Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru",
   "perex": "Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.",
   "img": "temata/nahledy/vesmir.jpg",
@@ -400,7 +399,7 @@
   "slug": "pocatek",
   "ico": "💥",
   "group": "Počátek",
-  "kap": 11,
+  "kap": 10,
   "title": "Velký třesk: jak vznikl vesmír a jak to víme",
   "perex": "Vesmír začal před asi 13,8 miliardy let jako nesmírně horký a hustý a od té doby se rozpíná a chladne. Během prvních minut vznikla jádra vodíku a helia, po stovkách tisíc let první atomy a asi po 150 až 200 milionech let první hvězdy.",
   "img": "temata/nahledy/pocatek.jpg",

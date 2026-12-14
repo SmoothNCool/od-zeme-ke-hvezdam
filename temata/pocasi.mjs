@@ -1,6 +1,6 @@
-// Článek kapitoly Počasí a podnebí. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/pocasi-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
+// Článek k záložkám Počasí a Podnebí kapitoly Země. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/pocasi-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
 export default {
-  slug: "pocasi", published: '2026-12-14', updated: '2026-12-14', ico: '🌦️', group: 'Počasí a podnebí', kap: 2, thumb: 2, title: "Jak vzniká počasí: tlak, vítr, mraky, déšť a předpověď",
+  slug: "pocasi", published: '2026-12-14', updated: '2026-12-14', ico: '🌦️', group: 'Země', thumb: 2, title: "Jak vzniká počasí: tlak, vítr, mraky, déšť a předpověď",
   perex: "Počasí vzniká tím, že Slunce ohřívá Zemi nerovnoměrně. Rozdíly teplot vytvářejí rozdíly tlaku a ty uvádějí vzduch do pohybu. Když vlhký vzduch stoupá a chladne, vznikají oblaky a déšť.",
   sections: [
     { h: "Slunce ohřívá Zemi nerovnoměrně a tím rozhýbe vzduch", p: [

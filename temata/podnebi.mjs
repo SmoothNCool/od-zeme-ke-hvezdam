@@ -1,6 +1,6 @@
-// Článek kapitoly Počasí a podnebí. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/podnebi-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
+// Článek k záložkám Počasí a Podnebí kapitoly Země. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/podnebi-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
 export default {
-  slug: "podnebi", published: '2026-12-14', updated: '2026-12-14', ico: '🌡️', group: 'Počasí a podnebí', thumb: 1, title: "Podnebí a podnebné pásy: proč je někde poušť a jinde prales",
+  slug: "podnebi", published: '2026-12-14', updated: '2026-12-14', ico: '🌡️', group: 'Země', thumb: 1, title: "Podnebí a podnebné pásy: proč je někde poušť a jinde prales",
   perex: "Podnebí je dlouhodobý průměr počasí na určitém místě. Rozhoduje o něm hlavně zeměpisná šířka, vzdálenost od moře, nadmořská výška a proudění vzduchu i vody. Proto u rovníku rostou deštné pralesy a kolem 30. rovnoběžky leží pásy pouští.",
   sections: [
     { h: "Počasí je stav teď, podnebí je průměr za desítky let", p: [

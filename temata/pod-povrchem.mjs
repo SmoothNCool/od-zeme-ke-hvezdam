@@ -1,6 +1,6 @@
 // Příběh kapitoly 2, Pod povrchem a nad hlavou. Krok = { view, text, run, keep }.
 export default {
-  slug: 'pod-povrchem', published: '2026-11-29', updated: '2026-12-13', ico: '🌋', group: 'Pod zemí', kap: 4, thumb: 1, title: 'Nitro Země: výtahem od povrchu do středu',
+  slug: 'pod-povrchem', published: '2026-11-29', updated: '2026-12-13', ico: '🌋', group: 'Pod zemí', kap: 3, thumb: 1, title: 'Nitro Země: výtahem od povrchu do středu',
   perex: 'Pod nohama máme tenkou kůru, pod ní horký plášť a uprostřed jádro ze železa a niklu. Výtahem sjedeme od povrchu přes doly a nejhlubší vrt až do středu Země.',
   sections: [
     { h: 'Z čeho se skládá nitro Země', p: [

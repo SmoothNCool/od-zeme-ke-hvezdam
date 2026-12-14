@@ -1,6 +1,6 @@
-// Článek kapitoly Počasí a podnebí. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/bourky-a-blesky-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
+// Článek k záložkám Počasí a Podnebí kapitoly Země. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/bourky-a-blesky-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
 export default {
-  slug: "bourky-a-blesky", published: '2026-12-14', updated: '2026-12-14', ico: '⛈️', group: 'Počasí a podnebí', thumb: 0, title: "Bouřka a blesk: jak vznikají a jak se při bouřce chovat",
+  slug: "bourky-a-blesky", published: '2026-12-14', updated: '2026-12-14', ico: '⛈️', group: 'Země', thumb: 0, title: "Bouřka a blesk: jak vznikají a jak se při bouřce chovat",
   perex: "Bouřka vzniká, když teplý vlhký vzduch rychle stoupá a vytvoří oblak, jehož vrchol často sahá do výšky 12 až 18 km. V něm se oddělí elektrické náboje a přeskočí blesk. Vzduch kolem něj se zahřeje až na 30 000 °C a ozve se hrom.",
   sections: [
     { h: "Jak vzniká bouřkový oblak cumulonimbus", p: [

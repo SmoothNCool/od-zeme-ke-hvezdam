@@ -1,6 +1,6 @@
-// Článek kapitoly Počasí a podnebí. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/zmena-klimatu-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
+// Článek k záložkám Počasí a Podnebí kapitoly Země. Texty jsou ověřené proti zdrojům (testy/snimky/pocasi/zmena-klimatu-overeno.json), při změně přepiš updated. Krok = { view, text, run, keep, task, done }.
 export default {
-  slug: "zmena-klimatu", published: '2026-12-14', updated: '2026-12-14', ico: '📈', group: 'Počasí a podnebí', thumb: 0, title: "Změna klimatu: proč se Země otepluje a jak to víme",
+  slug: "zmena-klimatu", published: '2026-12-14', updated: '2026-12-14', ico: '📈', group: 'Země', thumb: 0, title: "Změna klimatu: proč se Země otepluje a jak to víme",
   perex: "V letech 2011 až 2020 byla Země o 1,09 °C teplejší než ve druhé polovině 19. století. Hlavní příčinou jsou skleníkové plyny, které do vzduchu přidává člověk. Vědci to dokládají měřením teploty, složení vzduchu, oceánů i ledu.",
   sections: [
     { h: "Skleníkový jev: proč plyny ve vzduchu ohřívají Zemi", p: [

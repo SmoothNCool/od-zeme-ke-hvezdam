@@ -139,7 +139,7 @@ function acts() {
   if (L.id === 'stanice' && info && info.inside) a.append(Object.assign(pill('Vstoupit dovnitř', () => intEnter(info.inside)), { className: 'pill go', id: 'dovnitr' }));
   if (L.id === 'uvnitr' && !info && INT.state === 2) INT_NEXT[INT.at].forEach(id => a.append(pill('➜ ' + INT_NAME[id], () => intGo(id)))); // kam se dá z modulu letět, i když šipka zrovna není v záběru
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
-  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : '▶ Průvodce kapitolou', () => openTopic(inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
+  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : wx.on ? (wx.mode === 'klima' ? '▶ Průvodce: podnebí' : '▶ Průvodce: počasí') : '▶ Průvodce kapitolou', () => openTopic(wx.on ? (wx.mode === 'klima' ? 'podnebi' : 'pocasi') : inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
   if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Články tady', openFind));
   if (inEra() && !info) { if (era < .996) a.append(Object.assign(pill('Dál v čase ▶', eraNext), { id: 'eraDal', className: 'pill go' })); a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' })); }
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
@@ -170,7 +170,7 @@ function setLevel(i, keepCam) {
   camera.fov = look() ? (L.id === 'uvnitr' ? 75 : 65) : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = look() ? -.3 : 1; controls.enablePan = !look() && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
-  subMenu(); document.querySelectorAll('#sub button:not(.dyn)').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-' + L.id || b.id === 'sub-wx-' + wx.mode));
+  subMenu(); document.querySelectorAll('#sub button:not(.dyn)').forEach(b => b.setAttribute('aria-pressed', wx.on ? b.id === 'sub-wx-' + wx.mode : b.id === 'sub-' + L.id));
   $('#back').hidden = true; orbSync();
   $('#speed').value = lay.rok && L.group === gE ? 6 : L.id === 'mapa' ? (wx.on && wx.mode === 'klima' ? 7 : 0) : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
   card(baseCard()); acts(); layPanel(); if (synth) synth.cancel();
@@ -179,7 +179,7 @@ const home0 = () => ({ pos: preset(), target: V() });
 const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu. Měsíce jsou ve stejném měřítku jako planety, ty nejmenší proto nejsou vidět.' };
 // kapitola, která sdílí pohled s jinou, může mít vlastní základní kartu
 const look = () => L.id === 'obloha' || L.id === 'uvnitr'; // stojíme na místě a rozhlížíme se
-const baseCard = () => sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
+const baseCard = () => wx.on ? wxCard() : sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
 function overview() { // celkový pohled: soustava shora, nebo celá řada planet vedle sebe
   if (!sizes) return home0();
   const mid = rowX / 2, d = (mid + 5) / (Math.tan(rad(camera.fov / 2)) * camera.aspect);

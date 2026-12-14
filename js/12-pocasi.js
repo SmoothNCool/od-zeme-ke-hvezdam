@@ -1,11 +1,11 @@
-// Počasí a podnebí: kapitola nad mapou světa (pohled mapa, pozná se podle kapitoly, stejně jako výtah sdílí pohled rez).
+// Počasí a podnebí: dvě záložky kapitoly Země nad mapou světa (pohled mapa v jiném režimu, řídí ho wx.want).
 // Počasí dnes: model GFS (NOAA) přes ERDDAP, snímek Země z družice (NASA GIBS), počasí v místě po ťuknutí (Open-Meteo).
 // Podnebí: dlouhodobé měsíční průměry 1981 až 2010 v data/normaly.webp (viz nastroje/podnebi_normaly.py) a mapa podnebných pásů.
 // Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 const WX_GFS = 'https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.dods?', WX_VARS = ['ugrd10m', 'vgrd10m', 'tmp2m', 'prmslmsl', 'pratesfc'];
 const WX_GW = 180, WX_GH = 91, WX_RW = 360, WX_RH = 181, WX_STEP = 108e5; /* srážky jsou drobnější než ostatní pole, proto mají síť po 1°: v síti po 2° se dešťové pásy ztrácely mezi body */ // síť modelu po 2° (od jižního pólu, od nultého poledníku), snímky po 3 hodinách
 const wx = { on: false, mode: 'dnes', fill: { dnes: 'tep', klima: 'tep' }, vitr: 1, tlak: 1, frames: new Map(), busy: 0, a: null, b: null, k: 0, field: null, keep: null, msg: '', photoDay: '', photoAt: 0, photoMsg: '', atlas: null, wind: null, koppen: null, isoKey: '', tap: 0 };
-const wxOn = () => KAP[kapI].slug === 'pocasi' && L.id === 'mapa';
+const wxOn = () => !!wx.want && KAP[kapI].slug === 'domov' && L.id === 'mapa'; // wx.want = záložka, kterou si návštěvník otevřel (dnes, klima), jinak je mapa obyčejná mapa světa
 const wxFill = () => wx.fill[wx.mode];
 
 /* ---------- barevné stupnice: stejné zarážky kreslí stínovač i legenda ---------- */
@@ -339,25 +339,33 @@ function wxChip() { // řádek pod nadpisem karty: jaký čas scéna ukazuje
   if (!wx.a && !wx.b) return wx.msg || 'Stahuji data modelu…';
   return (Math.abs(off) < 9e5 ? 'Stav právě teď' : (off > 0 ? 'Předpověď: ' : 'Zpětně: ') + fmtDT2.format(simMs)) + (wx.msg ? ' · ' + wx.msg : '');
 }
+function wxOpen(mode, push) { // otevře záložku Počasí nebo Podnebí odkudkoli
+  if (wx.on) return wxMode(mode, push);
+  const i = KAP.findIndex(k => k.slug === 'domov'), v = LV.findIndex(l => l.id === 'mapa'); wx.mode = mode;
+  if (kapI !== i) goKap(i, false); else if (L.id !== 'mapa') go(v);
+  wx.want = mode; if (kapI === i && L.id === 'mapa' && !tr) setLevel(v, true); /* jinak záložku zapne setLevel po příletu */
+}
+function wxOff() { wx.want = null; if (wx.on) setLevel(LV.findIndex(l => l.id === 'mapa'), true); }
 function wxShow(mode, fill, vitr, tlak) { // průvodce a úvodní přehled: nastaví celou scénu najednou
-  if (wx.mode !== mode) wxMode(mode); else if (mode === 'dnes') simMs = Date.now();
+  if (!wx.on) wxOpen(mode); else if (wx.mode !== mode) wxMode(mode); else if (mode === 'dnes') simMs = Date.now();
   wx.fill[mode] = fill; wx.vitr = vitr ? 1 : 0; if (tlak != null) wx.tlak = tlak ? 1 : 0; if (info) closeAll(); card(baseCard()); acts();
 }
 function wxMode(mode, push) {
-  if (wx.mode === mode) return; wx.mode = mode; wx.tap++;
+  if (wx.mode === mode) return; wx.mode = wx.want = mode; wx.tap++;
   simMs = Date.now(); $('#speed').value = mode === 'klima' ? 7 : 0; if (mode === 'klima' && !reduced) { playing = true; syncPlay(); }
   document.querySelectorAll('#sub [id^="sub-wx-"]').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-wx-' + mode));
   if (wx.on) { if (info) closeAll(); if (push !== false && !document.body.dataset.tema) history.replaceState(null, '', kapHash()); card(baseCard()); acts(); }
 }
 const WX_KEEP = ['staty', 'mesta', 'regiony', 'reky', 'hory', 'more'], WX_OFF = ['noc', 'pasma', 'podnebi', 'lide', 'proudy', 'sopky', 'issNow'];
 function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro počasí, odchod ji vrátí
+  if (KAP[kapI].slug !== 'domov' || L.id !== 'mapa') wx.want = null; /* odchod jinam záložku zavře */
   const on = wxOn(); if (on === wx.on) return; wx.on = on; wx.tap++;
   if (on) {
     wx.keep = { mode: mapMode, lay: WX_KEEP.map(k => lay[k]) };
     for (const k of WX_OFF) if (lay[k]) setLay(k, 0);
     if (quakesOn) toggleQuakes(); if (tiltOn) set3d(false);
     mapMode = 'priroda'; lay.staty = 1; lay.mesta = lay.regiony = lay.reky = lay.hory = lay.more = 0; /* tečky měst by se pletly s čárkami větru, jdou zapnout ve vrstvách */
-    if (wx.mode === 'dnes') simMs = Date.now(); /* počasí začíná vždy dneškem, i když jinde běžel čas jinam */
+    simMs = Date.now(); if (wx.mode === 'klima' && !reduced) { playing = true; syncPlay(); } /* začíná se vždy dneškem, i když jinde běžel čas jinam */
   } else {
     mapMode = wx.keep.mode; WX_KEEP.forEach((k, i) => lay[k] = wx.keep.lay[i]);
     wxBall.visible = wxG.visible = false; wxMarks.forEach(m => m.on = false); $('#wxTip').hidden = true; $('#legend').hidden = true;
@@ -365,10 +373,11 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
   }
   document.body.classList.toggle('wx', on);
 }
-// záložky kapitoly: dva režimy téhož pohledu
+// záložky Počasí a Podnebí kapitoly Země: dva režimy pohledu mapa
 (() => {
-  const i = KAP.findIndex(k => k.slug === 'pocasi');
-  for (const [mode, name] of [['dnes', 'Počasí dnes'], ['klima', 'Podnebí']]) { const b = pill(name, () => wxMode(mode), mode === wx.mode); b.id = 'sub-wx-' + mode; b.dataset.kap = i; $('#sub').append(b); }
+  const i = KAP.findIndex(k => k.slug === 'domov');
+  for (const [mode, name] of [['dnes', 'Počasí'], ['klima', 'Podnebí']]) { const b = pill(name, () => wxOpen(mode), false); b.id = 'sub-wx-' + mode; b.dataset.kap = i; (mode === 'dnes' ? $('#sub-rok') : $('#sub-wx-dnes')).after(b); } /* hned za Roční období, ať tlačítko Další vede z jedné záložky na druhou */
+  $('#sub-mapa').addEventListener('click', wxOff); // záložka Mapa světa vrací obyčejnou mapu
   const tip = document.createElement('div'); tip.id = 'wxTip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
 })();
 
