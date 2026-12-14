@@ -3,7 +3,7 @@
 // Podnebí: dlouhodobé měsíční průměry 1981 až 2010 v data/normaly.webp (viz nastroje/podnebi_normaly.py) a mapa podnebných pásů.
 // Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 const WX_GFS = 'https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ncep_global.dods?', WX_VARS = ['ugrd10m', 'vgrd10m', 'tmp2m', 'prmslmsl', 'pratesfc'];
-const WX_GW = 180, WX_GH = 91, WX_STEP = 108e5; // síť modelu po 2° (od jižního pólu, od nultého poledníku), snímky po 3 hodinách
+const WX_GW = 180, WX_GH = 91, WX_RW = 360, WX_RH = 181, WX_STEP = 108e5; /* srážky jsou drobnější než ostatní pole, proto mají síť po 1°: v síti po 2° se dešťové pásy ztrácely mezi body */ // síť modelu po 2° (od jižního pólu, od nultého poledníku), snímky po 3 hodinách
 const wx = { on: false, mode: 'dnes', fill: { dnes: 'tep', klima: 'tep' }, vitr: 1, tlak: 1, frames: new Map(), busy: 0, a: null, b: null, k: 0, field: null, keep: null, msg: '', photoDay: '', photoAt: 0, photoMsg: '', atlas: null, wind: null, koppen: null, isoKey: '', tap: 0 };
 const wxOn = () => KAP[kapI].slug === 'pocasi' && L.id === 'mapa';
 const wxFill = () => wx.fill[wx.mode];
@@ -20,24 +20,24 @@ function wxRamp(stops, toX) { // pruh 256 × 1 bodů, stínovač do něj sahá h
 const wxMinus = s => s.replace('-', '−'), wxT = x => wxMinus(String(Math.round(x) || 0)) + ' °C', wxT1 = x => wxMinus((Math.round(x * 10) / 10 || 0).toFixed(1).replace('.', ',')) + ' °C';
 const WX_LEG = {
   tep: ['Teplota vzduchu', [-30, -10, 0, 10, 20, 30, 40].map(v => [WX_TEMP.find(s => s[0] === v)[1], wxT(v)])],
-  sraz: ['Srážky za hodinu', [['#9fd8f5', 'slabé, do 1 mm'], ['#2f4fb0', 'mírné, kolem 3 mm'], ['#7a3fb3', 'silné, kolem 8 mm'], ['#d63fa0', 'přívalové, od 20 mm']]],
+  sraz: ['Srážky za hodinu', [['#9fd8f5', 'slabé, od 0,1 do 1 mm'], ['#2f4fb0', 'mírné, kolem 3 mm'], ['#7a3fb3', 'silné, kolem 8 mm'], ['#d63fa0', 'přívalové, od 20 mm']]],
   srazK: ['Srážky za měsíc', [[WX_PREC[0][1], 'skoro žádné'], [WX_PREC[2][1], '25 mm'], [WX_PREC[3][1], '50 mm'], [WX_PREC[4][1], '100 mm'], [WX_PREC[5][1], '200 mm'], [WX_PREC[6][1], '400 mm'], [WX_PREC[7][1], '800 mm a víc']]],
 };
 
 /* ---------- průsvitná koule s daty nad mapou; čáry hranic a jmenovky zůstávají nad ní ---------- */
 const wxU = {
-  fill: { value: 0 }, dim: { value: 0 }, k: { value: 0 }, tA: { value: null }, tB: { value: null }, photo: { value: null }, hi: { value: null }, hiOn: { value: 0 }, hiBox: { value: new THREE.Vector4() }, atlas: { value: null }, koppen: { value: null },
+  fill: { value: 0 }, dim: { value: 0 }, k: { value: 0 }, tA: { value: null }, tB: { value: null }, rA: { value: null }, rB: { value: null }, photo: { value: null }, hi: { value: null }, hiOn: { value: 0 }, hiBox: { value: new THREE.Vector4() }, atlas: { value: null }, koppen: { value: null },
   m0: { value: 0 }, m1: { value: 1 }, mk: { value: 0 }, rampT: { value: wxRamp(WX_TEMP, wxTempX) }, rampR: { value: wxRamp(WX_RAIN, wxRainX) }, rampP: { value: wxRamp(WX_PREC, wxPrecX) },
 };
 const wxBall = new THREE.Mesh(new THREE.SphereGeometry(1.0009, 160, 100), new THREE.ShaderMaterial({
   uniforms: wxU, transparent: true, depthWrite: false, depthTest: false, // stejně jako ostatní plošné vrstvy mapy: bez hloubky, kreslí se jen přivrácená polokoule
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
   // fill: 1 teplota teď, 2 srážky teď, 3 snímek z družice, 4 průměrná teplota, 5 průměrné srážky, 6 podnebné pásy; dim ztlumí podklad pod čárkami větru
-  fragmentShader: 'uniform float fill,dim,k,m0,m1,mk;uniform float hiOn;uniform vec4 hiBox;uniform sampler2D hi,tA,tB,photo,atlas,koppen,rampT,rampR,rampP;varying vec2 vUv;' +
+  fragmentShader: 'uniform float fill,dim,k,m0,m1,mk;uniform float hiOn;uniform vec4 hiBox;uniform sampler2D hi,tA,tB,rA,rB,photo,atlas,koppen,rampT,rampR,rampP;varying vec2 vUv;' +
     'vec4 mon(float m){float c=mod(m,4.0),r=floor(m/4.0);return texture2D(atlas,vec2((c+clamp(vUv.x,0.0007,0.9993))/4.0,1.0-(r+clamp(1.0-vUv.y,0.0014,0.9986))/3.0));}' +
     'void main(){vec4 c=vec4(0.0);' +
     'if(fill>0.5&&fill<2.5){vec2 g=vec2(fract(vUv.x+0.5)*(180.0/181.0)+0.5/181.0,(vUv.y*90.0+0.5)/91.0);vec4 d=mix(texture2D(tA,g),texture2D(tB,g),k);' +
-    'if(fill<1.5)c=vec4(texture2D(rampT,vec2(d.r,0.5)).rgb,0.82);else c=vec4(texture2D(rampR,vec2(d.g,0.5)).rgb,smoothstep(0.035,0.09,d.g)*0.88);}' +
+    'if(fill<1.5)c=vec4(texture2D(rampT,vec2(d.r,0.5)).rgb,0.82);else{vec2 h=vec2(fract(vUv.x+0.5)*(360.0/361.0)+0.5/361.0,(vUv.y*180.0+0.5)/181.0);float r=mix(texture2D(rA,h).r,texture2D(rB,h).r,k);c=vec4(texture2D(rampR,vec2(r,0.5)).rgb,smoothstep(0.028,0.055,r)*0.9);}}' +
     'else if(fill<3.5&&fill>2.5){vec3 p=texture2D(photo,vUv).rgb;if(hiOn>0.5&&vUv.x>hiBox.x&&vUv.x<hiBox.z&&vUv.y>hiBox.y&&vUv.y<hiBox.w)p=texture2D(hi,(vUv-hiBox.xy)/(hiBox.zw-hiBox.xy)).rgb;c=vec4(p,smoothstep(0.004,0.03,max(p.r,max(p.g,p.b))));}' +
     'else if(fill>3.5&&fill<5.5){vec4 d=mix(mon(m0),mon(m1),mk);if(fill<4.5)c=vec4(texture2D(rampT,vec2((d.r*127.5-10.0)/120.0,0.5)).rgb,0.86);' +
     'else c=vec4(texture2D(rampP,vec2(log(1.0+d.g*d.g*160.0)/log(81.0),0.5)).rgb,0.86);}' +
@@ -55,9 +55,11 @@ function wxParse(buf) { // odpověď .dods: textová hlavička, pak pole za sebo
     const n = [...dims.matchAll(/= (\d+)\]/g)].reduce((a, m) => a * +m[1], 1), size = typ === 'Float64' ? 8 : 4;
     if (dv.getUint32(pos) !== n) throw new Error('dods ' + name);
     if (typ === 'Float64') out[name] = dv.getFloat64(pos + 8); // z os stačí první hodnota (čas snímku)
-    else if (n === WX_GW * WX_GH) { const a = out[name] = new Float32Array(n); for (let i = 0; i < n; i++) { const x = dv.getFloat32(pos + 8 + i * 4); a[i] = isFinite(x) ? x : 0; } }
+    else if (n === WX_GW * WX_GH || n === WX_RW * WX_RH) { const a = out[name] = new Float32Array(n); for (let i = 0; i < n; i++) { const x = dv.getFloat32(pos + 8 + i * 4); a[i] = isFinite(x) ? x : 0; } }
     pos += 8 + n * size;
   }
+  // server posílá řádky od severu k jihu, i když se o ně žádá od jihu; zbytek kódu počítá s řádky od jihu, proto se tady otočí
+  if (out.latitude > 0) for (const k in out) { const a = out[k]; if (!a.length) continue; const w = a.length === WX_GW * WX_GH ? WX_GW : WX_RW, h = a.length / w, row = new Float32Array(w); for (let j = 0; j < h >> 1; j++) { const p = j * w, q = (h - 1 - j) * w; row.set(a.subarray(p, p + w)); a.copyWithin(p, q, q + w); a.set(row, q); } }
   return out;
 }
 function wxFrame(t3) { // snímek pro čas zaokrouhlený na 3 hodiny; když ještě není, požádá o něj a vrátí null
@@ -65,22 +67,26 @@ function wxFrame(t3) { // snímek pro čas zaokrouhlený na 3 hodiny; když ješ
   if (have && (have.u || have.wait || Date.now() - have.err < 6e4)) return have.u ? have : null;
   if (wx.busy >= 2) return null;
   wx.busy++; wx.frames.set(t3, { wait: true });
-  const iso = new Date(t3).toISOString().slice(0, 19) + 'Z', q = WX_VARS.map(v => v + encodeURIComponent(`[(${iso})][(-90):4:(90)][(0):4:(359.5)]`)).join(',');
-  fetch(WX_GFS + q, { signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(buf => {
-    const d = wxParse(buf), n = WX_GW * WX_GH; if (!d.tmp2m || Math.abs(d.time * 1000 - t3) > WX_STEP / 2) throw new Error('mimo rozsah modelu');
+  const iso = new Date(t3).toISOString().slice(0, 19) + 'Z', get = (vars, st) => fetch(WX_GFS + vars.map(v => v + encodeURIComponent(`[(${iso})][(-90):${st}:(90)][(0):${st}:(359.5)]`)).join(','), { signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(wxParse); /* jeden dotaz musí mít pro všechna pole stejnou síť, srážky proto jdou zvlášť */
+  Promise.all([get(WX_VARS.slice(0, 4), 4), get(['pratesfc'], 2)]).then(([d, dr]) => {
+    d.pratesfc = dr.pratesfc; const n = WX_GW * WX_GH; if (!d.tmp2m || Math.abs(d.time * 1000 - t3) > WX_STEP / 2) throw new Error('mimo rozsah modelu');
+    console.assert(d.tmp2m[(123 >> 1) * WX_GW + 44] < d.tmp2m[(57 >> 1) * WX_GW + 44], 'GFS: Tibet (33° s. š., 88° v. d.) má být chladnější než oceán na 33° j. š.'); /* pojistka proti převrácení severu a jihu */
     const f = { u: d.ugrd10m, v: d.vgrd10m, t: d.tmp2m, p: d.prmslmsl, r: d.pratesfc, at: t3 };
-    for (let i = 0; i < n; i++) { f.t[i] -= 273.15; f.p[i] /= 100; f.r[i] *= 3600; } // K → °C, Pa → hPa, kg/m² za sekundu → mm za hodinu
+    for (let i = 0; i < n; i++) { f.t[i] -= 273.15; f.p[i] /= 100; } for (let i = 0; i < f.r.length; i++) f.r[i] *= 3600; // K → °C, Pa → hPa, kg/m² za sekundu → mm za hodinu
     // textura má o sloupec navíc (nultý poledník podruhé), aby se obraz na švu plynule napojil i bez opakování textury
     const px = new Uint8Array((WX_GW + 1) * WX_GH * 4);
-    for (let j = 0; j < WX_GH; j++) for (let i = 0; i <= WX_GW; i++) { const s = j * WX_GW + i % WX_GW, o = (j * (WX_GW + 1) + i) * 4; px[o] = Math.max(0, Math.min(255, Math.round(wxTempX(f.t[s]) * 255))); px[o + 1] = Math.round(wxRainX(f.r[s]) * 255); px[o + 3] = 255; }
+    for (let j = 0; j < WX_GH; j++) for (let i = 0; i <= WX_GW; i++) { const s = j * WX_GW + i % WX_GW, o = (j * (WX_GW + 1) + i) * 4; px[o] = Math.max(0, Math.min(255, Math.round(wxTempX(f.t[s]) * 255))); px[o + 3] = 255; }
+    const pr = new Uint8Array((WX_RW + 1) * WX_RH * 4);
+    for (let j = 0; j < WX_RH; j++) for (let i = 0; i <= WX_RW; i++) { const o = (j * (WX_RW + 1) + i) * 4; pr[o] = Math.round(wxRainX(f.r[j * WX_RW + i % WX_RW]) * 255); pr[o + 3] = 255; }
+    f.rain = new THREE.DataTexture(pr, WX_RW + 1, WX_RH, THREE.RGBAFormat); f.rain.minFilter = f.rain.magFilter = THREE.LinearFilter; f.rain.needsUpdate = true;
     f.tex = new THREE.DataTexture(px, WX_GW + 1, WX_GH, THREE.RGBAFormat); f.tex.minFilter = f.tex.magFilter = THREE.LinearFilter; f.tex.needsUpdate = true;
     wx.frames.set(t3, f);
-    if (wx.frames.size > 28) { const far = [...wx.frames.keys()].sort((x, y) => Math.abs(y - simMs) - Math.abs(x - simMs))[0], old = wx.frames.get(far); if (old.tex) old.tex.dispose(); wx.frames.delete(far); } // nejvzdálenější snímek pryč
+    if (wx.frames.size > 28) { const far = [...wx.frames.keys()].sort((x, y) => Math.abs(y - simMs) - Math.abs(x - simMs))[0], old = wx.frames.get(far); if (old.tex) { old.tex.dispose(); old.rain.dispose(); } wx.frames.delete(far); } // nejvzdálenější snímek pryč
   }).catch(() => wx.frames.set(t3, { err: Date.now() })).finally(() => wx.busy--);
   return null;
 }
 // bilineární vzorek z pole na pravidelné síti; délka se opakuje, šířka se na okraji zastaví
-const WX_GRID = { w: WX_GW, h: WX_GH, lon0: 0, dlon: 2, lat0: -90, dlat: 2 }, WX_KGRID = { w: 180, h: 90, lon0: -179, dlon: 2, lat0: 89, dlat: -2 };
+const WX_RGRID = { w: WX_RW, h: WX_RH, lon0: 0, dlon: 1, lat0: -90, dlat: 1 }, WX_GRID = { w: WX_GW, h: WX_GH, lon0: 0, dlon: 2, lat0: -90, dlat: 2 }, WX_KGRID = { w: 180, h: 90, lon0: -179, dlon: 2, lat0: 89, dlat: -2 };
 const wxS = { x0: 0, x1: 0, a: 0, b: 0, fx: 0, fy: 0 };
 function wxCell(g, lon, lat) {
   const x = (((lon - g.lon0) / g.dlon) % g.w + g.w) % g.w, y = Math.max(0, Math.min(g.h - 1.001, (lat - g.lat0) / g.dlat)), x0 = Math.floor(x), y0 = Math.floor(y);
@@ -304,7 +310,7 @@ function wxCard() {
   const pres = !klima && wx.tlak ? ' Bílé čáry jsou izobary, spojují místa se stejným tlakem vzduchu. N je střed tlakové níže, V střed tlakové výše.' : '';
   const src = klima ? 'Průměry za roky 1981 až 2010: pevnina University of Delaware, oceány NCEP/NCAR Reanalysis 1 a GPCP, vítr NCEP/NCAR Reanalysis 1 (vše NOAA PSL). ' + (pasy ? pasy.note : '') + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '')
     : f === 'foto' ? (wx.photoMsg || 'Snímek ze dne ' + (wx.photoShown ? fmtD.format(new Date(wx.photoShown + 'T12:00Z')) : '…') + ', družice ' + (wx.photoShown >= '2018-01-05' ? 'NOAA-20, přístroj VIIRS' : 'Terra, přístroj MODIS') + '. Poskytuje NASA GIBS. Dnešní den ještě není celý nasnímaný, proto je snímek nejméně den starý.') + (wx.vitr || wx.tlak ? ' Vítr a tlak: model GFS (NOAA).' : '')
-    : 'Teplota, srážky, vítr a tlak jsou z amerického předpovědního modelu GFS (NOAA, přes server PacIOOS). Zeměkoule ukazuje jeho data zjednodušeně, v síti po 2° a po 3 hodinách. Malé bouřky a místní rozdíly v něm vidět nejsou.' + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '');
+    : 'Teplota, srážky, vítr a tlak jsou z amerického předpovědního modelu GFS (NOAA, přes server PacIOOS). Zeměkoule ukazuje jeho data zjednodušeně, v síti po 2° (srážky po 1°) a po 3 hodinách. Malé přeháňky a bouřky a místní rozdíly v něm vidět nejsou.' + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '');
   return { name: klima ? 'Podnebí' : 'Počasí dnes', txt: (pasy ? pasy.txt : WX_TXT[wx.mode][f]) + (f === 'pasy' ? '' : wind + pres), note: src, facts: [] };
 }
 function wxLegend() { const f = wxFill(), l = f === 'pasy' && wx.mode === 'klima' ? ['Podnebné pásy', MAP_LAY_CARDS.podnebi().legend] : WX_LEG[f === 'sraz' && wx.mode === 'klima' ? 'srazK' : f]; if (l) legendShow(l[0], l[1]); else $('#legend').hidden = true; }
@@ -384,7 +390,7 @@ function wxStep(now) {
       const a = A || B || wx.a, b = B || A || wx.b; wx.a = a; wx.b = b; wx.k = A && B ? (simMs - t0) / WX_STEP : 0;
       if (!A && !B) { const s0 = wx.frames.get(t0); if (s0 && s0.err) wx.msg = Math.abs(simMs - Date.now()) > 864e5 ? 'pro tento čas model data nemá' : 'model počasí teď neodpovídá'; }
       if (a) {
-        wxU.tA.value = a.tex; wxU.tB.value = b.tex; wxU.k.value = wx.k; wx.field = { g: WX_GRID, u0: a.u, u1: b.u, v0: a.v, v1: b.v, k: wx.k };
+        wxU.tA.value = a.tex; wxU.tB.value = b.tex; wxU.rA.value = a.rain; wxU.rB.value = b.rain; wxU.k.value = wx.k; wx.field = { g: WX_GRID, u0: a.u, u1: b.u, v0: a.v, v1: b.v, k: wx.k };
         const key = a.at + ':' + b.at + ':' + Math.round(wx.k * 6);
         if (wx.tlak && key !== wx.isoKey) { wx.isoKey = key; for (let i = 0; i < wxPNow.length; i++) wxPNow[i] = a.p[i] * (1 - wx.k) + b.p[i] * wx.k; wxIso(); }
       }
@@ -406,7 +412,7 @@ renderer.domElement.addEventListener('pointermove', e => {
   if (hit) {
     const lon = hit.uv.x * 360 - 180, lat = hit.uv.y * 180 - 90;
     if (wx.mode === 'klima') { const n = wxNormal(lat, lon), m = new Date(simMs).getUTCMonth(); if (n) text = WX_MONTHS[m] + ': ' + wxT1(n.t[m]) + ', ' + Math.round(n.p[m]) + ' mm'; }
-    else if (wx.a) { wxCell(WX_GRID, lon, lat); const k = wx.k, v = A => wxBil(wx.a[A]) * (1 - k) + wxBil(wx.b[A]) * k, u = v('u'), w = v('v'), r = v('r'); text = wxT(v('t')) + ' · ' + wxDir(Math.atan2(-u, -w) / Math.PI * 180) + ' vítr ' + Math.round(Math.hypot(u, w) * 3.6) + ' km/h · ' + num(Math.round(v('p'))) + ' hPa' + (r >= .1 ? ' · srážky ' + dec1(r) + ' mm/h' : ''); }
+    else if (wx.a) { wxCell(WX_GRID, lon, lat); const k = wx.k, v = A => wxBil(wx.a[A]) * (1 - k) + wxBil(wx.b[A]) * k, u = v('u'), w = v('v'), t = v('t'), p = v('p'); wxCell(WX_RGRID, lon, lat); const r = v('r'); text = wxT(t) + ' · ' + wxDir(Math.atan2(-u, -w) / Math.PI * 180) + ' vítr ' + Math.round(Math.hypot(u, w) * 3.6) + ' km/h · ' + num(Math.round(p)) + ' hPa' + (r >= .1 ? ' · srážky ' + dec1(r) + ' mm/h' : ''); }
   }
   tip.hidden = !text; if (text) { tip.textContent = text; tip.style.transform = `translate(${Math.min(W - 250, e.clientX + 14)}px,${e.clientY + 16}px)`; }
 });
