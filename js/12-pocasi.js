@@ -21,19 +21,20 @@ const wxMinus = s => s.replace('-', '−'), wxT = x => wxMinus(String(Math.round
 const WX_LEG = {
   tep: ['Teplota vzduchu', [-30, -10, 0, 10, 20, 30, 40].map(v => [WX_TEMP.find(s => s[0] === v)[1], wxT(v)])],
   sraz: ['Srážky za hodinu', [['#9fd8f5', 'slabé, od 0,1 do 1 mm'], ['#2f4fb0', 'mírné, kolem 3 mm'], ['#7a3fb3', 'silné, kolem 8 mm'], ['#d63fa0', 'přívalové, od 20 mm']]],
+  radar: ['Srážky z radaru', [['#b6a97e', 'velmi slabé'], ['#2f9fe0', 'déšť'], ['#ff8fb0', 'sníh'], ['rgba(0,0,0,.6)', 'bez radaru']]],
   srazK: ['Srážky za měsíc', [[WX_PREC[0][1], 'skoro žádné'], [WX_PREC[2][1], '25 mm'], [WX_PREC[3][1], '50 mm'], [WX_PREC[4][1], '100 mm'], [WX_PREC[5][1], '200 mm'], [WX_PREC[6][1], '400 mm'], [WX_PREC[7][1], '800 mm a víc']]],
 };
 
 /* ---------- průsvitná koule s daty nad mapou; čáry hranic a jmenovky zůstávají nad ní ---------- */
 const wxU = {
-  fill: { value: 0 }, dim: { value: 0 }, k: { value: 0 }, tA: { value: null }, tB: { value: null }, rA: { value: null }, rB: { value: null }, photo: { value: null }, hi: { value: null }, hiOn: { value: 0 }, hiBox: { value: new THREE.Vector4() }, atlas: { value: null }, koppen: { value: null },
+  fill: { value: 0 }, dim: { value: 0 }, k: { value: 0 }, tA: { value: null }, tB: { value: null }, rA: { value: null }, rB: { value: null }, rad: { value: null }, radHi: { value: null }, cov: { value: null }, rOn: { value: 0 }, rBox: { value: new THREE.Vector4() }, photo: { value: null }, hi: { value: null }, hiOn: { value: 0 }, hiBox: { value: new THREE.Vector4() }, atlas: { value: null }, koppen: { value: null },
   m0: { value: 0 }, m1: { value: 1 }, mk: { value: 0 }, rampT: { value: wxRamp(WX_TEMP, wxTempX) }, rampR: { value: wxRamp(WX_RAIN, wxRainX) }, rampP: { value: wxRamp(WX_PREC, wxPrecX) },
 };
 const wxBall = new THREE.Mesh(new THREE.SphereGeometry(1.0009, 160, 100), new THREE.ShaderMaterial({
   uniforms: wxU, transparent: true, depthWrite: false, depthTest: false, // stejně jako ostatní plošné vrstvy mapy: bez hloubky, kreslí se jen přivrácená polokoule
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  // fill: 1 teplota teď, 2 srážky teď, 3 snímek z družice, 4 průměrná teplota, 5 průměrné srážky, 6 podnebné pásy; dim ztlumí podklad pod čárkami větru
-  fragmentShader: 'uniform float fill,dim,k,m0,m1,mk;uniform float hiOn;uniform vec4 hiBox;uniform sampler2D hi,tA,tB,rA,rB,photo,atlas,koppen,rampT,rampR,rampP;varying vec2 vUv;' +
+  // fill: 1 teplota teď, 2 srážky teď, 3 snímek z družice, 4 průměrná teplota, 5 průměrné srážky, 6 podnebné pásy, 7 radar; dim ztlumí podklad pod čárkami větru
+  fragmentShader: 'uniform float fill,dim,k,m0,m1,mk;uniform float hiOn,rOn;uniform vec4 hiBox,rBox;uniform sampler2D rad,radHi,cov,hi,tA,tB,rA,rB,photo,atlas,koppen,rampT,rampR,rampP;varying vec2 vUv;' +
     'vec4 mon(float m){float c=mod(m,4.0),r=floor(m/4.0);return texture2D(atlas,vec2((c+clamp(vUv.x,0.0007,0.9993))/4.0,1.0-(r+clamp(1.0-vUv.y,0.0014,0.9986))/3.0));}' +
     'void main(){vec4 c=vec4(0.0);' +
     'if(fill>0.5&&fill<2.5){vec2 g=vec2(fract(vUv.x+0.5)*(180.0/181.0)+0.5/181.0,(vUv.y*90.0+0.5)/91.0);vec4 d=mix(texture2D(tA,g),texture2D(tB,g),k);' +
@@ -41,7 +42,11 @@ const wxBall = new THREE.Mesh(new THREE.SphereGeometry(1.0009, 160, 100), new TH
     'else if(fill<3.5&&fill>2.5){vec3 p=texture2D(photo,vUv).rgb;if(hiOn>0.5&&vUv.x>hiBox.x&&vUv.x<hiBox.z&&vUv.y>hiBox.y&&vUv.y<hiBox.w)p=texture2D(hi,(vUv-hiBox.xy)/(hiBox.zw-hiBox.xy)).rgb;c=vec4(p,smoothstep(0.004,0.03,max(p.r,max(p.g,p.b))));}' +
     'else if(fill>3.5&&fill<5.5){vec4 d=mix(mon(m0),mon(m1),mk);if(fill<4.5)c=vec4(texture2D(rampT,vec2((d.r*127.5-10.0)/120.0,0.5)).rgb,0.86);' +
     'else c=vec4(texture2D(rampP,vec2(log(1.0+d.g*d.g*160.0)/log(81.0),0.5)).rgb,0.86);}' +
-    'else if(fill>5.5){vec4 d=texture2D(koppen,vUv);c=vec4(d.rgb,d.a*0.86);}' +
+    'else if(fill>5.5&&fill<6.5){vec4 d=texture2D(koppen,vUv);c=vec4(d.rgb,d.a*0.86);}' +
+    /* radar: šířka → Mercator (0 nahoře); pod radarem tmavý závoj tam, kde žádné radary nejsou */
+    'else if(fill>6.5){float my=0.5-log(tan(0.78539816+(vUv.y-0.5)*1.57079633))/6.28318531;if(my>0.0&&my<1.0){vec2 m=vec2(vUv.x,1.0-my);vec4 d=texture2D(rad,m);' +
+    'if(rOn>0.5&&vUv.x>rBox.x&&vUv.x<rBox.z&&my>rBox.y&&my<rBox.w)d=texture2D(radHi,vec2((vUv.x-rBox.x)/(rBox.z-rBox.x),1.0-(my-rBox.y)/(rBox.w-rBox.y)));' +
+    'float ra=min(1.0,d.a*1.7),veil=texture2D(cov,m).a*0.5,a=ra+veil*(1.0-ra);c=vec4(d.rgb*ra/max(a,0.001),a);}else c=vec4(0.0,0.0,0.0,0.5);}' +
     'if(dim>0.5){c.rgb*=0.6;c.a=c.a+(1.0-c.a)*0.5;}if(c.a<0.004)discard;gl_FragColor=c;}',
 }));
 wxBall.visible = false; wxBall.renderOrder = -.5; gM.add(wxBall);
@@ -206,6 +211,37 @@ function wxPhotoNear(day) {
     undefined, () => { wx.hiBusy = false; wx.hiKey = key; wxU.hiOn.value = 0; });
 }
 
+/* ---------- radar: skutečné srážky z pozemních radarů (RainViewer); dlaždice jsou v Mercatorově zobrazení, na kouli je převádí až stínovač ---------- */
+const WX_RV = 'https://tilecache.rainviewer.com', WX_RVT = innerWidth <= 700 ? 256 : 512;
+function wxMosaic(urlOf, z, x0, y0, nx, ny, done) { // složí dlaždice do jednoho plátna; chybějící dlaždice zůstane prázdná
+  const cv = document.createElement('canvas'), n = 1 << z; cv.width = nx * WX_RVT; cv.height = ny * WX_RVT; const g = cv.getContext('2d'); let left = nx * ny, ok = 0;
+  const fin = () => { if (--left) return; if (!ok) return done(null); const t = new THREE.CanvasTexture(cv); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; done(t); };
+  for (let y = y0; y < y0 + ny; y++) for (let x = x0; x < x0 + nx; x++) { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { g.drawImage(im, (x - x0) * WX_RVT, (y - y0) * WX_RVT); ok++; fin(); }; im.onerror = fin; im.src = urlOf(z, ((x % n) + n) % n, y); }
+}
+const wxMercY = lat => .5 - Math.log(Math.tan(Math.PI / 4 + rad(Math.max(-85, Math.min(85, lat))) / 2)) / TAU; // 0 nahoře (85° s. š.), 1 dole
+console.assert(Math.abs(wxMercY(0) - .5) < 1e-9 && wxMercY(60) < .3 && wxMercY(-60) > .7, 'wxMercY');
+function wxRadar(now) {
+  if (!wx.rvBusy && (!wx.rvAt || now - wx.rvAt > 3e5)) { // nový snímek radaru vychází po deseti minutách
+    wx.rvBusy = true; wx.rvAt = now;
+    fetch('https://api.rainviewer.com/public/weather-maps.json', { signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+      const f = d.radar.past[d.radar.past.length - 1]; if (f.path === wx.rvPath) { wx.rvBusy = false; return; }
+      const url = (z, x, y) => WX_RV + f.path + '/' + WX_RVT + '/' + z + '/' + x + '/' + y + '/2/1_1.png';
+      wxMosaic(url, 2, 0, 0, 4, 4, t => { wx.rvBusy = false; if (!t) { wx.rvMsg = 'Radar se nepodařilo stáhnout.'; return; } if (wxU.rad.value) wxU.rad.value.dispose(); wxU.rad.value = t; wx.rvPath = f.path; wx.rvTime = f.time * 1000; wx.rvKey = ''; wx.rvMsg = ''; if (wx.on && !info) card(baseCard()); });
+      if (!wxU.cov.value) wxMosaic((z, x, y) => WX_RV + '/v2/coverage/0/' + WX_RVT + '/' + z + '/' + x + '/' + y + '/0/0_0.png', 2, 0, 0, 4, 4, t => { wxU.cov.value = t; }); // kde radary vůbec jsou
+    }).catch(() => { wx.rvBusy = false; wx.rvMsg = 'Radar se nepodařilo stáhnout.'; });
+  }
+  // zblízka podrobnější dlaždice pro viditelný výřez (nejvýš 3 × 3)
+  const cd = camera.position.length(); if (camera.position.distanceToSquared(wxCamWas) > 1e-8) { wxCamWas.copy(camera.position); wxCamAt = now; }
+  if (cd > 2.2 || !wx.rvPath) { wxU.rOn.value = 0; return; }
+  if (now - wxCamAt < 600 || wx.rvHiBusy) return;
+  const lat = Math.asin(camera.position.y / cd) / Math.PI * 180, lon = Math.atan2(-camera.position.z, camera.position.x) / Math.PI * 180, cone = Math.atan(Math.tan(rad(camera.fov / 2)) * Math.hypot(1, camera.aspect)), reach = cd * Math.sin(cone) >= 1 ? Math.acos(1 / cd) : Math.min(Math.acos(1 / cd), Math.asin(cd * Math.sin(cone)) - cone);
+  const half = Math.max(1.5, reach / Math.PI * 180), hl = half / Math.max(.3, Math.cos(rad(lat))), z = Math.max(3, Math.min(7, Math.floor(Math.log2(540 / hl)))), n = 1 << z; // dlaždice úrovně 8 a výš služba neposkytuje
+  const x0 = Math.max(0, Math.floor((lon - hl + 180) / 360 * n)), x1 = Math.min(n - 1, Math.min(x0 + 2, Math.floor((lon + hl + 180) / 360 * n))), y0 = Math.max(0, Math.floor(wxMercY(lat + half) * n)), y1 = Math.min(n - 1, Math.min(y0 + 2, Math.floor(wxMercY(lat - half) * n))), key = [wx.rvPath, z, x0, y0, x1, y1].join();
+  if (key === wx.rvKey) { wxU.rOn.value = wxU.radHi.value ? 1 : 0; return; }
+  wx.rvHiBusy = true; const path = wx.rvPath;
+  wxMosaic((zz, x, y) => WX_RV + path + '/' + WX_RVT + '/' + zz + '/' + x + '/' + y + '/2/1_1.png', z, x0, y0, x1 - x0 + 1, y1 - y0 + 1, t => { wx.rvHiBusy = false; wx.rvKey = key; if (wxU.radHi.value) wxU.radHi.value.dispose(); wxU.radHi.value = t; if (t) wxU.rBox.value.set(x0 / n, y0 / n, (x1 + 1) / n, (y1 + 1) / n); wxU.rOn.value = t ? 1 : 0; });
+}
+
 /* ---------- podnebí: měsíční průměry v obrázku 4 × 3 měsíce, čte je stínovač i klimadiagram ---------- */
 function wxImage(src) { return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = SITE + src; }); }
 function wxCanvas(im) { const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); return g; }
@@ -294,6 +330,7 @@ const WX_TXT = {
   dnes: {
     tep: 'Barvy ukazují teplotu vzduchu dva metry nad zemí. U rovníku je teplo po celý rok, směrem k pólům teplota klesá. Nad pevninou se teplota mezi dnem a nocí mění víc než nad mořem. Ťukni kamkoli na Zemi a uvidíš počasí v tom místě.',
     sraz: 'Barevné skvrny ukazují, kde zrovna prší nebo sněží a jak silně. Srážky se drží hlavně u tlakových níží a v pásu kolem rovníku, kde teplý vlhký vzduch stoupá. Ťukni kamkoli na Zemi a uvidíš počasí v tom místě.',
+    radar: 'Skutečné srážky, jak je právě měří meteorologické radary na zemi. Modrá je déšť, růžová sníh, bledě hnědá velmi slabé srážky. Nový snímek přichází každých deset minut. Ztmavená místa žádný radar nepokrývá, tam vrstva nic neukazuje, i když tam třeba prší.',
     foto: 'Skutečný snímek Země z družice. Bílé jsou mraky, sníh a led. Družice obíhá přes póly a Zemi pod sebou snímá pruh po pruhu, pokaždé za denního světla, dopoledne nebo krátce po poledni místního času. Kde je právě polární noc, snímek chybí, protože tam družice nemá světlo. Místo něj je tam vidět jen podkladová mapa.',
     '': 'Takhle právě teď proudí vzduch kolem celé Země. Ťukni kamkoli a uvidíš počasí v tom místě.',
   },
@@ -309,6 +346,7 @@ function wxCard() {
   const wind = wx.vitr ? (klima ? ' Čárky ukazují převládající vítr: pasáty, které vanou k rovníku, a západní větry v mírných šířkách.' : ' Čárky ukazují, kam fouká vítr. Čím je stopa delší a žlutější, tím je vítr silnější.') : '';
   const pres = !klima && wx.tlak ? ' Bílé čáry jsou izobary, spojují místa se stejným tlakem vzduchu. N je střed tlakové níže, V střed tlakové výše.' : '';
   const src = klima ? 'Průměry za roky 1981 až 2010: pevnina University of Delaware, oceány NCEP/NCAR Reanalysis 1 a GPCP, vítr NCEP/NCAR Reanalysis 1 (vše NOAA PSL). ' + (pasy ? pasy.note : '') + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '')
+    : f === 'radar' ? (wx.rvMsg || 'Radarová data: RainViewer (rainviewer.com)' + (wx.rvTime ? ', snímek z ' + fmtDT2.format(wx.rvTime) : '') + '. Radar ukazuje jen přítomnost, předpověď najdeš ve vrstvě Srážky.') + (wx.vitr || wx.tlak ? ' Vítr a tlak: model GFS (NOAA).' : '')
     : f === 'foto' ? (wx.photoMsg || 'Snímek ze dne ' + (wx.photoShown ? fmtD.format(new Date(wx.photoShown + 'T12:00Z')) : '…') + ', družice ' + (wx.photoShown >= '2018-01-05' ? 'NOAA-20, přístroj VIIRS' : 'Terra, přístroj MODIS') + '. Poskytuje NASA GIBS. Dnešní den ještě není celý nasnímaný, proto je snímek nejméně den starý.') + (wx.vitr || wx.tlak ? ' Vítr a tlak: model GFS (NOAA).' : '')
     : 'Teplota, srážky, vítr a tlak jsou z amerického předpovědního modelu GFS (NOAA, přes server PacIOOS). Zeměkoule ukazuje jeho data zjednodušeně, v síti po 2° (srážky po 1°) a po 3 hodinách. Malé přeháňky a bouřky a místní rozdíly v něm vidět nejsou.' + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '');
   return { name: klima ? 'Podnebí' : 'Počasí dnes', txt: (pasy ? pasy.txt : WX_TXT[wx.mode][f]) + (f === 'pasy' ? '' : wind + pres), note: src, facts: [] };
@@ -322,7 +360,7 @@ function wxActs(a) {
   const f = wxFill(), fill = (text, key) => Object.assign(pill(text, () => wxSet('fill', key), f === key), { id: 'wx-' + key });
   if (wx.mode === 'dnes') {
     const away = Math.abs(simMs - Date.now()) > 9e5;
-    a.append(fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Snímek z družice', 'foto'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }), Object.assign(pill('Tlak', () => wxSet('tlak'), !!wx.tlak), { id: 'wx-tlak' }));
+    a.append(fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Radar', 'radar'), fill('Snímek z družice', 'foto'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }), Object.assign(pill('Tlak', () => wxSet('tlak'), !!wx.tlak), { id: 'wx-tlak' }));
     a.append(Object.assign(pill(away ? '↺ Zpět na teď' : '▶ Předpověď na 5 dní', () => { if (away) { simMs = Date.now(); $('#speed').value = 0; } else { $('#speed').value = 3; playing = true; syncPlay(); } setTimeout(acts, 60); }), { id: 'wx-predpoved' }));
   } else {
     a.append(fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Podnebné pásy', 'pasy'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }));
@@ -335,6 +373,7 @@ function wxActs(a) {
 function wxChip() { // řádek pod nadpisem karty: jaký čas scéna ukazuje
   if (wx.mode === 'klima') return 'Dlouhodobý průměr: ' + WX_MONTHS[new Date(simMs).getUTCMonth()];
   const off = simMs - Date.now(), f = wxFill(), needs = f === 'tep' || f === 'sraz' || wx.vitr || wx.tlak;
+  if (f === 'radar' && !wx.vitr && !wx.tlak) return wx.rvTime ? 'Radar: ' + fmtDT2.format(wx.rvTime) : 'Stahuji radar…';
   if (!needs) return '';
   if (!wx.a && !wx.b) return wx.msg || 'Stahuji data modelu…';
   return (Math.abs(off) < 9e5 ? 'Stav právě teď' : (off > 0 ? 'Předpověď: ' : 'Zpětně: ') + fmtDT2.format(simMs)) + (wx.msg ? ' · ' + wx.msg : '');
@@ -404,8 +443,8 @@ function wxStep(now) {
         if (wx.tlak && key !== wx.isoKey) { wx.isoKey = key; for (let i = 0; i < wxPNow.length; i++) wxPNow[i] = a.p[i] * (1 - wx.k) + b.p[i] * wx.k; wxIso(); }
       }
     }
-    if (f === 'foto') wxPhoto();
-    fillN = f === 'tep' && wx.a ? 1 : f === 'sraz' && wx.a ? 2 : f === 'foto' && wxU.photo.value ? 3 : 0;
+    if (f === 'foto') wxPhoto(); if (f === 'radar') wxRadar(now);
+    fillN = f === 'tep' && wx.a ? 1 : f === 'sraz' && wx.a ? 2 : f === 'foto' && wxU.photo.value ? 3 : f === 'radar' && wxU.rad.value ? 7 : 0;
   }
   const away = !klima && Math.abs(simMs - Date.now()) > 9e5; if (away !== wx.away) { wx.away = away; if (!info) acts(); } /* tlačítko předpovědi se mění na návrat do teď */
   const windOn = !!wx.vitr && !!wx.field && !reduced; wxU.fill.value = fillN; wxU.dim.value = windOn ? 1 : 0;
