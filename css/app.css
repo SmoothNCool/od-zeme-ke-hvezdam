@@ -608,6 +608,11 @@ body.stavba #acts{position:sticky;bottom:-14px;z-index:2;margin:0 -18px -14px;pa
 .wxDia text{font-family:var(--body);font-size:10px;fill:var(--muted)}
 .wxDia .tT{fill:#f0907c}
 .wxDia .tP{fill:#8fc7f5}
+.slCh .temp{stroke:#f6c84a}
+.slCh .thin{fill:none;stroke:#8fa3b8;stroke-width:.7;opacity:.8}
+.slCh .dash{stroke-dasharray:4 3}
+.slCh .now{stroke:#fff;stroke-width:1;stroke-dasharray:2 2}
+.slCh .tT{fill:var(--muted)}
 #wxTip{position:fixed;left:0;top:0;z-index:5;pointer-events:none;background:rgba(10,12,16,.88);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap}
 .lbl.wxN,.lbl.wxV{font-family:var(--body);font-weight:800;font-size:17px;padding:2px 8px;background:rgba(10,12,16,.78)}
 .lbl.wxN{color:#ff8f7d;border-color:#ff8f7d}

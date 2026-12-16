@@ -99,6 +99,7 @@ fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l;
 function findTopics() {
   if (!topicIdx || findFixed.topics) return; findFixed.topics = true;
   findFixed.unshift({ text: 'Počasí právě teď', kind: 'záložka kapitoly Země', sub: 'teplota, vítr, tlak, srážky a snímek z družice', img: ROOT + 'temata/nahledy/pocasi.jpg', n: norm('počasí právě teď dnes předpověď vítr tlak srážky déšť teplota'), run: () => wxOpen('dnes') }, { text: 'Podnebí', kind: 'záložka kapitoly Země', sub: 'průměrné teploty a srážky, klimadiagram místa', img: ROOT + 'temata/nahledy/podnebi.jpg', n: norm('podnebí klima klimadiagram průměrná teplota srážky podnebné pásy'), run: () => wxOpen('klima') });
+  findFixed.unshift({ text: 'Slunce dnes', kind: 'záložka kapitoly Slunce a planety', sub: 'skutečný snímek, skvrny, erupce, sluneční vítr, polární záře', n: norm('slunce dnes skvrny erupce sluneční vítr polární záře kosmické počasí koróna sluneční cyklus'), run: () => goThen(lv('slunce'), () => {}) });
   KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), sub: k.far, img: ROOT + 'tex/kap-' + k.slug + '.jpg', n: norm(k.name), run: () => goKap(i) }));
   const st = KAP.findIndex(k => k.slug === 'vesmirna-stanice'), when = (ok, fn) => { let n = 0; const w = setInterval(() => { if (++n > 300) return clearInterval(w); if (ok()) { clearInterval(w); fn(); } }, 200); };
   findFixed.push({ text: 'Vesmírná stanice ISS', kind: 'kapitola ' + (st + 1), n: norm('ISS mezinárodní vesmírná stanice'), run: () => goKap(st) });

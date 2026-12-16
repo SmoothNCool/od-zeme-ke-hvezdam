@@ -75,11 +75,11 @@ const SUBS = {
   galaxie: [['Mléčná dráha', () => { info = null; card(L); $('#back').hidden = true; }], ['Exoplanety', showExo]],
 };
 function subMenu() {
-  const sub = $('#sub'), k = KAP[kapI], many = k.views.length > 1, list = k.subs !== false && SUBS[L.id];
+  const sub = $('#sub'), k = KAP[kapI], many = !!k.tabs, list = k.subs !== false && SUBS[L.id], on = L.id === 'slunce' ? 1 : 0; /* v pohledu Slunce dnes je zmáčknutá druhá položka nabídky */
   sub.querySelectorAll('.dyn').forEach(b => b.remove());
   sub.querySelectorAll('button').forEach(b => b.hidden = +b.dataset.kap !== kapI);
   if (list) list.forEach(([t, fn], k) => {
-    const b = pill(t, () => { fn(); sub.querySelectorAll('.dyn').forEach(x => x.setAttribute('aria-pressed', x === b)); }, k === 0); b.classList.add('dyn'); sub.append(b);
+    const b = pill(t, () => { fn(); sub.querySelectorAll('.dyn').forEach(x => x.setAttribute('aria-pressed', x === b)); }, k === on); b.classList.add('dyn'); sub.append(b);
   });
   sub.hidden = !many && !list;
 }

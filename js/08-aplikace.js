@@ -24,6 +24,7 @@ const LV = [
   { id: 'obloha', ico: '🌍', name: 'Obloha', group: gO, cam: [0, -.045, -.089], min: .1, max: .1, def: 1, anchor: gO, noChain: true,
     txt: 'Obloha nad tvým místem v čase, který si nastavíš. Hvězdy jsou na ní i ve dne, jen je přesvítí Slunce. Během noci se obloha otáčí kolem Polárky, protože se otáčí Země. A během roku se mění, protože noční strana Země míří při oběhu kolem Slunce pokaždé jinam.',
     note: 'Tažením se rozhlížíš, kolečkem přibližuješ. Zkus čas 1 s = 1 den a sleduj, jak se noční obloha za rok promění. Ťukni na souhvězdí, zvýrazní se a dozvíš se, jak ho poznat a kdy je vidět. Čáry mezi hvězdami na skutečné obloze nejsou, jsou jen pomůcka.' },
+  { id: 'slunce', ico: '☀️', name: 'Slunce dnes', hidden: true, noChain: true, group: gH, cam: [0, 0, 4.6], min: 1.6, max: 10, def: 0, anchor: gH, into: sunMesh, txt: '', note: '' }, // kartu skládá slCard z dnešních měření; into = přílet míří ke Slunci, ne k Zemi
   { id: 'soustava', ico: '☀️', name: 'Sluneční soustava', group: gS, cam: [0, 46, 80], min: 3, max: 240, def: 4, anchor: planets[2].holder,
     txt: 'Kolem Slunce obíhá osm planet, trpasličí planety, komety a pás asteroidů. Pluto se od roku 2006 řadí mezi trpasličí planety, proto má čárkovanou dráhu. Ťukni na planetu nebo měsíc a přiletíme k nim.',
     note: 'Vzdálenosti a velikosti nejsou v měřítku, jinak by planety nebyly vidět. Polohy planet odpovídají nastavenému datu, dráhy mají skutečný sklon a tvar. Při rychlém čase model otáčení planet přibrzdí, aby nebyly rozmazané.' },
@@ -139,12 +140,13 @@ function acts() {
   if (L.id === 'stanice' && info && info.inside) a.append(Object.assign(pill('Vstoupit dovnitř', () => intEnter(info.inside)), { className: 'pill go', id: 'dovnitr' }));
   if (L.id === 'uvnitr' && !info && INT.state === 2) INT_NEXT[INT.at].forEach(id => a.append(pill('➜ ' + INT_NAME[id], () => intGo(id)))); // kam se dá z modulu letět, i když šipka zrovna není v záběru
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
-  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : wx.on ? (wx.mode === 'klima' ? '▶ Průvodce: podnebí' : '▶ Průvodce: počasí') : '▶ Průvodce kapitolou', () => openTopic(wx.on ? (wx.mode === 'klima' ? 'podnebi' : 'pocasi') : inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
-  if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa') a.append(pill('Články tady', openFind));
+  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : L.id === 'slunce' ? '▶ Průvodce: Slunce' : wx.on ? (wx.mode === 'klima' ? '▶ Průvodce: podnebí' : '▶ Průvodce: počasí') : '▶ Průvodce kapitolou', () => openTopic(wx.on ? (wx.mode === 'klima' ? 'podnebi' : 'pocasi') : L.id === 'slunce' ? 'slunce' : inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
+  if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa' && L.id !== 'slunce') a.append(pill('Články tady', openFind));
   if (inEra() && !info) { if (era < .996) a.append(Object.assign(pill('Dál v čase ▶', eraNext), { id: 'eraDal', className: 'pill go' })); a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' })); }
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
   if (L.id === 'mapa' && wxOn()) { if (info) $('#legend').hidden = true; else { wxActs(a); a.append(...[...a.querySelectorAll('#pribeh,#dalsi')]); } } /* vrstvy počasí jsou hlavní ovládání kapitoly, proto jsou první; průvodce a další kapitola až za nimi */
   else if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
+  if (L.id === 'slunce' && !info) { slActs(a); a.append(...[...a.querySelectorAll('#pribeh,#dalsi')]); } /* snímky a dnešní měření jsou první, průvodce a další kapitola až za nimi */
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   const story = info ? null : ecl === 'sun' ? 'zatmeni-slunce' : ecl === 'moon' ? 'zatmeni-mesice' : sizes ? 'skutecne-velikosti' : inDist() ? 'skutecne-vzdalenosti' : L.id === 'rok' ? 'rocni-obdobi' : null; // režim má svou stránku; bod ve scéně by tu zdvojoval tlačítko režimu
@@ -163,10 +165,10 @@ function endModes() {
 function setLevel(i, keepCam) {
   endModes(); L = LV[i]; syncKap(); wxSync();
   if (!document.body.dataset.tema && (location.hash ? location.hash !== kapHash() : i)) history.replaceState(null, '', kapHash());
-  [gE, gY, gC, gM, gO, gS, gG, gU, gI, gJ].forEach(g => g.visible = g === L.group); stEnter(); if (L.group === gS) planetTex(); document.body.dataset.view = L.id;
+  [gE, gY, gC, gM, gO, gS, gH, gG, gU, gI, gJ].forEach(g => g.visible = g === L.group); stEnter(); if (L.group === gS) planetTex(); document.body.dataset.view = L.id;
   if (L.id === 'mapa') setMapMode(mapMode); else dropMapLabels();
-  sky.visible = L.id !== 'vesmir'; skyBodies.visible = L.id === 'obloha';
-  const flat = L.id === 'rez'; controls.enableRotate = !flat && !(L.id === 'mapa' && tiltOn); controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; // plochý řez se neotáčí, tažením se posouvá
+  sky.visible = L.id !== 'vesmir' && L.id !== 'slunce'; /* skutečný snímek Slunce má vlastní černé pozadí, hvězdy modelu by k němu nepatřily */ skyBodies.visible = L.id === 'obloha';
+  const flat = L.id === 'rez' || L.id === 'slunce'; controls.enableRotate = !flat && !(L.id === 'mapa' && tiltOn); controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; // plochý řez se neotáčí, tažením se posouvá
   camera.fov = look() ? (L.id === 'uvnitr' ? 75 : 65) : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = look() ? -.3 : 1; controls.enablePan = !look() && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
@@ -179,7 +181,7 @@ const home0 = () => ({ pos: preset(), target: V() });
 const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu. Měsíce jsou ve stejném měřítku jako planety, ty nejmenší proto nejsou vidět.' };
 // kapitola, která sdílí pohled s jinou, může mít vlastní základní kartu
 const look = () => L.id === 'obloha' || L.id === 'uvnitr'; // stojíme na místě a rozhlížíme se
-const baseCard = () => wx.on ? wxCard() : sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
+const baseCard = () => wx.on ? wxCard() : L.id === 'slunce' ? slCard() : sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
 function overview() { // celkový pohled: soustava shora, nebo celá řada planet vedle sebe
   if (!sizes) return home0();
   const mid = rowX / 2, d = (mid + 5) / (Math.tan(rad(camera.fov / 2)) * camera.aspect);
@@ -193,16 +195,16 @@ function go(i) {
   if (LV[i].group === L.group) { setLevel(i, true); flyTo = home0(); return; }
   if (reduced) return setLevel(i);
   endModes(); controls.enabled = false;
-  tr = { to: i, out: i > LV.indexOf(L), t: 0, phase: 0, off: camera.position.clone().sub(controls.target), tgt: controls.target.clone() };
+  tr = { to: i, from: L, out: i > LV.indexOf(L), t: 0, phase: 0, off: camera.position.clone().sub(controls.target), tgt: controls.target.clone() };
 }
 function stepTransition(dt) {
   tr.t += dt / (tr.phase ? 1.1 : .7); const e = Math.min(1, tr.t); let tgt, fade;
   if (!tr.phase) {
-    tgt = tr.out ? tr.tgt : tr.tgt.clone().lerp(L.anchor.getWorldPosition(V()), e);
+    tgt = tr.out ? tr.tgt : tr.tgt.clone().lerp((LV[tr.to].into || L.anchor).getWorldPosition(V()), e);
     camera.position.copy(tgt).add(tr.off.clone().multiplyScalar(Math.pow(tr.out ? 7 : .12, e))); fade = e * e;
     if (e >= 1) {
       setLevel(tr.to, true); const p = preset();
-      Object.assign(tr, { phase: 1, t: 0, dir: p.clone().normalize(), d1: p.length(), d0: p.length() * (tr.out ? .1 : 6), a: tr.out ? L.anchor.getWorldPosition(V()) : V() });
+      Object.assign(tr, { phase: 1, t: 0, dir: p.clone().normalize(), d1: p.length(), d0: p.length() * (tr.out ? .1 : 6), a: tr.out ? (tr.from.into || L.anchor).getWorldPosition(V()) : V() });
     }
   } else {
     const k = 1 - Math.pow(1 - e, 3);

@@ -1,6 +1,7 @@
 // Sluneční soustava. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 /* ---------- Sluneční soustava (velikosti a vzdálenosti nejsou v měřítku) ---------- */
 const gS = new THREE.Group(); scene.add(gS);
+const gH = new THREE.Group(); scene.add(gH); // záložka Slunce dnes: skutečný snímek Slunce (12-slunce.js)
 const gOrb = new THREE.Group(), gPath = new THREE.Group(); gS.add(gOrb); gOrb.add(gPath); // gPath = dráhy planet, jdou vypnout jako vrstva
 // // všechno, co v režimu skutečných velikostí mizí
 gS.add(new THREE.PointLight(0xffffff, 1.5, 0), new THREE.AmbientLight(0xffffff, .3));

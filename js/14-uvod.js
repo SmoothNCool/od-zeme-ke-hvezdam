@@ -48,6 +48,8 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   look: (lat, lon, d) => mapFly(lat, lon, d),
   /* záložky Počasí a Podnebí kapitoly Země: režim (dnes, klima), plošná vrstva, vítr a tlak; úkoly: otevřená karta místa nebo tlakového útvaru */
   wx: (mode, fill, vitr, tlak) => wxShow(mode, fill, vitr, tlak),
+  /* záložka Slunce dnes: přepne snímek (hmi, k195, k304, c3); úkol: návštěvník si snímek přepnul sám */
+  sun: k => slShow(k), sunIs: k => L.id === 'slunce' && sl.img === k,
   wxPlace: () => !!(info && info.wxAt && info.facts.length), wxCard: name => !!info && info.name === name,
   // přiletí k Měsíci ze strany, kterou osvětluje Slunce (Slunce svítí ze směru +X)
   moon: () => { tourTap('Měsíc'); const t = tour; setTimeout(() => { if (tour !== t || focus !== MOON_F) return; const m = moon.getWorldPosition(V()); flyTo = null; camera.position.copy(m).add(V(1, .3, .45).setLength(camera.position.distanceTo(m))); }, 1600); },
