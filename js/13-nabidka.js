@@ -12,7 +12,7 @@ function kapSubs(i) {
   const k = KAP[i], v = k.views[0], sub = t => () => { const b = [...document.querySelectorAll('#sub button')].find(b => !b.hidden && b.textContent === t); if (b) b.click(); } /* jen záložky a položky téhle kapitoly, stejné jméno může mít i jiná */, dir = { 'pod-povrchem': 'dolu', 'nad-hlavou': 'nahoru' }[k.slug];
   const moon = fn => () => { go(LV.findIndex(l => l.id === 'mesic')); fn(); }; // Měsíc je druhý pohled kapitoly Kolem Země
   if (k.slug === 'obezna-draha') return [...ORBIT_CARD.chips.slice(0, 4), ['Měsíc', moon(() => {})], ['Zatmění Slunce', moon(() => eclipse('sun'))], ['Zatmění Měsíce', moon(() => eclipse('moon'))], ['Skutečná vzdálenost Měsíce', moon(toggleMoonFar)]];
-  if (k.slug === 'domov') return [...k.tabs.map(t => [t, sub(t)]), ['Počasí právě teď', () => wxShow('dnes', 'tep', 1, 1)], ['Kde právě prší', () => wxShow('dnes', 'sraz', 0, 1)], ['Snímek z družice', () => wxShow('dnes', 'foto', 0, 0)], ['Podnebí během roku', () => wxShow('klima', 'tep', 0)], ['Podnebné pásy', () => wxShow('klima', 'pasy', 0)]];
+  if (k.slug === 'domov') return [['Mapa světa', () => {}], ['Počasí právě teď', () => wxShow('dnes', 'tep', 1, 1)], ['Kde právě prší', () => wxShow('dnes', 'sraz', 0, 1)], ['Snímek z družice', () => wxShow('dnes', 'foto', 0, 0)], ['Podnebí během roku', () => wxShow('klima', 'tep', 0)], ['Podnebné pásy', () => wxShow('klima', 'pasy', 0)]];
   if (k.tabs) return k.tabs.map(t => [t, sub(t)]);
   if (dir) return (window.VYTAH ? VYTAH[dir] : []).slice(1).map((s, j) => [s.stop, () => { liftPrep(); liftGo(j + 1); }]);
   if (k.slug === 'pocatek') return ERA.map(e => [e[2], () => { eraRun = false; eraTo = e[0]; }]);

@@ -91,7 +91,7 @@ try {
   await go('zeme'); await sleep(400);
   const shown = sel => ev(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e => !e.hidden).map(e => e.textContent)`);
   check('mimo oblohu nejsou čáry ani jména souhvězdí', !(await ev('__t.linesOn')) && (await shown('.lbl.sky')).length === 0 && (await shown('.lbl.star')).length === 0);
-  check('kapitola Země má záložky Mapa světa a Roční období, Den a noc je vrstva mapy', await ev("['mapa', 'rok'].every(v => document.querySelector('#sub-' + v)) && document.querySelector('#sub-zeme').dataset.kap === '5' && document.querySelector('#sub-mesic').dataset.kap === '5' && document.querySelector('#sub-zeme').hidden"));
+  check('kapitola Země má záložky Mapa světa, Počasí a Podnebí; Roční období záložku nemá a Den a noc je vrstva mapy', await ev("['mapa', 'wx-dnes', 'wx-klima'].every(v => document.querySelector('#sub-' + v)) && !document.querySelector('#sub-rok') && document.querySelector('#sub-zeme').dataset.kap === '5' && document.querySelector('#sub-mesic').dataset.kap === '5' && document.querySelector('#sub-zeme').hidden"));
   await ev("document.querySelector('#layB').click()");
   check('panel vrstev nabízí vrstvy Země', (await ev("[...document.querySelectorAll('#lays label')].map(l => l.textContent.trim())")).join('|') === 'Popisky|Oblačnost|Vesmírná stanice|Roční období');
   check('bez nastavení není u červené tečky jmenovka', !(await shown('.lbl.home')).length);

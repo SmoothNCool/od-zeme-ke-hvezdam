@@ -121,7 +121,7 @@ function preset() {
 }
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
 const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
-const nextTab = () => { if (wxOn()) return wx.mode === 'dnes' ? $('#sub-wx-klima') : null; const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap && L.id !== 'mapa' ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
+const nextTab = () => { if (wxOn()) return wx.mode === 'dnes' ? $('#sub-wx-klima') : null; const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
 function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + (o.name === KAP[kapI].name ? '' : ' · ' + KAP[kapI].name) + (inLift() ? ' · zastávka ' + (vy.i + 1) + ' z ' + liftStops().length : '') : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
   $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů

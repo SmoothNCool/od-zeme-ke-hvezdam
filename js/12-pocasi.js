@@ -415,7 +415,7 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
 // záložky Počasí a Podnebí kapitoly Země: dva režimy pohledu mapa
 (() => {
   const i = KAP.findIndex(k => k.slug === 'domov');
-  for (const [mode, name] of [['dnes', 'Počasí'], ['klima', 'Podnebí']]) { const b = pill(name, () => wxOpen(mode), false); b.id = 'sub-wx-' + mode; b.dataset.kap = i; (mode === 'dnes' ? $('#sub-rok') : $('#sub-wx-dnes')).after(b); } /* hned za Roční období, ať tlačítko Další vede z jedné záložky na druhou */
+  for (const [mode, name] of [['dnes', 'Počasí'], ['klima', 'Podnebí']]) { const b = pill(name, () => wxOpen(mode), false); b.id = 'sub-wx-' + mode; b.dataset.kap = i; (mode === 'dnes' ? $('#sub-mapa') : $('#sub-wx-dnes')).after(b); } /* hned za Mapu světa, ať tlačítko Další vede z jedné záložky na druhou */
   $('#sub-mapa').addEventListener('click', wxOff); // záložka Mapa světa vrací obyčejnou mapu
   const tip = document.createElement('div'); tip.id = 'wxTip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
 })();
