@@ -121,7 +121,7 @@ function preset() {
 }
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
 const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
-const nextTab = () => { if (wxOn()) return wx.mode === 'dnes' ? $('#sub-wx-klima') : null; const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
+const nextTab = () => { if (wxOn()) return null; const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
 function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + (o.name === KAP[kapI].name ? '' : ' · ' + KAP[kapI].name) + (inLift() ? ' · zastávka ' + (vy.i + 1) + ' z ' + liftStops().length : '') : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
   $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů
@@ -170,7 +170,7 @@ function setLevel(i, keepCam) {
   camera.fov = look() ? (L.id === 'uvnitr' ? 75 : 65) : 45; camera.near = .05; controls.zoomSpeed = 1; controls.rotateSpeed = look() ? -.3 : 1; controls.enablePan = !look() && L.id !== 'mapa'; resize(); // mapa se točí kolem středu Země, posun by ji rozhodil
   if (!keepCam) { camera.position.copy(preset()); controls.target.set(0, 0, 0); }
   controls.minDistance = L.min; controls.maxDistance = L.max;
-  subMenu(); document.querySelectorAll('#sub button:not(.dyn)').forEach(b => b.setAttribute('aria-pressed', wx.on ? b.id === 'sub-wx-' + wx.mode : b.id === 'sub-' + L.id));
+  subMenu(); document.querySelectorAll('#sub button:not(.dyn)').forEach(b => b.setAttribute('aria-pressed', wx.on ? b.id === 'sub-wx' : b.id === 'sub-' + L.id));
   $('#back').hidden = true; orbSync();
   $('#speed').value = lay.rok && L.group === gE ? 6 : L.id === 'mapa' ? (wx.on && wx.mode === 'klima' ? 7 : 0) : L.def || 3; $('#speedL').hidden = $('#now').hidden = $('#whenL').hidden = !L.def; // galaxie a vesmír se za lidský čas nepohnou
   card(baseCard()); acts(); layPanel(); if (synth) synth.cancel();

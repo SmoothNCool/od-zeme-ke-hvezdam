@@ -619,3 +619,5 @@ body.stavba #acts{position:sticky;bottom:-14px;z-index:2;margin:0 -18px -14px;pa
 .sloupce td:last-child{text-align:right;width:5.2em;white-space:nowrap}
 .sloupce i{display:block;height:13px;background:#f0705a;border-radius:2px}
 .sloupce i.m{background:#4a90d9}
+.wxBox>small:not(:first-child){margin-top:12px}
+#acts #wx-rezim{flex-basis:100%;display:flex;gap:6px}

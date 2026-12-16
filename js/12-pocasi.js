@@ -1,4 +1,4 @@
-// Počasí a podnebí: dvě záložky kapitoly Země nad mapou světa (pohled mapa v jiném režimu, řídí ho wx.want).
+// Počasí a podnebí: záložka kapitoly Země nad mapou světa se dvěma režimy (teď, dlouhodobý průměr) (pohled mapa v jiném režimu, řídí ho wx.want).
 // Počasí dnes: model GFS (NOAA) přes ERDDAP, snímek Země z družice (NASA GIBS), počasí v místě po ťuknutí (Open-Meteo).
 // Podnebí: dlouhodobé měsíční průměry 1981 až 2010 v data/normaly.webp (viz nastroje/podnebi_normaly.py) a mapa podnebných pásů.
 // Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
@@ -67,17 +67,37 @@ function wxParse(buf) { // odpověď .dods: textová hlavička, pak pole za sebo
   if (out.latitude > 0) for (const k in out) { const a = out[k]; if (!a.length) continue; const w = a.length === WX_GW * WX_GH ? WX_GW : WX_RW, h = a.length / w, row = new Float32Array(w); for (let j = 0; j < h >> 1; j++) { const p = j * w, q = (h - 1 - j) * w; row.set(a.subarray(p, p + w)); a.copyWithin(p, q, q + w); a.set(row, q); } }
   return out;
 }
+// záloha pro případ, že hlavní server neodpovídá: tentýž model GFS přes Open-Meteo, jedním dotazem pět dní po 3 hodinách, ale jen v síti 12° × 10° (víc bodů služba najednou nedovolí)
+const WX_OM = { w: 30, h: 17, lon0: -180, dlon: 12, lat0: -80, dlat: 10 }; let wxOmWait = null;
+const wxOmPack = () => wxOmWait || (wxOmWait = (() => {
+  const la = [], lo = []; for (let j = 0; j < WX_OM.h; j++) for (let i = 0; i < WX_OM.w; i++) { la.push(WX_OM.lat0 + j * WX_OM.dlat); lo.push(WX_OM.lon0 + i * WX_OM.dlon); }
+  return fetch('https://api.open-meteo.com/v1/gfs?latitude=' + la.join() + '&longitude=' + lo.join() + '&hourly=temperature_2m,pressure_msl,wind_speed_10m,wind_direction_10m,precipitation&forecast_days=5&temporal_resolution=hourly_3&wind_speed_unit=ms', { signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => {
+    if (list.length !== la.length) throw new Error('open-meteo'); setTimeout(() => { wxOmWait = null; }, 18e5); // za půl hodiny čerstvá
+    return { t0: Date.parse(list[0].hourly.time[0] + 'Z'), n: list[0].hourly.time.length, list };
+  }).catch(err => { wxOmWait = null; throw err; });
+})());
+function wxOmFrame(p, t3) { // snímek ve stejném tvaru jako z hlavního serveru; hrubou síť plynule roztáhne na síť po 2° a 1°
+  const k = (t3 - p.t0) / WX_STEP; if (k < 0 || k >= p.n || k % 1) return null;
+  const n = WX_OM.w * WX_OM.h, c = { t: new Float32Array(n), p: new Float32Array(n), u: new Float32Array(n), v: new Float32Array(n), r: new Float32Array(n) };
+  p.list.forEach((d, i) => { const h = d.hourly, s = h.wind_speed_10m[k] || 0, a = rad(h.wind_direction_10m[k] || 0); c.t[i] = h.temperature_2m[k] || 0; c.p[i] = h.pressure_msl[k] || 1013; c.u[i] = -s * Math.sin(a); c.v[i] = -s * Math.cos(a); c.r[i] = (h.precipitation[k] || 0) / 3; }); // směr říká, odkud fouká; srážky jsou úhrn za 3 hodiny
+  const up = (A, w, h, step) => { const o = new Float32Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { wxCell(WX_OM, i * step, j * step - 90); o[j * w + i] = wxBil(A); } return o; };
+  return { ugrd10m: up(c.u, WX_GW, WX_GH, 2), vgrd10m: up(c.v, WX_GW, WX_GH, 2), tmp2m: up(c.t, WX_GW, WX_GH, 2), prmslmsl: up(c.p, WX_GW, WX_GH, 2), pratesfc: up(c.r, WX_RW, WX_RH, 1), coarse: true };
+}
 function wxFrame(t3) { // snímek pro čas zaokrouhlený na 3 hodiny; když ještě není, požádá o něj a vrátí null
   const have = wx.frames.get(t3);
   if (have && (have.u || have.wait || Date.now() - have.err < 6e4)) return have.u ? have : null;
   if (wx.busy >= 2) return null;
   wx.busy++; wx.frames.set(t3, { wait: true });
-  const iso = new Date(t3).toISOString().slice(0, 19) + 'Z', get = (vars, st) => fetch(WX_GFS + vars.map(v => v + encodeURIComponent(`[(${iso})][(-90):${st}:(90)][(0):${st}:(359.5)]`)).join(','), { signal: AbortSignal.timeout(30000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(wxParse); /* jeden dotaz musí mít pro všechna pole stejnou síť, srážky proto jdou zvlášť */
-  Promise.all([get(WX_VARS.slice(0, 4), 4), get(['pratesfc'], 2)]).then(([d, dr]) => {
-    d.pratesfc = dr.pratesfc; const n = WX_GW * WX_GH; if (!d.tmp2m || Math.abs(d.time * 1000 - t3) > WX_STEP / 2) throw new Error('mimo rozsah modelu');
+  const iso = new Date(t3).toISOString().slice(0, 19) + 'Z', get = (vars, st) => fetch(WX_GFS + vars.map(v => v + encodeURIComponent(`[(${iso})][(-90):${st}:(90)][(0):${st}:(359.5)]`)).join(','), { signal: AbortSignal.timeout(8000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(wxParse); /* jeden dotaz musí mít pro všechna pole stejnou síť, srážky proto jdou zvlášť */
+  // hlavní zdroj je server ERDDAP; když neodpovídá, vezme se tentýž model v hrubší síti z Open-Meteo a deset minut se hlavní server nezkouší, ať se nečeká na každý snímek
+  const main = Date.now() - (wx.gfsDown || 0) < 6e5 ? Promise.reject(new Error('výpadek')) : Promise.all([get(WX_VARS.slice(0, 4), 4), get(['pratesfc'], 2)]).then(([d, dr]) => {
+    d.pratesfc = dr.pratesfc; if (!d.tmp2m || Math.abs(d.time * 1000 - t3) > WX_STEP / 2) throw new Error('mimo rozsah modelu');
     console.assert(d.tmp2m[(123 >> 1) * WX_GW + 44] < d.tmp2m[(57 >> 1) * WX_GW + 44], 'GFS: Tibet (33° s. š., 88° v. d.) má být chladnější než oceán na 33° j. š.'); /* pojistka proti převrácení severu a jihu */
-    const f = { u: d.ugrd10m, v: d.vgrd10m, t: d.tmp2m, p: d.prmslmsl, r: d.pratesfc, at: t3 };
-    for (let i = 0; i < n; i++) { f.t[i] -= 273.15; f.p[i] /= 100; } for (let i = 0; i < f.r.length; i++) f.r[i] *= 3600; // K → °C, Pa → hPa, kg/m² za sekundu → mm za hodinu
+    for (let i = 0; i < d.tmp2m.length; i++) { d.tmp2m[i] -= 273.15; d.prmslmsl[i] /= 100; } for (let i = 0; i < d.pratesfc.length; i++) d.pratesfc[i] *= 3600; // K → °C, Pa → hPa, kg/m² za sekundu → mm za hodinu
+    wx.gfsDown = 0; return d;
+  });
+  main.catch(() => { if (Date.now() - (wx.gfsDown || 0) >= 6e5) wx.gfsDown = Date.now(); return wxOmPack().then(p => { const d = wxOmFrame(p, t3); if (!d) throw new Error('mimo záložní data'); return d; }); }).then(d => {
+    const f = { u: d.ugrd10m, v: d.vgrd10m, t: d.tmp2m, p: d.prmslmsl, r: d.pratesfc, at: t3, coarse: !!d.coarse };
     // textura má o sloupec navíc (nultý poledník podruhé), aby se obraz na švu plynule napojil i bez opakování textury
     const px = new Uint8Array((WX_GW + 1) * WX_GH * 4);
     for (let j = 0; j < WX_GH; j++) for (let i = 0; i <= WX_GW; i++) { const s = j * WX_GW + i % WX_GW, o = (j * (WX_GW + 1) + i) * 4; px[o] = Math.max(0, Math.min(255, Math.round(wxTempX(f.t[s]) * 255))); px[o + 3] = 255; }
@@ -292,35 +312,35 @@ function wxPlace(lat, lon) { // nejbližší větší město do 60 km, jinak st�
   for (const m of mapPool) if (m.kind === 'město' || m.kind === 'hlavní město') { const d = m.dir.dot(dir); if (d > bd) { bd = d; best = m; } }
   if (best) return best.text; const c = window.GEO ? countryAt(lon, lat) : -1; return c >= 0 ? GEO.c[c][0] + ', ' + wxLL(lat, lon) : wxLL(lat, lon);
 }
-function wxTap(lat, lon, name) {
-  const title = name || wxPlace(lat, lon), tok = ++wx.tap; mapSelect({ lat, lon, name: title }); wx.last = [lat, lon, title];
-  if (wx.mode === 'klima') return wxClimCard(lat, lon, title, tok);
-  showInfo({ name: title, wxAt: [lat, lon], open: true, txt: 'Stahuji počasí pro tohle místo…', note: '', facts: [] });
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(3) + '&longitude=' + lon.toFixed(3) + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7', { signal: AbortSignal.timeout(20000) })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-      if (tok !== wx.tap || !info || !info.wxAt) return; const c = d.current, dy = d.daily, [, sky] = wxCode(c.weather_code), n = wxNormal(lat, lon), mNow = new Date().getMonth();
-      const days = document.createElement('div'); days.className = 'wxDays';
-      dy.time.forEach((t, i) => { const b = document.createElement('div'), [, what, ico] = wxCode(dy.weather_code[i]); b.title = what; b.innerHTML = '<b></b><span aria-hidden="true"></span><em></em><small></small><small></small>'; b.children[0].textContent = i ? ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'][new Date(t + 'T12:00').getDay()] : 'dnes'; b.children[1].textContent = ico; b.children[2].textContent = wxT(dy.temperature_2m_max[i]); b.children[3].textContent = wxT(dy.temperature_2m_min[i]); b.children[4].textContent = dy.precipitation_sum[i] >= .1 ? dec1(dy.precipitation_sum[i]) + ' mm' : ''; b.setAttribute('aria-label', b.children[0].textContent + ': ' + what + ', ' + wxT(dy.temperature_2m_min[i]) + ' až ' + wxT(dy.temperature_2m_max[i])); days.append(b); });
+function wxTap(lat, lon, name) { // jedna karta místa: počasí právě teď, předpověď na týden a dlouhodobý průměr s klimadiagramem
+  const title = name || wxPlace(lat, lon), tok = ++wx.tap, base = { name: title, wxAt: [lat, lon], open: true }; mapSelect({ lat, lon, name: title }); wx.last = [lat, lon, title];
+  showInfo({ ...base, txt: 'Stahuji počasí a dlouhodobé průměry pro tohle místo…', note: '', facts: [] });
+  const meteo = fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(3) + '&longitude=' + lon.toFixed(3) + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7', { signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  Promise.allSettled([meteo, Promise.all([wxLoadAtlas(), wxLoadKoppen()])]).then(([m, k]) => {
+    if (tok !== wx.tap || !info || !info.wxAt) return;
+    const d = m.status === 'fulfilled' ? m.value : null, n = k.status === 'fulfilled' ? wxNormal(lat, lon) : null, mNow = new Date().getMonth(), box = document.createElement('div'), cap = t => Object.assign(document.createElement('small'), { textContent: t }), mm = p => num(Math.round(p)) + ' mm';
+    if (!d && !n) { $('#txt').textContent = 'Údaje pro tohle místo se nepodařilo stáhnout. Zkus to za chvíli znovu.'; return; }
+    let now = '', clim = '', factsNow = [], factsClim = [], notes = [], days = null;
+    if (d) {
+      const c = d.current, dy = d.daily, [, sky] = wxCode(c.weather_code); days = document.createElement('div'); days.className = 'wxDays';
+      dy.time.forEach((t, i) => { const b = document.createElement('div'), [, what, ico] = wxCode(dy.weather_code[i]); b.title = what; b.append(document.createElement('b'), document.createElement('span'), document.createElement('em'), document.createElement('small'), document.createElement('small')); b.children[1].setAttribute('aria-hidden', 'true'); b.children[0].textContent = i ? ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'][new Date(t + 'T12:00').getDay()] : 'dnes'; b.children[1].textContent = ico; b.children[2].textContent = wxT(dy.temperature_2m_max[i]); b.children[3].textContent = wxT(dy.temperature_2m_min[i]); b.children[4].textContent = dy.precipitation_sum[i] >= .1 ? dec1(dy.precipitation_sum[i]) + ' mm' : ''; b.setAttribute('aria-label', b.children[0].textContent + ': ' + what + ', ' + wxT(dy.temperature_2m_min[i]) + ' až ' + wxT(dy.temperature_2m_max[i])); days.append(b); });
       const mean = (dy.temperature_2m_max[0] + dy.temperature_2m_min[0]) / 2, diff = n ? Math.round(mean - n.t[mNow]) : 0;
-      showInfo({ name: title, wxAt: [lat, lon], open: true, graf: days, grafT: 'Předpověď na týden: nejvyšší a nejnižší teplota, srážky',
-        txt: 'Právě teď: ' + sky + ', ' + wxT(c.temperature_2m) + '. Fouká ' + wxDir(c.wind_direction_10m) + ' vítr ' + Math.round(c.wind_speed_10m) + ' km/h.' + (n ? ' Dnešní den je tu ' + (Math.abs(diff) < 2 ? 'teplotně blízko dlouhodobému průměru pro ' + WX_MONTHS[mNow] + '.' : 'asi o ' + Math.abs(diff) + ' °C ' + (diff > 0 ? 'teplejší' : 'chladnější') + ' než dlouhodobý průměr pro ' + WX_MONTHS[mNow] + '.') : ''),
-        note: 'Počasí v místě: Open-Meteo (open-meteo.com), stav v ' + c.time.slice(11) + ' místního času. Jde o výpočet předpovědního modelu pro tohle místo, ne o měření stanice.',
-        facts: [['Teplota', wxT(c.temperature_2m) + ', pocitově ' + wxT(c.apparent_temperature)], ['Vítr', wxDir(c.wind_direction_10m) + ', ' + Math.round(c.wind_speed_10m) + ' km/h, v nárazech ' + Math.round(c.wind_gusts_10m) + ' km/h'], ['Tlak', num(Math.round(c.pressure_msl)) + ' hPa'], ['Vlhkost vzduchu', Math.round(c.relative_humidity_2m) + ' %'], ['Oblačnost', Math.round(c.cloud_cover) + ' % oblohy'], ['Srážky za posledních 15 minut', c.precipitation ? dec1(c.precipitation) + ' mm' : 'žádné'], ...(n ? [['Průměr pro ' + WX_MONTHS[mNow], wxT1(n.t[mNow]) + ' (1981 až 2010)']] : [])],
-        chips: [['Podnebí tohoto místa', () => { wxMode('klima'); wxTap(lat, lon, title); }]], chipsTitle: 'Jak je tu obvykle' });
-    }).catch(() => { if (tok === wx.tap && info && info.wxAt) { $('#txt').textContent = 'Počasí pro tohle místo se nepodařilo stáhnout. Zkus to za chvíli znovu.'; } });
-  if (!wx.atlas && W > 700 && !lite()) wxLoadAtlas().catch(() => {}); // pro srovnání s dlouhodobým průměrem u další karty
-}
-function wxClimCard(lat, lon, title, tok) {
-  showInfo({ name: title, wxAt: [lat, lon], open: true, txt: 'Stahuji dlouhodobé průměry…', note: '', facts: [] });
-  Promise.all([wxLoadAtlas(), wxLoadKoppen()]).then(() => {
-    if (tok !== wx.tap || !info || !info.wxAt) return; const n = wxNormal(lat, lon), hot = n.t.indexOf(Math.max(...n.t)), cold = n.t.indexOf(Math.min(...n.t)), wet = n.p.indexOf(Math.max(...n.p)), dry = n.p.indexOf(Math.min(...n.p)), sum = n.p.reduce((a, b) => a + b, 0), zone = wxKoppenAt(lat, lon);
-    const mm = p => num(Math.round(p)) + ' mm';
-    showInfo({ name: title, wxAt: [lat, lon], open: true, graf: wxDiagram(n), grafT: 'Klimadiagram: sloupce jsou srážky za měsíc, čára průměrná teplota',
-      txt: 'Podnebí je dlouhodobý průměr počasí. Tady je nejteplejším měsícem ' + WX_MONTHS[hot] + ' s průměrem ' + wxT1(n.t[hot]) + ', nejchladnějším ' + WX_MONTHS[cold] + ' s průměrem ' + wxT1(n.t[cold]) + '. Za rok tu spadne asi ' + mm(sum) + ' srážek.',
-      note: (n.land ? 'Průměr za roky 1981 až 2010 pro pole sítě po půl stupni ze staničních měření, v Česku asi 55 × 36 km (University of Delaware, přes NOAA PSL). Na horách a v údolích se skutečnost může lišit.' : 'Průměr za roky 1981 až 2010. Nad mořem a tam, kde chybějí stanice, jsou data hrubší: teplota z NCEP/NCAR Reanalysis 1, srážky z GPCP (obojí NOAA PSL).'),
-      facts: [['Průměrná roční teplota', wxT1(n.t.reduce((a, b) => a + b, 0) / 12)], ['Nejteplejší měsíc', WX_MONTHS[hot] + ', ' + wxT1(n.t[hot])], ['Nejchladnější měsíc', WX_MONTHS[cold] + ', ' + wxT1(n.t[cold])], ['Srážky za rok', mm(sum)], ['Nejdeštivější měsíc', WX_MONTHS[wet] + ', ' + mm(n.p[wet])], ['Nejsušší měsíc', WX_MONTHS[dry] + ', ' + mm(n.p[dry])], ...(zone ? [['Podnebný pás', zone]] : [])],
-      chips: [['Počasí tady právě teď', () => { wxMode('dnes'); wxTap(lat, lon, title); }]], chipsTitle: 'A jak je tu dnes' });
-  }).catch(() => { if (tok === wx.tap) $('#txt').textContent = 'Dlouhodobé průměry se nepodařilo stáhnout. Zkus to za chvíli znovu.'; });
+      now = 'Právě teď: ' + sky + ', ' + wxT(c.temperature_2m) + '. Fouká ' + wxDir(c.wind_direction_10m) + ' vítr ' + Math.round(c.wind_speed_10m) + ' km/h.' + (n ? ' Dnešní den je tu ' + (Math.abs(diff) < 2 ? 'teplotně blízko dlouhodobému průměru pro ' + WX_MONTHS[mNow] + '.' : 'asi o ' + Math.abs(diff) + ' °C ' + (diff > 0 ? 'teplejší' : 'chladnější') + ' než dlouhodobý průměr pro ' + WX_MONTHS[mNow] + '.') : '');
+      factsNow = [['Teplota teď', wxT(c.temperature_2m) + ', pocitově ' + wxT(c.apparent_temperature)], ['Vítr teď', wxDir(c.wind_direction_10m) + ', ' + Math.round(c.wind_speed_10m) + ' km/h, v nárazech ' + Math.round(c.wind_gusts_10m) + ' km/h'], ['Tlak', num(Math.round(c.pressure_msl)) + ' hPa'], ['Vlhkost vzduchu', Math.round(c.relative_humidity_2m) + ' %'], ['Oblačnost', Math.round(c.cloud_cover) + ' % oblohy'], ['Srážky za posledních 15 minut', c.precipitation ? dec1(c.precipitation) + ' mm' : 'žádné']];
+      notes.push('Počasí v místě: Open-Meteo (open-meteo.com), stav v ' + c.time.slice(11) + ' místního času. Jde o výpočet předpovědního modelu pro tohle místo, ne o měření stanice.');
+    }
+    if (n) {
+      const hot = n.t.indexOf(Math.max(...n.t)), cold = n.t.indexOf(Math.min(...n.t)), wet = n.p.indexOf(Math.max(...n.p)), dry = n.p.indexOf(Math.min(...n.p)), sum = n.p.reduce((a, b) => a + b, 0), zone = wxKoppenAt(lat, lon);
+      clim = 'Dlouhodobě je tu nejteplejším měsícem ' + WX_MONTHS[hot] + ' s průměrem ' + wxT1(n.t[hot]) + ', nejchladnějším ' + WX_MONTHS[cold] + ' s průměrem ' + wxT1(n.t[cold]) + '. Za rok tu spadne asi ' + mm(sum) + ' srážek.';
+      factsClim = [['Průměr pro ' + WX_MONTHS[mNow], wxT1(n.t[mNow]) + ', ' + mm(n.p[mNow])], ['Průměrná roční teplota', wxT1(n.t.reduce((a, b) => a + b, 0) / 12)], ['Nejteplejší měsíc', WX_MONTHS[hot] + ', ' + wxT1(n.t[hot])], ['Nejchladnější měsíc', WX_MONTHS[cold] + ', ' + wxT1(n.t[cold])], ['Srážky za rok', mm(sum)], ['Nejdeštivější měsíc', WX_MONTHS[wet] + ', ' + mm(n.p[wet])], ['Nejsušší měsíc', WX_MONTHS[dry] + ', ' + mm(n.p[dry])], ...(zone ? [['Podnebný pás', zone]] : [])];
+      notes.push(n.land ? 'Dlouhodobý průměr za roky 1981 až 2010 pro pole sítě po půl stupni ze staničních měření, v Česku asi 55 × 36 km (University of Delaware, přes NOAA PSL). Na horách a v údolích se skutečnost může lišit.' : 'Dlouhodobý průměr za roky 1981 až 2010. Nad mořem a tam, kde chybějí stanice, jsou data hrubší: teplota z NCEP/NCAR Reanalysis 1, srážky z GPCP (obojí NOAA PSL).');
+    }
+    // nahoře to, na co se návštěvník právě dívá: u průměrů klimadiagram, jinak předpověď
+    const partNow = days ? [cap('Předpověď na týden: nejvyšší a nejnižší teplota, srážky'), days] : [], partClim = n ? [cap('Klimadiagram: sloupce jsou průměrné srážky za měsíc, čára průměrná teplota'), wxDiagram(n)] : [], klima = wx.mode === 'klima';
+    box.className = 'wxBox'; box.append(...(klima ? [...partClim, ...partNow] : [...partNow, ...partClim]));
+    if (!d) notes.unshift('Počasí právě teď se nepodařilo stáhnout.'); if (!n) notes.push('Dlouhodobé průměry se nepodařilo stáhnout.');
+    showInfo({ ...base, graf: box, txt: (klima ? [clim, now] : [now, clim]).filter(Boolean).join(' '), note: notes.join(' '), facts: klima ? [...factsClim, ...factsNow] : [...factsNow, ...factsClim] });
+  });
 }
 // ťuknutí na jmenovku mapy: v kapitole Počasí otevře město, horu nebo sopku jako místo s počasím, jinde svou běžnou kartu
 function mapClick(m) { if (wx.on && POINT_KINDS.has(m.kind)) wxTap(m.lat, m.lon, m.text); else m.click(); }
@@ -335,7 +355,7 @@ const WX_TXT = {
     '': 'Takhle právě teď proudí vzduch kolem celé Země. Ťukni kamkoli a uvidíš počasí v tom místě.',
   },
   klima: {
-    tep: 'Průměrná teplota vzduchu v jednotlivých měsících za třicet let. Čas běží po měsících: sleduj, jak se teplo během roku přesouvá mezi severní a jižní polokoulí. Ťukni na místo a uvidíš jeho klimadiagram.',
+    tep: 'Podnebí je dlouhodobý průměr počasí. Barvy ukazují průměrnou teplotu vzduchu v jednotlivých měsících za třicet let. Čas běží po měsících: sleduj, jak se teplo během roku přesouvá mezi severní a jižní polokoulí. Ťukni na místo a uvidíš jeho klimadiagram.',
     sraz: 'Průměrné srážky v jednotlivých měsících. Kolem rovníku leží pás dešťů, který se během roku posouvá za Sluncem na sever a zase na jih. Kolem 30. rovnoběžky na obou polokoulích jsou suché pásy s pouštěmi. Ťukni na místo a uvidíš jeho klimadiagram.',
     pasy: '', // text má vrstva mapy (MAP_LAY_CARDS.podnebi), ať je na webu jen jednou
     '': 'Čárky ukazují, odkud kam v tomhle měsíci obvykle fouká. Ťukni na místo a uvidíš jeho klimadiagram.',
@@ -348,8 +368,8 @@ function wxCard() {
   const src = klima ? 'Průměry za roky 1981 až 2010: pevnina University of Delaware, oceány NCEP/NCAR Reanalysis 1 a GPCP, vítr NCEP/NCAR Reanalysis 1 (vše NOAA PSL). ' + (pasy ? pasy.note : '') + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '')
     : f === 'radar' ? (wx.rvMsg || 'Radarová data: RainViewer (rainviewer.com)' + (wx.rvTime ? ', snímek z ' + fmtDT2.format(wx.rvTime) : '') + '. Radar ukazuje jen přítomnost, předpověď najdeš ve vrstvě Srážky.') + (wx.vitr || wx.tlak ? ' Vítr a tlak: model GFS (NOAA).' : '')
     : f === 'foto' ? (wx.photoMsg || 'Snímek ze dne ' + (wx.photoShown ? fmtD.format(new Date(wx.photoShown + 'T12:00Z')) : '…') + ', družice ' + (wx.photoShown >= '2018-01-05' ? 'NOAA-20, přístroj VIIRS' : 'Terra, přístroj MODIS') + '. Poskytuje NASA GIBS. Dnešní den ještě není celý nasnímaný, proto je snímek nejméně den starý.') + (wx.vitr || wx.tlak ? ' Vítr a tlak: model GFS (NOAA).' : '')
-    : 'Teplota, srážky, vítr a tlak jsou z amerického předpovědního modelu GFS (NOAA, přes server PacIOOS). Zeměkoule ukazuje jeho data zjednodušeně, v síti po 2° (srážky po 1°) a po 3 hodinách. Malé přeháňky a bouřky a místní rozdíly v něm vidět nejsou.' + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '');
-  return { name: klima ? 'Podnebí' : 'Počasí dnes', txt: (pasy ? pasy.txt : WX_TXT[wx.mode][f]) + (f === 'pasy' ? '' : wind + pres), note: src, facts: [] };
+    : 'Teplota, srážky, vítr a tlak jsou z amerického předpovědního modelu GFS (NOAA, přes server PacIOOS). Zeměkoule ukazuje jeho data zjednodušeně, v síti po 2° (srážky po 1°) a po 3 hodinách. Malé přeháňky a bouřky a místní rozdíly v něm vidět nejsou.' + (wx.a && wx.a.coarse ? ' Hlavní server teď neodpovídá, proto jsou vidět záložní data téhož modelu v hrubší síti (12° × 10°, přes Open-Meteo): tlakové útvary a srážky jsou jen přibližné.' : '') + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '');
+  return { name: 'Počasí a podnebí', txt: (pasy ? pasy.txt : WX_TXT[wx.mode][f]) + (f === 'pasy' ? '' : wind + pres), note: src, facts: [] };
 }
 function wxLegend() { const f = wxFill(), l = f === 'pasy' && wx.mode === 'klima' ? ['Podnebné pásy', MAP_LAY_CARDS.podnebi().legend] : WX_LEG[f === 'sraz' && wx.mode === 'klima' ? 'srazK' : f]; if (l) legendShow(l[0], l[1]); else $('#legend').hidden = true; }
 function wxSet(key, val) { // přepnutí vrstvy; plošná vrstva je vždy nejvýš jedna
@@ -358,6 +378,7 @@ function wxSet(key, val) { // přepnutí vrstvy; plošná vrstva je vždy nejvý
 }
 function wxActs(a) {
   const f = wxFill(), fill = (text, key) => Object.assign(pill(text, () => wxSet('fill', key), f === key), { id: 'wx-' + key });
+  const seg2 = document.createElement('div'); seg2.className = 'seg'; seg2.id = 'wx-rezim'; seg2.append(Object.assign(pill('Teď', () => wxMode('dnes'), wx.mode === 'dnes'), { id: 'wx-ted' }), Object.assign(pill('Dlouhodobý průměr', () => wxMode('klima'), wx.mode === 'klima'), { id: 'wx-prumer' })); a.append(seg2);
   if (wx.mode === 'dnes') {
     const away = Math.abs(simMs - Date.now()) > 9e5;
     a.append(fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Radar', 'radar'), fill('Snímek z družice', 'foto'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }), Object.assign(pill('Tlak', () => wxSet('tlak'), !!wx.tlak), { id: 'wx-tlak' }));
@@ -376,6 +397,7 @@ function wxChip() { // řádek pod nadpisem karty: jaký čas scéna ukazuje
   if (f === 'radar' && !wx.vitr && !wx.tlak) return wx.rvTime ? 'Radar: ' + fmtDT2.format(wx.rvTime) : 'Stahuji radar…';
   if (!needs) return '';
   if (!wx.a && !wx.b) return wx.msg || 'Stahuji data modelu…';
+  if (wx.a && wx.a.coarse && !wx.msg) wx.msg = 'záložní data v hrubší síti';
   return (Math.abs(off) < 9e5 ? 'Stav právě teď' : (off > 0 ? 'Předpověď: ' : 'Zpětně: ') + fmtDT2.format(simMs)) + (wx.msg ? ' · ' + wx.msg : '');
 }
 function wxOpen(mode, push) { // otevře záložku Počasí nebo Podnebí odkudkoli
@@ -390,9 +412,9 @@ function wxShow(mode, fill, vitr, tlak) { // průvodce a úvodní přehled: nast
   wx.fill[mode] = fill; wx.vitr = vitr ? 1 : 0; if (tlak != null) wx.tlak = tlak ? 1 : 0; if (info) closeAll(); card(baseCard()); acts();
 }
 function wxMode(mode, push) {
-  if (wx.mode === mode) return; wx.mode = wx.want = mode; wx.tap++;
+  if (wx.mode === mode) return; const f = wx.fill[wx.mode]; wx.fill[mode] = f === 'tep' || f === 'sraz' || f === '' ? f : 'tep'; /* teplota a srážky se přenášejí, ostatní vrstvy má jen jeden z režimů */
+  wx.mode = wx.want = mode; wx.tap++;
   simMs = Date.now(); $('#speed').value = mode === 'klima' ? 7 : 0; if (mode === 'klima' && !reduced) { playing = true; syncPlay(); }
-  document.querySelectorAll('#sub [id^="sub-wx-"]').forEach(b => b.setAttribute('aria-pressed', b.id === 'sub-wx-' + mode));
   if (wx.on) { if (info) closeAll(); if (push !== false && !document.body.dataset.tema) history.replaceState(null, '', kapHash()); card(baseCard()); acts(); }
 }
 const WX_KEEP = ['staty', 'mesta', 'regiony', 'reky', 'hory', 'more'], WX_OFF = ['noc', 'pasma', 'podnebi', 'lide', 'proudy', 'sopky', 'issNow'];
@@ -412,10 +434,10 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
   }
   document.body.classList.toggle('wx', on);
 }
-// záložky Počasí a Podnebí kapitoly Země: dva režimy pohledu mapa
+// záložka Počasí a podnebí kapitoly Země
 (() => {
   const i = KAP.findIndex(k => k.slug === 'domov');
-  for (const [mode, name] of [['dnes', 'Počasí'], ['klima', 'Podnebí']]) { const b = pill(name, () => wxOpen(mode), false); b.id = 'sub-wx-' + mode; b.dataset.kap = i; (mode === 'dnes' ? $('#sub-mapa') : $('#sub-wx-dnes')).after(b); } /* hned za Mapu světa, ať tlačítko Další vede z jedné záložky na druhou */
+  { const b = pill('Počasí a podnebí', () => wxOpen(wx.mode), false); b.id = 'sub-wx'; b.dataset.kap = i; $('#sub-mapa').after(b); } /* jedna záložka, mezi dneškem a průměrem se přepíná na kartě; hned za Mapu světa, ať tlačítko Další vede z jedné záložky na druhou */
   $('#sub-mapa').addEventListener('click', wxOff); // záložka Mapa světa vrací obyčejnou mapu
   const tip = document.createElement('div'); tip.id = 'wxTip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
 })();
