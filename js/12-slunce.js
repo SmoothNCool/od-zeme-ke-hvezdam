@@ -4,12 +4,12 @@
 const SL_API = 'https://services.swpc.noaa.gov/';
 // R1 = poloměr Slunce jako díl poloviny šířky snímku, když je Země od Slunce 1 au; half = snímek bez měřítka Slunce (koronograf); cut = kde se snímek plynule ořízne, aby zmizel popisek v rohu
 const SL_IMG = {
-  hmi: { tab: 'Skvrny', url: 'images/animations/sdo-hmii/latest.jpg', R1: .8897, cut: [1.003, 1.012], who: 'družice SDO (NASA), přístroj HMI' },
   k195: { tab: 'Koróna', url: 'images/animations/suvi/primary/195/latest.png', R1: .5998, cut: [1.34, 1.47], who: 'družice GOES (NOAA), přístroj SUVI, vlnová délka 19,5 nm' },
   k304: { tab: 'Chromosféra', url: 'images/animations/suvi/primary/304/latest.png', R1: .5998, cut: [1.34, 1.47], who: 'družice GOES (NOAA), přístroj SUVI, vlnová délka 30,4 nm' },
+  hmi: { tab: 'Skvrny', url: 'images/animations/sdo-hmii/latest.jpg', R1: .8897, cut: [1.003, 1.012], who: 'družice SDO (NASA), přístroj HMI' },
   c3: { tab: 'Okolí Slunce', url: 'images/animations/lasco-c3/latest.jpg', half: 1.55, cut: [.92, .95], who: 'sonda SOHO (ESA a NASA), koronograf LASCO C3' },
 };
-const sl = { img: 'hmi', tex: {}, busy: '', failAt: 0, msg: '', at: 0, regs: [], day: '', flares: null, kp: null, wind: null, ova: null, cyc: null };
+const sl = { img: 'k195', tex: {}, busy: '', failAt: 0, msg: '', at: 0, regs: [], day: '', flares: null, kp: null, wind: null, ova: null, cyc: null };
 const slAu = ms => { const g = rad(357.529 + .98560028 * (ms - J2000) / 864e5); return 1.00014 - .01671 * Math.cos(g) - .00014 * Math.cos(2 * g); }; // vzdálenost Země od Slunce v au
 const slB0 = ms => Math.asin(Math.sin(rad(7.25)) * Math.sin(sunLamAt(ms) - rad(75.8))); // o kolik je k Zemi přikloněný severní pól Slunce
 // poloha na kotouči v poloměrech Slunce: šířka, délka od středu kotouče k západu, sklon osy; sever je nahoře a západ vpravo, jak Slunce vidíme ze severní polokoule Země
@@ -19,10 +19,11 @@ console.assert(Math.abs(slB0(Date.UTC(2026, 8, 8)) - rad(7.25)) < rad(.2) && Mat
 console.assert(slPos(18, -11, 0)[0] < 0 && slPos(18, -11, 0)[1] > 0 && slPos(-18, 43, 0)[0] > 0, 'slPos: východ vlevo, sever nahoře');
 
 /* ---------- scéna: snímek jako kotouč o poloměru 1, Země ve stejném měřítku a značky aktivních oblastí ---------- */
-const slU = { map: { value: null }, c0: { value: 1 }, c1: { value: 1 } };
+const slU = { map: { value: null }, c0: { value: 1 }, c1: { value: 1 }, tint: { value: 0 } };
 const slDisc = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: slU,
   vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader: 'uniform sampler2D map;uniform float c0,c1;varying vec2 u;void main(){float r=length(u-0.5)*2.0;gl_FragColor=vec4(texture2D(map,u).rgb*(1.0-smoothstep(c0,c1,r)),1.0);}' }));
+  /* tint: černobílý snímek ve viditelném světle se obarví do žluta a zvýší se mu kontrast, ať jsou skvrny vidět */
+  fragmentShader: 'uniform sampler2D map;uniform float c0,c1,tint;varying vec2 u;void main(){float r=length(u-0.5)*2.0;vec3 t=texture2D(map,u).rgb;if(tint>0.5){float g=clamp((t.r-0.12)*1.75,0.0,1.0);t=vec3(pow(g,0.8),pow(g,1.25)*0.92,pow(g,2.6)*0.55);}gl_FragColor=vec4(t*(1.0-smoothstep(c0,c1,r)),1.0);}' }));
 slDisc.visible = false; gH.add(slDisc);
 const slEarth = new THREE.Mesh(new THREE.CircleGeometry(1 / 109.2, 24), basic(0x4a90d9)); slEarth.position.set(1.3, -1.1, .01); gH.add(slEarth);
 const slFar = () => !!SL_IMG[sl.img].half, slSeen = () => L.id === 'slunce' && slDisc.visible;
@@ -46,7 +47,7 @@ function slPlace() { // oblasti se od času zprávy pootočily se Sluncem: asi o
 function slApply() {
   const im = SL_IMG[sl.img], t = sl.tex[sl.img]; if (!t) { slDisc.visible = false; slMarks.forEach(m => m.o.visible = false); return; }
   const R = im.half ? 1 : im.R1 / slAu(Date.now()), half = im.half || 1 / R; // Slunce má ve scéně vždy poloměr 1, i když je na snímcích různě velké
-  slU.map.value = t.tx; slU.c0.value = im.cut[0] * R; slU.c1.value = im.cut[1] * R; slDisc.scale.setScalar(half); slDisc.visible = true; slEarth.visible = !im.half; slPlace();
+  slU.map.value = t.tx; slU.tint.value = sl.img === 'hmi' ? 1 : 0; slU.c0.value = im.cut[0] * R; slU.c1.value = im.cut[1] * R; slDisc.scale.setScalar(half); slDisc.visible = true; slEarth.visible = !im.half; slPlace();
 }
 function slImage() {
   const k = sl.img, im = SL_IMG[k], stamp = Math.floor(Date.now() / 6e5), have = sl.tex[k];
@@ -122,8 +123,8 @@ function slCycleChart(c) { // měsíční číslo skvrn od roku 1997, silná č�
 
 /* ---------- karty ---------- */
 const SL_TXT = {
-  hmi: 'Takhle vypadá Slunce právě teď ve viditelném světle. Tmavé tečky jsou sluneční skvrny. Jsou to místa se silným magnetickým polem, která jsou chladnější než okolí, a proto vypadají tmavě. Ke kraji kotouč tmavne, protože se tam díváme šikmo do vyšších a chladnějších vrstev. Čísla označují aktivní oblasti, ťukni na ně.',
-  k195: 'Stejné Slunce v ultrafialovém světle, které oko nevidí. Snímek ukazuje korónu, vnější atmosféru Slunce horkou přes milion stupňů. Jasná místa jsou aktivní oblasti, kde magnetické pole drží horký plyn ve smyčkách. Tmavé plochy jsou koronální díry, ze kterých proudí rychlý sluneční vítr. Barvu snímku dodal počítač.',
+  hmi: 'Takhle vypadá Slunce právě teď ve viditelném světle. Snímek je černobílý, žlutou barvu mu dodal počítač. Tmavé tečky jsou sluneční skvrny. Jsou to místa se silným magnetickým polem, která jsou chladnější než okolí, a proto vypadají tmavě. Ke kraji kotouč tmavne, protože se tam díváme šikmo do vyšších a chladnějších vrstev. Čísla označují aktivní oblasti, ťukni na ně.',
+  k195: 'Slunce právě teď v ultrafialovém světle, které oko nevidí. Snímek ukazuje korónu, vnější atmosféru Slunce horkou přes milion stupňů. Jasná místa jsou aktivní oblasti, kde magnetické pole drží horký plyn ve smyčkách. Tmavé plochy jsou koronální díry, ze kterých proudí rychlý sluneční vítr. Barvu snímku dodal počítač.',
   k304: 'Ultrafialový snímek chladnější vrstvy sluneční atmosféry těsně nad povrchem, které se říká chromosféra. Plyn tu má desítky tisíc stupňů. Na okraji kotouče bývají vidět protuberance, oblaka plynu, která nad povrchem drží magnetické pole. Barvu snímku dodal počítač.',
   c3: 'Koronograf zakrývá Slunce clonou, aby vyniklo jeho slabě zářící okolí. Bílý kroužek uprostřed ukazuje, jak velké je Slunce za clonou. Světlé paprsky jsou proudy plynu, který ze Slunce odtéká jako sluneční vítr. Když Slunce vyvrhne oblak plynu, je tu vidět jako rozpínající se bublina. Tečky v pozadí jsou hvězdy, tmavý pruh je držák clony. Barvu snímku dodal počítač.',
 };
@@ -134,7 +135,8 @@ function slCard() {
   if (sl.wind) facts.push(['Sluneční vítr u Země', num(Math.round(sl.wind.speed)) + ' km/s']);
   if (kp != null) facts.push(['Neklid magnetického pole Země (Kp)', slKp(kp)]);
   if (cz) facts.push(['Polární záře v Česku', cz]);
-  return { name: 'Slunce dnes', txt: SL_TXT[sl.img], note: 'Snímek: ' + im.who + '. Snímky i měření poskytuje NOAA Space Weather Prediction Center.' + (sl.at && !facts.length ? ' Dnešní měření se zatím nepodařilo stáhnout.' : ''), facts };
+  const today = [sl.day ? spots + (spots === 1 ? ' oblast' : spots >= 2 && spots <= 4 ? ' oblasti' : ' oblastí') + ' se skvrnami' : '', sl.flares ? (top ? 'nejsilnější erupce za 24 hodin třídy ' + top.c.replace('.', ',') : 'za 24 hodin žádná erupce') : '', sl.wind ? 'sluneční vítr ' + num(Math.round(sl.wind.speed)) + ' km/s' : '', cz ? 'polární záře v Česku ' + cz.split(',')[0] : ''].filter(Boolean).join(', '); /* dnešní stav je první věta, ať je vidět i ve sbalené kartě */
+  return { name: 'Slunce dnes', txt: (today ? 'Dnes: ' + today + '. ' : '') + SL_TXT[sl.img], note: 'Snímek: ' + im.who + '. Snímky i měření poskytuje NOAA Space Weather Prediction Center.' + (sl.at && !facts.length ? ' Dnešní měření se zatím nepodařilo stáhnout.' : ''), facts };
 }
 const slChip = () => { const t = sl.tex[sl.img]; return info ? '' : sl.msg || (t && t.when ? 'Snímek zveřejněný ' + fmtDT2.format(t.when) : ''); };
 const SL_MAG = [['D', 'velmi složité, opačné póly těsně u sebe (delta)'], ['G', 'složité, póly promíchané (gama)'], ['B', 'dva opačné póly vedle sebe (beta)'], ['A', 'jednoduché, jeden pól (alfa)']];
