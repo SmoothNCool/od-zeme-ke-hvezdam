@@ -3,7 +3,7 @@
 // hlavní menu = kapitoly výpravy od domova na okraj vesmíru a k jeho počátku; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
 const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
-  { slug: 'domov', kw: 'mapa světa, počasí a podnebí, den a noc, roční období', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa'] }, // další záložky (Počasí, Podnebí) přidává 12-pocasi.js; roční období a zeměkoule se dnem a nocí jsou pohledy pro průvodce a článek, záložku nemají: den a noc je vrstva mapy
+  { slug: 'domov', kw: 'mapa světa, počasí a podnebí, oceány, den a noc', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa'] }, // další záložky (Počasí, Podnebí) přidává 12-pocasi.js; roční období a zeměkoule se dnem a nocí jsou pohledy pro průvodce a článek, záložku nemají: den a noc je vrstva mapy
   { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
   { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
@@ -33,7 +33,7 @@ function arrive() {
   }, 150);
 }
 // adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
-const kapHash = () => wxOn() ? (wx.mode === 'klima' ? '#podnebi' : '#pocasi') : '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
+const kapHash = () => wxOn() ? (wx.mode === 'klima' ? '#podnebi' : wx.mode === 'more' ? '#oceany' : '#pocasi') : '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 let kapAt = 0; const kapStep = d => { if (performance.now() - kapAt < 600) return; kapAt = performance.now(); goKap(kapI + d); }; // dvojí ťuknutí nesmí přeskočit kapitolu
 $('#kdePrev').onclick = () => kapStep(-1); $('#kdeNext').onclick = () => kapStep(1); $('#kdeNow').onclick = () => $('#find').hidden ? openFind() : closeFind();
 KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i)); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola

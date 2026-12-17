@@ -313,6 +313,7 @@ function wxPlace(lat, lon) { // nejbližší větší město do 60 km, jinak st�
   if (best) return best.text; const c = window.GEO ? countryAt(lon, lat) : -1; return c >= 0 ? GEO.c[c][0] + ', ' + wxLL(lat, lon) : wxLL(lat, lon);
 }
 function wxTap(lat, lon, name) { // jedna karta místa: počasí právě teď, předpověď na týden a dlouhodobý průměr s klimadiagramem
+  if (wx.mode === 'more') return ocTap(lat, lon); /* záložka Oceány má vlastní kartu místa (12-ocean.js) */
   const title = name || wxPlace(lat, lon), tok = ++wx.tap, base = { name: title, wxAt: [lat, lon], open: true }; mapSelect({ lat, lon, name: title }); wx.last = [lat, lon, title];
   showInfo({ ...base, txt: 'Stahuji počasí a dlouhodobé průměry pro tohle místo…', note: '', facts: [] });
   const meteo = fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(3) + '&longitude=' + lon.toFixed(3) + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7', { signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -343,7 +344,7 @@ function wxTap(lat, lon, name) { // jedna karta místa: počasí právě teď, p
   });
 }
 // ťuknutí na jmenovku mapy: v kapitole Počasí otevře město, horu nebo sopku jako místo s počasím, jinde svou běžnou kartu
-function mapClick(m) { if (wx.on && POINT_KINDS.has(m.kind)) wxTap(m.lat, m.lon, m.text); else m.click(); }
+function mapClick(m) { if (wx.on && wx.mode !== 'more' && POINT_KINDS.has(m.kind)) wxTap(m.lat, m.lon, m.text); else m.click(); }
 
 /* ---------- karta kapitoly, tlačítka a přepínání ---------- */
 const WX_TXT = {
@@ -362,6 +363,7 @@ const WX_TXT = {
   },
 };
 function wxCard() {
+  if (wx.mode === 'more') return ocCard();
   const klima = wx.mode === 'klima', f = wxFill(), pasy = klima && f === 'pasy' ? MAP_LAY_CARDS.podnebi() : null;
   const wind = wx.vitr ? (klima ? ' Čárky ukazují převládající vítr: pasáty, které vanou k rovníku, a západní větry v mírných šířkách.' : ' Čárky ukazují, kam fouká vítr. Čím je stopa delší a žlutější, tím je vítr silnější.') : '';
   const pres = !klima && wx.tlak ? ' Bílé čáry jsou izobary, spojují místa se stejným tlakem vzduchu. N je střed tlakové níže, V střed tlakové výše.' : '';
@@ -371,12 +373,13 @@ function wxCard() {
     : 'Teplota, srážky, vítr a tlak jsou z amerického předpovědního modelu GFS (NOAA, přes server PacIOOS). Zeměkoule ukazuje jeho data zjednodušeně, v síti po 2° (srážky po 1°) a po 3 hodinách. Malé přeháňky a bouřky a místní rozdíly v něm vidět nejsou.' + (wx.a && wx.a.coarse ? ' Hlavní server teď neodpovídá, proto jsou vidět záložní data téhož modelu v hrubší síti (12° × 10°, přes Open-Meteo): tlakové útvary a srážky jsou jen přibližné.' : '') + (wx.vitr ? ' Rychlost čárek je zvýrazněná.' : '');
   return { name: 'Počasí a podnebí', txt: (pasy ? pasy.txt : WX_TXT[wx.mode][f]) + (f === 'pasy' ? '' : wind + pres), note: src, facts: [] };
 }
-function wxLegend() { const f = wxFill(), l = f === 'pasy' && wx.mode === 'klima' ? ['Podnebné pásy', MAP_LAY_CARDS.podnebi().legend] : WX_LEG[f === 'sraz' && wx.mode === 'klima' ? 'srazK' : f]; if (l) legendShow(l[0], l[1]); else $('#legend').hidden = true; }
+function wxLegend() { if (wx.mode === 'more') return ocLegend(); const f = wxFill(), l = f === 'pasy' && wx.mode === 'klima' ? ['Podnebné pásy', MAP_LAY_CARDS.podnebi().legend] : WX_LEG[f === 'sraz' && wx.mode === 'klima' ? 'srazK' : f]; if (l) legendShow(l[0], l[1]); else $('#legend').hidden = true; }
 function wxSet(key, val) { // přepnutí vrstvy; plošná vrstva je vždy nejvýš jedna
   if (key === 'fill') wx.fill[wx.mode] = wx.fill[wx.mode] === val ? '' : val; else wx[key] = wx[key] ? 0 : 1;
   if (info) goBack(); else { card(baseCard()); acts(); }
 }
 function wxActs(a) {
+  if (wx.mode === 'more') return ocActs(a);
   const f = wxFill(), fill = (text, key) => Object.assign(pill(text, () => wxSet('fill', key), f === key), { id: 'wx-' + key });
   const seg2 = document.createElement('div'); seg2.className = 'seg'; seg2.id = 'wx-rezim'; seg2.append(Object.assign(pill('Teď', () => wxMode('dnes'), wx.mode === 'dnes'), { id: 'wx-ted' }), Object.assign(pill('Dlouhodobý průměr', () => wxMode('klima'), wx.mode === 'klima'), { id: 'wx-prumer' })); a.append(seg2);
   if (wx.mode === 'dnes') {
@@ -392,6 +395,7 @@ function wxActs(a) {
   wxLegend();
 }
 function wxChip() { // řádek pod nadpisem karty: jaký čas scéna ukazuje
+  if (wx.mode === 'more') return ocChip();
   if (wx.mode === 'klima') return 'Dlouhodobý průměr: ' + WX_MONTHS[new Date(simMs).getUTCMonth()];
   const off = simMs - Date.now(), f = wxFill(), needs = f === 'tep' || f === 'sraz' || wx.vitr || wx.tlak;
   if (f === 'radar' && !wx.vitr && !wx.tlak) return wx.rvTime ? 'Radar: ' + fmtDT2.format(wx.rvTime) : 'Stahuji radar…';
@@ -402,7 +406,7 @@ function wxChip() { // řádek pod nadpisem karty: jaký čas scéna ukazuje
 }
 function wxOpen(mode, push) { // otevře záložku Počasí nebo Podnebí odkudkoli
   if (wx.on) return wxMode(mode, push);
-  const i = KAP.findIndex(k => k.slug === 'domov'), v = LV.findIndex(l => l.id === 'mapa'); wx.mode = mode;
+  const i = KAP.findIndex(k => k.slug === 'domov'), v = LV.findIndex(l => l.id === 'mapa'); wx.mode = mode; if (mode !== 'more') wx.wmode = mode;
   if (kapI !== i) goKap(i, false); else if (L.id !== 'mapa') go(v);
   wx.want = mode; if (kapI === i && L.id === 'mapa' && !tr) setLevel(v, true); /* jinak záložku zapne setLevel po příletu */
 }
@@ -412,8 +416,8 @@ function wxShow(mode, fill, vitr, tlak) { // průvodce a úvodní přehled: nast
   wx.fill[mode] = fill; wx.vitr = vitr ? 1 : 0; if (tlak != null) wx.tlak = tlak ? 1 : 0; if (info) closeAll(); card(baseCard()); acts();
 }
 function wxMode(mode, push) {
-  if (wx.mode === mode) return; const f = wx.fill[wx.mode]; wx.fill[mode] = f === 'tep' || f === 'sraz' || f === '' ? f : 'tep'; /* teplota a srážky se přenášejí, ostatní vrstvy má jen jeden z režimů */
-  wx.mode = wx.want = mode; wx.tap++;
+  if (wx.mode === mode) return; const f = wx.fill[wx.mode]; if (mode !== 'more' && wx.mode !== 'more') wx.fill[mode] = f === 'tep' || f === 'sraz' || f === '' ? f : 'tep'; /* teplota a srážky se přenášejí, ostatní vrstvy má jen jeden z režimů; Oceány mají vrstvy vlastní */
+  wx.mode = wx.want = mode; if (mode !== 'more') wx.wmode = mode; wx.tap++; ocLays(); $('#sub-wx').setAttribute('aria-pressed', mode !== 'more'); $('#sub-more').setAttribute('aria-pressed', mode === 'more');
   simMs = Date.now(); $('#speed').value = mode === 'klima' ? 7 : 0; if (mode === 'klima' && !reduced) { playing = true; syncPlay(); }
   if (wx.on) { if (info) closeAll(); if (push !== false && !document.body.dataset.tema) history.replaceState(null, '', kapHash()); card(baseCard()); acts(); }
 }
@@ -427,8 +431,9 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
     if (quakesOn) toggleQuakes(); if (tiltOn) set3d(false);
     mapMode = 'priroda'; lay.staty = 1; lay.mesta = lay.regiony = lay.reky = lay.hory = lay.more = 0; /* tečky měst by se pletly s čárkami větru, jdou zapnout ve vrstvách */
     simMs = Date.now(); if (wx.mode === 'klima' && !reduced) { playing = true; syncPlay(); } /* začíná se vždy dneškem, i když jinde běžel čas jinam */
+    ocLays();
   } else {
-    mapMode = wx.keep.mode; WX_KEEP.forEach((k, i) => lay[k] = wx.keep.lay[i]);
+    ocLays(); mapMode = wx.keep.mode; WX_KEEP.forEach((k, i) => lay[k] = wx.keep.lay[i]);
     wxBall.visible = wxG.visible = false; wxMarks.forEach(m => m.on = false); $('#wxTip').hidden = true; $('#legend').hidden = true;
     if (Math.abs(simMs - Date.now()) > 6e4) simMs = Date.now(); // rok podnebí ani předpověď se do jiných kapitol nepřenáší
   }
@@ -437,7 +442,7 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
 // záložka Počasí a podnebí kapitoly Země
 (() => {
   const i = KAP.findIndex(k => k.slug === 'domov');
-  { const b = pill('Počasí a podnebí', () => wxOpen(wx.mode), false); b.id = 'sub-wx'; b.dataset.kap = i; $('#sub-mapa').after(b); } /* jedna záložka, mezi dneškem a průměrem se přepíná na kartě; hned za Mapu světa, ať tlačítko Další vede z jedné záložky na druhou */
+  { const b = pill('Počasí a podnebí', () => wxOpen(wx.wmode || 'dnes'), false); b.id = 'sub-wx'; b.dataset.kap = i; $('#sub-mapa').after(b); } /* jedna záložka, mezi dneškem a průměrem se přepíná na kartě; hned za Mapu světa, ať tlačítko Další vede z jedné záložky na druhou */
   $('#sub-mapa').addEventListener('click', wxOff); // záložka Mapa světa vrací obyčejnou mapu
   const tip = document.createElement('div'); tip.id = 'wxTip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
 })();
@@ -445,7 +450,7 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
 /* ---------- krok scény (volá hlavní smyčka v pohledu na mapu) ---------- */
 let wxLast = 0;
 function wxStep(now) {
-  if (!wx.on) return; const dt = Math.min(.1, (now - wxLast) / 1000); wxLast = now;
+  if (!wx.on) return; if (wx.mode === 'more') return ocStep(now); ocBall.visible = false; const dt = Math.min(.1, (now - wxLast) / 1000); wxLast = now;
   const klima = wx.mode === 'klima', f = wxFill(); let fillN = 0; wx.field = null; wx.msg = '';
   if (klima) {
     if (f === 'tep' || f === 'sraz' || wx.vitr) wxLoadAtlas().catch(() => { wx.msg = 'Data se nepodařilo stáhnout.'; });
@@ -476,7 +481,7 @@ function wxStep(now) {
 // údaj pod kurzorem: hodnoty z modelu nebo z průměrů bez dalšího stahování
 let wxMoveAt = 0;
 renderer.domElement.addEventListener('pointermove', e => {
-  const tip = $('#wxTip'); if (!wx.on || e.pointerType !== 'mouse' || e.buttons || tr) { tip.hidden = true; return; }
+  const tip = $('#wxTip'); if (!wx.on || wx.mode === 'more' || e.pointerType !== 'mouse' || e.buttons || tr) { tip.hidden = true; return; }
   if (performance.now() - wxMoveAt < 60) return; wxMoveAt = performance.now();
   ray.setFromCamera({ x: e.clientX / W * 2 - 1, y: 1 - e.clientY / H * 2 }, camera); const hit = ray.intersectObject(globe)[0]; let text = '';
   if (hit) {

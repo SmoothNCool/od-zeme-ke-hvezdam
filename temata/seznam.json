@@ -37,6 +37,15 @@
   "thumb": 0
  },
  {
+  "slug": "oceany",
+  "ico": "🌊",
+  "group": "Země",
+  "title": "Oceány: teplota moří, hloubky, proudy a mořský led",
+  "perex": "Oceán pokrývá 71 % povrchu Země a je v něm asi 97 % veškeré vody na planetě. Teplotu moří určuje hlavně Slunce, proudy roznášejí teplo po světě a mořský led u pólů se každý rok zvětšuje a zmenšuje.",
+  "img": "temata/nahledy/oceany.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "pocasi",
   "ico": "🌦️",
   "group": "Země",
@@ -53,6 +62,15 @@
   "perex": "Podnebí je dlouhodobý průměr počasí na určitém místě. Rozhoduje o něm hlavně zeměpisná šířka, vzdálenost od moře, nadmořská výška a proudění vzduchu i vody. Proto u rovníku rostou deštné pralesy a kolem 30. rovnoběžky leží pásy pouští.",
   "img": "temata/nahledy/podnebi.jpg",
   "thumb": 1
+ },
+ {
+  "slug": "priliv-a-odliv",
+  "ico": "🌙",
+  "group": "Země",
+  "title": "Příliv a odliv: proč moře stoupá a klesá",
+  "perex": "Hladina moře u pobřeží pravidelně stoupá a klesá. Způsobuje to přitažlivost Měsíce a Slunce spolu s otáčením Země. Příliv a odliv se většinou vystřídají dvakrát za 24 hodin a 50 minut.",
+  "img": "temata/nahledy/priliv-a-odliv.jpg",
+  "thumb": 0
  },
  {
   "slug": "rocni-obdobi",

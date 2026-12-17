@@ -90,9 +90,9 @@ function slAuroraCz() { // co čekat v Česku podle nejvyššího Kp teď a v ne
 /* ---------- grafy do karty ---------- */
 const slEl = (tag, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
 const SL_DAYS = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
-function slDayTicks(svg, t0, t1, X, y0, y1) { // svislé čáry o půlnoci našeho času a zkratky dnů pod osou
-  const d = new Date(t0); d.setHours(24, 0, 0, 0);
-  for (; d.getTime() < t1; d.setDate(d.getDate() + 1)) { const x = X(d.getTime()); svg.append(slEl('line', { x1: x, x2: x, y1: y0, y2: y1, class: 'grid' })); if (X(d.getTime() + 432e5) < X(t1)) svg.append(slEl('text', { x: X(d.getTime() + 432e5), y: y1 + 13, 'text-anchor': 'middle', class: 'tM' }, SL_DAYS[d.getDay()])); }
+function slDayTicks(svg, t0, t1, X, y0, y1, utc) { // svislé čáry o půlnoci našeho času a zkratky dnů pod osou; utc = časy jsou místní čas jiného místa zapsaný jako UTC
+  const d = new Date(t0); if (utc) d.setUTCHours(24, 0, 0, 0); else d.setHours(24, 0, 0, 0);
+  for (; d.getTime() < t1; d.setTime(d.getTime() + 864e5)) { const x = X(d.getTime()); svg.append(slEl('line', { x1: x, x2: x, y1: y0, y2: y1, class: 'grid' })); if (X(d.getTime() + 432e5) < X(t1)) svg.append(slEl('text', { x: X(d.getTime() + 432e5), y: y1 + 13, 'text-anchor': 'middle', class: 'tM' }, SL_DAYS[utc ? d.getUTCDay() : d.getDay()])); }
 }
 function slFlareChart() { // každá erupce je čárka v čase svého vrcholu; svislá osa je desetinásobná, každá třída je desetkrát silnější než předchozí
   const Wd = 320, Hd = 150, L0 = 20, R0 = 314, T0 = 8, B0 = 128, t1 = Date.now(), t0 = t1 - 7 * 864e5, X = t => L0 + (t - t0) / (t1 - t0) * (R0 - L0), Y = f => B0 - (Math.log10(Math.max(1e-7, Math.min(1e-3, f))) + 7) / 4 * (B0 - T0);
