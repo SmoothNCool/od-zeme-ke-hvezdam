@@ -33,9 +33,10 @@ export default {
   steps: [
     { view: 'soustava', run: a => a.tap('Slunce'), text: 'Slunce je hvězda. Tvoří 99,8 % hmoty celé Sluneční soustavy a je asi stodevětkrát širší než Země.' },
     { view: 'soustava', keep: true, text: 'V jeho jádru je asi 15 milionů °C. Vodík se tam slučuje na helium a uvolněná energie Slunce rozzařuje.' },
+    { view: 'slunce', run: a => a.sunModel(), text: 'Model Slunce s výřezem až do středu. Uprostřed je jádro, kolem něj zářivá zóna a nad ní konvektivní zóna, kde se horký plyn převaluje jako voda v hrnci.' },
+    { view: 'slunce', keep: true, run: a => a.sunModel(), task: a => a.card('Jádro Slunce'), text: 'Teď ty: ťukni ve výřezu na jmenovku „Jádro“.', done: 'V jádru je asi 15 milionů °C. Vodík se tu slučuje na helium a z toho Slunce bere energii.' },
     { view: 'slunce', run: a => a.sun('hmi'), text: 'Tohle je skutečný dnešní snímek Slunce z družice. Tmavé tečky jsou sluneční skvrny, místa se silným magnetickým polem. Jsou chladnější než okolí, proto vypadají tmavě.' },
     { view: 'slunce', keep: true, run: a => a.sun('k195'), text: 'Stejné Slunce v ultrafialovém světle. Je vidět koróna, vnější atmosféra Slunce horká přes milion stupňů. Jasná místa jsou aktivní oblasti.' },
-    { view: 'slunce', keep: true, run: a => a.sun('hmi'), task: a => a.card('Země vedle Slunce'), text: 'Teď ty: najdi vedle Slunce modrou tečku s popiskem „Země ve stejném měřítku“ a ťukni na ten popisek.', done: 'Tak malá je Země proti Slunci. Do průměru Slunce by se jich vešlo 109 vedle sebe.' },
     { view: 'slunce', run: a => a.sun('k304'), text: 'Nad aktivními oblastmi vznikají sluneční erupce, náhlé záblesky záření. Značí se písmeny A, B, C, M a X a každá další třída je desetkrát silnější.' },
     { view: 'slunce', keep: true, run: a => a.sun('c3'), text: 'Koronograf zakrývá Slunce clonou. Světlé paprsky kolem jsou plyn, který ze Slunce odtéká jako sluneční vítr.' },
     { view: 'slunce', keep: true, run: a => a.sun('hmi'), text: 'Počet skvrn roste a klesá v cyklu dlouhém přibližně 11 let. Teď probíhá 25. sluneční cyklus.' },

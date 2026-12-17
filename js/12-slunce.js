@@ -27,7 +27,7 @@ const slDisc = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMat
 slDisc.visible = false; gH.add(slDisc);
 const slEarth = new THREE.Mesh(new THREE.CircleGeometry(1 / 109.2, 24), basic(0x4a90d9)); slEarth.position.set(1.3, -1.1, .01); gH.add(slEarth);
 const slFar = () => !!SL_IMG[sl.img].half, slSeen = () => L.id === 'slunce' && slDisc.visible;
-label('Země ve stejném měřítku', slEarth, .03, () => slSeen() && !slFar(), () => showInfo({ name: 'Země vedle Slunce', txt: 'Modrá tečka je Země ve stejném měřítku jako Slunce na snímku. Do průměru Slunce by se vešlo 109 Zemí vedle sebe a do jeho objemu víc než milion.', note: 'Jen velikost je ve správném poměru. Vzdálenost ne: Země je od Slunce asi 107 slunečních průměrů daleko, na obrazovku by se nevešla.', facts: [['Průměr Slunce', 'asi 1,39 milionu km'], ['Průměr Země', '12 742 km'], ['Vzdálenost Země od Slunce', '150 milionů km']] }));
+label('Země ve stejném měřítku', slEarth, .03, () => L.id === 'slunce' && (sl.view === 'model' || slDisc.visible && !slFar()), () => showInfo({ name: 'Země vedle Slunce', txt: 'Modrá tečka je Země ve stejném měřítku jako Slunce na snímku. Do průměru Slunce by se vešlo 109 Zemí vedle sebe a do jeho objemu víc než milion.', note: 'Jen velikost je ve správném poměru. Vzdálenost ne: Země je od Slunce asi 107 slunečních průměrů daleko, na obrazovku by se nevešla.', facts: [['Průměr Slunce', 'asi 1,39 milionu km'], ['Průměr Země', '12 742 km'], ['Vzdálenost Země od Slunce', '150 milionů km']] }));
 const slMid = new THREE.Object3D(); gH.add(slMid);
 label('Slunce je schované za clonou', slMid, .12, () => slSeen() && slFar());
 const slMarks = Array.from({ length: 14 }, () => {
@@ -74,7 +74,7 @@ function slLoad() {
     if (f.status === 'fulfilled' && Array.isArray(f.value)) sl.flares = f.value.filter(x => x.max_xrlong > 0 && x.max_class).map(x => ({ t: Date.parse(x.max_time), f: x.max_xrlong, c: x.max_class }));
     if (k.status === 'fulfilled' && Array.isArray(k.value)) sl.kp = k.value.filter(x => x.kp != null).map(x => ({ t: Date.parse(x.time_tag + 'Z'), kp: +x.kp, fc: x.observed === 'predicted' }));
     if (w.status === 'fulfilled' && Array.isArray(w.value)) { const h = w.value[0], row = w.value.slice(1).reverse().find(x => x[h.indexOf('speed')] != null); if (row) sl.wind = Object.fromEntries(h.map((key, i) => [key, row[i]])); }
-    slPlace(); if (L.id === 'slunce' && !info) card(baseCard());
+    slPlace(); slModelSpots(); if (L.id === 'slunce' && !info) card(baseCard());
   });
 }
 const SL_KP = ['klid', 'klid', 'klid', 'mírný neklid', 'zvýšená aktivita', 'slabá bouře', 'střední bouře', 'silná bouře', 'velmi silná bouře', 'mimořádně silná bouře'];
@@ -138,7 +138,7 @@ function slCard() {
   const today = [sl.day ? spots + (spots === 1 ? ' oblast' : spots >= 2 && spots <= 4 ? ' oblasti' : ' oblastí') + ' se skvrnami' : '', sl.flares ? (top ? 'nejsilnější erupce za 24 hodin třídy ' + top.c.replace('.', ',') : 'za 24 hodin žádná erupce') : '', sl.wind ? 'sluneční vítr ' + num(Math.round(sl.wind.speed)) + ' km/s' : '', cz ? 'polární záře v Česku ' + cz.split(',')[0] : ''].filter(Boolean).join(', '); /* dnešní stav je první věta, ať je vidět i ve sbalené kartě */
   return { name: 'Slunce dnes', txt: (today ? 'Dnes: ' + today + '. ' : '') + SL_TXT[sl.img], note: 'Snímek: ' + im.who + '. Snímky i měření poskytuje NOAA Space Weather Prediction Center.' + (sl.at && !facts.length ? ' Dnešní měření se zatím nepodařilo stáhnout.' : ''), facts };
 }
-const slChip = () => { const t = sl.tex[sl.img]; return info ? '' : sl.msg || (t && t.when ? 'Snímek zveřejněný ' + fmtDT2.format(t.when) : ''); };
+const slChip = () => { const t = sl.tex[sl.img]; return info || sl.view === 'model' ? '' : sl.msg || (t && t.when ? 'Snímek zveřejněný ' + fmtDT2.format(t.when) : ''); };
 const SL_MAG = [['D', 'velmi složité, opačné póly těsně u sebe (delta)'], ['G', 'složité, póly promíchané (gama)'], ['B', 'dva opačné póly vedle sebe (beta)'], ['A', 'jednoduché, jeden pól (alfa)']];
 function slRegion(r) {
   const mag = SL_MAG.find(m => r.mag.toUpperCase().includes(m[0])), km = r.area * 3.04, lat = Math.abs(r.lat) + '° ' + (r.lat >= 0 ? 'severně' : 'jižně') + ' od rovníku Slunce', pct = v => v == null ? '?' : v + ' %';
@@ -190,13 +190,16 @@ function slCycle() {
 }
 
 /* ---------- tlačítka, přepínání a krok scény ---------- */
-function slShow(k) { sl.img = k; if (info) closeAll(); slApply(); slImage(); card(baseCard()); acts(); }
+function slShow(k) { sl.img = k; sl.view = 'foto'; if (info) closeAll(); slApply(); slImage(); card(baseCard()); acts(); }
 function slActs(a) {
+  if (sl.view === 'model') return slModelActs(a);
+  a.append(Object.assign(pill('← Model Slunce', () => slView('model')), { id: 'sl-model' }));
   for (const k in SL_IMG) a.append(Object.assign(pill(SL_IMG[k].tab, () => slShow(k), sl.img === k), { id: 'sl-' + k }));
   a.append(Object.assign(pill('Erupce', slFlares), { id: 'sl-erupce' }), Object.assign(pill('Sluneční vítr', slWind), { id: 'sl-vitr' }), Object.assign(pill('Polární záře', slAurora), { id: 'sl-zare' }), Object.assign(pill('Sluneční cyklus', slCycle), { id: 'sl-cyklus' }));
 }
 function slStep() { // volá hlavní smyčka v pohledu slunce
   if (Date.now() - sl.at > 6e5) slLoad(); // měření se obnovují po deseti minutách
+  slModelStep(); if (sl.view === 'model') return;
   slImage(); if (!sl.tex[sl.img] !== !slDisc.visible || (slDisc.visible && slU.map.value !== sl.tex[sl.img].tx)) slApply();
 }
 // záložka v nabídce kapitoly: Slunce dnes je vlastní pohled, ostatní položky z něj nejdřív přeletí zpátky k planetám

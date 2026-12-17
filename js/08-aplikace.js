@@ -181,7 +181,7 @@ const home0 = () => ({ pos: preset(), target: V() });
 const SIZES_CARD = { name: 'Skutečné velikosti', txt: 'Takhle velké jsou planety doopravdy, když je postavíš vedle sebe. Ta žlutá stěna vlevo je jen kousíček Slunce, celé by se sem nevešlo. Najdeš malinkou Zemi? Ťukni na planetu a přiblížíme se k ní.', note: 'Vedle Jupiteru je Země jako hrášek vedle melounu. Měsíce jsou ve stejném měřítku jako planety, ty nejmenší proto nejsou vidět.' };
 // kapitola, která sdílí pohled s jinou, může mít vlastní základní kartu
 const look = () => L.id === 'obloha' || L.id === 'uvnitr'; // stojíme na místě a rozhlížíme se
-const baseCard = () => wx.on ? wxCard() : L.id === 'slunce' ? slCard() : sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
+const baseCard = () => wx.on ? wxCard() : L.id === 'slunce' ? (sl.view === 'model' ? slModelCard() : slCard()) : sizes ? SIZES_CARD : inDist() ? EDGE_CARD : L.id === 'uvnitr' ? intCard() : KAP[kapI].card && L.id === KAP[kapI].views[0] ? KAP[kapI].card() : L;
 function overview() { // celkový pohled: soustava shora, nebo celá řada planet vedle sebe
   if (!sizes) return home0();
   const mid = rowX / 2, d = (mid + 5) / (Math.tan(rad(camera.fov / 2)) * camera.aspect);
