@@ -33,8 +33,9 @@ export default {
   steps: [
     { view: 'soustava', run: a => a.tap('Slunce'), text: 'Slunce je hvězda. Tvoří 99,8 % hmoty celé Sluneční soustavy a je asi stodevětkrát širší než Země.' },
     { view: 'soustava', keep: true, text: 'V jeho jádru je asi 15 milionů °C. Vodík se tam slučuje na helium a uvolněná energie Slunce rozzařuje.' },
-    { view: 'slunce', run: a => a.sunModel(), text: 'Model Slunce s výřezem až do středu. Uprostřed je jádro, kolem něj zářivá zóna a nad ní konvektivní zóna, kde se horký plyn převaluje jako voda v hrnci.' },
-    { view: 'slunce', keep: true, run: a => a.sunModel(), task: a => a.card('Jádro Slunce'), text: 'Teď ty: ťukni ve výřezu na jmenovku „Jádro“.', done: 'V jádru je asi 15 milionů °C. Vodík se tu slučuje na helium a z toho Slunce bere energii.' },
+    { view: 'slunce', run: a => a.sunModel(), text: 'Model Slunce. Povrch se neustále převaluje, nad ním se zvedají oblouky žhavého plynu a občas vyšlehne erupce. Skvrny jsou tam, kde dnes doopravdy jsou.' },
+    { view: 'slunce', keep: true, run: a => a.sunModel(true), text: 'Výřez ukazuje nitro Slunce. Uprostřed je jádro, kolem něj zářivá zóna a nad ní konvektivní zóna, kde se horký plyn převaluje jako voda v hrnci.' },
+    { view: 'slunce', keep: true, run: a => a.sunModel(true), task: a => a.card('Jádro Slunce'), text: 'Teď ty: ťukni ve výřezu na jmenovku „Jádro“.', done: 'V jádru je asi 15 milionů °C. Vodík se tu slučuje na helium a z toho Slunce bere energii.' },
     { view: 'slunce', run: a => a.sun('hmi'), text: 'Tohle je skutečný dnešní snímek Slunce z družice. Tmavé tečky jsou sluneční skvrny, místa se silným magnetickým polem. Jsou chladnější než okolí, proto vypadají tmavě.' },
     { view: 'slunce', keep: true, run: a => a.sun('k195'), text: 'Stejné Slunce v ultrafialovém světle. Je vidět koróna, vnější atmosféra Slunce horká přes milion stupňů. Jasná místa jsou aktivní oblasti.' },
     { view: 'slunce', run: a => a.sun('k304'), text: 'Nad aktivními oblastmi vznikají sluneční erupce, náhlé záblesky záření. Značí se písmeny A, B, C, M a X a každá další třída je desetkrát silnější.' },
