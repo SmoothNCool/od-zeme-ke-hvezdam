@@ -392,6 +392,7 @@ try {
   await ev('history.back()'); check('zpět v prohlížeči vrátí předchozí kapitolu', await until("!tr && __t.level === 'mesic' && location.hash === '#mesic'", 12000));
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečná vzdálenost').click()"); check('skutečná vzdálenost Měsíce: Měsíc se odsune na 60 poloměrů Země', await until('moon.position.x > 59 && moonRing.scale.x > 11.9', 9000) && await title() === 'Skutečná vzdálenost Měsíce');
   await ev("document.querySelector('#close').click()"); check('zavření karty vrátí Měsíc do modelu', await until('!moonFar && moon.position.x < 5.2', 9000));
+  for (let k = 0; k < 5 && !(await ev("[...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent === 'Měsíc')")); k++) { await ev('simMs += 5 * 864e5'); await sleep(500); } /* v některé dny je Měsíc za Zemí nebo pod kartou, pak se vezme jiný den */
   await tapLabel('Měsíc'); check('k Měsíci jde přiletět', await until("__t.focus === 'Měsíc' && __t.dist < 4", 6000)); await ev("document.querySelector('#close').click()"); await sleep(1200);
   await ev("goKap(KAP.findIndex(k => k.slug === 'pod-povrchem'))"); await until("!tr && __t.level === 'rez'", 12000); await ev('liftOff = true, syncLift()'); await sleep(600);
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Skutečný poměr vrstev').click()"); check('skutečný poměr vrstev smrští kůru a atmosféru', await until('cutK === 1 && Math.abs(cutMapR(5.8) - 4.809) < .001 && Math.abs(cutMapR(1.2) - .92) < .001', 6000));
