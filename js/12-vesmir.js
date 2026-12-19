@@ -156,10 +156,10 @@ const cometPath = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashe
 let cv = { on: false, wait: 4 };
 const cometAt = (q, s) => V(q - s * s / (4 * q), 0, -s); // parabola s přísluním ve vzdálenosti q
 function newComet() {
-  const q = 3.5 + Math.random() * 6, S = Math.sqrt(4 * q * 75);
+  const q = 3.5 + Math.random() * 6, S = Math.sqrt(4 * q * 45); /* přilétá a mizí asi 45 jednotek od Slunce, kousek za drahou Pluta */
   cometPlane.rotation.set(rad(-35 + Math.random() * 70), Math.random() * TAU, rad(-20 + Math.random() * 40));
   cometPath.geometry.setFromPoints(Array.from({ length: 81 }, (_, i) => cometAt(q, S * (i / 40 - 1)))); cometPath.computeLineDistances();
-  cv = { on: true, t: 0, dur: 18 + Math.random() * 10, q, S };
+  cv = { on: true, t: 0, dur: 26 + Math.random() * 8, q, S };
 }
 function stepComet(dt) {
   if (!cv.on) {
@@ -169,8 +169,9 @@ function stepComet(dt) {
   }
   cv.t += dt / cv.dur;
   if (cv.t >= 1) { cv = { on: false, wait: 15 + Math.random() * 25 }; return; }
-  // na začátku a na konci pomalu, u Slunce rychle, jako skutečná kometa
-  const u = cv.t * 2 - 1, s = cv.S * Math.sign(u) * Math.pow(Math.abs(u), .6);
+  // pohyb po parabole podle Keplerova zákona ploch (Barkerova rovnice): daleko od Slunce pomalu, u Slunce plynule zrychlí a zase zpomalí
+  const De = cv.S / (2 * cv.q), W = (cv.t * 2 - 1) * (De + De ** 3 / 3), s = 2 * cv.q * 2 * Math.sinh(Math.asinh(1.5 * W) / 3);
+  comet.holder.scale.setScalar(Math.min(1, cv.t * 14, (1 - cv.t) * 14)); /* neobjeví se a nezmizí skokem */
   comet.holder.position.copy(cometAt(cv.q, s)); comet.holder.visible = true; cometPath.visible = false; // dráhu prolétající komety nekreslit, jen ji samotnou
   const cd = comet.holder.position.length(), tl = Math.min(9, 60 / cd);
   tail.forEach((sp, i) => sp.position.copy(comet.holder.position).multiplyScalar((i + 1) * tl / 12 / cd));
