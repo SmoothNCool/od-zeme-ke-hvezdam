@@ -50,6 +50,7 @@ const click = async (x, y) => { await mouse('mousePressed', x, y); await mouse('
 const wheel = async (ticks, dir) => { for (let i = 0; i < ticks; i++) { await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 640, y: 300, deltaX: 0, deltaY: 60 * dir }); await sleep(35); } };
 const go = async id => { await until(`(__t.go(${JSON.stringify(id)}), __t.level === ${JSON.stringify(id)})`, 9000); await sleep(1300); return ev('__t.level'); }; // přelet chvíli trvá a během něj se další nespustí
 const tapLabel = text => ev(`(() => { const e = [...document.querySelectorAll('.lbl')].find(e => !e.hidden && e.textContent === ${JSON.stringify(text)}); if (e) e.click(); return !!e; })()`);
+const lbls = () => ev("[...document.querySelectorAll('.lbl')].filter(e => !e.hidden).map(e => e.textContent)");
 const title = () => ev("document.querySelector('#ttl').textContent");
 
 let failed = 0;
@@ -95,7 +96,7 @@ try {
   await ev("document.querySelector('#layB').click()");
   check('panel vrstev nabízí vrstvy Země', (await ev("[...document.querySelectorAll('#lays label')].map(l => l.textContent.trim())")).join('|') === 'Popisky|Oblačnost|Vesmírná stanice|Roční období');
   check('bez nastavení není u červené tečky jmenovka', !(await shown('.lbl.home')).length);
-  await ev("document.querySelector('#lays [data-lay=rok]').click()"); await sleep(700);
+  await ev("document.querySelector('#lays [data-lay=rok]').click()"); await until("document.querySelector('#ttl').textContent === 'Roční období' && document.querySelector('#speed').value === '6' && /, (jaro|léto|podzim|zima)$/.test(document.querySelector('#dn').textContent) && [...document.querySelectorAll('.lbl.sky')].some(e => !e.hidden && e.textContent === 'Rovník')");
   check('vrstva Roční období: karta, rovnoběžky, roční doba a čas po týdnech', await title() === 'Roční období' && (await shown('.lbl.sky')).includes('Rovník') && /, (jaro|léto|podzim|zima)$/.test(await ev("document.querySelector('#dn').textContent")) && await ev("document.querySelector('#speed').value") === '6', (await shown('.lbl.sky')).join(', ')); await shot('21-rocni-obdobi');
   await ev("document.querySelector('#lays [data-lay=rok]').click()"); await sleep(300);
   check('vypnutí vrstvy vrátí kartu i rychlost', await title() === 'Země a Měsíc' && (await shown('.lbl.sky')).length === 0 && await ev("document.querySelector('#speed').value") === '2');
@@ -266,7 +267,6 @@ try {
 
   section('Vrstvy mapy');
   await go('mapa'); await ev("__t.setMapMode('staty')"); await ev('__t.mapFly(30, 20, 2.9)'); await sleep(1500);
-  const lbls = () => ev("[...document.querySelectorAll('.lbl')].filter(e => !e.hidden).map(e => e.textContent)");
   await ev('__t.mapFly(...subSolar(simMs), 2.9)'); await ev("__t.setLay('noc', 1)"); await sleep(1800);
   check('den a noc na mapě: karta a Slunce v nadhlavníku', await title() === 'Den a noc na mapě' && (await lbls()).includes('Slunce v nadhlavníku'));
   await ev('__t.mapFly(subSolar(simMs)[0], subSolar(simMs)[1] + 85, 2.9)'); await sleep(1800); await shot('23-noc');
@@ -486,6 +486,8 @@ try {
   await ev("document.querySelector('#gamesB').click()"); await sleep(300); await shot('42-telefon-hry');
   check('panel her je na telefonu celý vidět', await ev("(r => r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth)(document.querySelector('#games').getBoundingClientRect())"));
   await ev("document.querySelector('#gamesB').click()");
+  await go('slunce'); { const w = await ev("Math.tan(Math.asin(1 / camera.position.distanceTo(controls.target))) / Math.tan(rad(camera.fov / 2)) / camera.aspect"); check('model Slunce na telefonu vyplní většinu šířky a vejde se do ní', w > .8 && w < 1, w.toFixed(2)); }
+  check('Slunce na telefonu: jmenovky Koróna a Země jsou v obraze', await until("['Koróna', 'Země ve stejném měřítku'].every(t => [...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent === t))", 4000));
 
   section('Úvod, prohlídka a adresa')
   await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && !document.querySelector('#boot')", 15000);
@@ -629,5 +631,5 @@ try {
 
 console.log(failed ? '\nSelhalo kontrol: ' + failed : '\nVšechno prošlo.');
 ws.close(); chrome.kill(); server.close();
-await sleep(300); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+await sleep(300); try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch (e) { /* Chrome ještě drží soubor, dočasnou složku uklidí systém */ }
 process.exit(failed ? 1 : 0);

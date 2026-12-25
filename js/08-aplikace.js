@@ -117,7 +117,7 @@ const fmtDT = czFmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'num
 let clockText = '', rateText = '';
 
 function preset() {
-  const k = Math.max(1, Math.min(2.2, 1 / camera.aspect)); // na výšku postavený mobil potřebuje odstup
+  const k = Math.max(1, Math.min(L.id === 'slunce' && sl.view === 'model' ? 1.33 : 2.2, 1 / camera.aspect)); // na výšku postavený mobil potřebuje odstup, modelu Slunce stačí menší
   const p = V(...L.cam).multiplyScalar(k); return p.setLength(Math.min(p.length(), L.max * .9)); // na výšku by odstup přelezl hranici pohledu a model by odletěl do většího světa
 }
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu

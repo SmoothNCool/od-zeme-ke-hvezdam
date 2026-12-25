@@ -80,11 +80,11 @@ const slOnFront = o => slW.copy(o.position).normalize().dot(slCam()) > .15;
 const slPartCard = k => () => showInfo({ ...SL_PARTS[k], open: true });
 [['Jádro', 'jadro', slAnchor(.09, .09, 0)], ['Zářivá zóna', 'zarive', slAnchor(.36, .32, 0)], ['Konvektivní zóna', 'konvekce', slAnchor(.62, .58, 0)]].forEach(([t, k, o]) => label(t, o, 0, () => slModelOn() && sl.cut && slFaceSeen(), slPartCard(k)));
 { const o = slAnchor(-.55, .62, .56); label('Povrch', o, .02, () => slModelOn() && slOnFront(o), slPartCard('povrch')); }
-{ const o = new THREE.Object3D(); o.position.set(-1.25, 1.05, 0); gH.add(o); label('Koróna', o, 0, slModelOn, slPartCard('korona')); }
-SL_PROM.slice(0, 2).forEach(d => { const o = slAnchor(d.x * 1.2, d.y * 1.2, d.z * 1.2); label('Protuberance', o, .02, () => slModelOn() && slOnFront(o), slPartCard('protuberance')); });
+const slCorO = new THREE.Object3D(); { const o = slCorO; gH.add(o); label('Koróna', o, 0, slModelOn, slPartCard('korona')); }
+SL_PROM.slice(0, 2).forEach((d, i) => { const o = slAnchor(d.x * 1.2, d.y * 1.2, d.z * 1.2); label('Protuberance', o, .02, () => slModelOn() && (!i || camera.aspect >= 1) && slOnFront(o), slPartCard('protuberance')); });
 // skvrny: dnešní aktivní oblasti přenesené na model; střed kotouče, jak ho vidíme ze Země, leží na modelu těsně pod výřezem
 const SL_Q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), V(-.5, -.5, .7).normalize().applyQuaternion(slM.quaternion.clone().invert())); // v základním pohledu vlevo dole od výřezu
-const slSpots = Array.from({ length: 8 }, () => { const o = new THREE.Object3D(), m = { o, reg: null }; slM.add(o); m.l = label('', o, .03, () => slModelOn() && !!m.reg && slOnFront(o), () => { slFlareFx(o.position.clone().normalize()); slRegion(m.reg); }); return m; });
+const slSpots = Array.from({ length: 8 }, () => { const o = new THREE.Object3D(), m = { o, reg: null }; slM.add(o); m.l = label('', o, .03, () => slModelOn() && !!m.reg && (!sl.cut || camera.aspect >= 1) && slOnFront(o), () => { slFlareFx(o.position.clone().normalize()); slRegion(m.reg); }); return m; });
 function slModelSpots() { // volá se po načtení denní zprávy; bez dat zůstane povrch bez skvrn
   const now = Date.now(), b0 = slB0(now), turn = sl.day ? (now - Date.parse(sl.day) - 864e5) / 864e5 * 13.2 : 0, inCut = r => { const [x, y] = slPos(r.lat, r.lon + turn, b0), d = V(x, y, Math.sqrt(Math.max(0, 1 - x * x - y * y))).applyQuaternion(SL_Q); return sl.cut && d.x > -.03 && d.y > -.03 && d.z > -.03; }, list = sl.regs.filter(r => Math.abs(r.lon + turn) < 85 && r.spots > 0 && !inCut(r)).slice(0, 8); /* skvrna, která by padla do výřezu, se vynechá */
   slSpots.forEach((m, i) => {
@@ -112,6 +112,7 @@ function slModelStep() { // volá slStep; model je vidět jen v pohledu model, j
   const on = sl.view === 'model', now = performance.now(), dt = Math.min(.1, (now - slMLast) / 1000); slMLast = now;
   slM.visible = slRays.visible = on; slCorona.forEach(g => g.visible = on); controls.enableRotate = on; controls.enablePan = !on; controls.mouseButtons.LEFT = on ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN; controls.touches.ONE = on ? THREE.TOUCH.ROTATE : THREE.TOUCH.PAN;
   const wind = on && !!info && info.name === 'Sluneční vítr' && !reduced; slWindP.visible = wind;
+  const tall = camera.aspect < 1; slEarth.position.set(tall ? .8 : 1.3, tall ? -1.3 : -1.1, .01); slCorO.position.set(tall ? -.7 : -1.25, tall ? 1.25 : 1.05, 0); /* na výšku by byly mimo obraz */
   if (!on) return; slDisc.visible = false; slMarks.forEach(m => m.o.visible = false); slEarth.visible = true;
   if (!reduced) slMU.t.value += dt; const t = slMU.t.value; slRays.quaternion.copy(camera.quaternion);
   if (!sl.cut && !info && !reduced) slM.rotateOnWorldAxis(SL_AXIS, dt * .035); /* Slunce se pomalu otáčí; s otevřeným výřezem nebo kartou stojí */
