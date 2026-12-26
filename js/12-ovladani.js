@@ -33,7 +33,7 @@ function arrive() {
   }, 150);
 }
 // adresa: první pohled kapitoly má jméno kapitoly, ostatní pohledy své vlastní
-const kapHash = () => wxOn() ? (wx.mode === 'klima' ? '#podnebi' : wx.mode === 'more' ? '#oceany' : '#pocasi') : '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
+const kapHash = () => wxOn() ? Object.keys(WX_HASH).find(h => WX_HASH[h] === wx.mode) : '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 let kapAt = 0; const kapStep = d => { if (performance.now() - kapAt < 600) return; kapAt = performance.now(); goKap(kapI + d); }; // dvojí ťuknutí nesmí přeskočit kapitolu
 $('#kdePrev').onclick = () => kapStep(-1); $('#kdeNext').onclick = () => kapStep(1); $('#kdeNow').onclick = () => $('#find').hidden ? openFind() : closeFind();
 KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i)); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola

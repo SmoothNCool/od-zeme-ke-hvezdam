@@ -82,6 +82,15 @@
   "thumb": 0
  },
  {
+  "slug": "zivot-na-zemi",
+  "ico": "🌿",
+  "group": "Země",
+  "title": "Život na Zemi: kde co roste a žije a proč",
+  "perex": "Život je na Zemi na souši i ve vodě. Kde roste les, tráva nebo skoro nic, určuje hlavně teplo a voda. Zeleň sledují družice, zvířata zapisují lidé do společné databáze.",
+  "img": "temata/nahledy/zivot-na-zemi.jpg",
+  "thumb": 0
+ },
+ {
   "slug": "zmena-klimatu",
   "ico": "📈",
   "group": "Země",

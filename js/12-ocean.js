@@ -160,5 +160,6 @@ function ocStep(now) {
   if (oc.play && e && oc.cur === e && now - oc.curAt > 1300) { if (--oc.play) { const t = new Date(simMs); simMs = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), 12); } else { simMs = Date.now(); acts(); } }
   ocU.kind.value = 1; if (oc.cur) ocU.map.value = oc.cur.tx; ocBall.visible = !!oc.cur;
 }
+WX_TABS.more = { card: ocCard, legend: ocLegend, acts: ocActs, chip: ocChip, tap: ocTap, step: ocStep };
 // záložka Oceány kapitoly Země, hned za Počasí a podnebí
 { const b = pill('Oceány', () => wxOpen('more'), false); b.id = 'sub-more'; b.dataset.kap = KAP.findIndex(k => k.slug === 'domov'); $('#sub-wx').after(b); }
