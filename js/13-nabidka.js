@@ -6,11 +6,11 @@ let prehledOpen = -1;
 const topicHref = slug => SITE + 'temata/' + slug + '/';
 const menuGo = fn => () => { menuOff(); fn(); };
 // přeletí do kapitoly a po příletu udělá fn (zmáčkne podsekci, otevře kartu)
-function kapThen(i, fn) { goKap(i); let n = 0; const w = setInterval(() => { if (++n > 60) return clearInterval(w); if (tr || kapI !== i) return; clearInterval(w); fn(); }, 200); }
+function kapThen(i, fn) { goKap(i); when(() => !tr && kapI === i, fn); }
 // podsekce kapitoly: další pohledy, položky podmenu, zastávky výtahu, zastávky cesty časem, jinak objekty ze scény
 function kapSubs(i) {
   const k = KAP[i], v = k.views[0], sub = t => () => { const b = [...document.querySelectorAll('#sub button')].find(b => !b.hidden && b.textContent === t); if (b) b.click(); } /* jen záložky a položky téhle kapitoly, stejné jméno může mít i jiná */, dir = { 'pod-povrchem': 'dolu', 'nad-hlavou': 'nahoru' }[k.slug];
-  const moon = fn => () => { go(LV.findIndex(l => l.id === 'mesic')); fn(); }; // Měsíc je druhý pohled kapitoly Kolem Země
+  const moon = fn => () => { go(lv('mesic')); fn(); }; // Měsíc je druhý pohled kapitoly Kolem Země
   if (k.slug === 'obezna-draha') return [...ORBIT_CARD.chips.slice(0, 4), ['Měsíc', moon(() => {})], ['Zatmění Slunce', moon(() => eclipse('sun'))], ['Zatmění Měsíce', moon(() => eclipse('moon'))], ['Skutečná vzdálenost Měsíce', moon(toggleMoonFar)]];
   if (k.slug === 'domov') return [['Mapa světa', () => {}], ['Počasí právě teď', () => wxShow('dnes', 'tep', 1, 1)], ['Kde právě prší', () => wxShow('dnes', 'sraz', 0, 1)], ['Snímek z družice', () => wxShow('dnes', 'foto', 0, 0)], ['Podnebí během roku', () => wxShow('klima', 'tep', 0)], ['Podnebné pásy', () => wxShow('klima', 'pasy', 0)], ['Teplota moří', () => wxShow('more', 'voda', 0)], ['Mořský led', () => wxShow('more', 'led', 0)], ['Hloubky oceánů', () => wxShow('more', 'hloubka', 0)], ['Jak se Země zelená', () => { wxShow('zivot', 'zelen', 0); ziShow(''); }], ['Kam táhnou ptáci', () => { wxShow('zivot', 'zelen', 0); ziShow('rybak'); }]];
   if (k.tabs) return k.tabs.map(t => [t, sub(t)]);
@@ -42,8 +42,9 @@ function kapOpen(grid, i, quiet) {
 function drawPrehled() {
   const intro = document.body.classList.contains('intro'), first = intro && introTo >= 0, now = first ? introTo : kapI, mark = first ? (kapLast ? 'Naposledy' : '') : 'Jsi tady';
   const sec = t => Object.assign(document.createElement('small'), { textContent: t }), row = () => Object.assign(document.createElement('div'), { className: 'pr' });
-  const ted = row(), grid = Object.assign(document.createElement('div'), { className: 'pk' }), ot = row(), sky = tonight(), obl = KAP.findIndex(k => k.slug === 'obloha');
+  const ted = row(), grid = Object.assign(document.createElement('div'), { className: 'pk' }), ot = row(), sky = tonight(), obl = kap('obloha');
   if (sky) ted.append(pill('Dnes večer na obloze: ' + tonightLine(sky), menuGo(() => kapThen(obl, showTonight))));
+  ted.append(Object.assign(pill(slLine(), menuGo(() => goThen(lv('slunce'), () => {}))), { id: 'tedSlunce' })); if (!sl.at) slLoad();
   ted.append(pill('▶ Průvodce za 3 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true))), pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click())))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
   KAP.forEach((k, i) => {
     const b = document.createElement('a'); b.href = topicHref(k.guide || k.slug); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');

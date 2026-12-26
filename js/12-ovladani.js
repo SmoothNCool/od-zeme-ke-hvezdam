@@ -1,10 +1,10 @@
 // Ovládání, jmenovky, ťuknutí do scény. Soubory v js/ sdílejí jeden prostor jmen a načítají se v pořadí podle čísla.
 /* ---------- ovládání ---------- */
 // hlavní menu = kapitoly výpravy od domova na okraj vesmíru a k jeho počátku; kapitola má jeden nebo víc pohledů (LV) a někdy krok po příletu
-const NS = LV.findIndex(l => l.id === 'soustava'); // vše před soustavou jsou pohledy na Zemi
+const NS = lv('soustava'); // vše před soustavou jsou pohledy na Zemi
 const KAP = [
-  { slug: 'domov', kw: 'mapa světa, počasí a podnebí, oceány, den a noc', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa'] }, // další záložky (Počasí, Podnebí) přidává 12-pocasi.js; roční období a zeměkoule se dnem a nocí jsou pohledy pro průvodce a článek, záložku nemají: den a noc je vrstva mapy
-  { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'] },
+  { slug: 'domov', kw: 'mapa světa, počasí, oceány, tahy zvířat, den a noc', name: 'Země', far: 'Tady výprava začíná', views: ['mapa', 'rok', 'zeme'], tabs: ['Mapa světa'] }, // další záložky (Počasí, Podnebí) přidává 12-pocasi.js; roční období a zeměkoule se dnem a nocí jsou pohledy pro průvodce a článek, záložku nemají: den a noc je vrstva mapy
+  { slug: 'obloha', kw: 'souhvězdí, planety dnes večer, zatmění, polární záře', name: 'Noční obloha', far: 'Pohled z domova nahoru', views: ['obloha'], enter: () => { if (sunAltAt(simMs) > rad(-6)) { goNight(); skyAuto = true; setTimeout(acts, 250); } } },
   { slug: 'pod-povrchem', kw: 'doly, jeskyně, sopky, jádro Země', name: 'Pod zemí', far: '6 371 km do středu Země', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'nad-hlavou', kw: 'mraky, letadla, meteory, hranice vesmíru', name: 'Atmosféra', far: '100 km nahoru, na hranici vesmíru', views: ['rez'], card: () => inLift() ? liftCard() : L },
   { slug: 'vesmirna-stanice', guide: 'obezna-draha', kw: 'moduly stanice, život posádky, pohled z kupole', name: 'Vesmírná stanice', short: 'Stanice', far: '400 km nad zemí', views: ['stanice', 'uvnitr'], tabs: ['Zvenku', 'Uvnitř'], card: () => stCard() },
@@ -14,6 +14,9 @@ const KAP = [
   { slug: 'vesmir', kw: 'cizí galaxie, kosmická pavučina, temná hmota', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
   { slug: 'pocatek', kw: 'velký třesk, první hvězdy, cesta časem', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(Math.floor(eraI), eraI % 1), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
+// až bude splněná podmínka (typicky konec přeletu), udělá fn; po minutě to vzdá
+function when(ok, fn) { let n = 0; const w = setInterval(() => { if (ok()) { clearInterval(w); fn(); } else if (++n > 300) clearInterval(w); }, 200); return w; }
+let skyAuto = false; // kapitola Noční obloha si přes den sama posunula čas na dnešní večer; odchod čas vrátí
 let kapI = 0, kapWait = 0, kapReady = false, kapLast = null;
 try { kapLast = localStorage.getItem('kap'); } catch (e) { /* bez úložiště se jen nepamatuje, kde návštěvník skončil */ }
 // co už návštěvník viděl (kapitoly k, místa t); jen v jeho prohlížeči, nikam se neposílá
@@ -39,12 +42,12 @@ $('#kdePrev').onclick = () => kapStep(-1); $('#kdeNext').onclick = () => kapStep
 KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i)); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola
 function goKap(i, push = true) {
   if (tr) return;
-  leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); liftOff = false; const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
+  leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); liftOff = false; if (skyAuto) { skyAuto = false; simMs = Date.now(); } const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);
   if (push && (i !== from || !location.hash) && !document.body.dataset.tema) history.pushState(null, '', '#' + k.slug); // tlačítko zpět v prohlížeči se vrací po kapitolách
   if (k.slug === 'pocatek' && !reduced) era = 0; // přílet rovnou do žáru počátku, ne do dnešního vesmíru
   if (LV[v] === L) { setLevel(v, true); flyTo = home0(); } else go(v);
   clearInterval(kapWait);
-  if (k.enter) kapWait = setInterval(() => { if (tr) return; clearInterval(kapWait); if (kapI === i && L.id === k.views[0]) k.enter(); }, 200);
+  if (k.enter) kapWait = when(() => !tr, () => { if (kapI === i && L.id === k.views[0]) k.enter(); });
 }
 // volá setLevel: kapitola podle pohledu, zvýraznění kroků a zapamatování pro „Pokračovat“
 function syncKap() {
@@ -239,10 +242,11 @@ function drawLabels() {
     // jmenovky se nesmí překrývat: ta, která koliduje s už umístěnou, uhne o řádek výš
     const taken = yy => placed.some(q => Math.abs(q[0] - x) < (q[2] + l.w) / 2 + 4 && Math.abs(q[1] - yy) < 34);
     if (l.solo && taken(y) && taken(y -= 30)) { l.el.hidden = true; continue; } // jmenovka dílu stanice musí sedět u svého dílu: uhne nejvýš o řádek, jinak se schová (dřívější v pořadí má přednost)
-    for (let n = 0; n < 6 && taken(y); n++) y -= 34;
+    const rows = W <= 700 ? 1 : 2; for (let n = 0; n < rows && taken(y); n++) y -= 34; // dál od svého tělesa by jmenovka mátla
     // když sloupec jmenovek vyjede až pod horní lištu, zkusí se místo pod tělesem
     if (l.edge) for (let n = 0; n < 8 && underUi(x - l.w / 2, y - 30, x + l.w / 2, y); n++) y -= 44; // šipka u okraje nesmí zmizet pod kartou, vyjede nad ni
-    if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { y = wp.y + rp + 38; for (let n = 0; n < 6 && taken(y); n++) y += 34; }
+    if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) y = wp.y + rp + 38;
+    if (taken(y) && !l.edge) { y = wp.y + rp + 38; if (rp > 40 || taken(y) && taken(y += 34)) { l.el.hidden = true; continue; } }
     if (underUi(x - l.w / 2, y - 30, x + l.w / 2, y)) { l.el.hidden = true; continue; }
     placed.push([x, y, l.w]);
     l.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;

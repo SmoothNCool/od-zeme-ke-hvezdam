@@ -103,9 +103,9 @@ function ocPlay() { // rok po měsících: od stejného dne před rokem po posle
 function ocCur(on) { lay.proudy = on ? 1 : 0; if (on && !curNamed) buildCurrents(); layPanel(); } /* bez karty vrstvy, kterou by otevřelo setLay */
 function ocActs(a) {
   const f = wxFill(), fill = (text, key) => Object.assign(pill(text, () => { oc.play = 0; wxSet('fill', key); }, f === key), { id: 'oc-' + key });
-  a.append(fill('Teplota vody', 'voda'), fill('Odchylka od normálu', 'odch'), fill('Mořský led', 'led'), fill('Hloubky', 'hloubka'), Object.assign(pill('Proudy', () => { ocCur(!lay.proudy); card(baseCard()); acts(); }, !!lay.proudy), { id: 'oc-proudy' }));
+  a.append(grp('Mapa'), fill('Teplota vody', 'voda'), fill('Odchylka od normálu', 'odch'), fill('Mořský led', 'led'), fill('Hloubky', 'hloubka'), Object.assign(pill('Proudy', () => { ocCur(!lay.proudy); card(baseCard()); acts(); }, !!lay.proudy), { id: 'oc-proudy' }));
   if (f && f !== 'hloubka') {
-    a.append(Object.assign(pill('◀ Měsíc', () => ocMonth(-1)), { id: 'oc-zpet' }), Object.assign(pill('Měsíc ▶', () => ocMonth(1)), { id: 'oc-vpred' }), Object.assign(pill(oc.play ? '⏸ Zastavit' : '▶ Rok po měsících', () => { if (oc.play) { oc.play = 0; acts(); } else ocPlay(); }), { id: 'oc-rok' }));
+    a.append(grp('Čas'), Object.assign(pill('◀ Měsíc', () => ocMonth(-1)), { id: 'oc-zpet' }), Object.assign(pill('Měsíc ▶', () => ocMonth(1)), { id: 'oc-vpred' }), Object.assign(pill(oc.play ? '⏸ Zastavit' : '▶ Rok po měsících', () => { if (oc.play) { oc.play = 0; acts(); } else ocPlay(); }), { id: 'oc-rok' }));
     if (ocAway() && !oc.play) a.append(Object.assign(pill('↺ Poslední den', () => { simMs = Date.now(); setTimeout(acts, 60); }), { id: 'oc-dnes' }));
   }
   ocLegend();
@@ -162,4 +162,4 @@ function ocStep(now) {
 }
 WX_TABS.more = { card: ocCard, legend: ocLegend, acts: ocActs, chip: ocChip, tap: ocTap, step: ocStep };
 // záložka Oceány kapitoly Země, hned za Počasí a podnebí
-{ const b = pill('Oceány', () => wxOpen('more'), false); b.id = 'sub-more'; b.dataset.kap = KAP.findIndex(k => k.slug === 'domov'); $('#sub-wx').after(b); }
+{ const b = pill('Oceány', () => wxOpen('more'), false); b.id = 'sub-more'; b.dataset.kap = kap('domov'); $('#sub-wx').after(b); }

@@ -8,6 +8,7 @@ const wx = { on: false, mode: 'dnes', fill: { dnes: 'tep', klima: 'tep' }, vitr:
 const wxOn = () => !!wx.want && KAP[kapI].slug === 'domov' && L.id === 'mapa'; // wx.want = záložka, kterou si návštěvník otevřel (dnes, klima), jinak je mapa obyčejná mapa světa
 const wxFill = () => wx.fill[wx.mode];
 const WX_TABS = {}, wxTab = () => WX_TABS[wx.mode]; // záložky nad stejným strojem s vlastním obsahem: more = Oceány (12-ocean.js), zivot = Život (12-zivot.js)
+const WX_GUIDE = { dnes: ['počasí', 'pocasi'], klima: ['podnebí', 'podnebi'], more: ['oceány', 'oceany'], zivot: ['život', 'zivot-na-zemi'] }; // průvodce záložek: název a článek
 const WX_HASH = { '#pocasi': 'dnes', '#podnebi': 'klima', '#oceany': 'more', '#zivot': 'zivot' }, wxYear = m => m === 'klima' || m === 'zivot'; // adresy záložek; režimy, ve kterých běží rok po měsících
 
 /* ---------- barevné stupnice: stejné zarážky kreslí stínovač i legenda ---------- */
@@ -386,12 +387,12 @@ function wxActs(a) {
   const seg2 = document.createElement('div'); seg2.className = 'seg'; seg2.id = 'wx-rezim'; seg2.append(Object.assign(pill('Teď', () => wxMode('dnes'), wx.mode === 'dnes'), { id: 'wx-ted' }), Object.assign(pill('Dlouhodobý průměr', () => wxMode('klima'), wx.mode === 'klima'), { id: 'wx-prumer' })); a.append(seg2);
   if (wx.mode === 'dnes') {
     const away = Math.abs(simMs - Date.now()) > 9e5;
-    a.append(fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Radar', 'radar'), fill('Snímek z družice', 'foto'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }), Object.assign(pill('Tlak', () => wxSet('tlak'), !!wx.tlak), { id: 'wx-tlak' }));
-    a.append(Object.assign(pill(away ? '↺ Zpět na teď' : '▶ Předpověď na 5 dní', () => { if (away) { simMs = Date.now(); $('#speed').value = 0; } else { $('#speed').value = 3; playing = true; syncPlay(); } setTimeout(acts, 60); }), { id: 'wx-predpoved' }));
+    a.append(grp('Mapa'), fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Radar', 'radar'), fill('Snímek z družice', 'foto'), grp('Přes ni'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }), Object.assign(pill('Tlak', () => wxSet('tlak'), !!wx.tlak), { id: 'wx-tlak' }));
+    a.append(grp('Kdy a kde'), Object.assign(pill(away ? '↺ Zpět na teď' : '▶ Předpověď na 5 dní', () => { if (away) { simMs = Date.now(); $('#speed').value = 0; } else { $('#speed').value = 3; playing = true; syncPlay(); } setTimeout(acts, 60); }), { id: 'wx-predpoved' }));
   } else {
-    a.append(fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Podnebné pásy', 'pasy'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }));
+    a.append(grp('Mapa'), fill('Teplota', 'tep'), fill('Srážky', 'sraz'), fill('Podnebné pásy', 'pasy'), grp('Přes ni'), Object.assign(pill('Vítr', () => wxSet('vitr'), !!wx.vitr), { id: 'wx-vitr' }));
     const step = d => () => { const t = new Date(simMs); simMs = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + d, 15, 12); playing = false; syncPlay(); };
-    a.append(pill('◀ Měsíc', step(-1)), pill('Měsíc ▶', step(1)));
+    a.append(grp('Kdy a kde'), pill('◀ Měsíc', step(-1)), pill('Měsíc ▶', step(1)));
   }
   a.append(Object.assign(pill('Tady: ' + (homeName || 'střed Česka'), () => { wxTap(HOME[0], HOME[1], homeName || 'Střed Česka'); mapFly(HOME[0], HOME[1], 1.9); }), { id: 'wx-doma' }));
   wxLegend();
@@ -408,11 +409,11 @@ function wxChip() { // řádek pod nadpisem karty: jaký čas scéna ukazuje
 }
 function wxOpen(mode, push) { // otevře záložku Počasí nebo Podnebí odkudkoli
   if (wx.on) return wxMode(mode, push);
-  const i = KAP.findIndex(k => k.slug === 'domov'), v = LV.findIndex(l => l.id === 'mapa'); wx.mode = mode; if (!WX_TABS[mode]) wx.wmode = mode;
+  const i = kap('domov'), v = lv('mapa'); wx.mode = mode; if (!WX_TABS[mode]) wx.wmode = mode;
   if (kapI !== i) goKap(i, false); else if (L.id !== 'mapa') go(v);
   wx.want = mode; if (kapI === i && L.id === 'mapa' && !tr) setLevel(v, true); /* jinak záložku zapne setLevel po příletu */
 }
-function wxOff() { wx.want = null; if (wx.on) setLevel(LV.findIndex(l => l.id === 'mapa'), true); }
+function wxOff() { wx.want = null; if (wx.on) setLevel(lv('mapa'), true); }
 function wxShow(mode, fill, vitr, tlak) { // průvodce a úvodní přehled: nastaví celou scénu najednou
   if (!wx.on) wxOpen(mode); else if (wx.mode !== mode) wxMode(mode); else if (mode === 'dnes') simMs = Date.now();
   wx.fill[mode] = fill; wx.vitr = vitr ? 1 : 0; if (tlak != null) wx.tlak = tlak ? 1 : 0; if (info) closeAll(); card(baseCard()); acts();
@@ -444,7 +445,7 @@ function wxSync() { // volá setLevel: vstup do kapitoly nastaví mapu pro poča
 }
 // záložka Počasí a podnebí kapitoly Země
 (() => {
-  const i = KAP.findIndex(k => k.slug === 'domov');
+  const i = kap('domov');
   { const b = pill('Počasí a podnebí', () => wxOpen(wx.wmode || 'dnes'), false); b.id = 'sub-wx'; b.dataset.kap = i; $('#sub-mapa').after(b); } /* jedna záložka, mezi dneškem a průměrem se přepíná na kartě; hned za Mapu světa, ať tlačítko Další vede z jedné záložky na druhou */
   $('#sub-mapa').addEventListener('click', wxOff); // záložka Mapa světa vrací obyčejnou mapu
   const tip = document.createElement('div'); tip.id = 'wxTip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);

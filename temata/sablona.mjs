@@ -1,6 +1,6 @@
 // Článek tématu jako HTML. Stejnou funkci používá generátor stránek (nastroje/stranky.mjs) i aplikace v prohlížeči.
 import FOTO from './foto/foto.mjs';
-export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const esc = s => String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // skutečný snímek, když k místu je (s autorem a licencí), jinak scéna z modelu
 function hero(slug, title) {
   const f = FOTO[slug];

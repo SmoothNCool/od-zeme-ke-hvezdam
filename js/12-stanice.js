@@ -180,7 +180,7 @@ const INT = { state: 0, at: INT_START, org: INT_START, next: null, root: null, c
 const intP = a => V(a[0] - INT_WP[INT.org][0], a[1] - INT_WP[INT.org][1], a[2] - INT_WP[INT.org][2]).multiplyScalar(INT_K);
 const intAnchors = [];
 function intOrigin(id) { INT.org = INT.at = id; if (INT.root) INT.root.position.copy(intP([0, 0, 0])); intAnchors.forEach(([o, p]) => o.position.copy(intP(p))); }
-function intEnter(id) { INT.next = id; closeAll(); go(LV.findIndex(l => l.id === 'uvnitr')); }
+function intEnter(id) { INT.next = id; closeAll(); go(lv('uvnitr')); }
 const intData = id => window.STANICE && STANICE.uvnitr && STANICE.uvnitr[id];
 function intLoad() {
   if (INT.state) return; INT.state = 1;

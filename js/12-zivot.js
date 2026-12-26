@@ -86,7 +86,7 @@ const ziTab = {
   legend() { const f = wxFill(); if (f === 'zelen') legendShow('Zeleň', [['#f2f0e6', 'sníh, led'], ['#dec796', 'poušť, skály'], ['#bfb85c', 'řídká tráva'], ['#6ea838', 'pole, louky'], ['#0d5721', 'hustý les']]); else if (f === 'krajina') legendShow('Krajina', LIFE_LAND.slice(1).map(([n, c]) => [c, n])); else $('#legend').hidden = true; },
   acts(a) {
     const f = wxFill(), fill = (text, key) => Object.assign(pill(text, () => wxSet('fill', key), f === key), { id: 'zi-' + key });
-    a.append(...Object.entries(LIFE_SP).map(([k, s]) => Object.assign(pill(s.name, () => ziShow(zi.sp === k ? '' : k), zi.sp === k), { id: 'zi-' + k })), fill('Zeleň', 'zelen'), fill('Krajina', 'krajina')); ziTab.legend();
+    a.append(grp('Kdo táhne'), ...Object.entries(LIFE_SP).map(([k, s]) => Object.assign(pill(s.name, () => ziShow(zi.sp === k ? '' : k), zi.sp === k), { id: 'zi-' + k })), grp('Mapa'), fill('Zeleň', 'zelen'), fill('Krajina', 'krajina')); ziTab.legend();
   },
   tap: (lat, lon) => ziTap(lat, lon),
   step(now) {
@@ -145,4 +145,4 @@ function ziTap(lat, lon, name) {
   }).catch(() => { if (tok === wx.tap && info && info.wxAt) showInfo({ ...base, txt: 'Seznam zvířat se nepodařilo stáhnout. Zkus to za chvíli znovu.', note: '', facts, graf: green.length ? graf() : null }); });
 }
 // záložka Život kapitoly Země, hned za Oceány
-{ const b = pill('Život', () => wxOpen('zivot'), false); b.id = 'sub-zivot'; b.dataset.kap = KAP.findIndex(k => k.slug === 'domov'); $('#sub-more').after(b); }
+{ const b = pill('Život', () => wxOpen('zivot'), false); b.id = 'sub-zivot'; b.dataset.kap = kap('domov'); $('#sub-more').after(b); }

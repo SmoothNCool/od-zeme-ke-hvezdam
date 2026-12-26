@@ -1,7 +1,7 @@
 // Témata: katalog, článek tématu a adresy /temata/<slug>/. Témata jsou moduly v temata/*.mjs a stahují se, až když je někdo otevře.
 // kořen webu: stránky témat mají <base href="/">
 const ROOT = new URL('.', document.baseURI).href;
-let topic = null, topicList = null;
+let topic = null;
 const clanekEl = () => $('#clanek') || document.body.appendChild(Object.assign(document.createElement('article'), { id: 'clanek', hidden: true }));
 const topicUrl = slug => ROOT + 'temata/' + (slug ? slug + '/' : '');
 function setTopicUrl(url, push) { if (location.href !== url) history[push ? 'pushState' : 'replaceState'](null, '', url); }
@@ -61,7 +61,7 @@ function routeTopics(push) {
 }
 // místa k objevení přímo ve scéně: bod otevře stránku místa; kotva je těleso, nebo pevný směr na obloze
 // na telefonu je u planet jmenovek moc, místa kapitoly tam nabízí tlačítko v kartě
-const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && !(W <= 700 && L.id === 'soustava') && !(inEra() && era < .95), () => openTopic(slug), 'misto'); // v raném vesmíru cesty časem dnešní místa ještě nejsou
+const misto = (text, slug, obj, r, show) => label(text, obj, r, () => show() && !gxAny() && !(W <= 700 && L.id === 'soustava') && !(inEra() && era < .95), () => openTopic(slug), 'misto'); // v raném vesmíru cesty časem dnešní místa ještě nejsou
 // místa kolem Měsíce sedí na jeho dráze tam, kde se úkaz děje: zatmění Slunce mezi Zemí a Sluncem, zatmění Měsíce ve stínu za Zemí, čtvrť z boku
 const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0, z); gE.add(o); moonMarks.push([o, o.position.clone()]); return o; };
 misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');
@@ -76,7 +76,7 @@ const mistoCut3 = new THREE.Object3D(); mistoCut3.position.copy(cutAt(9.4, 0)); 
 misto('Start rakety', 'start-rakety', mistoCut3, 0, () => L.id === 'rez' && airG.visible && cutK < .5);
 misto('Den a noc', 'den-a-noc', earth, 1, () => L.id === 'zeme' && KAP[kapI].slug === 'domov');
 misto('Družice na obloze', 'druzice', orbMarks.leo, 0, () => orbG.visible);
-misto('Galaxie v Andromedě', 'andromeda', LOCAL[2][3].obj, .36, () => L.id === 'vesmir' && KAP[kapI].slug === 'vesmir');
+misto('Srazíme se s Andromedou?', 'andromeda', LOCAL[2][3].obj, .36, () => L.id === 'vesmir' && KAP[kapI].slug === 'vesmir');
 misto('Reliktní záření', 'reliktni-zareni', ourGalaxy, .4, () => L.id === 'vesmir' && inEra() && era > .2 && era < .5);
 SUN.chips = [['Slunce, naše hvězda', () => openTopic('slunce')]]; SUN.chipsTitle = 'Přečíst víc'; // u Slunce už bod místa je (Prohlídka soustavy), stránka o Slunci se nabízí v jeho kartě
 misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && edge && !!lay.sondy);
@@ -92,8 +92,8 @@ misto('Černé díry', 'cerne-diry', mistoIn(gG, 0, 0, 0), 6, () => L.id === 'ga
 misto('Temná hmota a temná energie', 'temna-hmota-a-energie', mistoIn(gU, -170, 30, 60), 0, () => L.id === 'vesmir' && KAP[kapI].slug === 'vesmir');
 misto('První hvězdy', 'prvni-hvezdy', ourGalaxy, .4, () => L.id === 'vesmir' && inEra() && era > .5 && era < .75);
 // hledání zná i místa, průvodce a kapitoly; k názvu přidává slova, pod kterými je lidé hledají
-const TOPIC_WORDS = { 'zivot-na-zemi': 'biosféra biomy příroda zvířata rostliny les poušť tundra savana tah ptáků stěhování čáp vlaštovka rybák plankton kyslík ndvi zeleň', oceany: 'moře oceán mořský led hloubka mariánský příkop el niño golfský proud', 'priliv-a-odliv': 'příliv odliv slapy skočný hluchý', pocasi: 'meteorologie předpověď počasí tlak vítr déšť fronta izobary', podnebi: 'klima klimadiagram podnebné pásy köppen poušť prales monzun', hurikany: 'hurikán tajfun cyklón tropická bouře', 'bourky-a-blesky': 'bouřka blesk hrom kroupy tornádo', 'zmena-klimatu': 'globální oteplování skleníkový jev klima co2', 'cerne-diry': 'černá díra', pocatek: 'velký třesk vznik vesmíru big bang', 'temna-hmota-a-energie': 'temná energie', 'reliktni-zareni': 'kosmické mikrovlnné pozadí', 'k-cemu-jsou-druzice': 'gps satelit', 'start-rakety': 'raketa', 'obezna-draha': 'iss vesmírná stanice družice', heliosfera: 'sluneční vítr heliopauza', 'zivot-hvezd': 'supernova mlhovina hvězda', 'pristani-na-mesici': 'apollo armstrong', 'dejiny-letu': 'gagarin sputnik kosmonaut', 'sondy-voyager': 'voyager sonda', andromeda: 'andromeda galaxie', galaxie: 'mléčná dráha', 'zatmeni-slunce': 'zatmění slunce', 'faze-mesice': 'úplněk nov fáze', zemetreseni: 'tektonické desky', 'den-a-noc': 'den noc', 'rocni-obdobi': 'léto zima jaro podzim', 'skutecne-vzdalenosti': 'astronomická jednotka au vzdálenost' };
-const findListT = findList; let topicIdx = null;
+const TOPIC_WORDS = { 'zivot-na-zemi': 'biosféra biomy příroda zvířata rostliny les poušť tundra savana tah ptáků létat letí stěhování čáp vlaštovka rybák plankton kyslík ndvi zeleň', oceany: 'moře oceán mořský led hloubka mariánský příkop el niño golfský proud', 'priliv-a-odliv': 'příliv odliv slapy skočný hluchý', pocasi: 'meteorologie předpověď počasí tlak vítr déšť fronta izobary', podnebi: 'klima klimadiagram podnebné pásy köppen poušť prales monzun', hurikany: 'hurikán tajfun cyklón tropická bouře', 'bourky-a-blesky': 'bouřka blesk hrom kroupy tornádo', 'zmena-klimatu': 'globální oteplování skleníkový jev klima co2', 'cerne-diry': 'černá díra', pocatek: 'velký třesk vznik vesmíru big bang', 'temna-hmota-a-energie': 'temná energie', 'reliktni-zareni': 'kosmické mikrovlnné pozadí', 'k-cemu-jsou-druzice': 'gps satelit', 'start-rakety': 'raketa', 'obezna-draha': 'iss vesmírná stanice družice', heliosfera: 'sluneční vítr heliopauza', 'zivot-hvezd': 'supernova mlhovina hvězda', 'pristani-na-mesici': 'apollo armstrong', 'dejiny-letu': 'gagarin sputnik kosmonaut', 'sondy-voyager': 'voyager sonda', andromeda: 'andromeda galaxie', galaxie: 'mléčná dráha', 'zatmeni-slunce': 'zatmění slunce', 'faze-mesice': 'úplněk nov fáze', zemetreseni: 'tektonické desky', 'den-a-noc': 'den noc', 'rocni-obdobi': 'léto zima jaro podzim', 'skutecne-vzdalenosti': 'astronomická jednotka au vzdálenost' };
+let topicIdx = null;
 fetch(ROOT + 'temata/seznam.json').then(r => r.json()).then(l => { topicIdx = l; if (findFixed) findTopics(); if (!$('#find').hidden && prehledOpen >= 0) { const i = prehledOpen; prehledOpen = -1; kapOpen($('#prehled .pk'), i, true); } }) // rozbalená kapitola čekala na seznam článků
  .catch(() => {});
 function findTopics() {
@@ -101,15 +101,14 @@ function findTopics() {
   findFixed.unshift({ text: 'Počasí právě teď', kind: 'záložka kapitoly Země', sub: 'teplota, vítr, tlak, srážky a snímek z družice', img: ROOT + 'temata/nahledy/pocasi.jpg', n: norm('počasí právě teď dnes předpověď vítr tlak srážky déšť teplota'), run: () => wxOpen('dnes') }, { text: 'Podnebí', kind: 'záložka kapitoly Země', sub: 'průměrné teploty a srážky, klimadiagram místa', img: ROOT + 'temata/nahledy/podnebi.jpg', n: norm('podnebí klima klimadiagram průměrná teplota srážky podnebné pásy'), run: () => wxOpen('klima') }, { text: 'Oceány', kind: 'záložka kapitoly Země', sub: 'teplota moří, mořský led, hloubky, proudy, příliv a odliv', n: norm('oceány moře teplota vody mořský led hloubka příkop proudy příliv odliv vlny el niño'), run: () => wxOpen('more') }, { text: 'Život na Zemi', kind: 'záložka kapitoly Země', sub: 'zeleň během roku, tahy ptáků a velryb, zvířata v místě', n: norm('život na zemi zvířata ptáci tah stěhování čáp vlaštovka rybák kolibřík velryba keporkak zeleň les savana poušť krajina biomy příroda'), run: () => wxOpen('zivot') });
   findFixed.unshift({ text: 'Slunce dnes', kind: 'záložka kapitoly Slunce a planety', sub: 'skutečný snímek, skvrny, erupce, sluneční vítr, polární záře', n: norm('slunce dnes skvrny erupce sluneční vítr polární záře kosmické počasí koróna sluneční cyklus'), run: () => goThen(lv('slunce'), () => {}) });
   KAP.forEach((k, i) => findFixed.unshift({ text: k.name, kind: 'kapitola ' + (i + 1), sub: k.far, img: ROOT + 'tex/kap-' + k.slug + '.jpg', n: norm(k.name), run: () => goKap(i) }));
-  const st = KAP.findIndex(k => k.slug === 'vesmirna-stanice'), when = (ok, fn) => { let n = 0; const w = setInterval(() => { if (++n > 300) return clearInterval(w); if (ok()) { clearInterval(w); fn(); } }, 200); };
+  const st = kap('vesmirna-stanice');
   findFixed.push({ text: 'Vesmírná stanice ISS', kind: 'kapitola ' + (st + 1), n: norm('ISS mezinárodní vesmírná stanice'), run: () => goKap(st) });
   if (window.STANICE) {
     for (const [id] of ST_PARTS) if (STANICE.karty[id]) findFixed.push({ text: STANICE.karty[id].name, kind: 'část vesmírné stanice', n: norm(STANICE.karty[id].name + ' stanice ISS'), run: () => { goKap(st); when(() => !tr && L.id === 'stanice' && STN.state === 2, () => cardAt(STN.cards[id], 5)); } });
-    for (const [id, wp, , short] of INT_ITEMS) if ((STANICE.uvnitr || {})[id]) findFixed.push({ text: STANICE.uvnitr[id].name, kind: 'uvnitř vesmírné stanice', n: norm(STANICE.uvnitr[id].name + ' ' + short + ' stanice ISS'), run: () => { if (kapI !== st) goKap(st); when(() => !tr && kapI === st, () => { go(LV.findIndex(l => l.id === 'uvnitr')); when(() => !tr && L.id === 'uvnitr' && INT.state === 2, () => { intGo(wp); INT.items[id](); }); }); } });
+    for (const [id, wp, , short] of INT_ITEMS) if ((STANICE.uvnitr || {})[id]) findFixed.push({ text: STANICE.uvnitr[id].name, kind: 'uvnitř vesmírné stanice', n: norm(STANICE.uvnitr[id].name + ' ' + short + ' stanice ISS'), run: () => { if (kapI !== st) goKap(st); when(() => !tr && kapI === st, () => { go(lv('uvnitr')); when(() => !tr && L.id === 'uvnitr' && INT.state === 2, () => { intGo(wp); INT.items[id](); }); }); } });
   }
-  for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'článek s průvodcem', img: t.img ? ROOT + t.img : '', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), run: () => openTopic(t.slug) });
+  for (const t of topicIdx) findFixed.push({ text: t.title.split(':')[0], kind: t.kap ? 'průvodce kapitolou' : 'článek s průvodcem', img: t.img ? ROOT + t.img : '', n: norm((TOPIC_WORDS[t.slug] || '') + ' ' + t.title), x: norm(t.perex || ''), run: () => openTopic(t.slug) });
 }
-findList = () => { const l = findListT(); findTopics(); return l; };
 addEventListener('popstate', () => routeTopics(false));
 [['layB', 'Vrstvy'], ['setB', 'Nastavení'], ['gamesB', 'Hry'], ['zin', 'Blíž'], ['center', 'Výchozí'], ['zout', 'Dál']].forEach(([id, t]) => { if ($('#' + id)) $('#' + id).dataset.cap = t; });
 $('#brand').onclick = e => { e.preventDefault(); closeTopic(); openIntro(); };

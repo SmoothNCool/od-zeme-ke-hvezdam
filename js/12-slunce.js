@@ -74,6 +74,7 @@ function slLoad() {
     if (f.status === 'fulfilled' && Array.isArray(f.value)) sl.flares = f.value.filter(x => x.max_xrlong > 0 && x.max_class).map(x => ({ t: Date.parse(x.max_time), f: x.max_xrlong, c: x.max_class }));
     if (k.status === 'fulfilled' && Array.isArray(k.value)) sl.kp = k.value.filter(x => x.kp != null).map(x => ({ t: Date.parse(x.time_tag + 'Z'), kp: +x.kp, fc: x.observed === 'predicted' }));
     if (w.status === 'fulfilled' && Array.isArray(w.value)) { const h = w.value[0], row = w.value.slice(1).reverse().find(x => x[h.indexOf('speed')] != null); if (row) sl.wind = Object.fromEntries(h.map((key, i) => [key, row[i]])); }
+    if ($('#tedSlunce')) $('#tedSlunce').textContent = slLine();
     slPlace(); slModelSpots(); if (L.id === 'slunce' && !info) card(baseCard());
   });
 }
@@ -83,6 +84,7 @@ const slKp = v => String(Math.round(v)) + ' z 9, ' + SL_KP[Math.max(0, Math.min(
 const slKpNow = () => { const o = (sl.kp || []).filter(x => !x.fc); return o.length ? o[o.length - 1].kp : null; };
 const slKpAhead = h => (sl.kp || []).filter(x => x.fc && x.t > Date.now() - 108e5 && x.t < Date.now() + h * 36e5).reduce((a, x) => a && a.kp >= x.kp ? a : x, null); // nejvyšší předpověděné Kp v nejbližších h hodinách
 const slTop = h => (sl.flares || []).filter(x => x.t > Date.now() - h * 36e5).reduce((a, x) => a && a.f >= x.f ? a : x, null);
+const slLine = () => { const n = sl.regs.filter(r => r.spots > 0).length, t = slTop(24); return 'Slunce dnes' + (!sl.day ? '' : ': ' + (n ? n + (n === 1 ? ' skupina' : n < 5 ? ' skupiny' : ' skupin') + ' skvrn' : 'bez skvrn') + (t ? ', ' + (SL_CLS[t.c[0]] || '') + ' erupce' : '')); }; // řádek Právě teď v přehledu
 function slAuroraCz() { // co čekat v Česku podle nejvyššího Kp teď a v nejbližších 24 hodinách
   const now = slKpNow(), a = slKpAhead(24), v = Math.round(Math.max(now == null ? 0 : now, a ? a.kp : 0)); if (now == null && !a) return '';
   return v >= 8 ? 'možná, při jasné a tmavé obloze i pouhým okem' : v >= 7 ? 'možná nízko nad severním obzorem, spíš na fotografiích' : v >= 5 ? 'málo pravděpodobná, vidět bývá na severu Evropy' : 'nepravděpodobná';
@@ -203,6 +205,6 @@ function slStep() { // volá hlavní smyčka v pohledu slunce
   slImage(); if (!sl.tex[sl.img] !== !slDisc.visible || (slDisc.visible && slU.map.value !== sl.tex[sl.img].tx)) slApply();
 }
 // záložka v nabídce kapitoly: Slunce dnes je vlastní pohled, ostatní položky z něj nejdřív přeletí zpátky k planetám
-const slGo = () => go(LV.findIndex(l => l.id === 'slunce'));
+const slGo = () => go(lv('slunce'));
 SUBS.soustava.splice(1, 0, ['Slunce dnes', slGo]);
-SUBS.slunce = SUBS.soustava.map(([t, fn], k) => [t, k === 1 ? () => {} : () => goThen(LV.findIndex(l => l.id === 'soustava'), () => { fn(); document.querySelectorAll('#sub .dyn').forEach(x => x.setAttribute('aria-pressed', x.textContent === t)); })]); /* nabídka se po příletu kreslí znovu, zmáčknutá má být zvolená položka */
+SUBS.slunce = SUBS.soustava.map(([t, fn], k) => [t, k === 1 ? () => {} : () => goThen(lv('soustava'), () => { fn(); document.querySelectorAll('#sub .dyn').forEach(x => x.setAttribute('aria-pressed', x.textContent === t)); })]); /* nabídka se po příletu kreslí znovu, zmáčknutá má být zvolená položka */

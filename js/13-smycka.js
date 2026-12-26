@@ -7,7 +7,7 @@ function frame(now) {
   untilt(); // náklon 3D pohledu z minulého snímku pryč, ovládání počítá s kamerou mířící na střed Země
   const rate = ecl ? 17280 : RATES[$('#speed').value];
   // kde čas nic neukazuje (výseč Země, planety v řadě, mapa bez dne a noci, pásem a stanice), lišta času se schová a čas stojí
-  const notime = L.id === 'rez' || L.id === 'slunce' || sizes || L.id === 'mapa' && !(lay.noc || lay.pasma || lay.issNow || wx.on); if (notime !== noTime) document.body.classList.toggle('notime', noTime = notime);
+  document.body.classList.toggle('bezcasu', !L.def && !inEra()); const notime = L.id === 'rez' || L.id === 'slunce' || sizes || L.id === 'mapa' && !(lay.noc || lay.pasma || lay.issNow || wx.on); if (notime !== noTime) document.body.classList.toggle('notime', noTime = notime);
   if (playing && !tr && !notime) { simMs += dt * 1000 * rate; simT += dt * Math.min(4, rate / RATES[L.def || 3]); } // simT pohání jen ozdobné otáčení
   syncLift();
   if (ecl && eclAt && simMs >= eclAt) { simMs = eclAt; eclAt = 0; playing = false; syncPlay(); }
@@ -58,6 +58,7 @@ function frame(now) {
   if (L.id === 'slunce') slStep();
   if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = L.group !== gI && L.group !== gJ; /* u stanice je pod ní Země ze stejných snímků */ tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
   coreGlow.scale.setScalar(1 + .08 * Math.sin(now / 450));
+  if (L.id === 'galaxie') gxStep(now);
   if (L.id === 'obloha') {
     // oblohu otočíme tak, aby zenit mířil nahoru (+Y), sever k −Z a východ k +X
     const zen = zenithAt(simMs), n = eqToScene(0, 90).addScaledVector(zen, -eqToScene(0, 90).dot(zen)).normalize(), ea = n.clone().cross(zen);
@@ -137,8 +138,8 @@ function frame(now) {
   if (L.group === gE) { const d = home.getWorldPosition(v).dot(SUN_DIR) > 0; chip((d ? 'U nás je den' : 'U nás je noc') + (lay.rok ? ', ' + seasonNow() : ''), d ? 'day' : ''); }
   else if (L.id === 'rok') {
     chip('U nás je ' + SEASONS[Math.floor(((ya / TAU) % 1 + 1) % 1 * 4)] + ', ' + fmtM.format(simMs) + ', den trvá asi ' + dayLen(), 'day');
-  } else if (L.id === 'obloha') chip(sunAlt > 0 ? 'U nás je den' : sunAlt > rad(-8) ? 'U nás je soumrak' : 'U nás je noc', sunAlt > 0 ? 'day' : '');
-  else chip(wx.on ? wxChip() : L.id === 'slunce' ? slChip() : '');
+  } else if (L.id === 'obloha') chip(skyAuto && sunAlt < rad(-8) ? 'Takhle bude dnes po setmění' : sunAlt > 0 ? 'U nás je den' : sunAlt > rad(-8) ? 'U nás je soumrak' : 'U nás je noc', sunAlt > 0 ? 'day' : '');
+  else chip(L.id === 'galaxie' ? gxChip() : wx.on ? wxChip() : L.id === 'slunce' ? slChip() : '');
   const ck = L.def ? 'Čas u nás: ' + (rate >= 86400 || ecl ? fmtD : fmtDT).format(simMs) : '', rt = RATE_NAMES[$('#speed').value];
   if (ck !== clockText) { $('#clock').textContent = clockText = ck; $('#when2').textContent = L.def ? (rate >= 86400 || ecl ? fmtD2 : fmtDT2).format(simMs) : ''; }
   document.body.classList.toggle('shifted', !info && Math.abs(simMs - Date.now()) > 432e5);

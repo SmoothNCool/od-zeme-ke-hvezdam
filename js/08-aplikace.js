@@ -123,14 +123,18 @@ function preset() {
 // výchozí pohled oddálený nebo přiblížený k-krát, vždy uvnitř hranic pohledu
 const presetK = k => { const p = preset().multiplyScalar(k); return p.setLength(THREE.MathUtils.clamp(p.length(), L.min * 1.1, L.max * .9)); };
 const nextTab = () => { if (wxOn()) return wx.mode === 'zivot' ? null : $(wx.mode === 'more' ? '#sub-zivot' : '#sub-more'); const b = $('#sub-' + L.id); return b && +b.dataset.kap === kapI && b.nextElementSibling && b.nextElementSibling.dataset.kap === b.dataset.kap ? b.nextElementSibling : null; }; // kapitola s víc pohledy vede nejdřív na svůj další pohled
+const nb = t => String(t).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:km|m|cm|mm|kg|°C|%|hPa|h|ly)(?![\p{L}\d]))/gu, '$1\u00a0'); // číslo se na konci řádku neroztrhne: 6 371 km
+console.assert(nb('do středu 6 371 km a 15 °C, 3 kusy') === 'do středu 6\u00a0371\u00a0km a 15\u00a0°C, 3 kusy', 'nb');
 function card(o) { $('#ttl').textContent = o.name; $('#kick').textContent = !info && !focus && !quiz && !game && !ecl && !sizes ? 'Kapitola ' + (kapI + 1) + (o.name === KAP[kapI].name ? '' : ' · ' + KAP[kapI].name) + (inLift() ? ' · zastávka ' + (vy.i + 1) + ' z ' + liftStops().length : '') : ''; // základní karta kapitoly říká, kde jsme, i když se pohled jmenuje jinak
-  $('#txt').textContent = o.txt; $('#note').textContent = o.note; readText = o.say || o.txt + ' ' + o.note;
+  $('#txt').textContent = nb(o.txt); $('#note').textContent = nb(o.note || ''); readText = o.say || o.txt + ' ' + o.note;
   $('#facts').classList.remove('all'); $('#factsMore').hidden = (o.facts || []).length <= 6; // na telefonu nejdřív jen šest údajů
-  $('#facts').replaceChildren(...(o.facts || []).map(([k, val]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = val; d.append(dt, dd); return d; }));
-  $('#card').classList.toggle('show', !!o.say);
+  $('#facts').replaceChildren(...(o.facts || []).map(([k, val]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = nb(val); d.append(dt, dd); return d; }));
+  $('#card').classList.toggle('show', !!o.say); $('#card').classList.toggle('sText', !!o.gx); // sbalená karta na telefonu ukáže i text
   $('#flag').hidden = !(o.flag >= 0); if (o.flag >= 0) $('#flag').style.backgroundPosition = `${-(o.flag % 16) * 40}px ${-Math.floor(o.flag / 16) * 40}px`; // otázka ve hře musí být vidět i ve sbalené kartě
   cardExtras(o); }
+const grp = text => Object.assign(document.createElement('small'), { className: 'grp', textContent: text }); // nadpis skupiny tlačítek na kartě
 function pill(text, on, pressed) { const b = document.createElement('button'); b.className = 'pill'; b.textContent = text; b.onclick = on; if (pressed != null) b.setAttribute('aria-pressed', pressed); return b; }
+const VIEW_GUIDE = { mesic: ['fáze Měsíce', 'faze-mesice'], slunce: ['Slunce', 'slunce'] }; // pohledy, které mají jiného průvodce než jejich kapitola
 function acts() {
   if (L.id === 'mapa') layPanel(); // podklad mapy a 3D jsou v panelu vrstev, musí odpovídat stavu
   const a = $('#acts'); a.replaceChildren(); a.classList.remove('quiz');
@@ -139,14 +143,16 @@ function acts() {
   if (L.id === 'stanice' && info && stB >= 0) a.append(pill('◀ Dřív', () => stBuild(stB - 1)), Object.assign(pill('Další díl ▶', () => stBuild(stB + 1)), { className: 'pill go', id: 'stavbaDal' }));
   if (L.id === 'stanice' && info && info.inside) a.append(Object.assign(pill('Vstoupit dovnitř', () => intEnter(info.inside)), { className: 'pill go', id: 'dovnitr' }));
   if (L.id === 'uvnitr' && !info && INT.state === 2) INT_NEXT[INT.at].forEach(id => a.append(pill('➜ ' + INT_NAME[id], () => intGo(id)))); // kam se dá z modulu letět, i když šipka zrovna není v záběru
+  const guide = wx.on && WX_GUIDE[wx.mode] || VIEW_GUIDE[L.id] || ['', inDist() ? 'okraj-soustavy' : KAP[kapI].guide || KAP[kapI].slug]; // [název, článek]
   // příběh kapitoly a krok na další kapitolu, nabízí se v základním pohledu kapitoly; na mapě má karta dost vlastních tlačítek, tam další kapitola není
-  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill(L.id === 'mesic' ? '▶ Průvodce: fáze Měsíce' : L.id === 'slunce' ? '▶ Průvodce: Slunce' : wx.on ? (wx.mode === 'klima' ? '▶ Průvodce: podnebí' : wx.mode === 'more' ? '▶ Průvodce: oceány' : wx.mode === 'zivot' ? '▶ Průvodce: život' : '▶ Průvodce: počasí') : '▶ Průvodce kapitolou', () => openTopic(wx.on ? (wx.mode === 'klima' ? 'podnebi' : wx.mode === 'more' ? 'oceany' : wx.mode === 'zivot' ? 'zivot-na-zemi' : 'pocasi') : L.id === 'slunce' ? 'slunce' : inDist() ? 'okraj-soustavy' : L.id === 'mesic' ? 'faze-mesice' : KAP[kapI].guide || KAP[kapI].slug, true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
-  if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa' && L.id !== 'slunce') a.append(pill('Články tady', openFind));
+  if ((!info || info.name === KAP[kapI].home) && !focus && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id)) a.append(Object.assign(pill('▶ Průvodce' + (guide[0] ? ': ' + guide[0] : ' kapitolou'), () => openTopic(guide[1], true)), { id: 'pribeh' }), Object.assign(nextTab() ? pill('Další: ' + nextTab().textContent + ' →', () => nextTab().click()) : kapI < KAP.length - 1 ? pill('Další: ' + (KAP[kapI + 1].short || KAP[kapI + 1].name) + ' →', () => kapStep(1)) : pill('Zpátky domů →', () => finale()), { id: 'dalsi' }));
+  if (W <= 700 && !info && !quiz && !ecl && !game && KAP[kapI].views.includes(L.id) && L.id !== 'mapa' && L.id !== 'slunce') a.append(Object.assign(pill('Články tady', openFind), { id: 'clankyTady' }));
   if (inEra() && !info) { if (era < .996) a.append(Object.assign(pill('Dál v čase ▶', eraNext), { id: 'eraDal', className: 'pill go' })); a.append(Object.assign(pill('↺ Od velkého třesku', eraStart), { id: 'eraPlay' })); }
   if (L.id === 'mapa' && info && info.ctry >= 0 && !quiz && GEO.c[info.ctry][8] && info.name !== 'Česko') a.append(pill('Polož sem Česko', () => { toggleCz(info.ctry); if (W <= 700) setMin(true); }, !!czLine));
-  if (L.id === 'mapa' && wxOn()) { if (info) $('#legend').hidden = true; else { wxActs(a); a.append(...[...a.querySelectorAll('#pribeh,#dalsi')]); } } /* vrstvy počasí jsou hlavní ovládání kapitoly, proto jsou první; průvodce a další kapitola až za nimi */
+  if (L.id === 'mapa' && wxOn()) { if (info) $('#legend').hidden = true; else wxActs(a); }
   else if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
-  if (L.id === 'slunce' && !info) { slActs(a); a.append(...[...a.querySelectorAll('#pribeh,#dalsi')]); } /* snímky a dnešní měření jsou první, průvodce a další kapitola až za nimi */
+  if (L.id === 'slunce' && !info) slActs(a);
+  if (L.id === 'galaxie' && !info) gxActs(a);
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   const story = info ? null : ecl === 'sun' ? 'zatmeni-slunce' : ecl === 'moon' ? 'zatmeni-mesice' : sizes ? 'skutecne-velikosti' : inDist() ? 'skutecne-vzdalenosti' : L.id === 'rok' ? 'rocni-obdobi' : null; // režim má svou stránku; bod ve scéně by tu zdvojoval tlačítko režimu
@@ -156,6 +162,9 @@ function acts() {
   if (L.id === 'mesic' && !ecl) a.append(pill('Skutečná vzdálenost', toggleMoonFar, moonFar));
   if (L.id === 'rez' && liftDir() && !inLift() && !info && !tour) a.append(pill('← Zpět do výtahu', () => { if (cutReal) toggleCutReal(); liftOff = false; syncLift(); }));
   if (L.id === 'rez' && !inLift() && (!info || info === CUT_REAL_CARD)) a.append(pill('Skutečný poměr vrstev', toggleCutReal, cutReal)); // skutečné velikosti jsou v horním menu, hry pod kostkou vpravo
+  // stejné pořadí ve všech kapitolách: kde má karta vlastní ovládání (záložky nad mapou, Slunce, Počátek), je první a průvodce za ním, jinak začíná průvodcem; krok dál a články jsou vždy poslední
+  if (!info && (wxOn() || L.id === 'slunce' || inEra())) a.append(...a.querySelectorAll('#pribeh'));
+  a.append(...a.querySelectorAll('#dalsi,#clankyTady'));
 }
 function endModes() {
   ecl = null; earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff);

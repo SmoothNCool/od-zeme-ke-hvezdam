@@ -142,10 +142,11 @@ function goThen(i, fn) { // přepne pohled a teprve po příletu udělá fn
   if (tr) return; if (LV[i] === L) return fn();
   go(i); if (tr) after = fn; else fn();
 }
-const lv = id => LV.findIndex(l => l.id === id);
+const lv = id => LV.findIndex(l => l.id === id), kap = slug => KAP.findIndex(k => k.slug === slug); // číslo pohledu a kapitoly podle jména
+const findSources = []; // další soubory sem přidávají funkce, které vracejí svoje hesla pro hledání
 const quitModes = () => { if (game) toggleGame(); if (sizes) toggleSizes(); }; // nalezená planeta nesmí rozbít rozehranou hru ani řadu velikostí
 function findList() {
-  if (findFixed) return findFixed;
+  if (findFixed) { findTopics(); return findFixed; }
   findFixed = LV.map((l, i) => ({ text: l.name, kind: 'pohled', run: () => go(i) }));
   for (const p of [SUN, ...planets, comet]) {
     findFixed.push({ text: p.name, kind: p === SUN ? 'hvězda' : p === comet ? 'kometa' : p.dwarf ? 'trpasličí planeta' : 'planeta', run: () => goThen(lv('soustava'), () => { quitModes(); setFocus(p); }) });
@@ -157,7 +158,8 @@ function findList() {
     showInfo(constInfo(c)); const dir = c.mark.getWorldPosition(V()).normalize();
     if (dir.y > .12) { camera.position.copy(dir.multiplyScalar(-.1)); controls.target.set(0, 0, 0); } // kamera stojí uprostřed a dívá se ven, proto opačný směr
   }) });
-  findFixed.forEach(f => f.n = norm(f.text));
+  for (const f of findSources) findFixed.push(...f());
+  findFixed.forEach(f => f.n = norm(f.text)); findTopics(); // kapitoly a články až po stažení jejich seznamu (15-temata.js)
   return findFixed;
 }
 function findHits(q) { // hesla z modelu, kapitoly a články všechny, jména z mapy nejvýš deset; nejdřív ta, která hledaným textem začínají
@@ -170,8 +172,14 @@ function findHits(q) { // hesla z modelu, kapitoly a články všechny, jména z
       seen.add(key); out.push(m);
     }
   // pořadí: přesná shoda celého jména, pak jména se stejnými háčky a čárkami, jaké člověk napsal; na mapě mají při rovnosti přednost místa na mapě
-  const raw = q.trim().toLowerCase(), rank = m => m.n === n ? 0 : m.text.toLowerCase().includes(raw) ? 1 : 2;
+  const raw = q.trim().toLowerCase(), rank = m => m.n === n ? 0 : (m.kind || '').startsWith('kapitola') && norm(m.text).includes(n) ? 1 : m.text.toLowerCase().includes(raw) ? 2 : 3;
   return (L.id === 'mapa' ? map.concat(fixed) : fixed.concat(map)).map((m, i) => [rank(m), i, m]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+}
+// víceslovný dotaz nebo celá otázka: stačí shoda po slovech bez koncovek, hledá se v kapitolách, článcích (i v jejich úvodu) a věcech z modelu
+const Q_STOP = new Set('proc jak kde kdy kdo co je jsou se si na ve do od kam pro pri nebo ale tak ten ta to by byl bylo ma mam muze jaky jaka jake kolik ktery ktera ktere'.split(' '));
+function findLoose(q) {
+  const ws = norm(q).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !Q_STOP.has(w)).map(w => w.length > 5 ? w.slice(0, -2) : w.length > 3 ? w.slice(0, -1) : w); if (!ws.length) return [];
+  return findList().map((m, i) => { const has = (t, w) => (' ' + t).includes(' ' + w), title = norm(m.text), all = m.n + ' ' + (m.x || ''); return [ws.filter(w => has(all, w)).length * 10 + ws.filter(w => has(title, w)).length * 4 + (m.x ? 1 : 0), i, m]; }).filter(r => r[0] >= 10 * (ws.length < 3 ? ws.length : Math.ceil(ws.length / 2))).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 8).map(r => r[2]);
 }
 function pickHit(m) {
   if (tr) return; // uprostřed přeletu mezi světy to nejde, výsledky zůstanou otevřené
@@ -191,13 +199,14 @@ const hitBtn = m => { // řádek výsledku: náhled (kapitoly a články ho maj�
   d.textContent = m.text; t.textContent = m.kind + (m.sub ? ' · ' + m.sub : ''); d.append(t); b.append(d); b.onclick = () => pickHit(m); return b;
 };
 function showHits() {
-  const q = $('#q').value, typing = norm(q.trim()).length >= 2, hits = typing ? findHits(q) : [], out = []; let rest = hits;
+  const q = $('#q').value, typing = norm(q.trim()).length >= 2, exact = typing ? findHits(q) : [], hits = exact.length || !typing ? exact : findLoose(q), out = []; let rest = hits;
   $('#find').classList.toggle('typing', typing);
-  if (hits.length) { const b = hitBtn(hits[0]); b.className = 'best'; out.push(Object.assign(document.createElement('small'), { textContent: 'Nejlepší shoda (Enter)' }), b); rest = hits.slice(1); }
+  if (hits.length) { const b = hitBtn(hits[0]); b.className = 'best'; out.push(Object.assign(document.createElement('small'), { textContent: exact.length ? 'Nejlepší shoda (Enter)' : 'Možná hledáš (Enter)' }), b); rest = hits.slice(1); }
   for (const [name, test] of HIT_GROUPS) {
     const g = rest.filter(test).slice(0, 8); rest = rest.filter(m => !test(m)); if (!g.length) continue;
     out.push(Object.assign(document.createElement('small'), { textContent: name }), ...g.map(hitBtn));
   }
+  if (typing && !hits.length) { const r = Object.assign(document.createElement('div'), { className: 'pr' }); r.append(...OTAZKY.map(([t, slug]) => pill(t, menuGo(() => openTopic(slug))))); out.push(Object.assign(document.createElement('small'), { textContent: 'Zkus třeba' }), r); }
   $('#hits').replaceChildren(...out);
   $('#findNote').textContent = !typing ? '' : !window.GEO ? 'Načítám zeměpisná jména…' : hits.length ? '' : 'Nic takového tu není. Zkus jiné slovo, třeba jméno planety, souhvězdí nebo města.';
 }

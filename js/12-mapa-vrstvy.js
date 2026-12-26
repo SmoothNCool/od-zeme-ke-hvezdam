@@ -212,8 +212,9 @@ const MAP_LAY_CARDS = {
     chips: volc.slice(0, 10).map(v => [v[0], () => { mapSelect({ lat: v[1], lon: v[2] }); showInfo(volcCard(v)); mapFly(v[1], v[2], 1.25); }]), chipsTitle: 'Soptily naposledy' }) : ({ name: 'Sopky', txt: 'Stahuji seznam sopek…', note: '', facts: [] }),
   issNow: () => issCard(true),
 };
-function legendShow(name, items) {
-  const lg = $('#legend'); lg.replaceChildren(); const h = document.createElement('strong'); h.textContent = name; lg.append(h);
+function legendShow(name, items) { // číselná stupnice se kreslí jako souvislý pruh s hodnotami pod ním; dlouhá slovní legenda je na telefonu až v rozbalené kartě
+  const lg = $('#legend'), unit = items.length > 4 && items.every(i => /^[−\d]+ °C$/.test(i[1])) ? '°C' : ''; lg.replaceChildren(); lg.classList.toggle('skala', !!unit); lg.classList.toggle('dlouha', items.some(i => i[1].length > 24));
+  lg.style.setProperty('--n', items.length); if (unit) { name += ' (' + unit + ')'; items = items.map(([c, t]) => [c, t.replace(' ' + unit, '')]); } const h = document.createElement('strong'); h.textContent = name; lg.append(h);
   for (const [col, text] of items) { const r = document.createElement('span'), sw = document.createElement('i'); sw.style.background = col; r.append(sw, text); lg.append(r); }
   lg.hidden = false;
 }

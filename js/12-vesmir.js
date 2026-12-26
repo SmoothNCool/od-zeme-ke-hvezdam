@@ -193,17 +193,11 @@ function stepMeteors(dt) {
 // sondy jdou vypnout jako vrstva; hesla vesmíru jdou najít
 const applyLay1 = applyLay;
 applyLay = () => { applyLay1(); PROBES.objs.forEach(o => o.visible = !!lay.sondy); kuiper.visible = !!lay.kuiper; };
-const findList1 = findList;
-findList = () => {
-  if (findFixed) return findFixed;
-  findList1();
-  for (const [name, , , c] of PROBES) findFixed.push({ text: name, kind: 'sonda', run: () => goThen(lv('soustava'), () => { quitModes(); if (!lay.sondy) setLay('sondy', 1); showInfo(c); }) });
-  for (const e of EXO) findFixed.push({ text: e[0], kind: 'exoplaneta', run: () => goThen(lv('galaxie'), () => showInfo(exoCard(e))) });
-  for (const e of HISTORY) findFixed.push({ text: e[1], kind: 'dobývání vesmíru, ' + e[0], run: () => goThen(lv('soustava'), () => histChips().find(c => c[0].endsWith(e[1]))[1]()) });
-  findFixed.push({ text: 'Exoplanety', kind: 'heslo', run: () => goThen(lv('galaxie'), showExo) }, { text: 'Dobývání vesmíru', kind: 'časová osa', run: () => goThen(lv('soustava'), () => openJourney()) });
-  findFixed.forEach(f => f.n = norm(f.text));
-  return findFixed;
-};
+findSources.push(() => [
+  ...PROBES.map(([name, , , c]) => ({ text: name, kind: 'sonda', run: () => goThen(lv('soustava'), () => { quitModes(); if (!lay.sondy) setLay('sondy', 1); showInfo(c); }) })),
+  ...EXO.map(e => ({ text: e[0], kind: 'exoplaneta', run: () => goThen(lv('galaxie'), () => showInfo(exoCard(e))) })),
+  ...HISTORY.map((e, i) => ({ text: e[1], kind: 'dobývání vesmíru, ' + e[0], run: () => openJourney(i) })),
+  { text: 'Exoplanety', kind: 'heslo', run: () => goThen(lv('galaxie'), showExo) }, { text: 'Dobývání vesmíru', kind: 'časová osa', run: () => goThen(lv('soustava'), () => openJourney()) }]);
 applyLay();
 
 /* ---------- Mléčná dráha: skutečné objekty na svých místech; 1 jednotka modelu = 1 000 světelných let, Slunce je 26 až 27 000 ly od středu ---------- */
@@ -221,12 +215,12 @@ const GAL_OBJ = [
 ];
 for (const [name, l, b, ly, color, size, cardO] of GAL_OBJ) {
   const o = size ? glow(color, size) : new THREE.Object3D(); o.position.copy(l || b || ly < 25000 ? galAt(l, b, ly) : V()); gG.add(o);
-  cardO.obj = o; label(name, o, size ? .6 : 6, () => L.id === 'galaxie' && (ly > 10000 || galNear()), () => cardAt(cardO, 26), 'sky'); // jmenovka středu stojí nad jasným jádrem, na něm není čitelná
+  cardO.obj = o; label(name, o, size ? .6 : 3, () => L.id === 'galaxie' && !gxAny() && (ly > 10000 || galNear()), () => cardAt(cardO, size ? 26 : 60), 'sky'); // jmenovka středu stojí nad jasným jádrem, na něm není čitelná
 }
 // kroužek kolem Slunce: do 3 000 světelných let leží asi 80 % známých exoplanet (NASA Exoplanet Archive, listopad 2026)
 const exoRing = ring(3, 0x8ff0c8); exoRing.material.opacity = .9; exoRing.position.copy(ourSun.position); gG.add(exoRing); const exoOn = () => !!info && (info.name === 'Exoplanety' || info === INFO.NaseSlunce);
 // na kartě galaxie tlačítka ke všem objektům a k exoplanetám
-LV[lv('galaxie')].chips = [['Exoplanety', () => showExo()], ...GAL_OBJ.map(o => [o[0], () => cardAt(o[6], 26)])]; LV[lv('galaxie')].chipsTitle = 'Co v galaxii najdeš';
+LV[lv('galaxie')].chips = [['Exoplanety', () => showExo()], ...GAL_OBJ.map(o => [o[0], () => cardAt(o[6], o[5] ? 26 : 60)])]; LV[lv('galaxie')].chipsTitle = 'Co v galaxii najdeš';
 Object.assign(INFO.NaseSlunce, { txt: 'Slunce leží v menším rameni galaxie, kterému se říká Orionovo rameno, asi 26 000 světelných let od středu. Kolem středu galaxie oběhne jednou za zhruba 230 milionů let.', note: 'Zelený kroužek ukazuje 3 000 světelných let kolem Slunce. Leží v něm asi čtyři z pěti známých exoplanet.', facts: [['Rameno', 'Orionovo rameno'], ['Daleko od středu', 'asi 26 000 světelných let'], ['Jeden oběh kolem středu', 'asi 230 milionů let']],
   chips: [['Exoplanety', () => showExo()]], chipsTitle: 'Planety u jiných hvězd' });
 
@@ -263,7 +257,7 @@ const cosmicChips = () => COSMIC.map(e => [e[1], () => showInfo({ name: e[1], tx
 const showCosmic = () => showInfo({ name: 'Dějiny vesmíru', txt: 'Vesmír je starý 13,8 miliardy let. Většinu té doby tu nebyla Země ani Slunce. Vyber si událost.', note: 'Kdyby se celé dějiny vesmíru stlačily do jednoho roku, Slunce by vzniklo na začátku září a dinosauři by žili od Vánoc.', facts: [['Stáří vesmíru', '13,8 miliardy let'], ['Stáří Země', '4,5 miliardy let']], wiki: { t: 'Vznik a vývoj vesmíru' }, chips: cosmicChips(), chipsTitle: 'Od velkého třesku po člověka' });
 const WEB_CARD = { name: 'Kosmická pavučina', txt: 'Galaxie nejsou ve vesmíru rozmístěné rovnoměrně. Tvoří vlákna a kupy, mezi kterými jsou obrovské skoro prázdné oblasti.', note: 'Tvar pavučiny je v modelu ilustrační. Skutečnou mapují přehlídky oblohy jako SDSS a DESI.', facts: [], chipsTitle: 'Cesta časem',
   // odskok do kapitoly Počátek do doby před prvními hvězdami: odtud je vidět, jak se rozptýlená hmota stahuje do vláken
-  chips: [['Podívej se, jak pavučina vznikla', () => { goKap(KAP.findIndex(k => k.slug === 'pocatek')); const w = setInterval(() => { if (tr || !inEra()) return; clearInterval(w); setTimeout(() => { era = .4; eraTo = null; eraHold = 0; eraRun = true; playing = true; syncPlay(); applyEra(); }, 450); }, 200); }]] };
+  chips: [['Podívej se, jak pavučina vznikla', () => { goKap(kap('pocatek')); when(() => !tr && inEra(), () => setTimeout(() => { era = .4; eraTo = null; eraHold = 0; eraRun = true; playing = true; syncPlay(); applyEra(); }, 450)); }]] };
 // podmenu vesmíru mění i pohled: zblízka Místní skupina, zdálky pavučina galaxií
 SUBS.galaxie = null; SUBS.vesmir = [['Místní skupina', () => { flyTo = home0(); showInfo(LOCAL_CARD); }], ['Kosmická pavučina', () => { flyTo = { pos: preset().multiplyScalar(2), target: V() }; showInfo(WEB_CARD); }]];
 /* ---------- kapitola Počátek: cesta časem od velkého třesku po dnešek; era 0 = velký třesk, 1 = dnes ---------- */
@@ -312,7 +306,7 @@ const webU = { uG: { value: 1 }, uF: { value: 1 } }, eraGal = [];
 }
 function applyEra() {
   const on = inEra(), p = on ? era : 1, ss = THREE.MathUtils.smoothstep;
-  cmb.visible = on && p < .5; cmbU.white.value = 1 - ss(p, 0, .12); cmbU.hot.value = 1 - ss(p, .14, .26); cmbU.b.value = 1 - ss(p, .28, .48);
+  cmb.visible = on && p < .5; cmbU.white.value = 1 - ss(p, 0, .12); cmbU.hot.value = p < .14 ? .88 + .12 * ss(p, .06, .14) : 0; if (p >= .14) cmbU.hot.value = 1 - ss(p, .14, .26); cmbU.b.value = 1 - ss(p, .28, .48);
   webU.uG.value = ss(p, .4, .9); webU.uF.value = ss(p, .44, .74);
   for (const [m, t] of eraGal) m.opacity = ss(p, t, t + .1);
   gU.scale.setScalar(.5 + .5 * ss(p, .2, 1)); // rozpínání jen naznačené

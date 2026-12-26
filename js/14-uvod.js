@@ -21,7 +21,7 @@ kapReady = true; if ($('#intro').hidden) syncKap();
 if (KAP[kapI].enter && location.hash === '#' + KAP[kapI].slug) setTimeout(KAP[kapI].enter, 800);
 // adresa drží kapitolu nebo pohled, takže jde poslat odkaz třeba rovnou na oblohu
 addEventListener('hashchange', () => {
-  if (location.hash === '#okraj-soustavy') { history.replaceState(null, '', '#slunce-a-planety'); goKap(KAP.findIndex(k => k.slug === 'slunce-a-planety'), false); const w = setInterval(() => { if (!tr) { clearInterval(w); setEdge(true); } }, 200); return; } // stará adresa zrušené kapitoly
+  if (location.hash === '#okraj-soustavy') { history.replaceState(null, '', '#slunce-a-planety'); goKap(kap('slunce-a-planety'), false); when(() => !tr, () => setEdge(true)); return; } // stará adresa zrušené kapitoly
   if (WX_HASH[location.hash]) { wxOpen(WX_HASH[location.hash], false); return; }
   const h = location.hash.slice(1), k = KAP.findIndex(k => k.slug === h), i = LV.findIndex(l => l.id === h);
   if (k >= 0) { if (k !== kapI || L.id !== KAP[k].views[0]) goKap(k, false); } else if (i >= 0 && LV[i] !== L) go(i); else if (!h && !document.body.dataset.tema) openIntro(false);

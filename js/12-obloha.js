@@ -44,7 +44,6 @@ const SKY_FX = {
     txt: 'Po setmění je vidět, jak po obloze pomalu a bez blikání plují světelné tečky. Jsou to družice, které jsou vysoko ještě na slunci a odrážejí jeho světlo. Za pár minut přeletí celou oblohu. Řada teček za sebou je vlak družic Starlink krátce po startu.', note: 'Družice v modelu letí po náhodných drahách, skutečné přelety se počítají z jejich drah. Nejjasnější je Mezinárodní vesmírná stanice.',
     facts: [['Kdy jsou vidět', 'hlavně 1 až 2 hodiny po západu a před východem Slunce'], ['Na oběžné dráze', 'přes 17 000 funkčních družic, většina z nich patří do sítě Starlink'], ['Nejjasnější', 'Mezinárodní vesmírná stanice']], wiki: { t: 'Umělá družice' } },
 };
-let skyFx = null;
 const fxOn = key => !!(info && info.fx === key && L.id === 'obloha');
 function startFx(key) {
   const f = SKY_FX[key], t = f.when(); if (t) simMs = t; skySlow(); caught = 0; catchEnd = performance.now() + CATCH_MS;
@@ -57,8 +56,6 @@ function startFx(key) {
 const FX_ICO = { perseidy: '☄️', geminidy: '🌠', leonidy: '🦁', kometa: '☄️', polarni: '🌌', zatmeni: '🌘', druzice: '🛰️' };
 const fxWhen = k => { const f = SKY_FX[k]; if (!f.radiant && k !== 'zatmeni') return { kometa: 'ukázka jasné komety', polarni: 'ukázka, u nás vzácně', druzice: 'každý večer po setmění' }[k]; const t = f.when(); return t ? 'nejbližší: ' + fmtD.format(t) : ''; };
 const fxTiles = skip => Object.keys(SKY_FX).filter(k => k !== skip).map(k => [FX_ICO[k], SKY_FX[k].name, fxWhen(k), () => startFx(k)]);
-const fxChips = () => [];
-const showSkyFx = () => showInfo({ open: true, name: 'Úkazy na obloze', txt: 'Vyber úkaz. Model přepne čas na noc, kdy je vidět, a natočí pohled tam, kam se dívat. Padající hvězdy jde chytat ťuknutím.', note: 'Čas běží pomalu, 1 s = 1 minuta. Tlačítkem Teď dole se vrátíš do skutečného okamžiku.', facts: [], tiles: fxTiles(), chipsTitle: 'Úkazy' });
 function skyActs(a) {
   const night = sunAlt < rad(-6);
   if (!info) document.querySelectorAll('#sub .dyn').forEach((b, k) => b.setAttribute('aria-pressed', k === 0)); // po zavření karty úkazu je zase vybraná obyčejná obloha
@@ -191,8 +188,7 @@ function stepSkyFx(dt) {
 const stepMeteors0 = stepMeteors;
 stepMeteors = (dt, now) => { stepMeteors0(dt, now); stepSkyFx(dt); };
 // úkazy jdou najít lupou
-const findList2 = findList;
-findList = () => { if (findFixed) return findFixed; findList2(); for (const k in SKY_FX) findFixed.push({ text: SKY_FX[k].name, kind: 'úkaz na obloze', n: norm(SKY_FX[k].name), run: () => goThen(lv('obloha'), () => startFx(k)) }); return findFixed; };
+findSources.push(() => Object.keys(SKY_FX).map(k => ({ text: SKY_FX[k].name, kind: 'úkaz na obloze', run: () => goThen(lv('obloha'), () => startFx(k)) })));
 
 /* ---------- hra: chytej meteory ---------- */
 const CATCH_MS = 60000; let catchEnd = 0;
