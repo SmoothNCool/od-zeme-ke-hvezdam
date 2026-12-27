@@ -50,7 +50,7 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   wx: (mode, fill, vitr, tlak) => wxShow(mode, fill, vitr, tlak),
   /* záložka Slunce dnes: přepne snímek (hmi, k195, k304, c3); úkol: návštěvník si snímek přepnul sám */
   sun: k => slShow(k), sunModel: cut => { slView('model'); slCut(!!cut); card(baseCard()); acts(); }, sunIs: k => L.id === 'slunce' && sl.img === k,
-  cur: () => ocCur(true), /* mořské proudy v záložce Oceány */
+  wxOff: () => wxOff(), cur: () => ocCur(true), /* mořské proudy v záložce Oceány */
   gx: k => gxShow(k), light: i => i == null ? vxLightCard() : vxPick(i), expand: () => vxExpand(), lightPicked: () => vxOn('svetlo') && info.vx != null, /* ukázky v Galaxii a Vesmíru; úkol: návštěvník pustil světlo z nějaké galaxie */
   life: sp => ziShow(sp), lifeIs: sp => zi.sp === sp, /* záložka Život: které zvíře táhne; úkol: návštěvník si ho vybral sám */
   wxPlace: () => !!(info && info.wxAt && info.facts.length), wxCard: name => !!info && info.name === name,
@@ -114,7 +114,7 @@ function tourSee(sel) {
 // po příletu: pomalé otáčení a odpočet do další zastávky; při pauze obojí stojí a jde se volně rozhlížet
 function tourRun() {
   clearTimeout(tour.timer); controls.autoRotate = !tour.paused && ['zeme', 'mesic', 'stanice', 'soustava', 'galaxie', 'vesmir'].includes(tour.steps[tour.n].view) && !tour.steps[tour.n].still; controls.autoRotateSpeed = .5; // otáčí se jen kolem těles a soustav; mapa, obloha, výseč Země a nákres ročních období stojí
-  const st = tour.steps[tour.n]; if (!tour.paused && tour.here && (!st.task || tour.solved)) tour.timer = setTimeout(() => tourStep(tour.n + 1), tourMs(tour.solved ? st.done : st.text));
+  const st = tour.steps[tour.n]; if (!tour.paused && tour.here && (!st.task || tour.solved)) tour.timer = setTimeout(() => tourStep(tour.n + 1), st.ms || tourMs(tour.solved ? st.done : st.text));
   $('#tourPlay').textContent = tour.paused ? '▶' : '⏸'; $('#tourPlay').setAttribute('aria-label', tour.paused ? 'Pokračovat v průvodci' : 'Pozastavit průvodce');
 }
 // ask = po posledním kroku nabídnout, co dál (znovu, článek, zpět do výpravy)

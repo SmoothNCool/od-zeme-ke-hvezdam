@@ -227,7 +227,7 @@ const underUi = (x0, y0, x1, y1) => uiRects.some(r => x1 > r.left && x0 < r.righ
 const dockObs = new ResizeObserver(() => { document.documentElement.style.setProperty('--dockH', $('#dock').offsetHeight + 'px'); resize(); }); dockObs.observe($('#dock')); // na telefonu stojí tlačítka nad kartou
 function drawLabels() {
   // měření polohy ovládání nutí prohlížeč přepočítat rozvržení stránky, proto jen párkrát za sekundu
-  if (performance.now() - uiRectsAt > 300) { uiRectsAt = performance.now(); uiRects = [...document.querySelectorAll('#bar,#sub button,#zoom button,#dock>*,#lays,#sets,#games,#find,#tileCredit')].map(e => e.getBoundingClientRect()).filter(r => r.width); }
+  if (performance.now() - uiRectsAt > 300) { uiRectsAt = performance.now(); uiRects = [...document.querySelectorAll('#bar,#sub button,#zoom button,#dock>*,#lays,#sets,#games,#find,#tileCredit,#odlet')].map(e => e.getBoundingClientRect()).filter(r => r.width); }
   const on = $('#names').checked && !tr, pxPerUnit = H / 2 / Math.tan(rad(camera.fov / 2));
   const placed = [];
   for (const l of labels) {
