@@ -632,10 +632,13 @@ body.stavba #acts{position:sticky;bottom:-14px;z-index:2;margin:0 -18px -14px;pa
 #boot:has(button){top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(340px,86vw);padding:22px;box-sizing:border-box;text-align:center;font-size:16px;line-height:1.45;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;animation:none;pointer-events:auto}
 #boot button{display:block;margin:16px auto 0}
 /* palubní deník */
-#mise{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:1px dashed rgba(232,176,74,.55);border-radius:4px;background:rgba(232,176,74,.07);color:var(--ink);font:600 13.5px/1.35 var(--body);text-align:left;cursor:pointer}
+#mise{border:1px dashed rgba(232,176,74,.55);border-radius:4px;background:rgba(232,176,74,.07);color:var(--ink)}
+#mise>button{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:7px 10px;border:0;background:none;color:inherit;font:600 13.5px/1.35 var(--body);text-align:left;cursor:pointer}
 #mise[hidden]{display:none!important}#mise:hover{border-style:solid}
 #mise i{flex:none;font:700 13px var(--data);font-style:normal;color:var(--sun)}
-#card.min #mise:not([hidden]){display:flex}
+#mise>p{margin:0;padding:0 10px 9px;font-size:13.5px;line-height:1.45;color:#cfc6b3}#mise>p[hidden]{display:none}#mise>p button{border:0;padding:6px 0;background:none;color:var(--sun);font:inherit;text-decoration:underline;cursor:pointer}
+#mise.hotovo{border:0;background:var(--sun);color:var(--sun-ink)}#mise.hotovo i{color:inherit}
+#card.min #mise:not([hidden]){display:block}
 #denikB{position:relative}#denikB em{position:absolute;right:-5px;top:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--sun);color:var(--sun-ink);font:700 11px/18px var(--body);font-style:normal}#denikB em:empty{display:none}
 .zn{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#1a1f2b center/cover;border:2px solid var(--sun);box-shadow:0 0 0 3px var(--panel),0 0 0 4px rgba(232,176,74,.5);box-sizing:border-box}
 .zn.ne{background-image:none!important;border:2px dashed var(--line);box-shadow:none;color:var(--muted);font:700 20px var(--display)}
@@ -655,9 +658,27 @@ body.stavba #acts{position:sticky;bottom:-14px;z-index:2;margin:0 -18px -14px;pa
 .df{margin-top:34px;font-size:13.5px;color:var(--muted)}.df button{border:0;padding:6px 0;background:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
 .dq{max-width:640px}.dq .zn{width:84px;height:84px;margin:26px 0 20px}.dq .jo .pill{min-height:52px;font-size:16px;white-space:normal}.da{margin:18px 0;line-height:1.55;font-size:16px}.dq>.pr{margin-top:24px}
 .pt u{position:absolute;right:9px;top:9px;text-decoration:none;font:600 12.5px var(--data);color:var(--muted)}.pt u.vse{color:var(--sun)}
-@media (max-width:700px){#objev{top:calc(56px + env(safe-area-inset-top,0px));padding:12px;gap:12px}#objev p{font-size:14px}.dw{padding:18px 14px 48px}.dw h2{font-size:25px}.dg{grid-template-columns:1fr}#card.min #mise{font-size:13px;padding:7px 9px}#card.min #mise span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:700px){#objev{top:calc(56px + env(safe-area-inset-top,0px));padding:12px;gap:12px}#objev p{font-size:14px}.dw{padding:18px 14px 48px}.dw h2{font-size:25px}.dg{grid-template-columns:1fr}#mise>button{min-height:44px}}
 @media (prefers-reduced-motion:reduce){#objev,#objev .zn{animation:none}}
 /* odlet: velké počítadlo vzdálenosti */
 #odlet{position:fixed;left:50%;top:9%;z-index:24;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;pointer-events:none;text-shadow:0 0 18px #000,0 0 6px #000}
 #odlet[hidden]{display:none}#odlet small{display:block;font:600 14px var(--body);color:var(--sun)}#odlet b{display:block;font:700 clamp(28px,5vw,46px)/1.15 var(--display);font-variant-numeric:tabular-nums}
 #intro header>span{display:flex;flex-wrap:wrap;gap:8px}#card.min #txt{flex:none}
+/* odhadni to */
+.on{display:block;margin:34px 0 10px;font:700 clamp(28px,6vw,40px)/1.15 var(--display);color:var(--sun);font-variant-numeric:tabular-nums}
+.dq input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sun)}.os{display:flex;justify-content:space-between;margin-bottom:22px;font-size:13.5px;color:var(--muted)}
+.ol{position:relative;height:26px;margin:-6px 8px 0}.ol i{position:absolute;top:0;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:13px solid var(--muted)}.ol .op{border-bottom-color:#4cc77a}
+.or b{display:block;font:700 21px/1.3 var(--display)}.or p{margin:8px 0 18px;line-height:1.55;font-size:16px}
+.ov{list-style:none;margin:26px 0 0;padding:0}.ov li{padding:11px 0 11px 16px;border-top:1px solid var(--line);position:relative}.ov li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:#c0483d}.ov .b1::before{background:#a58a3c}.ov .b2::before,.ov .b3::before{background:#2f9e55}.ov b{display:block;font:600 15px/1.35 var(--display)}.ov span{font-size:14px;color:#cfc6b3}
+#objev.maly{align-items:center;padding:10px 12px}#objev.maly .zn{width:44px;height:44px}#objev.maly p,#objev.maly .pill{display:none}#objev.maly b{margin:0;font-size:16px}
+#objev .vic{border:0;padding:4px 0;background:none;color:var(--sun);font:600 13.5px var(--body);text-decoration:underline;cursor:pointer}
+#objev.most b{font-size:18px;line-height:1.35;margin:4px 0 12px}
+body.bezjmen #labels{opacity:0}
+/* první příchod: nahoře volná scéna, přehled začíná až pod ní */
+#find.prvni{padding-top:0;background:none;border-color:transparent;box-shadow:none;scrollbar-width:none}#find.prvni::-webkit-scrollbar{display:none}
+#find.prvni #intro{margin-top:44vh;padding:18px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0}
+#find.prvni #prehled{margin-top:-14px;padding:14px 18px 18px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
+#find.prvni #findFoot{padding:0 18px}
+#find.prvni.typing{background:var(--panel);padding-top:16px}
+@media (max-width:700px){#find.prvni #intro,#find.prvni #prehled{padding-left:14px;padding-right:14px}#acts{padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}#acts.quiz{padding-right:0;-webkit-mask-image:none;mask-image:none}}
+#mise.hotovo~#acts #pribeh{background:none;border-color:var(--line);color:var(--ink)}

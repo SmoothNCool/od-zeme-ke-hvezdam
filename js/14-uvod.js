@@ -6,7 +6,7 @@ function openIntro(back = true) {
   $('#introGo').textContent = back ? 'Zpět: ' + KAP[kapI].name : last > 0 ? 'Pokračovat: ' + KAP[last].name : 'Vyrazit na výpravu';
   $('#introSeen').textContent = seen.k.length || seen.t.length ? 'Navštíveno: ' + seen.k.filter(s => KAP.some(k => k.slug === s)).length + ' z ' + KAP.length + ' kapitol' + (seen.t.length ? ', článků a průvodců ' + seen.t.length : '') + '.' : '';
   document.body.classList.add('intro'); $('#intro').hidden = false; controls.autoRotate = true; controls.autoRotateSpeed = .5; resize();
-  $('#find').hidden = true; $('#find').classList.toggle('first', introTo >= 0); $('#q').value = ''; openFind(); // úvodní stránka je přehled otevřený nad živou scénou
+  $('#find').hidden = true; $('#find').classList.toggle('first', introTo >= 0); $('#find').classList.toggle('prvni', introTo >= 0 && last < 0); $('#q').value = ''; openFind(); // úvodní stránka je přehled otevřený nad živou scénou
 }
 function closeIntro() {
   if (!document.body.classList.contains('intro')) return;
@@ -76,6 +76,7 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   north: () => { camera.position.set(0, -.077, .064); },
   // výseč Země ve skutečném poměru vrstev
   cut: () => { if (!cutReal) toggleCutReal(); },
+  homeside: () => { flyTo = { pos: home.getWorldPosition(V()).setLength(preset().length()), target: V() }; }, fly: d => { const t = controls.target; flyTo = { pos: camera.position.clone().sub(t).setLength(d).add(t), target: t.clone() }; },
   dayside: () => { flyTo = { pos: V(2.2, 1.1, 4).setLength(preset().length()), target: V() }; },
   // přiblíží nebo oddálí kameru k tomu, na co se dívá (k < 1 blíž)
   // kamera na danou vzdálenost od toho, na co se dívá (na telefonu je výchozí pohled dál, poměr by nestačil)

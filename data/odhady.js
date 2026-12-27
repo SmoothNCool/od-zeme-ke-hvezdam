@@ -1,0 +1,21 @@
+// Hra Odhadni to: [otázka, správná hodnota, jednotka [2 až 4, 5 a víc], dolní a horní mez posuvníku, vysvětlení]. Fakta ověřená proti zdrojům (testy/snimky/denik/).
+window.ODHADY = [
+  ['Jak daleko je Měsíc?', 384400, 'km', 1e3, 1e8, 'Mezi Zemi a Měsíc by se vedle sebe vešlo asi třicet zeměkoulí.'],
+  ['Jak široká je Země?', 12742, 'km', 100, 1e6, 'Kolem rovníku má Země obvod asi 40 000 km. Pěšky by ti cesta bez jediné zastávky trvala asi rok.'],
+  ['Jak široké je Slunce?', 1391400, 'km', 1e4, 1e9, 'Přes Slunce by se vedle sebe vešlo 109 zeměkoulí.'],
+  ['Jak vysoko nad zemí létá vesmírná stanice?', 400, 'km', 10, 1e5, 'Je to blíž, než se zdá. Autem po dálnici by to byly tři až čtyři hodiny. Přesná výška se trochu mění.'],
+  ['Jak rychle letí vesmírná stanice?', 28000, 'km/h', 100, 1e7, 'Z Prahy do Brna by letěla necelou půlminutu.'],
+  ['Jak rychle letí Země kolem Slunce?', 107000, 'km/h', 100, 1e7, 'Letíme takhle rychle pořád. Necítíme to, protože letí všechno kolem nás.'],
+  ['Kolik stupňů má povrch Slunce?', 5500, '°C', 100, 1e6, 'Uprostřed Slunce je ještě mnohem tepleji, asi 15 milionů stupňů.'],
+  ['Za kolik sekund k nám doletí světlo ze Slunce?', 500, 's', 1, 1e6, 'To je 8 minut a 20 sekund. Za jednu sekundu by světlo oblétlo Zemi víc než sedmkrát.'],
+  ['Kolik zeměkoulí by se objemem vešlo do Slunce?', 1300000, '', 100, 1e9, 'Slunce tvoří víc než 99 % hmoty celé Sluneční soustavy.'],
+  ['Před kolika lety vznikla Země?', 45e8, 'let', 1e4, 1e11, 'Kdyby její dějiny trvaly jeden den, lidé jako my by přišli až v posledních šesti sekundách.'],
+  ['Před kolika lety vyhynuli dinosauři?', 66e6, 'let', 1e3, 1e10, 'Přežili jen ti, kterým dnes říkáme ptáci.'],
+  ['Jak daleko je od nás sonda Voyager 1?', 26e9, 'km', 1e6, 1e13, 'Letí od roku 1977. Rádiový signál k ní putuje déle než celý den.'],
+  ['Jak vysoká je největší sopka Sluneční soustavy, Olympus Mons na Marsu?', 22, 'km', 1, 1e3, 'Měří se od nulové výšky Marsu, podobně jako u nás od hladiny moře. Je asi dvaapůlkrát vyšší než Mount Everest.'],
+  ['Jak hluboký je Mariánský příkop?', 10935, 'm', 100, 1e6, 'Na dně tlačí voda víc než tisíckrát silněji než vzduch u hladiny.'],
+  ['Kolik hvězd vidíš najednou za opravdu tmavé noci?', 2000, '', 10, 1e8, 'Je to jen odhad, záleží na tmě i na očích. V celé Mléčné dráze je přitom hvězd 100 až 400 miliard.'],
+  ['Kolik dní trvá Venuši jedno otočení kolem osy?', 243, 'dní', 1, 1e5, 'Oběhnout Slunce stihne dřív, za 225 dní.'],
+  ['Za kolik let k nám doletí světlo z nejbližší hvězdy po Slunci?', 4.2, 'let', .01, 1e5, 'Jmenuje se Proxima Centauri. Dnešní sondou by cesta trvala desítky tisíc let.'],
+  ['Jak rychle umí foukat vítr na Neptunu?', 2000, 'km/h', 10, 1e5, 'Je to rychleji než zvuk ve vzduchu u nás.'],
+];

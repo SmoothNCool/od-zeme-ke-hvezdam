@@ -47,8 +47,8 @@ function drawPrehled() {
   const ted = row(), grid = Object.assign(document.createElement('div'), { className: 'pk' }), ot = row(), sky = tonight(), obl = kap('obloha');
   if (sky) ted.append(pill('Dnes večer na obloze: ' + tonightLine(sky), menuGo(() => kapThen(obl, showTonight))));
   ted.append(Object.assign(pill(slLine(), menuGo(() => goThen(lv('slunce'), () => {}))), { id: 'tedSlunce' })); if (!sl.at) slLoad();
-  ted.append(pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click()))), pill('▶ Průvodce za 3 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true)))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
-  if (typeof denIntro === 'function') denIntro(ted);
+  const hry = row(); hry.append(pill('Hry', menuGo(() => setTimeout(() => $('#gamesB').click()))), pill('▶ Průvodce za 3 minuty', menuGo(() => openTopic('od-zeme-ke-hvezdam', true)))); // až po doběhnutí ťuknutí, jinak by panel her hned zavřelo
+  if (typeof denIntro === 'function') denIntro(ted, hry);
   KAP.forEach((k, i) => {
     const b = document.createElement('a'); b.href = topicHref(k.guide || k.slug); b.className = 'pt' + (i === now ? ' now' : '') + (seen.k.includes(k.slug) ? ' seen' : ''); b.dataset.now = mark; b.dataset.slug = k.slug; b.setAttribute('aria-expanded', 'false');
     b.append(Object.assign(document.createElement('img'), { src: SITE + 'tex/kap-' + k.slug + '.jpg', alt: '' }), Object.assign(document.createElement('i'), { textContent: i + 1 }), Object.assign(document.createElement('b'), { textContent: k.name }), Object.assign(document.createElement('span'), { textContent: k.kw })); if (i === now && mark) b.querySelector('b').append(Object.assign(document.createElement('em'), { textContent: mark })); // hesla říkají, co v kapitole je
@@ -56,6 +56,6 @@ function drawPrehled() {
     b.onclick = e => { e.preventDefault(); kapOpen(grid, i); }; grid.append(b); // odkaz kvůli vyhledávačům a otevření v novém panelu, ťuknutí kapitolu rozbalí
   });
   ot.append(...OTAZKY.map(([t, slug]) => pill(t, menuGo(() => openTopic(slug)))));
-  $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Výprava v deseti kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);
+  $('#prehled').replaceChildren(sec('Právě teď'), ted, sec('Zahraj si a zkoumej'), hry, sec('Výprava v deseti kapitolách'), grid, sec('Otázky, na které tu najdeš odpověď'), ot);
   prehledOpen = -1; if (!intro || W > 700) kapOpen(grid, Math.max(0, now), true); // uvnitř kapitoly je rovnou rozbalená ta, ve které jsem; na širší obrazovce je detail vidět vždy
 }

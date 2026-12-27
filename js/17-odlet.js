@@ -2,12 +2,12 @@
 // Krok: pohled, vzdálenost od domova v km, titulek, případně co ve scéně nastavit.
 const LY = 9.4607e12, ODLET = [
   { view: 'mapa', km: 500, run: a => { a.wxOff(); a.look(49.8, 15, 1.12); }, text: 'Tady to známe. Z téhle výšky se na Zemi dívá posádka vesmírné stanice.' },
-  { view: 'zeme', km: 4e4, run: a => a.dayside(), text: 'Celá Země. Všechna města, moře i hory, o kterých jsi kdy slyšel, jsou na téhle kouli.' },
+  { view: 'zeme', km: 4e4, run: a => a.homeside(), text: 'Celá Země. Všechna města, moře i hory, o kterých jsi kdy slyšel, jsou na téhle kouli.' },
   { view: 'mesic', km: 384400, text: 'Měsíc. Až sem lidé doletěli. Dál zatím nikdo.' },
   { view: 'soustava', km: 4.5e9, run: a => a.kap('slunce-a-planety'), text: 'Sluneční soustava. K Neptunu, poslední planetě, letí i světlo přes čtyři hodiny.' },
   { view: 'galaxie', km: 26e3 * LY, text: 'Mléčná dráha. Celá Sluneční soustava by tu nebyla vidět ani jako tečka. Slunce je jedna ze stovek miliard hvězd.' },
-  { view: 'vesmir', km: 2.5e6 * LY, run: a => a.kap('vesmir'), text: 'Naše galaxie má sousedy. Světlo z Andromedy k nám letí 2,5 milionu let.' },
-  { view: 'vesmir', km: 46e9 * LY, keep: true, run: a => a.near(2.4), text: 'Tady končí všechno, co jde ze Země vidět. Galaxie tvoří kosmickou pavučinu.' },
+  { view: 'vesmir', km: 2.5e6 * LY, run: a => { a.kap('vesmir'); a.dist(230); }, text: 'Naše galaxie má sousedy. Světlo z Andromedy k nám letí 2,5 milionu let.' },
+  { view: 'vesmir', km: 46e9 * LY, keep: true, run: a => a.fly(660), text: 'Tady končí všechno, co jde ze Země vidět. Galaxie tvoří kosmickou pavučinu.' },
   { view: 'mapa', km: 0, run: a => { a.wxOff(); a.look(49.8, 15, 2.6); }, text: 'A někde uprostřed toho všeho jsi ty. Výprava může začít.' },
 ];
 for (const s of ODLET) s.ms = 6000; // celý let má trvat zhruba minutu
@@ -21,10 +21,10 @@ const odletEl = document.createElement('div'); odletEl.id = 'odlet'; odletEl.hid
 let odletAt = 500, odletNow = 0; // vzdálenost, kterou počítadlo právě ukazuje
 function odlet() {
   if (tour) return; closeIntro(); let from = 500, t0 = 0, n = -1; odletAt = 500; odletEl.hidden = false;
-  startTour(ODLET, fin => { cancelAnimationFrame(odletNow); odletEl.hidden = true; if (fin || kapI !== kap('domov')) goKap(kap('domov')); });
+  startTour(ODLET, fin => { cancelAnimationFrame(odletNow); document.body.classList.remove('bezjmen'); odletEl.hidden = true; if (fin || kapI !== kap('domov')) goKap(kap('domov')); });
   const tick = () => {
     if (!tour || tour.steps !== ODLET) return; if (tour.n !== n) { n = tour.n; from = odletAt; t0 = performance.now(); }
-    const to = ODLET[n].km, u = reduced ? 1 : Math.min(1, (performance.now() - t0) / 3200), e = u * u * (3 - 2 * u); odletAt = Math.exp(Math.log(Math.max(1, from)) * (1 - e) + Math.log(Math.max(1, to)) * e); // po řádech, ať je vidět každý
+    document.body.classList.toggle('bezjmen', n === 6); const to = ODLET[n].km, u = reduced ? 1 : Math.min(1, (performance.now() - t0) / 3200), e = u * u * (3 - 2 * u); odletAt = Math.exp(Math.log(Math.max(1, from)) * (1 - e) + Math.log(Math.max(1, to)) * e); // po řádech, ať je vidět každý
     odletEl.lastChild.textContent = !to && u === 1 ? 'Jsme doma' : odletKm(odletAt); odletNow = requestAnimationFrame(tick);
   }; tick();
 }

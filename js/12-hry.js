@@ -72,6 +72,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !jEl.hidden) closeJ
 
 /* ---------- hry v pravém sloupci: ikona kostky ---------- */
 const GAMES = [
+  ['🎯', 'Odhadni to', 'Jak daleko je Měsíc? Jak rychle letí Země? Tipni si a uvidíš, jak blízko jsi.', () => odhPlay()],
   ['🚀', 'Cesta do vesmíru', 'Projdi dějiny letů do vesmíru a sbírej hvězdičky a odznaky.', () => openJourney()],
   ['🌍', 'Zeměpisný kvíz', 'Najdi stát na mapě, poznej vlajku, tvar státu nebo hlavní město.', () => loadGeo().then(() => goThen(lv('mapa'), quizMenu)).catch(() => {})],
   ['🪐', 'Najdi planetu', 'Ťukni na planetu, na kterou se ptám.', () => goThen(lv('soustava'), () => { if (!game) toggleGame(); })],

@@ -237,6 +237,8 @@ setLay = (key, on) => { // stávající přepínání vrstev doplněné o vrstvy
   if (key === 'issNow') issTimer = 0;
   if (on) mapLayCard(key); else if (info && info.layer === key) goBack();
 };
+// po zapnutí dne a noci se zeměkoule natočí tak, aby hranice světla a tmy šla středem; vybere se ta bližší k domovu
+function nightEdge() { setTimeout(() => { const s = sunDot.position, lon = Math.atan2(-s.z, s.x) / Math.PI * 180, dist = l => Math.abs(((l - HOME[1]) % 360 + 540) % 360 - 180), a = [lon + 90, lon - 90].map(l => ((l + 540) % 360) - 180).sort((x, y) => dist(x) - dist(y))[0]; if (lay.noc) mapFly(20, a, W <= 700 ? 5 : 3.2); }, 150); }
 let mapLayLast = 0;
 function stepMapLayers(now) { // volá hlavní smyčka v pohledu na mapu
   const dt = Math.min(.1, (now - mapLayLast) / 1000); mapLayLast = now;
