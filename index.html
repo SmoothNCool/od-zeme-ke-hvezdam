@@ -21,7 +21,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2305070f'/%3E%3Cellipse cx='50' cy='52' rx='44' ry='11' fill='none' stroke='%23e8b04a' stroke-width='5' transform='rotate(-20 50 50)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23e8b04a'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="image" href="tex/earth_daymap.jpg" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
@@ -79,11 +78,11 @@
 <noscript><p style="padding:24px;max-width:640px">Živý vesmír je interaktivní 3D atlas: Země s dnem a nocí, Měsíc a jeho fáze, mapa světa s údaji o všech státech, řez Zemí a atmosférou, hvězdná obloha s 88 souhvězdími, Sluneční soustava s planetami na skutečných místech, Mléčná dráha a vzdálený vesmír. Ke spuštění je potřeba zapnutý JavaScript.</p></noscript>
 <div id="fail" hidden>Tenhle prohlížeč bohužel neumí 3D grafiku. Zkus to v Chromu nebo Safari.</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegmentsGeometry.js" integrity="sha384-K16bQ6/nRHsU0eKd3hdm7CCI7l/Wc4UK45tdqGZ2AHDp1J9J+rdIColaZ4H6gue+" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineMaterial.js" integrity="sha384-KUlsSdq9I0VYm+p1QmmjxRuyYzwsUg4mG/X1AjjChqhEgxf3QG1fZeGihaCJr8z9" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lines/LineSegments2.js" integrity="sha384-SdmZCNq3efiCrMjlE29B4nkMMBrkOJgoNunzIT8FfiNaynKJ/ZNeIr88NLHyt/Me" crossorigin="anonymous"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/LineSegmentsGeometry.js"></script>
+<script src="lib/LineMaterial.js"></script>
+<script src="lib/LineSegments2.js"></script>
 <script src="data/sky.js"></script>
 <script src="data/souhvezdi.js"></script>
 <script src="data/vytah.js"></script>

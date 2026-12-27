@@ -62,12 +62,12 @@ function stStep(dt) { intStep(dt); stTiles();
   if (L.id === 'uvnitr') { if (INT.at === 'kupole') INT.out = true; else if (!intFly) INT.out = false; sky.visible = INT.out; }
   stSpace.visible = L.id !== 'uvnitr' || INT.out; if (stMan && !reduced) { const t = performance.now() / 1000; stMan.position.copy(stMan.userData.at).add(V(Math.sin(t * .31) * .012, Math.sin(t * .23) * .02, Math.cos(t * .27) * .012)); stMan.rotation.z = Math.sin(t * .19) * .12; } $('#tileCredit').hidden = false; stEarth.rotation.x += dt * TAU / (92 * 60); stMoon.position.copy(ST_SUN).applyAxisAngle(V(0, 1, 0), moonPhi(simMs)).multiplyScalar(5000); }
 
-// zavaděč modelů glTF a rozbalovač geometrie (meshopt) z jsdelivr, jednou pro oba modely
+// zavaděč modelů glTF a rozbalovač geometrie (meshopt), jednou pro oba modely
 let stLib = null;
-const stScript = (src, integrity) => new Promise((ok, fail) => { const s = document.createElement('script'); Object.assign(s, { src, integrity, crossOrigin: 'anonymous', onload: ok, onerror: fail }); document.head.append(s); });
+const stScript = src => new Promise((ok, fail) => { const s = document.createElement('script'); Object.assign(s, { src: SITE + src, onload: ok, onerror: fail }); document.head.append(s); });
 function stGltf(file) {
-  stLib = stLib || Promise.all([stScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E'),
-    stScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js', 'sha384-Ua4+miEfAhtQpWvzgEohUG5UfbDPgyuYVVT+sgb2QvRC3fjACMsy7LV3Zoxnv2xf')]);
+  stLib = stLib || Promise.all([stScript('lib/GLTFLoader.js'),
+    stScript('lib/meshopt_decoder.js')]);
   return stLib.then(() => new Promise((ok, fail) => new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(SITE + file, ok, e => { stPct = e.total ? Math.round(e.loaded / e.total * 100) : 0; stMsg(); }, fail)));
 }
 // stav načítání je vidět uprostřed scény, karta bývá na telefonu sbalená
