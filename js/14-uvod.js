@@ -51,6 +51,7 @@ const TEMA_API = { tap: tourTap, ecl: k => { if (ecl !== k) eclipse(k); }, sizes
   /* záložka Slunce dnes: přepne snímek (hmi, k195, k304, c3); úkol: návštěvník si snímek přepnul sám */
   sun: k => slShow(k), sunModel: cut => { slView('model'); slCut(!!cut); card(baseCard()); acts(); }, sunIs: k => L.id === 'slunce' && sl.img === k,
   cur: () => ocCur(true), /* mořské proudy v záložce Oceány */
+  gx: k => gxShow(k), light: i => i == null ? vxLightCard() : vxPick(i), expand: () => vxExpand(), lightPicked: () => vxOn('svetlo') && info.vx != null, /* ukázky v Galaxii a Vesmíru; úkol: návštěvník pustil světlo z nějaké galaxie */
   life: sp => ziShow(sp), lifeIs: sp => zi.sp === sp, /* záložka Život: které zvíře táhne; úkol: návštěvník si ho vybral sám */
   wxPlace: () => !!(info && info.wxAt && info.facts.length), wxCard: name => !!info && info.name === name,
   // přiletí k Měsíci ze strany, kterou osvětluje Slunce (Slunce svítí ze směru +X)

@@ -629,3 +629,5 @@ body.stavba #acts{position:sticky;bottom:-14px;z-index:2;margin:0 -18px -14px;pa
   body.bezcasu #ctl{display:none}
 }
 @media (max-width:700px){#card.min.sText #dn:not([hidden]){display:block}}
+#boot:has(button){top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(340px,86vw);padding:22px;box-sizing:border-box;text-align:center;font-size:16px;line-height:1.45;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;animation:none;pointer-events:auto}
+#boot button{display:block;margin:16px auto 0}

@@ -1,6 +1,6 @@
 // Příběh kapitoly 8, Galaxie. Krok = { view, text, run, keep }.
 export default {
-  slug: 'galaxie', published: '2026-11-29', updated: '2026-12-13', ico: '🌌', group: 'Galaxie', kap: 8, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
+  slug: 'galaxie', published: '2026-11-29', updated: '2026-12-27', ico: '🌌', group: 'Galaxie', kap: 8, thumb: 0, title: 'Mléčná dráha: naše galaxie a místo Slunce v ní',
   perex: 'Slunce je jedna z nejméně sta miliard hvězd Mléčné dráhy. Je to spirální galaxie s příčkou, široká asi 100 000 světelných let. Uprostřed má obří černou díru.',
   sections: [
     { h: 'Jak Mléčná dráha vypadá', p: [
@@ -16,7 +16,9 @@ export default {
   ],
   steps: [
     { view: 'galaxie', text: 'Mléčná dráha je spirální galaxie s příčkou, široká asi 100 000 světelných let. Zvenku ji nikdo nevyfotil, model ukazuje, jak si ji astronomové složili z měření.' },
-    { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Slunce leží asi 26 000 světelných let od středu. Jeden oběh kolem něj mu trvá zhruba 230 milionů let.' },
+    { view: 'galaxie', run: a => a.tap('Tady je naše Slunce'), text: 'Slunce leží asi 26 000 světelných let od středu galaxie.' },
+    { view: 'galaxie', run: a => a.gx('obeh'), text: 'Slunce i s námi obíhá kolem středu. Jeden oběh trvá asi 230 milionů let. Když před 66 miliony let vyhynuli dinosauři, bylo o víc než čtvrt kruhu jinde.' },
+    { view: 'galaxie', run: a => a.gx('oci'), text: 'Téměř devět z deseti hvězd, které vidíš v noci pouhým okem, leží uvnitř modrého kroužku. Celá hvězdná obloha je jen naše nejbližší okolí.' },
     { view: 'galaxie', run: a => a.tap('Střed galaxie'), text: 'Uprostřed je obří černá díra Sagittarius A*, asi čtyřmilionkrát hmotnější než Slunce.' },
     { view: 'galaxie', run: a => a.tap('Mlhovina v Orionu'), text: 'V mlhovinách, jako je ta v Orionu, se z plynu a prachu rodí nové hvězdy.' },
     { view: 'galaxie', task: a => a.card('Střed Mléčné dráhy'), text: 'Teď ty: kde je v galaxii obří černá díra? Ťukni na to místo.', done: 'Ano, uprostřed. Černá díra Sagittarius A* je asi čtyřmilionkrát hmotnější než Slunce.' },

@@ -1,6 +1,6 @@
 // Příběh kapitoly 9, Vesmír. Krok = { view, text, run, keep }.
 export default {
-  slug: 'vesmir', published: '2026-11-29', updated: '2026-12-13', ico: '🔭', group: 'Vesmír', kap: 9, thumb: 0, title: 'Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru',
+  slug: 'vesmir', published: '2026-11-29', updated: '2026-12-27', ico: '🔭', group: 'Vesmír', kap: 9, thumb: 0, title: 'Vesmír: Místní skupina galaxií, kosmická pavučina a stáří vesmíru',
   perex: 'Mléčná dráha je jen jedna z obrovského počtu galaxií. Spolu s Andromedou a více než padesáti dalšími galaxiemi tvoří Místní skupinu. Ve velkém měřítku jsou galaxie uspořádané do vláken kosmické pavučiny. Vesmír je starý asi 13,8 miliardy let.',
   sections: [
     { h: 'Místní skupina galaxií', p: [
@@ -16,10 +16,10 @@ export default {
   ],
   steps: [
     { view: 'vesmir', run: a => a.kap('vesmir'), text: 'Mléčná dráha patří do Místní skupiny, více než padesáti galaxií, které drží pohromadě gravitace.' },
-    { view: 'vesmir', run: a => a.tap('Galaxie v Andromedě'), text: 'Nejbližší velká galaxie je Andromeda. Světlo z ní k nám letí 2,5 milionu let.' },
+    { view: 'vesmir', run: a => a.light(1), text: 'Nejbližší velká galaxie je Andromeda. Světlo z ní k nám letí 2,5 milionu let. Vidíme ji tedy takovou, jaká byla, když se na Zemi vyráběly kamenné nástroje.' },
     { view: 'vesmir', run: a => a.near(2.4), text: 'Galaxie nejsou rozmístěné rovnoměrně. Tvoří vlákna kolem obrovských prázdnot, kosmickou pavučinu. Její tvar je tady jen ilustrační.' },
-    { view: 'vesmir', keep: true, text: 'Vesmír je starý asi 13,8 miliardy let a od svého vzniku se rozpíná.' },
-    { view: 'vesmir', run: a => a.kap('vesmir'), task: a => a.card('Galaxie v Andromedě'), text: 'Teď ty: najdi nejbližší velkou galaxii a ťukni na ni.', done: 'Ano, Galaxie v Andromedě. Světlo z ní k nám letí 2,5 milionu let.' },
+    { view: 'vesmir', run: a => { a.kap('vesmir'); a.expand(); }, text: 'Vesmír je starý asi 13,8 miliardy let a od svého vzniku se rozpíná. Čím je galaxie dál, tím rychleji se od nás vzdaluje.' },
+    { view: 'vesmir', run: a => { a.kap('vesmir'); a.light(); }, task: a => a.lightPicked(), text: 'Teď ty: ťukni na jméno některé galaxie a pusť z ní světlo k nám.', done: 'Světlo je na cestě. Čím je galaxie dál, tím starší světlo z ní vidíme.' },
   ],
   facts: [['Místní skupina', 'více než 50 galaxií'], ['Galaxie v Andromedě', 'asi 2,5 milionu světelných let'], ['Stavba ve velkém měřítku', 'vlákna, kupy a prázdnoty'], ['Stáří vesmíru', 'asi 13,8 miliardy let']],
   sources: [

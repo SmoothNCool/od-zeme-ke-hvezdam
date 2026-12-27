@@ -123,7 +123,7 @@ try {
   await go('soustava'); await shot('03-soustava');
   await ev('__t.setFocus(__t.planets[5])'); await sleep(2500);
   check('přílet k Saturnu', await ev('__t.focus') === 'Saturn');
-  check('ťuknutí na měsíc Titan přesune střed na něj', await tapLabel('Titan') && await until("__t.focus === 'Titan'", 3000));
+  check('ťuknutí na měsíc Titan přesune střed na něj', await until("(() => { const e = [...document.querySelectorAll('.lbl')].find(e => !e.hidden && e.textContent === 'Titan'); if (e) e.click(); return !!e; })()", 12000) /* může být zrovna za Saturnem */ && await until("__t.focus === 'Titan'", 3000));
   await ev("document.querySelector('#back').click()"); check('Zpět vrátí k Saturnu', await ev('__t.focus') === 'Saturn');
   await ev("document.querySelector('#back').click()"); check('další Zpět pustí planetu', await ev('__t.focus') === null);
   await ev('__t.toggleSizes()'); check('skutečné velikosti', await title() === 'Skutečné velikosti'); await sleep(1500); await shot('04-velikosti'); await ev('__t.toggleSizes()');
@@ -639,6 +639,11 @@ try {
     check('snímek se načetl', await until("document.querySelector('#clanek .hero img').naturalWidth > 100", 8000)); }
   await ev("document.querySelectorAll('#clanek .jdi')[2].click()"); check('krok z článku spustí průvodce na tom místě', await until("tour && tour.n === 2", 6000));
   await ev('endTour(); closeTopic()'); await sleep(500);
+
+  section('Pojistka náběhu');
+  { const n = errors.length; await send('Network.enable'); await send('Network.setBlockedURLs', { urls: ['*/js/08-aplikace.js*'] }); await send('Page.navigate', { url: URL0 + '?vypadek=1#zeme' });
+    check('když se kus webu nenačte, řekne to a nabídne tlačítko', await until("typeof __t !== 'object' && document.querySelector('#boot button')?.textContent === 'Načíst znovu'", 20000));
+    await send('Network.setBlockedURLs', { urls: [] }); { const [x, y] = await ev("(r => [r.x + r.width / 2, r.y + r.height / 2])(document.querySelector('#boot button').getBoundingClientRect())"); await shot('50-vypadek'); await click(x, y); } check('po ťuknutí na tlačítko web naběhne', await until("typeof __t === 'object' && !document.querySelector('#boot')", 20000)); await sleep(500); errors.length = n; }
 
   section('Konzole');
   check('žádné chyby ani varování v konzoli', errors.length === 0, errors.slice(0, 5).join(' | '));
