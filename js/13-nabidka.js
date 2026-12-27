@@ -15,6 +15,8 @@ function kapSubs(i) {
   if (k.slug === 'domov') return [['Mapa světa', () => {}], ['Počasí právě teď', () => wxShow('dnes', 'tep', 1, 1)], ['Kde právě prší', () => wxShow('dnes', 'sraz', 0, 1)], ['Snímek z družice', () => wxShow('dnes', 'foto', 0, 0)], ['Podnebí během roku', () => wxShow('klima', 'tep', 0)], ['Podnebné pásy', () => wxShow('klima', 'pasy', 0)], ['Teplota moří', () => wxShow('more', 'voda', 0)], ['Mořský led', () => wxShow('more', 'led', 0)], ['Hloubky oceánů', () => wxShow('more', 'hloubka', 0)], ['Jak se Země zelená', () => { wxShow('zivot', 'zelen', 0); ziShow(''); }], ['Kam táhnou ptáci', () => { wxShow('zivot', 'zelen', 0); ziShow('rybak'); }]];
   if (k.tabs) return k.tabs.map(t => [t, sub(t)]);
   if (dir) return (window.VYTAH ? VYTAH[dir] : []).slice(1).map((s, j) => [s.stop, () => { liftPrep(); liftGo(j + 1); }]);
+  if (k.slug === 'vesmir') return [...SUBS.vesmir.map(([t]) => [t, sub(t)]), ['Jak staré světlo vidíš', vxLightCard], ['Vesmír se rozpíná', vxExpand]];
+  if (k.slug === 'galaxie') return [...Object.keys(GX).map(g => [GX[g].btn, () => gxShow(g)]), ...LV[v].chips.slice(0, 6)];
   if (k.slug === 'pocatek') return ERA.map(e => [e[2], () => { eraRun = false; eraTo = e[0]; }]);
   if (k.subs !== false && SUBS[v]) return SUBS[v].slice(1).map(([t]) => [t, sub(t)]);
   return (LV.find(l => l.id === v).chips || []).slice(0, 10);

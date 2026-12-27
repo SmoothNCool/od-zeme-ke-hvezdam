@@ -50,7 +50,7 @@ function frame(now) {
   sunMesh.rotation.y = simT * .05; sunMesh.position.x = SUN_X * sz; sunMesh.scale.setScalar((1 + (SUN_BIG - 1) * sz) * (1 - .975 * distK));
   gOrb.visible = sz < .05; belt.rotation.y = days / 1600 * TAU;
   stepComet(playing && !tr ? dt : 0); stepMeteors(dt, now);
-  exoRing.visible = exoOn(); gG.rotation.y = simT * .02; gU.rotation.y = simT * .01; stepEra(dt);
+  exoRing.visible = exoOn(); gG.rotation.y = simT * .02; gU.rotation.y += ((L.id === 'vesmir' && gxAny() ? 0 : (simT * .01 + Math.PI) % TAU - Math.PI) - gU.rotation.y) * Math.min(1, dt * 3); /* v ukázkách stojí v základní poloze, ať jsou všechny galaxie v záběru */ stepEra(dt);
   if (L.id === 'rez') { layoutCut(); stepCut(dt); stepRocket(dt); }
   stepMoonFar(dt); stepBeam(dt);
   if (L.group === gE) stepEarthIss(now);
@@ -59,6 +59,7 @@ function frame(now) {
   if (L.id !== 'mapa') { tileG.visible = false; $('#tileCredit').hidden = L.group !== gI && L.group !== gJ; /* u stanice je pod ní Země ze stejných snímků */ tilt3d = 0; lift.value = 0; if (camera.far !== 6000) { camera.far = 6000; camera.updateProjectionMatrix(); } }
   coreGlow.scale.setScalar(1 + .08 * Math.sin(now / 450));
   if (L.id === 'galaxie') gxStep(now);
+  if (L.id === 'vesmir') vxStep(now);
   if (L.id === 'obloha') {
     // oblohu otočíme tak, aby zenit mířil nahoru (+Y), sever k −Z a východ k +X
     const zen = zenithAt(simMs), n = eqToScene(0, 90).addScaledVector(zen, -eqToScene(0, 90).dot(zen)).normalize(), ea = n.clone().cross(zen);
@@ -139,7 +140,7 @@ function frame(now) {
   else if (L.id === 'rok') {
     chip('U nás je ' + SEASONS[Math.floor(((ya / TAU) % 1 + 1) % 1 * 4)] + ', ' + fmtM.format(simMs) + ', den trvá asi ' + dayLen(), 'day');
   } else if (L.id === 'obloha') chip(skyAuto && sunAlt < rad(-8) ? 'Takhle bude dnes po setmění' : sunAlt > 0 ? 'U nás je den' : sunAlt > rad(-8) ? 'U nás je soumrak' : 'U nás je noc', sunAlt > 0 ? 'day' : '');
-  else chip(L.id === 'galaxie' ? gxChip() : wx.on ? wxChip() : L.id === 'slunce' ? slChip() : '');
+  else chip(L.id === 'galaxie' ? gxChip() : L.id === 'vesmir' && !inEra() ? vxChip() : wx.on ? wxChip() : L.id === 'slunce' ? slChip() : '');
   const ck = L.def ? 'Čas u nás: ' + (rate >= 86400 || ecl ? fmtD : fmtDT).format(simMs) : '', rt = RATE_NAMES[$('#speed').value];
   if (ck !== clockText) { $('#clock').textContent = clockText = ck; $('#when2').textContent = L.def ? (rate >= 86400 || ecl ? fmtD2 : fmtDT2).format(simMs) : ''; }
   document.body.classList.toggle('shifted', !info && Math.abs(simMs - Date.now()) > 432e5);

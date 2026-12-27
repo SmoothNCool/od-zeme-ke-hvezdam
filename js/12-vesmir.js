@@ -233,13 +233,13 @@ const LOCAL = [
 ];
 for (const [name, pos, size, cardO] of LOCAL) {
   const s = galaxy(size, size > 5); s.material.color.set(0xdfe6ff); s.position.copy(pos); gU.add(s);
-  label(name, s, .36, () => L.id === 'vesmir' && eraOk(), () => cardAt(cardO, size > 20 ? 130 : size > 8 ? 90 : 60), 'sky'); cardO.obj = s;
+  label(name, s, .36, () => L.id === 'vesmir' && eraOk() && !gxAny(), () => cardAt(cardO, size > 20 ? 130 : size > 8 ? 90 : 60), 'sky'); cardO.obj = s;
 }
 // ostatní galaxie daleko za Místní skupinou; ve skutečnosti jsou nejbližší další skupiny miliony světelných let daleko
 for (const s of gU.children.slice(0, 600)) { s.position.setLength(520 + Math.random() * 1300); s.scale.multiplyScalar(2.6); }
 const localMark = new THREE.Object3D(); localMark.position.set(60, 45, -120); gU.add(localMark);
 const LOCAL_CARD = { name: 'Místní skupina', txt: 'Mléčná dráha patří do skupiny více než padesáti galaxií, které drží pohromadě gravitace. Největší jsou Andromeda a naše galaxie, ostatní jsou většinou malé trpasličí galaxie.', note: 'Místní skupina je v modelu zhruba ve správných vzdálenostech. Ostatní galaxie jsou ve skutečnosti mnohem dál, než jak je model ukazuje.', facts: [['Galaxií', 'více než 50'], ['Průměr', 'asi 10 milionů světelných let'], ['Největší', 'Andromeda a Mléčná dráha']], wiki: { t: 'Místní skupina galaxií' } };
-label('Místní skupina galaxií', localMark, 0, () => L.id === 'vesmir' && eraOk(), () => showInfo(LOCAL_CARD), 'star');
+label('Místní skupina galaxií', localMark, 0, () => L.id === 'vesmir' && eraOk() && !gxAny(), () => showInfo(LOCAL_CARD), 'star');
 
 /* ---------- dějiny vesmíru: od Velkého třesku po člověka ---------- */
 const COSMIC = [

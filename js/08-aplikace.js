@@ -153,6 +153,7 @@ function acts() {
   else if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
   if (L.id === 'slunce' && !info) slActs(a);
   if (L.id === 'galaxie' && !info) gxActs(a);
+  if (L.id === 'vesmir' && !inEra()) vxActs(a);
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));
   const story = info ? null : ecl === 'sun' ? 'zatmeni-slunce' : ecl === 'moon' ? 'zatmeni-mesice' : sizes ? 'skutecne-velikosti' : inDist() ? 'skutecne-vzdalenosti' : L.id === 'rok' ? 'rocni-obdobi' : null; // režim má svou stránku; bod ve scéně by tu zdvojoval tlačítko režimu

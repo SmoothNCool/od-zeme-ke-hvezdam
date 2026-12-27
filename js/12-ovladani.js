@@ -11,7 +11,7 @@ const KAP = [
   { slug: 'obezna-draha', guide: 'k-cemu-jsou-druzice', kw: 'dráhy družic, GPS, Měsíc, zatmění', about: 'Kolem Země obíhají tisíce družic, vesmírná stanice a Měsíc. Uvidíš jejich dráhy, fáze Měsíce i zatmění Slunce a Měsíce.', name: 'Kolem Země', far: '2 000 km k nízkým družicím, 384 400 km k Měsíci', views: ['zeme', 'mesic'], tabs: ['Družice', 'Měsíc'], card: () => ORBIT_CARD, enter: () => { flyTo = { pos: presetK(3.6), target: V() }; } }, // všechno, co Zemi obíhá: družice a Měsíc
   { slug: 'slunce-a-planety', kw: 'planety, Slunce dnes, skutečné velikosti, Voyager', name: 'Slunce a planety', far: '150 milionů km ke Slunci, přes 25 miliard km k sondě Voyager 1', short: 'Planety', views: ['soustava', 'slunce'] }, // Slunce dnes je položka nabídky kapitoly (12-slunce.js)
   { slug: 'galaxie', kw: 'hvězdy, mlhoviny, černé díry, exoplanety', name: 'Galaxie', far: '26 000 světelných let do středu galaxie', views: ['galaxie'] },
-  { slug: 'vesmir', kw: 'cizí galaxie, kosmická pavučina, temná hmota', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
+  { slug: 'vesmir', kw: 'cizí galaxie, staré světlo, rozpínání, temná hmota', name: 'Vesmír', far: '2,5 milionu světelných let k nejbližší velké galaxii', views: ['vesmir'] },
   { slug: 'pocatek', kw: 'velký třesk, první hvězdy, cesta časem', name: 'Počátek', far: '13,8 miliardy let zpátky v čase', views: ['vesmir'], subs: false, card: () => eraCard(Math.floor(eraI), eraI % 1), enter: () => { flyTo = { pos: presetK(1.9), target: V() }; if (!reduced) eraStart(); } },
 ];
 // až bude splněná podmínka (typicky konec přeletu), udělá fn; po minutě to vzdá
