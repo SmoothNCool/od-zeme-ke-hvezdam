@@ -1,7 +1,7 @@
 // Palubní deník: volitelná herní vrstva. V každé kapitole čeká několik objevů, které návštěvník získá tím, že ve scéně něco udělá; za objev dostane zajímavost a později otázku, jestli si ji pamatuje.
 // Nic dalšího na deníku nezávisí, jde vypnout v Nastavení. Texty jsou v data/objevy.js, tady jsou jen podmínky splnění. Ukládá se jen v prohlížeči návštěvníka.
 const DEN = window.OBJEVY.map(([id, kapS, name, ask, hint, fact, q]) => ({ id, kap: kapS, name, ask, hint, fact, q })), denOf = slug => DEN.filter(o => o.kap === slug);
-const den = { o: [], z: [], off: false, era0: false, queue: [], shown: null, want: '', v: null, hint: '', kap: '' };
+const den = { o: [], z: [], off: false, era0: false, hand: false, queue: [], shown: null, want: '', v: null, hint: '', kap: '' };
 try { const s = JSON.parse(localStorage.getItem('denik')) || {}, ok = a => Array.isArray(a) ? [...new Set(a)].filter(id => DEN.some(o => o.id === id)) : []; den.o = ok(s.o); den.z = ok(s.z).filter(id => den.o.includes(id)); den.off = !!s.off; if (s.v && DEN.some(o => o.id === s.v.id)) den.v = { d: +s.v.d, id: s.v.id }; } catch (e) { /* bez úložiště začíná deník pokaždé prázdný */ }
 const denSave = () => { try { localStorage.setItem('denik', JSON.stringify({ o: den.o, z: den.z, off: den.off, v: den.v })); } catch (e) { /* nevadí */ } };
 const DEN_RANKS = [[0, 'Zvědavec'], [4, 'Průzkumník'], [10, 'Navigátor'], [18, 'Pilot'], [27, 'Kapitán výpravy'], [DEN.length, 'Legenda výpravy']];
@@ -17,11 +17,11 @@ const DEN_TEST = {
   polarka: [() => denInfo('Polárka')], orion: [() => denInfo('Orion')], meteory: [() => caught >= 3], vecer: [() => denInfo('Dnes večer na obloze')],
   jeskyne: [() => denStop('d4')], vrt: [() => denStop('d8')], stred: [() => denStop('d13')], bourka: [() => denStop('uc4')], skok: [() => denStop('u7')], karman: [() => denStop('u9')],
   rameno: [() => denInfo(STANICE.karty.canadarm.name), () => L.id === 'stanice'], stavba: [() => L.id === 'stanice' && stB === STANICE.montaz.length - 1, () => L.id === 'stanice'], kupole: [() => L.id === 'uvnitr' && INT.at === 'kupole' && !intFly, () => L.id === 'uvnitr'],
-  uplnek: [() => L.id === 'mesic' && moonDragged && !moonDrag && Math.abs(moonPhi(simMs) - Math.PI) < .2, () => L.id === 'mesic'], dalka: [() => L.id === 'mesic' && moonFar, () => L.id === 'mesic'], zatmeni: [() => ecl === 'sun', () => L.id === 'mesic'],
+  uplnek: [() => L.id === 'mesic' && moonDragged && !moonDrag && Math.abs(moonPhi(simMs) - Math.PI) < .35, () => L.id === 'mesic'], dalka: [() => L.id === 'mesic' && moonFar, () => L.id === 'mesic'], zatmeni: [() => ecl === 'sun', () => L.id === 'mesic'],
   venuse: [() => !!focus && focus.name === 'Venuše', () => L.id === 'soustava'], titan: [() => !!focus && focus.name === 'Titan', () => L.id === 'soustava'], obri: [() => !!sizes, () => L.id === 'soustava'], erupce: [() => denInfo('Sluneční erupce'), () => L.id === 'slunce'], voyager: [() => denInfo('Voyager 1'), () => L.id === 'soustava' && edge],
   dira: [() => denInfo('Střed Mléčné dráhy')], dino: [() => gxOn('obeh')], vysilani: [() => gxOn('vysilani')], exo: [() => denInfo('Exoplanety')],
   svetlo: [() => vxOn('svetlo') && info.vx === 5], rozpinani: [() => vxOn('rozpinani')], pavucina: [() => info === WEB_CARD],
-  zareni: [() => den.era0 && inEra() && era >= .259], hvezdy: [() => den.era0 && inEra() && era >= .519], dnesek: [() => den.era0 && inEra() && era >= .999],
+  zareni: [() => den.era0 && den.hand && inEra() && era >= .259], hvezdy: [() => den.era0 && den.hand && inEra() && era >= .519], dnesek: [() => den.era0 && den.hand && inEra() && era >= .999],
 };
 console.assert(DEN.every(o => DEN_TEST[o.id]) && Object.keys(DEN_TEST).length === DEN.length && DEN.every(o => kap(o.kap) >= 0), 'každý objev má podmínku a kapitolu');
 const denHas = o => den.o.includes(o.id), denGold = o => den.z.includes(o.id);
@@ -32,6 +32,8 @@ const denTodo = slug => { const left = denOf(slug).filter(o => !denHas(o)); retu
 const miseEl = Object.assign(document.createElement('div'), { id: 'mise', hidden: true }), miseB = document.createElement('button'), miseP = Object.assign(document.createElement('p'), { hidden: true }), miseT = document.createElement('span'), miseD = Object.assign(document.createElement('button'), { textContent: 'Celý deník' });
 miseB.append(document.createElement('i'), document.createElement('span')); miseP.append(miseT, ' ', miseD); miseEl.append(miseB, miseP); $('#acts').before(miseEl); miseD.onclick = () => denOpen(KAP[kapI].slug);
 miseB.onclick = () => { if (miseEl.classList.contains('hotovo')) return denBridge(true); den.hint = miseP.hidden ? miseKey : ''; miseP.hidden = !miseP.hidden; miseB.setAttribute('aria-expanded', !miseP.hidden); }; // ťuknutí rozbalí nápovědu přímo na kartě
+// cesta časem se po příletu rozjede sama; objevy se počítají, až když ji návštěvník vezme do ruky
+for (const t of ['click', 'input']) document.addEventListener(t, e => { if (inEra() && e.target.closest('#eraDal,#eraPlay,#era,#chipsB')) den.hand = true; }, true);
 let miseKey = '';
 function miseDraw() {
   const list = denOf(KAP[kapI].slug), show = !den.off && list.length > 0 && !info && !focus && !ecl && !sizes && !denBusy(), todo = show ? denTodo(KAP[kapI].slug) : null, n = list.filter(denHas).length, key = show ? KAP[kapI].slug + n + (todo ? todo.id : '') : ''; if (key === miseKey) return;
@@ -50,8 +52,8 @@ function denFound(o) {
   if (den.want === o.id) den.want = '';
   const before = denRank(den.o.length); den.o.push(o.id); denSave(); denBadge(); miseKey = '-'; const rank = denRank(den.o.length); den.queue.push([o, rank !== before ? rank : '']);
 }
-function objNext() { // objevy se ukazují po jednom
-  if (den.shown || !den.queue.length) return; const [o, rank] = den.queue.shift(); den.shown = o;
+function objNext() { // nový objev vystřídá předchozí oznámení, to ale aspoň tři vteřiny vydrží
+  if (!den.queue.length || den.shown && (den.shown === true || performance.now() - den.at < 3000)) return; den.at = performance.now(); clearTimeout(objOff); const [o, rank] = den.queue.shift(); den.shown = o;
   const t = denEl('div'), x = denEl('button', 'ox', '✕'), b = pill('Otevřít deník', () => { objHide(); denOpen(o.kap); }); x.setAttribute('aria-label', 'Zavřít'); x.onclick = objHide;
   t.append(denEl('small', '', 'Nový objev, máš ' + den.o.length + ' z ' + DEN.length), denEl('b', '', o.name), denEl('p', '', nb(o.fact))); if (rank) t.append(denEl('p', 'rk', 'Nová hodnost: ' + rank)); t.append(b);
   const small = W <= 700; objEl.replaceChildren(denStamp(o, true), t, x); objEl.className = small ? 'maly' : ''; objEl.hidden = false; objOff = setTimeout(objHide, small ? 9000 : tourMs(o.fact) + 3000);
@@ -70,9 +72,11 @@ function denBridge(now) { // now = návštěvník si o to řekl sám ťuknutím 
 }
 
 /* ---------- krok: kontroluje jen nesplněné objevy právě otevřené kapitoly ---------- */
+const denCatch = () => !$('#catch').hidden && performance.now() < catchEnd; // při chytání meteorů oznámení počká, jinak by zakrylo místo, kam se ťuká
 function denStep() {
-  if (inEra() && era < .1) den.era0 = true; else if (!inEra()) den.era0 = false;
-  if (!den.off && !denBusy()) { for (const o of denOf(KAP[kapI].slug)) if (!denHas(o) && DEN_TEST[o.id][0]()) denFound(o); if (denikEl.hidden) objNext(); }
+  if (den.shown && denCatch()) { den.shown = true; objHide(); }
+  if (inEra() && era < .1) den.era0 = true; else if (!inEra()) den.era0 = den.hand = false;
+  if (!den.off && !denBusy()) { for (const o of denOf(KAP[kapI].slug)) if (!denHas(o) && DEN_TEST[o.id][0]()) denFound(o); if (denikEl.hidden && !denCatch()) objNext(); }
   if (den.kap !== KAP[kapI].slug) { den.kap = KAP[kapI].slug; if (den.shown) { den.shown = true; objHide(); } if (den.want && DEN.find(o => o.id === den.want).kap !== den.kap) den.want = ''; } // oznámení nepřechází do další kapitoly
   if (tour && den.shown) { den.shown = true; objHide(); } miseDraw();
 }

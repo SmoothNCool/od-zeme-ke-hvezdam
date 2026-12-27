@@ -188,6 +188,7 @@ function stepSkyFx(dt) {
 const stepMeteors0 = stepMeteors;
 stepMeteors = (dt, now) => { stepMeteors0(dt, now); stepSkyFx(dt); };
 // úkazy jdou najít lupou
+findSources.push(() => [{ text: 'Polárka', kind: 'hvězda', run: () => goThen(lv('obloha'), () => { tip('Polárka')(); if (sunAltAt(simMs) > rad(-6)) goNight(); setTimeout(() => lookSky(starMarks.find(st => st.name === 'Polárka').mark.getWorldPosition(V()).normalize()), 80); }) }]); // hvězda má v hledání přednost před článkem
 findSources.push(() => Object.keys(SKY_FX).map(k => ({ text: SKY_FX[k].name, kind: 'úkaz na obloze', run: () => goThen(lv('obloha'), () => startFx(k)) })));
 
 /* ---------- hra: chytej meteory ---------- */

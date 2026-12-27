@@ -26,7 +26,7 @@ function gxShow(k) {
   const o = GX[k]; gxT0 = performance.now(); showInfo({ name: o.name, txt: o.txt, note: o.note, facts: o.facts, gx: k });
   if (o.dist) spot(ourSun, o.dist); else { unspot(); flyTo = home0(); } spotObj = null; spotEl.hidden = true; if (W <= 700) setMin(true); // na telefonu by rozbalená karta zakryla, co ukazuje
 }
-function gxActs(a) { for (const k in GX) a.append(Object.assign(pill(GX[k].btn, () => gxShow(k)), { id: 'gx-' + k })); }
+function gxActs(a) { for (const k in GX) a.append(Object.assign(pill(GX[k].btn, () => gxShow(k), info ? info.gx === k : undefined), { id: 'gx-' + k })); }
 let gxBase = null;
 function gxStep(now) { // volá hlavní smyčka v pohledu na galaxii
   for (const k in gxRings) gxRings[k].visible = gxOn(k); const run = gxOn('obeh'); gxSun.visible = gxDino.visible = run;

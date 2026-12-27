@@ -39,7 +39,7 @@ function arrive() {
 const kapHash = () => wxOn() ? Object.keys(WX_HASH).find(h => WX_HASH[h] === wx.mode) : '#' + (KAP[kapI].views[0] === L.id ? KAP[kapI].slug : L.id);
 let kapAt = 0; const kapStep = d => { if (performance.now() - kapAt < 600) return; kapAt = performance.now(); goKap(kapI + d); }; // dvojí ťuknutí nesmí přeskočit kapitolu
 $('#kdePrev').onclick = () => kapStep(-1); $('#kdeNext').onclick = () => kapStep(1); $('#kdeNow').onclick = () => $('#find').hidden ? openFind() : closeFind();
-KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i)); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola
+KAP.forEach((k, i) => (k.tabs || []).forEach((t, j) => { const v = k.views[j], b = pill(t, () => { if (L.id === v && info) return closeAll(); /* ťuknutí na otevřenou záložku zavře kartu */ j || !k.enter ? go(LV.findIndex(l => l.id === v)) : goKap(i); }); b.id = 'sub-' + v; b.dataset.kap = i; $('#sub').append(b); })); // záložky pohledů kapitoly; první záložka s vlastním příletem se otevírá jako kapitola
 function goKap(i, push = true) {
   if (tr) return;
   leaveTopicPage(); closeIntro(); closeAll(); if (W <= 700) setMin(true); liftOff = false; if (skyAuto) { skyAuto = false; simMs = Date.now(); } const from = kapI; kapI = i; const k = KAP[i], v = LV.findIndex(l => l.id === k.views[0]);

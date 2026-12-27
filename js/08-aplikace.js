@@ -152,7 +152,7 @@ function acts() {
   if (L.id === 'mapa' && wxOn()) { if (info) $('#legend').hidden = true; else wxActs(a); }
   else if (L.id === 'mapa' && (!info || quiz)) mapActs(a); else $('#legend').hidden = true;
   if (L.id === 'slunce' && !info) slActs(a);
-  if (L.id === 'galaxie' && !info) gxActs(a);
+  if (L.id === 'galaxie' && (!info || info.gx)) gxActs(a);
   if (L.id === 'vesmir' && !inEra()) vxActs(a);
   if (inOrb() && !info) legendShow('Co je co', ORB_LEGEND); // karta místa ukazuje jen obsah, ovládání mapy se vrátí po Zpět
   if ((L.id === 'zeme' || L.id === 'mesic') && !inOrb()) a.append(pill('Zatmění Slunce', () => eclipse('sun'), ecl === 'sun'), pill('Zatmění Měsíce', () => eclipse('moon'), ecl === 'moon'));

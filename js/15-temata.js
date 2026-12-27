@@ -67,7 +67,7 @@ const mistoAt = (x, z) => { const o = new THREE.Object3D(); o.position.set(x, 0,
 misto('Fáze Měsíce', 'faze-mesice', mistoAt(0, MOON_D), 0, () => L.id === 'mesic');
 misto('Prohlídka soustavy', 'od-zeme-ke-hvezdam', (() => { const o = new THREE.Object3D(); o.position.set(0, 0, 34); gS.add(o); return o; })(), 0, () => inS() && !sizes && !edge && !focus); // vlastní místo pod Sluncem, u Slunce by ji sloupec jmenovek planet vynesl až k liště
 misto('Komety', 'komety', comet.holder, .5, () => inS() && !sizes && edge && comet.holder.visible && !distFar());
-misto('Exoplanety', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
+misto('Planety u cizích hvězd', 'exoplanety', ourSun, 1, () => L.id === 'galaxie');
 const mistoCut = new THREE.Object3D(); mistoCut.position.copy(cutAt(4.5, -.45)); cutG.add(mistoCut);
 misto('Zemětřesení a desky', 'zemetreseni', mistoCut, 0, () => L.id === 'rez' && cutK < .5);
 const mistoCut2 = new THREE.Object3D(); mistoCut2.position.copy(cutAt(3.6, .4)); cutG.add(mistoCut2);
@@ -82,7 +82,7 @@ SUN.chips = [['Slunce, naše hvězda', () => openTopic('slunce')]]; SUN.chipsTit
 misto('Sondy Voyager', 'sondy-voyager', PROBES.objs[0], .35, () => inS() && !sizes && edge && !!lay.sondy);
 misto('Přistání na Měsíci', 'pristani-na-mesici', moon, .27, () => L.id === 'mesic');
 misto('Dějiny letů do vesmíru', 'dejiny-letu', iss, .05, () => inOrb());
-misto('Polárka', 'polarka', starMarks.find(st => st.name === 'Polárka').mark, 0, () => L.id === 'obloha');
+misto('Jak najít Polárku', 'polarka', starMarks.find(st => st.name === 'Polárka').mark, 0, () => L.id === 'obloha');
 const mistoOrion = new THREE.Object3D(); { const g = GAL_OBJ.find(g => g[0] === 'Mlhovina v Orionu'); mistoOrion.position.copy(galAt(g[1], g[2], g[3])); gG.add(mistoOrion); }
 misto('Život hvězd', 'zivot-hvezd', mistoOrion, .6, () => L.id === 'galaxie' && galNear());
 const mistoIn = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };

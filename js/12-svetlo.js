@@ -39,8 +39,8 @@ const VX_RUN = [[100, 2150, V(50, 10, -90)], [200, 4300, V(-95, 40, -180)], [400
 VX_RUN.forEach(([d, v0, obj]) => label(num(v0) + ' km/s', obj, .4, () => vxOn('rozpinani'), null, 'star'));
 const vxBack = gU.children.filter(o => o.isSprite).slice(0, 600).map(o => [o, o.position.clone()]), vxWeb = gU.children.find(o => o.isPoints);
 function vxActs(a) {
-  if (!info) a.append(Object.assign(pill('Jak staré světlo vidíš', vxLightCard), { id: 'vx-svetlo' }), Object.assign(pill('Vesmír se rozpíná', vxExpand), { id: 'vx-rozpinani' }));
-  else if (vxOn('svetlo')) { VX_STARS.forEach(([n], i) => a.append(Object.assign(pill(n, () => vxPick(i), info.vx === i), { id: 'vx-' + i }))); const b = $('#vx-' + info.vx); if (b && W <= 700) requestAnimationFrame(() => { a.scrollLeft = b.offsetLeft - a.offsetLeft - 40; }); } // na telefonu je řada posuvná, vybraná galaxie má být vidět
+  const s = Object.assign(pill('Jak staré světlo vidíš', vxLightCard), { id: 'vx-svetlo' }), r = Object.assign(pill('Vesmír se rozpíná', vxExpand), { id: 'vx-rozpinani' }); if (!info) a.append(s, r); else if (vxOn('rozpinani')) a.append(s);
+  else if (vxOn('svetlo')) { VX_STARS.forEach(([n], i) => a.append(Object.assign(pill(n, () => vxPick(i), info.vx === i), { id: 'vx-' + i }))); const b = $('#vx-' + info.vx); if (b && W <= 700) requestAnimationFrame(() => { a.scrollLeft = b.offsetLeft - a.offsetLeft - 40; }); a.append(r); } // na telefonu je řada posuvná, vybraná galaxie má být vidět
 }
 let vxGrow = 1;
 function vxStep(now) { // volá hlavní smyčka v pohledu na vesmír

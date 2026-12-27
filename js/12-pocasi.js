@@ -347,7 +347,7 @@ function wxTap(lat, lon, name) { // jedna karta místa: počasí právě teď, p
   });
 }
 // ťuknutí na jmenovku mapy: v kapitole Počasí otevře město, horu nebo sopku jako místo s počasím, jinde svou běžnou kartu
-function mapClick(m) { if (wx.on && !wxTab() && POINT_KINDS.has(m.kind)) wxTap(m.lat, m.lon, m.text); else m.click(); }
+function mapClick(m) { if (wx.on && !wxTab() && (POINT_KINDS.has(m.kind) || m.kind === 'světadíl')) wxTap(m.lat, m.lon, m.text); else m.click(); }
 
 /* ---------- karta kapitoly, tlačítka a přepínání ---------- */
 const WX_TXT = {

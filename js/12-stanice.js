@@ -89,7 +89,7 @@ const stState = o => o.state < 0 ? 'Model stanice se nepodařilo načíst. Zkus 
 /* ---------- stanice zvenku ---------- */
 const STN = { root: null, state: 0, parts: {}, cards: {}, loose: [], max: 99 }; // state: 0 nic, 1 stahuje se, 2 hotovo, -1 chyba
 // [klíč karty v data/stanice.js, číslo dílu v modelu NASA, text jmenovky, 1 = jmenovka je vidět i zdálky; pořadí = přednost jmenovky při kolizi]
-const ST_PARTS = [['kupole', 38, 'Kupole'], ['canadarm', 11, 'Canadarm2'], ['panely', 8, 'Sluneční panely', 1], ['zvezda', 5, 'Zvezda', 1], ['kibo', 30, 'Kibó', 1], ['destiny', 9, 'Destiny'], ['columbus', 27, 'Columbus'], ['harmony', 26, 'Harmony'],
+const ST_PARTS = [['kupole', 38, 'Kupole'], ['canadarm', 11, 'Canadarm2', 1], ['panely', 8, 'Sluneční panely', 1], ['zvezda', 5, 'Zvezda', 1], ['kibo', 30, 'Kibó', 1], ['destiny', 9, 'Destiny'], ['columbus', 27, 'Columbus'], ['harmony', 26, 'Harmony'],
   ['unity', 2, 'Unity'], ['zarja', 1, 'Zarja'], ['tranquility', 37, 'Tranquility'], ['quest', 12, 'Quest'], ['leonardo', 40, 'Leonardo'], ['nosnik', 14, 'Nosník'], ['ams', 42, 'AMS-02'], ['rassvet', 39, 'Rassvet'], ['poisk', 34, 'Poisk'], ['pirs', 13, 'Pirs']];
 const ST_SIZE = 10; // delší rozměr stanice ve scéně; ve skutečnosti 109 m
 function stLoad() {
