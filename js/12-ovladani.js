@@ -120,7 +120,7 @@ function label(text, obj, r, show, onClick, cls) { // vrací záznam jmenovky, j
 // kolečko a gesto touchpadu mají zoomovat, ať je kurzor nad čímkoli kromě menu a karty (ty se samy posouvají)
 addEventListener('wheel', e => {
   // nad panely kolečko posouvá jejich obsah, scénu nepřibližuje
-  if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro')) return;
+  if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro,#denik,#objev')) return;
   if (inLift()) { e.preventDefault(); return; } // ve výtahu je scéna schovaná; zoom by ji potichu přepnul do jiného pohledu
   if (look()) { // stojíme na místě, takže zoom = užší zorné pole
     e.preventDefault(); e.stopPropagation();
