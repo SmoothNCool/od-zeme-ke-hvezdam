@@ -14,7 +14,7 @@ function odhPlay() {
   const step = () => {
     const wrap = denEl('div', 'dw dq'); denikEl.replaceChildren(wrap); denikEl.scrollTop = 0;
     if (i === set.length) {
-      const sum = marks.reduce((a, m) => a + m[1], 0), list = denEl('ul', 'ov'); wrap.append(denHead(sum + ' z ' + set.length * 3 + ' bodů', sum >= 14 ? 'Máš výborný cit pro velká čísla.' : sum >= 8 ? 'Slušný odhad. Vesmír se odhaduje těžko, protože je mnohem větší než všechno kolem nás.' : 'Vesmír se odhaduje těžko, protože je mnohem větší než všechno kolem nás. Zkus to znovu, některá čísla už znáš.', 'Odhadni to'));
+      const sum = marks.reduce((a, m) => a + m[1], 0), list = denEl('ul', 'ov'); wrap.append(denHead(sum + ' z ' + set.length * 3 + ' bodů', sum >= 14 ? 'Máš výborný cit pro velká čísla.' : sum >= 8 ? 'Slušný odhad. Vesmír se odhaduje těžko, protože je mnohem větší než všechno kolem nás.' : 'Vesmír se odhaduje těžko, protože je mnohem větší než všechno kolem nás. Zkus to znovu, některá čísla už znáš.'));
       for (const [o, pts, tip] of marks) { const l = denEl('li'); l.append(denEl('b', '', o[0]), denEl('span', '', odhText(o[1], o[2]) + ' (tvůj tip ' + odhText(tip, o[2]) + ')')); l.className = 'b' + pts; list.append(l); }
       const r = denEl('div', 'pr'), again = Object.assign(pill('Hrát znovu', odhPlay), { className: 'pill go' }); r.append(again, pill('Zavřít', denClose)); wrap.append(list, r); again.focus({ preventScroll: true }); return;
     }
@@ -25,6 +25,6 @@ function odhPlay() {
       const nx = Object.assign(pill(i + 1 < set.length ? 'Další odhad →' : 'Výsledek →', () => { i++; step(); }), { className: 'pill go' }); res.append(nx); nx.focus({ preventScroll: true }); nx.scrollIntoView({ block: 'nearest' });
     }), { className: 'pill go' }), show = () => { const t = odhText(odhVal(+sl.value, lo, hi), unit); out.textContent = t; sl.setAttribute('aria-valuetext', t); };
     sl.setAttribute('aria-label', 'Tvůj odhad'); sl.dataset.lo = lo; sl.dataset.hi = hi; sl.oninput = show; show(); scale.append(denEl('span', '', odhText(lo, unit)), denEl('span', '', odhText(hi, unit))); res.setAttribute('aria-live', 'polite');
-    wrap.append(denHead(text, 'Odhad ' + (i + 1) + ' z ' + set.length + '. Posuň a tipni si.', 'Odhadni to'), out, sl, scale, go, res); sl.focus({ preventScroll: true });
+    wrap.append(denHead(text, 'Odhad ' + (i + 1) + ' z ' + set.length + '. Posuň a tipni si.'), out, sl, scale, go, res); sl.focus({ preventScroll: true });
   }; step();
 }

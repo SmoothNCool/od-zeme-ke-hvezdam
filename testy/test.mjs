@@ -60,7 +60,7 @@ const section = name => console.log('\n' + name);
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
 const stranky = process.env.ADRESA || spawnSync(process.execPath, [path.join(ROOT, 'nastroje', 'stranky.mjs'), '--kontrola']).status === 0; // před otevřením stránky: spawnSync zastaví i místní server
-await send('Page.navigate', { url: URL0 + '#zeme' }); // s odkazem na pohled se úvodní obrazovka přeskočí
+await send('Page.navigate', { url: URL0 + '#zeme' }); for (let k = 0; k < 3 && !await until("location.protocol.startsWith('http')", 5000); k++) await send('Page.navigate', { url: URL0 + '#zeme' }); /* pod zátěží Chrome stránku občas vůbec neotevře a zůstane na prázdné */ // s odkazem na pohled se úvodní obrazovka přeskočí
 
 try {
   section('Start');
@@ -387,14 +387,14 @@ try {
 
   section('Ovládání');
   await go('zeme'); await sleep(500);
-  check('ikony v ovládání mají viditelný popisek', await ev("getComputedStyle(document.querySelector('#full .cap')).display !== 'none' && document.querySelector('#zoom #center').textContent === '100 %'"));
+  await ev("plList('zkusit')"); check('nástroje pohledu jsou na konci listu Zkusit', await ev("['layB', 'setB', 'zin', 'center', 'zout'].every(i => document.getElementById(i).offsetWidth > 0) && document.querySelector('#zoom #center').textContent === '100 %'")); await ev("plList('')");
   await ev("const sh = document.querySelector('#sunHint'); if (!sh.hidden) sh.click()"); await sleep(1500);
-  await go('mapa'); await ev("__t.quizStart('najdi')"); await sleep(400);
+  await go('mapa'); await until('!!window.GEO', 15000); await ev("__t.quizStart('najdi')"); await sleep(400);
   check('kvíz Najdi stát jde odpovědět z klávesnice', await ev("(() => { const i = document.querySelector('#quizIn'); i.value = GEO.c[__t.quiz.list[0]][0]; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return document.querySelector('#ttl').textContent === 'Správně'; })()"));
   await ev("[...document.querySelectorAll('#acts button')].find(b => b.textContent === 'Ukončit kvíz').click()");
 
   section('Rám výpravy a scény v měřítku');
-  await ev("location.hash = '#mesic'"); check('přílet do kapitoly ukáže titulek se vzdáleností od domova', await until("!tr && __t.level === 'mesic' && !document.querySelector('#arrive').hidden && document.querySelector('#arrive b').textContent === 'Kolem Země' && document.querySelector('#arrive span').textContent === KAP[5].far", 12000));
+  await ev("location.hash = '#mesic'"); check('přílet do kapitoly ukáže titulek se vzdáleností od domova', await until("!tr && __t.level === 'mesic' && !document.querySelector('#arrive').hidden && document.querySelector('#arrive b').textContent === 'Měsíc' && document.querySelector('#arrive span').textContent === '384 400 km'", 12000));
   check('karta má nadtitulek kapitoly a tlačítko Další', await ev("document.querySelector('#kick').textContent === 'Kapitola 6 · Kolem Země' && document.querySelector('#pribeh').textContent === '▶ Průvodce: fáze Měsíce' && document.querySelector('#dalsi').textContent.startsWith('Další: ')"));
   const hist0 = await ev('history.length'); await ev("document.querySelector('#dalsi').click()"); await until("!tr && __t.level === 'soustava'", 12000);
   check('změna kapitoly je krok v historii prohlížeče', await ev('history.length') === hist0 + 1 && await ev('location.hash') === '#slunce-a-planety');
@@ -491,7 +491,7 @@ try {
   check('hlavní město má vlastní kartu a karta nechá na telefonu vidět mapu', await title() === 'Praha' && await ev("document.querySelector('#card').getBoundingClientRect().height < innerHeight * .56"), await title());
 
   const cz2 = await ev("GEO.c.findIndex(c => c[0] === 'Česko')"); await ev(`__t.showCountry(${cz2}, false)`); await sleep(400);
-  check('na telefonu nejdřív jen šest údajů a tlačítko na další', await ev("[...document.querySelectorAll('#facts > div')].filter(d => getComputedStyle(d).display !== 'none').length") === 6 && await ev("getComputedStyle(document.querySelector('#factsMore')).display !== 'none'"));
+  await ev("plList('cist')"); check('na telefonu nejdřív jen šest údajů a tlačítko na další', await ev("[...document.querySelectorAll('#facts > div')].filter(d => getComputedStyle(d).display !== 'none').length") === 6 && await ev("getComputedStyle(document.querySelector('#factsMore')).display !== 'none'"));
   await ev("document.querySelector('#factsMore').click()"); check('všechny údaje po ťuknutí', await ev("[...document.querySelectorAll('#facts > div')].filter(d => getComputedStyle(d).display !== 'none').length") > 6);
 
   await send('Emulation.setCPUThrottlingRate', { rate: 1 });
@@ -502,20 +502,23 @@ try {
   await ev("document.querySelector('#gamesB').click()"); await sleep(300); await shot('42-telefon-hry');
   check('panel her je na telefonu celý vidět', await ev("(r => r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth)(document.querySelector('#games').getBoundingClientRect())"));
   await ev("document.querySelector('#gamesB').click()");
-  await go('slunce'); { const w = await ev("Math.tan(Math.asin(1 / camera.position.distanceTo(controls.target))) / Math.tan(rad(camera.fov / 2)) / camera.aspect"); check('model Slunce na telefonu vyplní většinu šířky a vejde se do ní', w > .8 && w < 1, w.toFixed(2)); }
+  await ev("plList('')"); await go('slunce'); { const w = await ev("Math.tan(Math.asin(1 / camera.position.distanceTo(controls.target))) / Math.tan(rad(camera.fov / 2)) / camera.aspect"); check('model Slunce na telefonu vyplní většinu šířky a vejde se do ní', w > .8 && w < 1, w.toFixed(2)); }
   check('Slunce na telefonu: jmenovky Koróna a Země jsou v obraze', await until("['Koróna', 'Země ve stejném měřítku'].every(t => [...document.querySelectorAll('.lbl')].some(e => !e.hidden && e.textContent === t))", 4000));
 
   section('Úvod, prohlídka a adresa')
   await send('Page.navigate', { url: URL0 }); await until("typeof __t === 'object' && typeof routeTopics === 'function' && document.readyState === 'complete' && !document.querySelector('#boot')", 15000);
-  check('bez odkazu na pohled se ukáže úvod: přehled s deseti kapitolami nad scénou', await ev("document.body.classList.contains('intro') && document.querySelector('#intro h1').textContent === 'Výprava od domova na okraj vesmíru' && !document.querySelector('#find').hidden && document.querySelectorAll('#prehled .pt').length === 10 && document.querySelector('#prehled .pt span').textContent.includes('oceány') && (innerWidth <= 700 || document.querySelector('#prehled .pd h2').textContent === 'Země')"));
+  check('bez odkazu na pohled se ukáže úvod: stěna patnácti plakátů, deník a hry pod živou scénou', await ev("document.body.classList.contains('intro') && !!document.querySelector('#stena #intro h1') && document.querySelectorAll('#plakaty a[data-id]').length === 15 && document.querySelectorAll('#plakaty button').length === 2 && document.querySelector('#stena').offsetHeight === innerHeight && !document.querySelector('#lista').offsetWidth"));
   await shot('43-uvod');
-  await ev("document.querySelectorAll('#prehled .pt')[5].click()"); check('ťuknutí na kapitolu ukáže detail: co je v modelu a články', await until("document.querySelectorAll('#prehled .pd').length === 1 && document.querySelectorAll('#prehled .pd .pa a').length === 6 && [...document.querySelectorAll('#prehled .pd .pr .pill')].some(b => b.textContent === 'Zatmění Slunce') && document.querySelector('#prehled .pd h2').textContent === 'Kolem Země'", 4000)); await ev("[...document.querySelectorAll('#prehled .pd .pr .pill')].find(b => b.textContent === 'Měsíc').click()");
-  check('vstup z přehledu otevře kapitolu, adresa ji drží a lišta ukazuje, kde jsem', await until("__t.level === 'mesic' && location.hash === '#mesic' && document.querySelector('#intro').hidden && document.querySelector('#find').hidden && document.querySelector('#kdeNow').textContent === '6 · Kolem Země'", 9000));
+  await ev("document.querySelector('#plakaty [data-id=mesic]').click()");
+  check('plakát vede rovnou do scény, adresa ji drží a dole je lišta se čtyřmi nástroji', await until("__t.level === 'mesic' && location.hash === '#mesic' && !document.body.classList.contains('intro') && document.querySelectorAll('#lista button').length === 4 && document.querySelector('#lista').offsetWidth > 0", 9000));
+  for (const [k, sel] of [['kde', '#kdeList [aria-current]'], ['zkusit', '#acts'], ['cist', '#txt']]) { await ev(`document.querySelector('#l-${k}').click()`); check('lišta: ' + k + ' otevře svůj list a zavře předchozí', await ev(`document.body.dataset.list === '${k}' && document.querySelector('${sel}').offsetHeight > 0 && document.querySelectorAll('#lista [aria-expanded=true]').length === 1`)); }
+  await ev("document.querySelector('#l-zkusit').click(); [...document.querySelectorAll('#acts .pill')].find(b => b.textContent === 'Zatmění Slunce').click()"); check('volba ve Zkusit se provede, list se zavře a ukáže se titulek', await until("ecl === 'sun' && document.body.dataset.list === '' && document.querySelector('#card').offsetHeight > 0 && document.querySelector('#txt').offsetHeight > 0", 4000));
+  await ev("document.querySelector('#l-zpet').click()"); check('Zpět vrací na stěnu', await until("document.body.classList.contains('intro') && document.querySelector('#stena').offsetHeight > 0", 3000)); await ev("document.querySelector('#plakaty [data-id=mesic]').click()"); await until("!document.body.classList.contains('intro') && __t.level === 'mesic'", 9000);
   await sleep(1300); await ev("location.hash = '#okraj-soustavy'"); // stará adresa zrušené kapitoly otevře Planety v režimu Okraj soustavy
   check('stará adresa Okraje soustavy otevře Planety se skutečnými vzdálenostmi', await until("__t.level === 'soustava' && location.hash === '#slunce-a-planety' && KAP.length === 10 && document.querySelector('#ttl').textContent === 'Okraj soustavy' && distK === 1 && helio.visible && planets[2].holder.position.length() < .5", 12000)); await sleep(1300); await shot('43b-kapitola');
   check('Okraj soustavy je režim v podmenu planet a nabízí průvodce', await ev("!document.querySelector('#sub').hidden && !!document.querySelector('#pribeh')"));
   await ev("document.querySelector('#brand').click()");
-  check('jméno webu otevře úvod s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: Slunce a planety' && document.querySelector('#prehled .pt.now b').firstChild.textContent === 'Slunce a planety' && document.querySelector('#prehled .pt.now em').textContent === 'Jsi tady'"));
+  check('jméno webu otevře úvod s návratem do kapitoly', await ev("document.body.classList.contains('intro') && document.querySelector('#introGo').textContent === 'Zpět: ' + plNow().name && document.querySelector('#prehled .pt.now b').firstChild.textContent === 'Slunce a planety' && document.querySelector('#prehled .pt.now em').textContent === 'Jsi tady'"));
   await ev("[...document.querySelectorAll('#prehled .pr .pill')].find(b => b.textContent.includes('Průvodce za 3 minuty')).click()");
   check('prohlídka běží a má titulek', await until("document.querySelector('#intro').hidden && document.body.classList.contains('tour') && !document.querySelector('#tour').hidden && document.querySelector('#tourT').textContent.length > 20", 6000));
   check('prohlídka je téma s vlastní adresou', await ev('location.pathname') === '/temata/od-zeme-ke-hvezdam/');
@@ -563,7 +566,7 @@ try {
   await ev("toggleSizes()"); check('ve Skutečných velikostech je Io menší než Země a karta nabízí stránku', await until("(() => { const w = n => { const p = planets.find(p => p.name === n); return p.r * p.holder.scale.x; }, j = planets.find(p => p.name === 'Jupiter'), io = j.moons[0]; return io.r * io.mesh.scale.x * j.holder.scale.x < .5 * w('Země') && [...document.querySelectorAll('#acts .pill')].some(b => b.textContent.startsWith('Přečíst víc')); })()", 6000));
   await ev("toggleSizes()");
   await ev("goKap(KAP.findIndex(k => k.slug === 'galaxie'))"); check('krok v liště zavře stránku místa a přeletí do kapitoly', await until("__t.level === 'galaxie' && location.pathname === '/' && location.hash === '#galaxie' && document.querySelector('#clanek').hidden", 9000)); await sleep(1300);
-  check('lišta má jméno webu, pole hledání a kapitolu se šipkami', await ev("getComputedStyle(document.querySelector('#brand')).display !== 'none' && document.querySelector('#q').offsetWidth > 200 && document.querySelector('#kdeNow').textContent.includes('Galaxie') && !document.querySelector('#kdeNext').disabled"));
+  check('ve scéně je jen lišta, hledání a jméno webu jsou na stěně', await ev("document.querySelector('#lista').offsetWidth > 200 && !document.querySelector('#q').offsetWidth && !document.querySelector('#kde').offsetWidth"));
   await ev("document.querySelector('#gamesB').click()"); check('tlačítko Hry otevře panel her', await ev("!document.querySelector('#games').hidden")); await ev("document.querySelector('#gamesB').click()");
 
   { // každá kapitola musí naběhnout i čerstvým načtením své adresy, ne jen přeletem z jiné
@@ -644,9 +647,9 @@ try {
   section('Palubní deník');
   await ev("localStorage.removeItem('denik'); localStorage.setItem('denik', JSON.stringify({ o: ['nesmysl', 'dino', 'dino'], z: ['orion'] }))"); await send('Page.navigate', { url: URL0 + '?denik=1#galaxie' }); await until("typeof __t === 'object' && typeof odlet === 'function' && !document.querySelector('#boot')", 20000);
   check('deník z úložiště přijme jen známé objevy', await ev("den.o.join() === 'dino' && !den.z.length"));
-  check('karta kapitoly nabízí úkol a počet objevů', await until("!document.querySelector('#mise').hidden && document.querySelector('#mise').textContent.startsWith('1/4Úkol: ')", 5000)); await shot('51-denik-ukol');
+  check('karta kapitoly nabízí úkol a počet objevů', await until("!document.querySelector('#mise').hidden && document.querySelector('#mise').textContent.startsWith('1/4')", 5000)); await shot('51-denik-ukol');
   await ev("gxShow('vysilani')"); check('splněný úkol oznámí objev se zajímavostí a uloží ho', await until("!document.querySelector('#objev').hidden && document.querySelector('#objev').textContent.includes('Arecibo') && JSON.parse(localStorage.getItem('denik')).o.includes('vysilani')", 5000)); await shot('52-denik-objev');
-  await ev("document.querySelector('#objev .pill').click()"); check('deník ukazuje všech 36 objevů a hodnost', await ev("!document.querySelector('#denik').hidden && document.querySelectorAll('#denik article').length === 36 && document.querySelectorAll('#denik article.ma').length === 2 && document.querySelector('#denik h2').textContent === 'Zvědavec'"));
+  await ev("document.querySelector('#objev .pill').click()"); check('deník ukazuje všech 36 objevů a hodnost', await ev("!document.querySelector('#denik').hidden && document.querySelectorAll('#denik article').length === 36 && document.querySelectorAll('#denik article.ma').length === 2 && document.querySelector('#denik h2').textContent === '2 z 36'"));
   await ev("denikEl.scrollTop = 0"); await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 640, y: 400, deltaX: 0, deltaY: 600 }); check('deník se posouvá kolečkem', await until('denikEl.scrollTop > 200', 3000));
   await ev("document.querySelector('#denKviz').click()"); check('otázky jsou jen z objeveného', await ev("document.querySelectorAll('.dq .jo .pill').length === 3 && ['dino', 'vysilani'].some(id => DEN.find(o => o.id === id).q[0] === document.querySelector('.dq h2').textContent)"));
   await ev("(() => { const o = DEN.find(o => o.q[0] === document.querySelector('.dq h2').textContent); [...document.querySelectorAll('.dq .jo .pill')].find(b => b.textContent === o.q[1]).click(); })()"); check('správná odpověď objev pozlatí', await ev("den.z.length === 1 && !!document.querySelector('.dq .zn.zl') && document.querySelector('.da').textContent.startsWith('Správně.')"));
@@ -657,8 +660,8 @@ try {
   await ev("denGo(DEN.find(o => o.id === 'skok'))"); check('úkol vybraný v deníku nabídne i karta kapitoly', await until("!tr && KAP[kapI].slug === 'nad-hlavou' && document.querySelector('#mise').textContent.includes('skočil člověk')", 12000));
   await ev("document.querySelector('#mise button').click()"); check('ťuknutí na úkol rozbalí nápovědu na kartě', await ev("!document.querySelector('#mise p').hidden && document.querySelector('#mise p').textContent.includes('39 km') && document.querySelector('#denik').hidden"));
   check('výzva dne se během dne nemění', await ev("(() => { const a = denDaily().id; den.o.push(...DEN.map(o => o.id).filter(id => id !== a && !den.o.includes(id)).slice(0, 5)); const b = denDaily().id; den.o = ['dino', 'vysilani']; return a === b; })()"));
-  await ev("den.o.push('bourka', 'karman'); liftGo(liftStops().findIndex(s => s.id === 'u7'))"); await until("den.o.includes('skok')", 6000); await ev('objHide()'); check('hotová kapitola pozve otázkou do další', await until("(!objEl.hidden && objEl.className !== 'most' && objHide(), true) && !objEl.hidden && objEl.className === 'most' && document.querySelector('#objev .go').textContent === 'Letíme tam →'", 4000)); await shot('54-most');
-  await ev("document.querySelector('#objev .go').click()"); check('most vede do další kapitoly', await until("!tr && KAP[kapI].slug === 'vesmirna-stanice' && document.querySelector('#objev').hidden", 15000));
+  await ev("den.o.push('bourka', 'karman'); liftGo(liftStops().findIndex(s => s.id === 'u7'))"); await until("den.o.includes('skok')", 6000); await ev('objHide()'); check('hotové místo to řekne a pošle zpátky na stěnu', await until("document.querySelector('#mise').classList.contains('hotovo') && document.querySelector('#mise').textContent.startsWith('3/3')", 4000)); await ev("document.querySelector('#mise button').click()"); await until("document.body.classList.contains('intro')", 3000);
+  await ev("plOpen(PLAKATY.find(p => p.id === 'galaxie'))"); await until("!tr && L.id === 'galaxie'", 15000);
   await ev("den.o = []; goKap(KAP.findIndex(k => k.slug === 'pocatek'))"); await until("!tr && inEra() && den.era0 && eraRun", 15000); await ev('eraTo = null; eraHold = 0; era = .28; applyEra()'); await sleep(1200); check('cesta časem, která jede sama, objevy nedává', await ev("inEra() && era > .27 && !den.o.length")); await ev("document.querySelector('#eraDal').click()"); check('po ťuknutí na Dál v čase už ano', await until("den.o.includes('zareni')", 6000));
   await ev("openFind(); (() => { const q = document.querySelector('#q'); q.value = 'Polárka'; q.dispatchEvent(new Event('input')); })()"); await ev("document.querySelector('#hits .best').click()"); check('hledání Polárky vede ke hvězdě a dá objev', await until("den.o.includes('polarka') && L.id === 'obloha'", 15000)); await ev('objHide(); closeAll()');
   check('listina se nakreslí', await ev("denSheet().then(cv => cv.width === 1600 && cv.toDataURL().length > 2e5)"));

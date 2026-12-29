@@ -31,7 +31,7 @@ function arrive() {
   arriveWait = setInterval(() => {
     if (tr) return; clearInterval(arriveWait);
     if (tour || document.body.classList.contains('intro') || document.body.dataset.tema) return;
-    const k = KAP[kapI]; arriveEl.children[0].textContent = 'Kapitola ' + (kapI + 1); arriveEl.children[1].textContent = k.name; arriveEl.children[2].textContent = k.far;
+    const k = typeof plNow === 'function' ? { name: plNow().name, far: plNow().kde.join(' ') } : KAP[kapI]; arriveEl.children[0].textContent = 'Kapitola ' + (kapI + 1); arriveEl.children[1].textContent = k.name; arriveEl.children[2].textContent = k.far;
     arriveEl.hidden = false; document.body.classList.add('arriving'); arriveOff = setTimeout(() => { arriveEl.hidden = true; document.body.classList.remove('arriving'); }, 4200);
   }, 150);
 }
@@ -120,7 +120,7 @@ function label(text, obj, r, show, onClick, cls) { // vrací záznam jmenovky, j
 // kolečko a gesto touchpadu mají zoomovat, ať je kurzor nad čímkoli kromě menu a karty (ty se samy posouvají)
 addEventListener('wheel', e => {
   // nad panely kolečko posouvá jejich obsah, scénu nepřibližuje
-  if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro,#denik,#objev')) return;
+  if (e.target.closest && e.target.closest('#dock,#top,#clanek,#topics,#lays,#sets,#games,#find,#journey,#tour,#intro,#denik,#objev,#stena,#lista,#kdeList,#plHryO')) return;
   if (inLift()) { e.preventDefault(); return; } // ve výtahu je scéna schovaná; zoom by ji potichu přepnul do jiného pohledu
   if (look()) { // stojíme na místě, takže zoom = užší zorné pole
     e.preventDefault(); e.stopPropagation();
@@ -309,7 +309,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
 }, true); // dřív než ovládání kamery, aby se scéna při tažení neotáčela
 renderer.domElement.addEventListener('pointermove', e => { if (moonDrag) moonPull(e); });
 for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, () => { if (moonDrag) { moonDrag = false; controls.enabled = true; } });
-label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !focus && !ecl && (tour ? !!tour.steps[tour.n].task && !tour.solved : !moonDragged), null, 'reg'); // v úkolu průvodce se nápověda ukáže znovu
+label('chyť mě a táhni', moon, .27, () => L.id === 'mesic' && moonPivot.visible && !focus && !ecl && (tour && tour.steps /* dokud se nenačte 14-uvod.js, je tour jen prvek stránky */ ? !!tour.steps[tour.n].task && !tour.solved : !moonDragged), null, 'reg'); // v úkolu průvodce se nápověda ukáže znovu
 
 renderer.domElement.addEventListener('dblclick', e => {
   if (tr || focus || look() || L.id === 'mapa') return;

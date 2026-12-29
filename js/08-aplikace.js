@@ -165,7 +165,7 @@ function acts() {
   if (L.id === 'rez' && !inLift() && (!info || info === CUT_REAL_CARD)) a.append(pill('Skutečný poměr vrstev', toggleCutReal, cutReal)); // skutečné velikosti jsou v horním menu, hry pod kostkou vpravo
   // stejné pořadí ve všech kapitolách: kde má karta vlastní ovládání (záložky nad mapou, Slunce, Počátek), je první a průvodce za ním, jinak začíná průvodcem; krok dál a články jsou vždy poslední
   if (!info && (wxOn() || L.id === 'slunce' || inEra())) a.append(...a.querySelectorAll('#pribeh'));
-  a.append(...a.querySelectorAll('#dalsi,#clankyTady')); if (typeof denActs === 'function') denActs(a);
+  a.append(...a.querySelectorAll('#dalsi,#clankyTady'));
 }
 function endModes() {
   ecl = null; earth.material.uniforms.ecl.value = 0; moon.material.color.set(0xffffff);
